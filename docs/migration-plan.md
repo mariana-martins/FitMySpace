@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 5 of 32 design-system
-  components, 18 of 18 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 7 of 32 design-system
+  components, 16 of 16 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -55,7 +55,7 @@ One legacy component per PR, replaced everywhere it is used, then deleted in the
 The adoption report's "nothing imports" line is the check that it can go.
 
 1. **Drop-in:** SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton (with SkeletonCard and
-   ProductGridSkeleton), Badge.
+   ProductGridSkeleton), Badge. All done but Badge.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar, ProductCard, ProductGrid with
    SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
@@ -85,6 +85,15 @@ and says "No products" when the grid is empty. It is not announced yet: the keye
 `src/app/page.tsx` remounts the results with each search, so the status line arrives together with
 its text. It moves above that boundary with ProductGrid and SearchResults. The journeys find the
 empty-state heading by role and name, not inside a `role="status"`.
+
+Done: Skeleton, in the product grid's loading state — the search page's Suspense fallback and
+`recent/loading.tsx`. `SkeletonCard` and `ProductGridSkeleton` are gone: the loading card is a
+`Card` with `Skeleton`s, as in the Results States pattern, laid out like the product card: a
+`rectangle` for the image (4:3 on a phone, square from 640px), then the name, the store, two lines
+of description, and the price beside the room. `ProductGrid` takes a `loading` prop, so both pages
+render one and the same grid, and `loadingCount` for how many cards: 12 on the search page, a page
+of results, and 8 on Recent Arrivals (`RECENT_PRODUCTS_COUNT`), where there used to be 8 on both. The status region keeps announcing "Loading products…", and the placeholders stay hidden
+from assistive technology, as before.
 
 ## Every migration PR
 

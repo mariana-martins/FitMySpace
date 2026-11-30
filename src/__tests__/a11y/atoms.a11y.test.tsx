@@ -12,7 +12,6 @@ import { render } from '@/__tests__/utils';
 expect.extend(toHaveNoViolations);
 
 // Import components
-import { Skeleton } from '@/components/atoms/Skeleton';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 import { Badge } from '@/components/atoms/Badge';
@@ -85,14 +84,6 @@ describe('Atoms Accessibility', () => {
           <span id="error-msg">This field is required</span>
         </div>,
       );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  describe('Skeleton', () => {
-    it('should have no accessibility violations', async () => {
-      const { container } = render(<Skeleton className="h-10 w-full" />);
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });

@@ -1,6 +1,7 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { PageLayout } from '@/components/templates/PageLayout';
+import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
 import { getRecentProducts } from '@/lib/products';
 import { Clock } from 'lucide-react';
 import Link from 'next/link';
@@ -8,7 +9,7 @@ import Link from 'next/link';
 export const revalidate = 60; // ISR: revalidate every 60 seconds
 
 export default async function RecentPage() {
-  const products = await getRecentProducts(8);
+  const products = await getRecentProducts(RECENT_PRODUCTS_COUNT);
 
   return (
     <PageLayout>

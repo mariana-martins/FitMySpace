@@ -8,7 +8,6 @@ import { render } from '@/__tests__/utils';
 
 expect.extend(toHaveNoViolations);
 
-import { ProductGridSkeleton } from '@/components/organisms/ProductGrid';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { ProductCard } from '@/components/organisms/ProductCard';
 import { Footer } from '@/components/organisms/Footer';
@@ -84,11 +83,9 @@ describe('Organisms Accessibility', () => {
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
-  });
 
-  describe('ProductGridSkeleton', () => {
-    it('should have no accessibility violations', async () => {
-      const { container } = render(<ProductGridSkeleton count={4} />);
+    it('should have no violations while loading', async () => {
+      const { container } = render(<ProductGrid loading />);
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
