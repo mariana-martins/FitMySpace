@@ -1,21 +1,31 @@
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
-import { Breadcrumbs } from '@/components/molecules/Breadcrumbs';
 import { PageLayout } from '@/components/templates/PageLayout';
 import { getRecentProducts } from '@/lib/products';
-import { Clock, Home } from 'lucide-react';
+import { Clock } from 'lucide-react';
+import Link from 'next/link';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
 
 export default async function RecentPage() {
   const products = await getRecentProducts(8);
 
-  const breadcrumbItems = [{ label: 'Home', href: '/', icon: Home }, { label: 'Recent Arrivals' }];
-
   return (
     <PageLayout>
       <div className="px-4 py-12 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <Breadcrumbs items={breadcrumbItems} className="max-w-2xl mx-auto mb-8" />
+        <Breadcrumb className="max-w-2xl mx-auto mb-8">
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild home>
+              <Link href="/">Home</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild aria-current="page">
+              <Link href="/recent">Recent Arrivals</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </Breadcrumb>
 
         {/* Hero Section */}
         <section className="text-center max-w-2xl mx-auto mb-12">

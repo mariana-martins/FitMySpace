@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowLeft, ExternalLink, Home, Ruler, Store, Tag } from 'lucide-react';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
+import { ArrowLeft, ExternalLink, Ruler, Store, Tag } from 'lucide-react';
 import { canGoBackWithinSite, isPlainLeftClick } from '@/lib/navigation';
-import { Breadcrumbs } from '@/components/molecules/Breadcrumbs';
 import { formatPrice, formatDimensions } from '@/lib/utils';
 import { ROOM_LABELS, ROOM_COLORS } from '@/lib/constants';
 import { Button } from '@/components/atoms/Button';
@@ -19,8 +19,6 @@ export interface ProductDetailProps {
 export function ProductDetail({ product }: ProductDetailProps) {
   const router = useRouter();
 
-  const breadcrumbItems = [{ label: 'Home', href: '/', icon: Home }, { label: product.name }];
-
   /**
    * Returns to the previous page (keeping the search filters) when the user came from this site.
    * Otherwise the link opens the home page, so a visitor from an external link never leaves the site.
@@ -35,7 +33,18 @@ export function ProductDetail({ product }: ProductDetailProps) {
   return (
     <div className="space-y-8">
       {/* Breadcrumb Navigation */}
-      <Breadcrumbs items={breadcrumbItems} />
+      <Breadcrumb>
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild home>
+            <Link href="/">Home</Link>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbLink asChild aria-current="page">
+            <Link href={`/products/${product.id}`}>{product.name}</Link>
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+      </Breadcrumb>
 
       {/* Back Link */}
       <Link
