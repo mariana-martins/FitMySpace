@@ -103,8 +103,17 @@ describe('SearchResults', () => {
     mockSearchResults({ total: 0, page: 1 });
     render(<SearchResults searchParams={{ query: 'spaceship' }} />);
 
-    expect(screen.getByText('No products found for "spaceship"')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'No products found for "spaceship"' }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /go to page/i })).not.toBeInTheDocument();
+  });
+
+  it('keeps the status line when nothing matches, saying there are no products', () => {
+    mockSearchResults({ total: 0, page: 1 });
+    render(<SearchResults searchParams={{ query: 'spaceship' }} />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('No products');
   });
 
   describe('when the page is beyond the last page', () => {
@@ -112,7 +121,9 @@ describe('SearchResults', () => {
       mockSearchResults({ total: 20, page: 99 });
       render(<SearchResults searchParams={{ page: '99' }} />);
 
-      expect(screen.getByText("Page 99 doesn't exist")).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 3, name: "Page 99 doesn't exist" }),
+      ).toBeInTheDocument();
       expect(screen.getByText('These results only go up to page 2.')).toBeInTheDocument();
       expect(screen.queryByRole('navigation', { name: /pagination/i })).not.toBeInTheDocument();
     });

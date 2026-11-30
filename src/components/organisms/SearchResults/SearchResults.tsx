@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  EmptyState,
   getPaginationRange,
   Pagination,
   PaginationEllipsis,
@@ -13,7 +14,6 @@ import {
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
-import { EmptyState } from '@/components/molecules/EmptyState';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { Button } from '@/components/atoms/Button';
@@ -68,13 +68,13 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
 
   if (isPageOutOfRange) {
     return (
-      <div className="flex flex-col items-center">
-        <EmptyState
-          title={`Page ${currentPage} doesn't exist`}
-          description={`These results only go up to page ${totalPages}.`}
-        />
+      <EmptyState
+        title={`Page ${currentPage} doesn't exist`}
+        description={`These results only go up to page ${totalPages}.`}
+        headingLevel={3}
+      >
         <Button onClick={() => goToPage(totalPages)}>Go to page {totalPages}</Button>
-      </div>
+      </EmptyState>
     );
   }
 
@@ -85,11 +85,15 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   return (
     <div className="flex flex-col gap-8">
       <div className={styles.results}>
-        {data.total > 0 && (
-          <Text ref={summaryRef} tabIndex={-1} className={styles.summary}>
-            {describeShownRange(currentPage, filters.limit, data.total)}
-          </Text>
-        )}
+        {/*
+         * The status line of the Results States pattern. Not announced yet: the keyed boundary
+         * in page.tsx remounts it with each search, so it arrives together with its text.
+         */}
+        <Text ref={summaryRef} tabIndex={-1} role="status" className={styles.summary}>
+          {data.total > 0
+            ? describeShownRange(currentPage, filters.limit, data.total)
+            : 'No products'}
+        </Text>
         <ProductGrid
           products={data.products}
           emptyTitle={emptyTitle}
