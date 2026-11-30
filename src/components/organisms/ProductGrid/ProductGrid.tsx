@@ -12,6 +12,8 @@ export interface ProductGridProps extends React.HTMLAttributes<HTMLDivElement> {
   loading?: boolean;
   /** How many placeholder cards the loading state shows: as many as the page will. */
   loadingCount?: number;
+  /** Set to false where a status line above the grid already says the products are loading. */
+  announceLoading?: boolean;
 }
 
 const GRID_CLASSES = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
@@ -23,14 +25,15 @@ export function ProductGrid({
   emptyIcon,
   loading = false,
   loadingCount = ITEMS_PER_PAGE,
+  announceLoading = true,
   className,
   ...props
 }: ProductGridProps) {
   if (loading) {
     // One status region announces the loading state; the placeholder cards are hidden from assistive tech.
     return (
-      <div role="status" className={className} {...props}>
-        <span className="sr-only">Loading products…</span>
+      <div role={announceLoading ? 'status' : undefined} className={className} {...props}>
+        {announceLoading && <span className="sr-only">Loading products…</span>}
         <ul className={GRID_CLASSES} aria-hidden="true">
           {Array.from({ length: loadingCount }, (_, cardIndex) => (
             <LoadingCard key={cardIndex} />
