@@ -1,6 +1,7 @@
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
 import { Home, Search, Sparkles, Zap, Heart, ShoppingBag } from 'lucide-react';
-import { Breadcrumbs } from '@/components/molecules/Breadcrumbs';
 import { PageLayout } from '@/components/templates/PageLayout';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'About FitMySpace - Our Story',
@@ -51,13 +52,22 @@ const techStack = [
 ];
 
 export default function AboutPage() {
-  const breadcrumbItems = [{ label: 'Home', href: '/', icon: Home }, { label: 'About' }];
-
   return (
     <PageLayout>
       <div className="px-4 py-12 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <Breadcrumbs items={breadcrumbItems} className="max-w-3xl mx-auto mb-8" />
+        <Breadcrumb className="max-w-3xl mx-auto mb-8">
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild home>
+              <Link href="/">Home</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild aria-current="page">
+              <Link href="/about">About</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </Breadcrumb>
 
         {/* Hero Section */}
         <section className="text-center max-w-3xl mx-auto mb-16">

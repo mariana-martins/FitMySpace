@@ -132,14 +132,18 @@ describe('ProductDetail', () => {
     });
   });
 
-  it('shows Home and the product name in the breadcrumb, without a duplicate link to home', () => {
+  it('shows Home and the product as the current page in the breadcrumb', () => {
     render(<ProductDetail product={mockProduct} />);
 
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
-    const breadcrumbLinks = within(breadcrumb).getAllByRole('link');
+    const [homeLink, currentLink] = within(breadcrumb).getAllByRole('link');
 
-    expect(breadcrumbLinks).toHaveLength(1);
-    expect(breadcrumbLinks[0]).toHaveAttribute('href', '/');
-    expect(within(breadcrumb).getByText(mockProduct.name)).toHaveAttribute('aria-current', 'page');
+    expect(within(breadcrumb).getAllByRole('listitem')).toHaveLength(2);
+    expect(homeLink).toHaveAccessibleName('Home');
+    expect(homeLink).toHaveAttribute('href', '/');
+    expect(homeLink).not.toHaveAttribute('aria-current');
+    expect(currentLink).toHaveAccessibleName(mockProduct.name);
+    expect(currentLink).toHaveAttribute('href', `/products/${mockProduct.id}`);
+    expect(currentLink).toHaveAttribute('aria-current', 'page');
   });
 });
