@@ -55,13 +55,12 @@ describe('ProductGrid', () => {
 
   it('renders EmptyState when products array is empty', () => {
     render(<ProductGrid products={[]} />);
-    expect(screen.getByRole('status')).toBeInTheDocument();
-    expect(screen.getByText('No products found')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'No products found' })).toBeInTheDocument();
   });
 
   it('renders EmptyState when products is undefined', () => {
     render(<ProductGrid />);
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'No products found' })).toBeInTheDocument();
   });
 
   it('uses custom empty title', () => {

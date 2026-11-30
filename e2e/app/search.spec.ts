@@ -42,16 +42,16 @@ test.describe('search', () => {
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(matches.total));
   });
 
+  // The EmptyState is static; the status line is the results summary above it.
   test('a search with no matches says so and says what to change', async ({ page }) => {
     await openHomePage(page);
 
     await searchFor(page, 'nothingmatches thisterm');
 
-    const message = page.getByRole('status');
     await expect(
-      message.getByRole('heading', { name: 'No products found for "nothingmatches thisterm"' }),
+      page.getByRole('heading', { name: 'No products found for "nothingmatches thisterm"' }),
     ).toBeVisible();
-    await expect(message).toContainText('Try adjusting your search terms');
+    await expect(page.getByText('Try adjusting your search terms')).toBeVisible();
     await expect(productGrid(page)).toHaveCount(0);
   });
 

@@ -9,25 +9,8 @@ expect.extend(toHaveNoViolations);
 
 import { SkeletonCard } from '@/components/molecules/SkeletonCard';
 import { SearchInput } from '@/components/molecules/SearchInput';
-import { EmptyState } from '@/components/molecules/EmptyState';
 
 describe('Molecules Accessibility', () => {
-  describe('EmptyState', () => {
-    it('should have no accessibility violations', async () => {
-      const { container } = render(
-        <EmptyState title="No products found" description="Try adjusting your search filters" />,
-      );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-
-    it('should have no violations without description', async () => {
-      const { container } = render(<EmptyState title="Empty" />);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
   describe('SearchInput', () => {
     it('should have no accessibility violations', async () => {
       const { container } = render(

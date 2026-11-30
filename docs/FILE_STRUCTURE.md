@@ -1,186 +1,97 @@
-# 📁 FitMySpace - File Structure
+# FitMySpace file structure
 
-This structure follows engineering best practices, focusing on:
+The app follows Atomic Design and is moving onto the in-repo design system, one legacy component
+per PR ([migration plan](migration-plan.md)). This page lists folders and the files that explain
+them, not every component: `npm run adoption` lists which legacy and design-system components the
+app still imports.
 
-- **Atomic Design** for component organization
-- **Accessibility** as a priority (WCAG AA)
-- **Testability** with co-located tests
-- **Scalability** for future growth
-
-## Complete Structure
+## Tree
 
 ```
-fitMySpace/
-├── public/                           # Static files
-│   ├── images/                       # Product images and assets
-│   ├── fonts/                        # Custom fonts (if needed)
-│   ├── mockServiceWorker.js          # MSW Worker
-│   └── favicon.ico
+FitMySpace/
+├── .github/workflows/
+│   ├── ci.yml                        # Format, lint, types, tokens, unit, Storybook, build, e2e, visual
+│   └── storybook-pages.yml           # Publishes the Storybook to GitHub Pages after CI on main
+├── .husky/                           # pre-commit, commit-msg (commitlint), pre-push (e2e)
+├── .storybook/                       # main.ts, manager.ts, preview.tsx (sidebar order, decorator)
 │
-├── docs/                             # Project Documentation
+├── docs/
+│   ├── adr/                          # Architecture Decision Records (NNNN-title.md)
+│   ├── migration-plan.md             # Legacy to design system: order, map, progress
 │   ├── FILE_STRUCTURE.md             # This file
-│   ├── IMPLEMENTATION_SUMMARY.md     # Summary of implementation details
-│   ├── REQUIREMENTS.md               # User requirements
-│   └── ROADMAP.md                    # Project roadmap
+│   ├── IMPLEMENTATION_SUMMARY.md
+│   ├── REQUIREMENTS.md
+│   └── ROADMAP.md
 │
-├── src/                              # Main source code
-│   │
+├── e2e/
+│   ├── app/                          # Playwright journeys against a production build
+│   ├── visual/                       # Story screenshots and their Linux baselines
+│   └── support/                      # serve-static.mjs, serves the built Storybook to the visual run
+│
+├── public/                           # images/, favicon.ico, mockServiceWorker.js (MSW)
+├── scripts/
+│   ├── adoption-report.mjs           # npm run adoption
+│   └── visual-baseline.mjs           # npm run visual:baseline
+│
+├── src/
 │   ├── app/                          # Next.js 16 App Router
-│   │   ├── layout.tsx                # Root layout with providers
-│   │   ├── page.tsx                  # Home page (main search page)
-│   │   ├── loading.tsx               # Global loading UI
-│   │   ├── error.tsx                 # Global error boundary (Next.js)
-│   │   ├── not-found.tsx             # 404 page
-│   │   ├── providers.tsx             # Providers (React Query, Error Boundary)
-│   │   ├── globals.css               # TailwindCSS 4 @theme + global styles
-│   │   │
-│   │   ├── about/                    # About Page (SSG)
-│   │   │   └── page.tsx
-│   │   │
-│   │   ├── recent/                   # Recent Arrivals (ISR)
-│   │   │   ├── page.tsx
-│   │   │   └── loading.tsx
-│   │   │
-│   │   ├── products/                 # Product Details (SSR)
-│   │       └── [id]/
-│   │           ├── page.tsx
-│   │           └── loading.tsx
-│   │   │
-│   │   └── api/                      # (Optional) API Routes if needed
+│   │   ├── layout.tsx                # Loads tokens.css before globals.css
+│   │   ├── page.tsx                  # Home: search, filters and results
+│   │   ├── providers.tsx             # TanStack Query
+│   │   ├── fonts.ts                  # DM Sans through next/font
+│   │   ├── globals.css               # Tailwind CSS 4 and the legacy theme
+│   │   ├── error.tsx, not-found.tsx
+│   │   ├── about/                    # Static
+│   │   ├── recent/                   # Recent arrivals (ISR), with loading.tsx
+│   │   ├── products/[id]/            # Product page; no loading.tsx, so unknown ids return 404
+│   │   ├── api/products/             # Route handlers: search, [id], recent
+│   │   └── design-system/            # noindex check page; goes with the last legacy component
 │   │
-│   ├── components/                   # Atomic Design Pattern
-│   │   │
-│   │   ├── atoms/                    # Primitive components (Radix UI base)
-│   │   │   ├── Button/
-│   │   │   ├── Input/
-│   │   │   ├── Select/
-│   │   │   ├── Badge/
-│   │   │   ├── Icon/
-│   │   │   ├── Spinner/
-│   │   │   ├── Skeleton/
-│   │   │   └── SkipLink/             # Accessibility Skip Link
-│   │   │
-│   │   ├── molecules/                # Composite components
-│   │   │   ├── SearchInput/          # Input + Button
-│   │   │   ├── FilterSelect/         # Select + Label + Clear
-│   │   │   ├── ProductBadge/         # Badge + Icon
-│   │   │   ├── SkeletonCard/         # Skeleton for cards
-│   │   │   ├── Breadcrumbs/          # Navigation breadcrumbs
-│   │   │   ├── Pagination/           # Page navigation
-│   │   │   └── EmptyState/           # Empty state with message
-│   │   │
-│   │   ├── organisms/                # Complex components
-│   │   │   ├── Navbar/               # Complete navigation
-│   │   │   ├── Footer/               # Footer
-│   │   │   ├── ProductCard/          # Complete product card
-│   │   │   ├── ProductGrid/          # Responsive product grid
-│   │   │   ├── FilterBar/            # Combined filter bar
-│   │   │   ├── SearchBar/            # Complete search bar
-│   │   │   ├── SearchResults/        # Search results
-│   │   │   ├── ProductDetail/        # Product details
-│   │   │   └── ErrorBoundary/        # Custom error boundary
-│   │   │
-│   │   └── templates/                # Page templates
-│   │       └── PageLayout/           # Base Layout (Navbar + Footer + Container + SkipLink)
+│   ├── components/
+│   │   ├── atoms/, molecules/,       # Legacy app components (Atomic Design), being migrated
+│   │   │   organisms/, templates/
+│   │   └── design-system/            # See its README.md
+│   │       ├── ui/                   # One folder per component (Name.tsx, .types.ts, .module.css,
+│   │       │                         #   .test.tsx, .stories.tsx, index.tsx)
+│   │       ├── patterns/             # Stories that compose several components
+│   │       ├── tokens/               # Three tiers of JSON, generated tokens.css and tokens.docs.json
+│   │       ├── foundations/, introduction/, changelog/, contributing/   # Storybook pages
+│   │       ├── docs/                 # Storybook-only helpers
+│   │       ├── utils/                # Helpers shared by components
+│   │       └── index.ts              # The only entry point the app imports
 │   │
-│   ├── hooks/                        # Custom React Hooks
-│   │   ├── useProducts.ts            # Hooks for products
-│   │   ├── useSearch.ts              # Hook for search
-│   │   ├── useFilters.ts             # Hook for filters
-│   │   └── useA11y.ts                # (Future) Accessibility hooks
-│   │
-│   ├── lib/                          # Utilities & Configurations
-│   │   ├── react-query.ts            # React Query configuration
-│   │   ├── schemas.ts                # Zod validation schemas
-│   │   ├── utils.ts                  # Utility functions
-│   │   ├── constants.ts              # Application constants
-│   │   ├── a11y.ts                   # Accessibility utilities
-│   │   └── image-placeholder.ts      # Image placeholder generator
-│   │
-│   ├── types/                        # TypeScript Definitions
-│   │   ├── index.ts                  # Main types (Product, Store, Room)
-│   │   └── accessibility.ts          # Accessibility related types
-│   │
-│   ├── mocks/                        # MSW Mock Data
-│   │   ├── handlers.ts               # MSW Handlers
-│   │   ├── data.ts                   # Mock Data (seed data)
-│   │   ├── browser.ts                # MSW Browser Setup
-│   │   ├── server.ts                 # MSW Server Setup (Node)
-│   │
-│   └── __tests__/                    # Integration/E2E Tests
-│       ├── setup.ts                  # Test setup
-│       ├── utils.tsx                 # Test utilities
-│       ├── a11y/                     # Accessibility Tests
-│       │   ├── atoms.a11y.test.tsx
-│       │   ├── molecules.a11y.test.tsx
-│       │   ├── organisms.a11y.test.tsx
-│       │   └── pages.a11y.test.tsx
+│   ├── hooks/                        # useProducts, useSearch, usePagination
+│   ├── lib/                          # API helpers, Zod schemas, query keys, search-param parsing
+│   ├── types/                        # Product, Store, Room and the search types
+│   ├── mocks/                        # MSW handlers, seed data, browser and server setup
+│   └── __tests__/                    # App tests (Jest), mirroring the source folders
+│       ├── a11y/                     # jest-axe checks
+│       ├── app/, components/, hooks/, lib/
+│       ├── setup.ts
+│       └── utils.tsx                 # render with the providers
 │
-├── .husky/                           # Git Hooks
-│   ├── pre-commit                    # Pre-commit hook
-│   └── _/
-│
-├── jest.config.js                    # Jest Configuration
-├── jest.setup.js                     # Jest Setup (MSW, RTL)
-├── next.config.js                    # Next.js Configuration
-├── tsconfig.json                     # TypeScript Configuration
-├── eslint.config.mjs                 # ESLint 9 (Flat Config)
-├── .prettierrc                       # Prettier + sort-imports
-├── .prettierignore
-├── .lintstagedrc.json
-├── .gitignore
-├── package.json
-└── README.md
+├── AGENTS.md                         # Conventions (CLAUDE.md points to it)
+├── CHANGELOG.md                      # Written by npm run release only
+├── eslint.config.mjs, stylelint.config.mjs, commitlint.config.js, .prettierrc
+├── jest.config.js, jest.setup.js     # App and design-system unit tests
+├── vitest.config.mts                 # Storybook play and a11y tests
+├── playwright.config.ts              # App journeys
+├── playwright.visual.config.ts       # Visual regression
+├── next.config.mjs, postcss.config.mjs, tsconfig.json
+└── package.json
 ```
 
-## Structure Principles
+## Tests
 
-### 1. Atomic Design
+- App tests live in `src/__tests__/`, mirroring the source folders.
+- Design-system tests sit next to their component (`ui/Button/Button.test.tsx`), and every story
+  runs as a Storybook test with an axe check.
+- The journeys in `e2e/app/` find things by role and accessible name only, so they survive a
+  migration.
 
-- **Atoms**: Reusable primitive components (Button, Input, Badge)
-- **Molecules**: Combinations of atoms (SearchInput = Input + Button)
-- **Organisms**: Complex components (ProductCard, Navbar, FilterBar)
-- **Templates**: Page layouts (PageLayout)
+## Naming
 
-### 2. Test Organization
-
-- Unit tests co-located in `__tests__` directories inside each component folder
-- Integration tests in `src/__tests__/`
-- Accessibility tests in `src/__tests__/a11y/`
-- Centralized setup in `jest.setup.js`
-
-### 3. Accessibility
-
-- Components follow WCAG AA standards
-- ESLint with `eslint-plugin-jsx-a11y` enabled
-- `SkipLink` component for keyboard navigation
-- TypeScript types ensuring accessibility props
-- Automated accessibility testing with `jest-axe`
-
-### 4. Separation of Concerns
-
-- `hooks/`: Reusable logic
-- `lib/`: Configurations and utilities
-- `types/`: TypeScript definitions
-- `mocks/`: Mock data for development/testing
-
-### 5. Next.js 16 App Router
-
-- `app/`: File-based routing
-- `loading.tsx`: Automatic Loading states (Suspense)
-- `error.tsx`: Per-route Error boundaries
-- SSR/ISR/SSG implemented as needed
-
-## Naming Conventions
-
-- **Components**: PascalCase (`ProductCard.tsx`)
-- **Hooks**: camelCase with `use` prefix (`useProducts.ts`)
-- **Utils**: camelCase (`utils.ts`, `constants.ts`)
-- **Types**: camelCase (`index.ts`, `accessibility.ts`)
-- **Tests**: `.test.tsx` or `.test.ts` alongside the file
-
-## Next Steps
-
-1.  Maintain this structure as the project scales.
-2.  Ensure every new component has a corresponding test file.
-3.  Keep the `docs/` folder updated with architectural decisions.
+- Components: PascalCase folders and files (`ProductCard/ProductCard.tsx`).
+- Hooks: camelCase with the `use` prefix (`useProducts.ts`).
+- Design-system CSS Modules: kebab-case class names (`.icon-only`).
+- Tests: `.test.ts` or `.test.tsx`; journeys: `.spec.ts`.

@@ -61,9 +61,9 @@ test.describe('pagination', () => {
     const lastPage = lastPageNumber(total);
     test.skip(total <= PRODUCTS_PER_PAGE, 'the catalogue fits on one page');
 
-    const message = page.getByRole('status');
-    await expect(message.getByRole('heading', { name: /Page 99 doesn.t exist/ })).toBeVisible();
-    await expect(message).toContainText(`only go up to page ${lastPage}`);
+    // The out-of-range page has no status line: the EmptyState is static.
+    await expect(page.getByRole('heading', { name: /Page 99 doesn.t exist/ })).toBeVisible();
+    await expect(page.getByText(`only go up to page ${lastPage}`)).toBeVisible();
 
     await page.getByRole('button', { name: `Go to page ${lastPage}` }).click();
 

@@ -49,6 +49,7 @@ export default async function RecentPage() {
             products={products}
             emptyTitle="No recent products"
             emptyDescription="Check back soon for new arrivals!"
+            emptyIcon="clock"
           />
         </section>
       </div>

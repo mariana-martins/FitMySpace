@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 4 of 32 design-system
-  components, 19 of 19 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 5 of 32 design-system
+  components, 18 of 18 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -75,6 +75,17 @@ to itself with `aria-current="page"`, as the design system asks, instead of plai
 has one link per step. The house icon comes from `home`, and the trail wraps instead of truncating
 a long product name.
 
+Done: EmptyState, in the product grid (a search with no matches, and the empty recent arrivals) and
+on the results' out-of-range page. `title` and `description` stay; the heading takes
+`headingLevel={3}` to sit under the page's results heading, and the icon is a name from the registry
+— `search-x` (the default) for a search and a missing page, `clock` for the empty recent arrivals.
+The "Go to page N" button is a child of the EmptyState now. The component is no longer a live
+region: the results summary above the grid takes `role="status"`, as in the Results States pattern,
+and says "No products" when the grid is empty. It is not announced yet: the keyed boundary in
+`src/app/page.tsx` remounts the results with each search, so the status line arrives together with
+its text. It moves above that boundary with ProductGrid and SearchResults. The journeys find the
+empty-state heading by role and name, not inside a `role="status"`.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -115,16 +126,16 @@ Storybook → Patterns that already composes the replacement.
 
 ### Organisms (each one is a pattern)
 
-| Legacy                                               | Pattern                                                | Built from                                                                                                                                                    |
-| ---------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es |
-| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                            |
-| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`                                                            |
-| `organisms/SearchResults/SearchResultsErrorBoundary` | Page Errors                                            | `EmptyState` with its actions (`Button`, `Link`)                                                                                                              |
-| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                              |
-| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                   |
-| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                       |
-| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                          |
+| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                                                                                           |
+| ---------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                                                                                        |
+| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                                                                                   |
+| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line moves above the keyed boundary in `src/app/page.tsx`, so it stays mounted across searches and is read; while loading it says "Loading products…" |
+| `organisms/SearchResults/SearchResultsErrorBoundary` | Page Errors                                            | `EmptyState` with its actions (`Button`, `Link`)                                                                                                                                                                                                                     |
+| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                     |
+| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                                                                                          |
+| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                              |
+| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                 |
 
 ## When it is done
 
