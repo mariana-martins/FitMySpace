@@ -2,9 +2,13 @@
 
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { QueryErrorResetBoundary } from '@tanstack/react-query';
+import { useResultsStatus } from './SearchResultsRegion';
 import { Button } from '@/components/atoms/Button';
 
 function SearchResultsErrorFallback({ resetErrorBoundary }: FallbackProps) {
+  // The alert carries the news; a leftover "Loading products…" would contradict it.
+  useResultsStatus('');
+
   return (
     <div role="alert" className="flex flex-col items-center gap-4 py-12 px-4 text-center">
       <h3 className="text-lg font-semibold text-gray-900">We couldn&apos;t load the products</h3>

@@ -81,10 +81,9 @@ on the results' out-of-range page. `title` and `description` stay; the heading t
 — `search-x` (the default) for a search and a missing page, `clock` for the empty recent arrivals.
 The "Go to page N" button is a child of the EmptyState now. The component is no longer a live
 region: the results summary above the grid takes `role="status"`, as in the Results States pattern,
-and says "No products" when the grid is empty. It is not announced yet: the keyed boundary in
-`src/app/page.tsx` remounts the results with each search, so the status line arrives together with
-its text. It moves above that boundary with ProductGrid and SearchResults. The journeys find the
-empty-state heading by role and name, not inside a `role="status"`.
+and says "No products" when the grid is empty. It is announced since the status line moved above
+the keyed boundary (below). The journeys find the empty-state heading by role and name, not inside
+a `role="status"`.
 
 Done: Skeleton, in the product grid's loading state — the search page's Suspense fallback and
 `recent/loading.tsx`. `SkeletonCard` and `ProductGridSkeleton` are gone: the loading card is a
@@ -92,8 +91,38 @@ Done: Skeleton, in the product grid's loading state — the search page's Suspen
 `rectangle` for the image (4:3 on a phone, square from 640px), then the name, the store, two lines
 of description, and the price beside the room. `ProductGrid` takes a `loading` prop, so both pages
 render one and the same grid, and `loadingCount` for how many cards: 12 on the search page, a page
-of results, and 8 on Recent Arrivals (`RECENT_PRODUCTS_COUNT`), where there used to be 8 on both. The status region keeps announcing "Loading products…", and the placeholders stay hidden
-from assistive technology, as before.
+of results, and 8 on Recent Arrivals (`RECENT_PRODUCTS_COUNT`), where there used to be 8 on both.
+The status region keeps announcing "Loading products…", and the placeholders stay hidden from
+assistive technology, as before.
+
+Done, ahead of ProductGrid and SearchResults: the results status line. It moved out of
+`SearchResults` into `SearchResultsRegion`, above the keyed boundary in `src/app/page.tsx`, so it
+stays mounted across searches and every change to its text is read. The region is the results
+`<section>`. While loading, `aria-busy` marks the results under the status line, not the whole
+section as the Results States pattern shows it: inside a busy subtree a screen reader may hold back
+the status line, and with it "Loading products…". `SearchResults` reports its summary with
+`useResultsStatus`; while nothing reports, the line says "Loading products…", so the search page's
+fallback grid takes `announceLoading={false}` and has no status of its own. A failed search and the
+out-of-range page leave the line empty: the alert and the empty-state heading carry the news. After
+a page link, the focus still moves to the line. No legacy component goes in this step, so
+`npm run adoption` does not move.
+
+Known gap: until the page hydrates, the status line says "Loading products…" above products that
+are already on screen, and the results are marked `aria-busy`. The line sits outside the Suspense
+boundary, so the server renders it before the data, and `SearchResults` reports its summary from an
+effect, which only runs in the browser. Without JavaScript the line stays that way. Before this step
+the server HTML carried the summary ("Showing 1–12 of 20 products"), because the line was inside
+`SearchResults`.
+
+The fix is the one the Results States pattern describes: when the filters change, keep the old
+products until the new ones arrive. Dropping the `key` alone is not enough. With `resetKeys` on the
+error boundary instead, the status line can go back inside `SearchResults` and stays mounted, so the
+server HTML is right again. But every search is a router transition, and React keeps the old page
+until the new data arrives: with the 1 second of latency of `npm run dev`, nothing changed for that
+second, not the URL, not the grid, not `aria-busy`. So it also needs a shared "search pending" state,
+with `useTransition` around the navigation in SearchBar, FilterBar, the page links and "Go to page
+N", to set `aria-busy` and dim the old grid while the new results load. That PR follows SearchBar and
+FilterBar, which change that navigation anyway, and it removes `SearchResultsRegion`.
 
 ## Every migration PR
 
@@ -135,16 +164,16 @@ Storybook → Patterns that already composes the replacement.
 
 ### Organisms (each one is a pattern)
 
-| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                                                                                           |
-| ---------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                                                                                        |
-| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                                                                                   |
-| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line moves above the keyed boundary in `src/app/page.tsx`, so it stays mounted across searches and is read; while loading it says "Loading products…" |
-| `organisms/SearchResults/SearchResultsErrorBoundary` | Page Errors                                            | `EmptyState` with its actions (`Button`, `Link`)                                                                                                                                                                                                                     |
-| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                     |
-| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                                                                                          |
-| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                              |
-| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                 |
+| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                          |
+| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                     |
+| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line is already above the keyed boundary in `src/app/page.tsx` (`SearchResultsRegion`). |
+| `organisms/SearchResults/SearchResultsErrorBoundary` | Page Errors                                            | `EmptyState` with its actions (`Button`, `Link`)                                                                                                                                                       |
+| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                       |
+| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                            |
+| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                |
+| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                   |
 
 ## When it is done
 

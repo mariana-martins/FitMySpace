@@ -1,4 +1,8 @@
-import { SearchResults, SearchResultsErrorBoundary } from '@/components/organisms/SearchResults';
+import {
+  SearchResults,
+  SearchResultsErrorBoundary,
+  SearchResultsRegion,
+} from '@/components/organisms/SearchResults';
 import { type ParsedSearchFilters, parseSearchFilters } from '@/lib/parseSearchFilters';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
@@ -48,18 +52,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           <FilterBar stores={stores} />
         </section>
 
-        <section aria-labelledby="search-results-heading">
-          <h2 id="search-results-heading" className="sr-only">
-            Search results
-          </h2>
+        <SearchResultsRegion>
           <HydrationBoundary state={dehydrate(queryClient)}>
             <SearchResultsErrorBoundary key={getSearchKey(filters)}>
-              <Suspense fallback={<ProductGrid loading />}>
+              <Suspense fallback={<ProductGrid loading announceLoading={false} />}>
                 <SearchResults searchParams={resolvedSearchParams} />
               </Suspense>
             </SearchResultsErrorBoundary>
           </HydrationBoundary>
-        </section>
+        </SearchResultsRegion>
       </div>
     </PageLayout>
   );

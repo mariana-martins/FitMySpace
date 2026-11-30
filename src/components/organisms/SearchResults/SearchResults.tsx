@@ -9,22 +9,17 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  Text,
 } from '@/components/design-system';
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
+import { requestStatusFocus, useResultsStatus } from './SearchResultsRegion';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
-import { type MouseEvent, useEffect, useRef } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
-import styles from './SearchResults.module.css';
 import { usePathname } from 'next/navigation';
+import { type MouseEvent } from 'react';
 import Link from 'next/link';
-
-// Set by a page link, read by the results of the new page: the keyed boundary in page.tsx
-// remounts them, so the summary the click saw is gone by the time the new one shows.
-let focusSummaryOnNextPage = false;
 
 interface SearchResultsProps {
   searchParams: SearchParamsObject;
@@ -55,16 +50,10 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   const pathname = usePathname();
   const hrefFor = (page: number) => buildPageUrl(searchParams, pathname, page);
 
-  const summaryRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (focusSummaryOnNextPage) {
-      focusSummaryOnNextPage = false;
-      summaryRef.current?.focus();
-    }
-  }, [currentPage]);
-
   // e.g. `?page=99` when the results only fill 2 pages
   const isPageOutOfRange = data.total > 0 && currentPage > totalPages;
+
+  useResultsStatus(describeStatus(isPageOutOfRange, currentPage, filters.limit, data.total));
 
   if (isPageOutOfRange) {
     return (
@@ -84,22 +73,11 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className={styles.results}>
-        {/*
-         * The status line of the Results States pattern. Not announced yet: the keyed boundary
-         * in page.tsx remounts it with each search, so it arrives together with its text.
-         */}
-        <Text ref={summaryRef} tabIndex={-1} role="status" className={styles.summary}>
-          {data.total > 0
-            ? describeShownRange(currentPage, filters.limit, data.total)
-            : 'No products'}
-        </Text>
-        <ProductGrid
-          products={data.products}
-          emptyTitle={emptyTitle}
-          emptyDescription={emptyState.description}
-        />
-      </div>
+      <ProductGrid
+        products={data.products}
+        emptyTitle={emptyTitle}
+        emptyDescription={emptyState.description}
+      />
 
       {totalPages > 1 && (
         <ResultsPagination
@@ -166,6 +144,19 @@ function ResultsPagination({
   );
 }
 
+// The out-of-range page leaves the status line empty: its EmptyState heading says what happened.
+function describeStatus(
+  isPageOutOfRange: boolean,
+  page: number,
+  limit: number,
+  total: number,
+): string {
+  if (isPageOutOfRange) {
+    return '';
+  }
+  return total > 0 ? describeShownRange(page, limit, total) : 'No products';
+}
+
 /** "Showing 13–24 of 47 products", the line the focus moves to after a page change. */
 function describeShownRange(page: number, limit: number, total: number): string {
   const first = (page - 1) * limit + 1;
@@ -184,5 +175,9 @@ function requestSummaryFocus(event: MouseEvent<HTMLAnchorElement>) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
-  focusSummaryOnNextPage = true;
+  // The current page's link changes nothing, so a request would wait and take the focus on the next search.
+  if (event.currentTarget.getAttribute('aria-current') === 'page') {
+    return;
+  }
+  requestStatusFocus();
 }

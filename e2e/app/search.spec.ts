@@ -26,6 +26,24 @@ test.describe('search', () => {
     );
   });
 
+  // A live region is read only when its text changes; one that remounts with its text stays silent.
+  test('the status line stays on the page through a search and says what is there', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+    const statusLine = page.getByRole('region', { name: 'Search results' }).getByRole('status');
+    await expect(statusLine).toHaveText(/^Showing \d/);
+    await statusLine.evaluate((element) => element.setAttribute('data-before-search', ''));
+
+    const matches = await searchThroughApi(page, { query: 'pantry' });
+    await searchFor(page, 'pantry');
+
+    await expect(statusLine).toHaveText(
+      new RegExp(`^Showing 1(–\\d+)? of ${matches.total} product`),
+    );
+    await expect(statusLine).toHaveAttribute('data-before-search', '');
+  });
+
   test('the Search button submits what was typed', async ({ page }) => {
     await openHomePage(page);
 

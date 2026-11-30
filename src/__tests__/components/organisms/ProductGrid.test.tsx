@@ -99,6 +99,12 @@ describe('ProductGrid', () => {
     expect(grid?.children).toHaveLength(12);
   });
 
+  it('leaves the announcement to a status line above it when announceLoading is false', () => {
+    const { container } = render(<ProductGrid loading announceLoading={false} />);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(container.querySelector('ul')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('renders as many placeholder cards as loadingCount asks for', () => {
     const { container } = render(<ProductGrid loading loadingCount={8} />);
     expect(container.querySelector('ul')?.children).toHaveLength(8);

@@ -1,4 +1,5 @@
-import { SearchResults } from '@/components/organisms/SearchResults';
+import { SearchResults, SearchResultsRegion } from '@/components/organisms/SearchResults';
+import { type SearchParamsObject } from '@/hooks/usePagination';
 import { render, screen, within } from '@/__tests__/utils';
 import { type ProductSearchResponse } from '@/types';
 import userEvent from '@testing-library/user-event';
@@ -31,6 +32,15 @@ function mockSearchResults({ total, page }: { total: number; page: number }) {
   mockSearchResponse = { products: productsOnPage, total, page, limit: 12 };
 }
 
+// The status line belongs to the region above the keyed boundary, as on the page.
+function SearchResultsInRegion({ searchParams }: { searchParams: SearchParamsObject }) {
+  return (
+    <SearchResultsRegion>
+      <SearchResults searchParams={searchParams} />
+    </SearchResultsRegion>
+  );
+}
+
 describe('SearchResults', () => {
   beforeEach(() => {
     mockPush.mockClear();
@@ -38,7 +48,7 @@ describe('SearchResults', () => {
 
   it('renders the products and pagination for a valid page', () => {
     mockSearchResults({ total: 20, page: 1 });
-    render(<SearchResults searchParams={{}} />);
+    render(<SearchResultsInRegion searchParams={{}} />);
 
     expect(screen.getByRole('list', { name: 'Product grid' })).toBeInTheDocument();
 
@@ -59,7 +69,7 @@ describe('SearchResults', () => {
 
   it('says which products are on screen', () => {
     mockSearchResults({ total: 20, page: 2 });
-    render(<SearchResults searchParams={{ page: '2' }} />);
+    render(<SearchResultsInRegion searchParams={{ page: '2' }} />);
 
     expect(screen.getByText('Showing 13–20 of 20 products')).toBeInTheDocument();
   });
@@ -67,7 +77,7 @@ describe('SearchResults', () => {
   // The router swaps the page in the real app; here a rerender with the new page stands in.
   it('moves focus to the summary of the new page when a page link is followed', async () => {
     mockSearchResults({ total: 20, page: 1 });
-    const { rerender } = render(<SearchResults searchParams={{}} />);
+    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
 
     const user = userEvent.setup();
     await user.click(
@@ -76,14 +86,30 @@ describe('SearchResults', () => {
       }),
     );
     mockSearchResults({ total: 20, page: 2 });
-    rerender(<SearchResults searchParams={{ page: '2' }} />);
+    rerender(<SearchResultsInRegion searchParams={{ page: '2' }} />);
 
     expect(screen.getByText('Showing 13–20 of 20 products')).toHaveFocus();
   });
 
+  it('leaves the focus alone after a click on the current page, even when a search follows', async () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
+
+    const user = userEvent.setup();
+    await user.click(
+      within(screen.getByRole('navigation', { name: 'Pagination' })).getByRole('link', {
+        name: 'Page 1',
+      }),
+    );
+    mockSearchResults({ total: 3, page: 1 });
+    rerender(<SearchResultsInRegion searchParams={{ query: 'box' }} />);
+
+    expect(screen.getByText('Showing 1–3 of 3 products')).not.toHaveFocus();
+  });
+
   it('leaves the focus alone when a page opens in a new tab', async () => {
     mockSearchResults({ total: 20, page: 1 });
-    const { rerender } = render(<SearchResults searchParams={{}} />);
+    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
 
     const user = userEvent.setup();
     await user.keyboard('{Control>}');
@@ -94,14 +120,14 @@ describe('SearchResults', () => {
     );
     await user.keyboard('{/Control}');
     mockSearchResults({ total: 20, page: 2 });
-    rerender(<SearchResults searchParams={{ page: '2' }} />);
+    rerender(<SearchResultsInRegion searchParams={{ page: '2' }} />);
 
     expect(screen.getByText('Showing 13–20 of 20 products')).not.toHaveFocus();
   });
 
   it('shows the regular empty state when nothing matches', () => {
     mockSearchResults({ total: 0, page: 1 });
-    render(<SearchResults searchParams={{ query: 'spaceship' }} />);
+    render(<SearchResultsInRegion searchParams={{ query: 'spaceship' }} />);
 
     expect(
       screen.getByRole('heading', { level: 3, name: 'No products found for "spaceship"' }),
@@ -111,7 +137,7 @@ describe('SearchResults', () => {
 
   it('keeps the status line when nothing matches, saying there are no products', () => {
     mockSearchResults({ total: 0, page: 1 });
-    render(<SearchResults searchParams={{ query: 'spaceship' }} />);
+    render(<SearchResultsInRegion searchParams={{ query: 'spaceship' }} />);
 
     expect(screen.getByRole('status')).toHaveTextContent('No products');
   });
@@ -119,7 +145,7 @@ describe('SearchResults', () => {
   describe('when the page is beyond the last page', () => {
     it('explains that the page does not exist', () => {
       mockSearchResults({ total: 20, page: 99 });
-      render(<SearchResults searchParams={{ page: '99' }} />);
+      render(<SearchResultsInRegion searchParams={{ page: '99' }} />);
 
       expect(
         screen.getByRole('heading', { level: 3, name: "Page 99 doesn't exist" }),
@@ -128,10 +154,17 @@ describe('SearchResults', () => {
       expect(screen.queryByRole('navigation', { name: /pagination/i })).not.toBeInTheDocument();
     });
 
+    it('leaves the status line empty, so the empty-state heading carries the news', () => {
+      mockSearchResults({ total: 20, page: 99 });
+      render(<SearchResultsInRegion searchParams={{ page: '99' }} />);
+
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    });
+
     it('navigates to the last page, keeping the other filters', async () => {
       mockSearchResults({ total: 20, page: 99 });
       const user = userEvent.setup();
-      render(<SearchResults searchParams={{ query: 'box', page: '99' }} />);
+      render(<SearchResultsInRegion searchParams={{ query: 'box', page: '99' }} />);
 
       await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
 
