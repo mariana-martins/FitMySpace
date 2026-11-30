@@ -7,7 +7,6 @@ import { render } from '@/__tests__/utils';
 
 expect.extend(toHaveNoViolations);
 
-import { SkeletonCard } from '@/components/molecules/SkeletonCard';
 import { SearchInput } from '@/components/molecules/SearchInput';
 
 describe('Molecules Accessibility', () => {
@@ -28,14 +27,6 @@ describe('Molecules Accessibility', () => {
       const { container } = render(
         <SearchInput label="Search" value="organizer" onSearch={jest.fn()} />,
       );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  describe('SkeletonCard', () => {
-    it('should have no accessibility violations', async () => {
-      const { container } = render(<SkeletonCard />);
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });

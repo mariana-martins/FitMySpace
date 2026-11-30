@@ -1,7 +1,7 @@
 import { SearchResults, SearchResultsErrorBoundary } from '@/components/organisms/SearchResults';
 import { type ParsedSearchFilters, parseSearchFilters } from '@/lib/parseSearchFilters';
-import { ProductGridSkeleton } from '@/components/organisms/ProductGrid';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { PageLayout } from '@/components/templates/PageLayout';
 import { SearchBar } from '@/components/organisms/SearchBar';
 import { FilterBar } from '@/components/organisms/FilterBar';
@@ -54,7 +54,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           </h2>
           <HydrationBoundary state={dehydrate(queryClient)}>
             <SearchResultsErrorBoundary key={getSearchKey(filters)}>
-              <Suspense fallback={<ProductGridSkeleton />}>
+              <Suspense fallback={<ProductGrid loading />}>
                 <SearchResults searchParams={resolvedSearchParams} />
               </Suspense>
             </SearchResultsErrorBoundary>

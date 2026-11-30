@@ -86,4 +86,21 @@ describe('ProductGrid', () => {
     expect(grid).toHaveClass('lg:grid-cols-3');
     expect(grid).toHaveClass('xl:grid-cols-4');
   });
+
+  it('announces the loading state with a status region', () => {
+    render(<ProductGrid loading />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading products…');
+  });
+
+  it('renders placeholder cards hidden from assistive technology', () => {
+    const { container } = render(<ProductGrid loading />);
+    const grid = container.querySelector('ul');
+    expect(grid).toHaveAttribute('aria-hidden', 'true');
+    expect(grid?.children).toHaveLength(12);
+  });
+
+  it('renders as many placeholder cards as loadingCount asks for', () => {
+    const { container } = render(<ProductGrid loading loadingCount={8} />);
+    expect(container.querySelector('ul')?.children).toHaveLength(8);
+  });
 });
