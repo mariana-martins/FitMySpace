@@ -17,13 +17,16 @@
   align-items: center;
   gap: var(--badge-gap);
   box-sizing: border-box;
+  /* Not `auto`, so a flex column or grid parent cannot stretch the label to its own width. */
+  inline-size: fit-content;
   min-block-size: var(--badge-min-height);
   max-inline-size: 100%;
   padding-inline: var(--badge-padding-x);
   font: var(--badge-font);
   letter-spacing: var(--badge-letter-spacing);
   color: var(--badge-text);
-  white-space: nowrap;
+  /* Text the app does not control, such as a store name, wraps inside the badge instead of spilling out. */
+  overflow-wrap: break-word;
   vertical-align: middle;
   background-color: var(--badge-background);
   border: var(--ds-semantic-border-width-default) solid transparent;

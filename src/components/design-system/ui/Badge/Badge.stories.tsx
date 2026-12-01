@@ -22,7 +22,7 @@ const meta = {
         component:
           'The `Badge` component is a short, static label for a status or category, such as "In stock", "Bathroom" or "New". It renders a `<span>` and is never interactive.\n\n' +
           '### Best Practices\n' +
-          '- **Short text:** One or two words. A badge does not wrap; long text belongs in a sentence.\n' +
+          '- **Short text:** One or two words; long text belongs in a sentence. When the text comes from data, such as a store name, and does not fit, it wraps inside the badge (see Long Text in a Narrow Space).\n' +
           '- **Text carries the meaning:** Colour only reinforces it. "Out of stock" in red, never a red dot on its own.\n' +
           '- **Soft by default:** Use `soft` for categories, quiet statuses and any badge that repeats across cards. Keep `fill` for the one label per card or group that must stand out (see All Variants).\n' +
           '- **Not a button:** For something people click to filter or remove, use a button (a future Chip), not a Badge.\n' +
@@ -30,6 +30,7 @@ const meta = {
           '### Key Features\n' +
           '- **6 variants** with the same names as Button, each in a `fill` and a `soft` appearance, all at 4.5:1 text contrast.\n' +
           '- **2 sizes** (`sm` 20px, `md` 24px) and **2 shapes** (`pill`, `rounded`).\n' +
+          '- **Sized by its text** — it never stretches to fill a flex column or a grid cell, and never grows wider than its container.\n' +
           '- **Decorative icon** — `icon` is hidden from screen readers; the text names the badge.\n' +
           '- **High contrast** — in Windows High Contrast the fill disappears, so an outline keeps the shape visible.\n\n' +
           '### Patterns\n' +
@@ -170,7 +171,7 @@ export const AllSizes: Story = {
           'Size and shape are set separately, so any size works with any shape.\n\n' +
           '- **`md`** — 24px tall with 14px text (`Label` md). Use it for a status that sits next to body text, such as "In stock" under a product description.\n' +
           '- **`sm`** — 20px tall with 12px text (`Label` sm). Use it in dense places, such as the row of labels at the top of a product card.\n\n' +
-          'Both heights are minimums: the badge grows with the text when people enlarge it.\n\n' +
+          'Both heights are minimums: the badge grows with the text when people enlarge it or when the text wraps.\n\n' +
           '- **`pill`** (default) — fully rounded ends. Use it for statuses and categories, such as "New" or "Bathroom".\n' +
           '- **`rounded`** — 4px corners. It reads as a tag, such as a store name on a product card.\n\n' +
           'Give each shape one meaning across the page, so people learn what it stands for.',
@@ -219,6 +220,63 @@ export const WithIcon: Story = {
     const canvas = within(canvasElement);
     const inStock = canvas.getByText('In stock');
     await expect(inStock.querySelector('svg')?.closest('[aria-hidden="true"]')).not.toBeNull();
+  },
+};
+
+/* ---------------------------------------------------------------
+ * Long text in a narrow space
+ * --------------------------------------------------------------- */
+
+export const LongText: Story = {
+  name: 'Long Text in a Narrow Space',
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.5rem',
+        width: '10rem',
+        maxWidth: '100%',
+        padding: '0.75rem',
+        border: '1px dashed var(--ds-semantic-colour-border-default-base)',
+      }}
+    >
+      <Badge variant="primary" appearance="soft" size="sm">
+        Bathroom
+      </Badge>
+      <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">
+        The Home Organisation Company
+      </Badge>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A badge takes the width of its text, even in a flex column or a grid cell that stretches its children, such as the details column of a product page. When the text is wider than the space, such as a long store name in a narrow card, it wraps inside the badge instead of spilling out of it. The dashed line marks the container.',
+      },
+      source: {
+        code: `<div style={{ display: 'flex', flexDirection: 'column' }}>\n  <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n  <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">\n    The Home Organisation Company\n  </Badge>\n</div>`,
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const shortBadge = canvas.getByText('Bathroom');
+    const longBadge = canvas.getByText('The Home Organisation Company');
+    const column = shortBadge.parentElement;
+    if (!column) throw new Error('The badges have no container');
+
+    const columnBox = column.getBoundingClientRect();
+    const shortBox = shortBadge.getBoundingClientRect();
+    const longBox = longBadge.getBoundingClientRect();
+
+    // The column stretches its children by default. Stretched, both badges would be as wide as it.
+    await expect(shortBox.width).toBeLessThan(longBox.width);
+    // The long text wraps: the badge grows taller, stays inside the column and nothing overflows it.
+    await expect(longBox.height).toBeGreaterThan(shortBox.height);
+    await expect(longBox.right).toBeLessThanOrEqual(columnBox.right);
+    await expect(longBadge.scrollWidth).toBeLessThanOrEqual(longBadge.clientWidth);
   },
 };
 
