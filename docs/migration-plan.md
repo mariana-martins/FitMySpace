@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 7 of 32 design-system
-  components, 16 of 16 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 8 of 32 design-system
+  components, 15 of 15 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -55,7 +55,7 @@ One legacy component per PR, replaced everywhere it is used, then deleted in the
 The adoption report's "nothing imports" line is the check that it can go.
 
 1. **Drop-in:** SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton (with SkeletonCard and
-   ProductGridSkeleton), Badge. All done but Badge.
+   ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar, ProductCard, ProductGrid with
    SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
@@ -94,6 +94,18 @@ render one and the same grid, and `loadingCount` for how many cards: 12 on the s
 of results, and 8 on Recent Arrivals (`RECENT_PRODUCTS_COUNT`), where there used to be 8 on both.
 The status region keeps announcing "Loading products…", and the placeholders stay hidden from
 assistive technology, as before.
+
+Done: Badge, in the product card (the store and the room) and on the product page (the room). The
+old `variant` named the shape, so `square` became `shape="rounded"` and `rounded` became the
+default `shape="pill"`; the new `variant` is the colour role — `primary` for the room, `secondary`
+for the store, both in the default `soft` appearance — and the sizes follow the patterns, `sm` in
+the card and `md` on the product page. The nine per-room colours of `ROOM_COLORS` go away with the
+badge: one colour per role, not per room. The constant itself stays, because `RoomFilter` still
+tints its chips by room until it migrates.
+The migration found two faults in the component, fixed in it rather than worked around in the app:
+in the product page's flex column the badge stretched to the column's width, and a store name too
+long for a narrow card spilled out of its badge. A badge now keeps the width of its text and wraps
+text that does not fit.
 
 Done, ahead of ProductGrid and SearchResults: the results status line. It moved out of
 `SearchResults` into `SearchResultsRegion`, above the keyed boundary in `src/app/page.tsx`, so it
