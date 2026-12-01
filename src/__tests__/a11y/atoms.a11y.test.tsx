@@ -14,23 +14,8 @@ expect.extend(toHaveNoViolations);
 // Import components
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
-import { Badge } from '@/components/atoms/Badge';
 
 describe('Atoms Accessibility', () => {
-  describe('Badge', () => {
-    it('should have no accessibility violations', async () => {
-      const { container } = render(<Badge variant="rounded">New Product</Badge>);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-
-    it('should have no violations with square variant', async () => {
-      const { container } = render(<Badge variant="square">Sale</Badge>);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
   describe('Button', () => {
     it('should have no accessibility violations with default variant', async () => {
       const { container } = render(<Button>Click me</Button>);

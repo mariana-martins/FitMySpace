@@ -4,9 +4,9 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-
 import { ArrowLeft, ExternalLink, Ruler, Store, Tag } from 'lucide-react';
 import { canGoBackWithinSite, isPlainLeftClick } from '@/lib/navigation';
 import { formatPrice, formatDimensions } from '@/lib/utils';
-import { ROOM_LABELS, ROOM_COLORS } from '@/lib/constants';
+import { Badge } from '@/components/design-system';
 import { Button } from '@/components/atoms/Button';
-import { Badge } from '@/components/atoms/Badge';
+import { ROOM_LABELS } from '@/lib/constants';
 import { useRouter } from 'next/navigation';
 import { type Product } from '@/types';
 import Image from 'next/image';
@@ -76,8 +76,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
         {/* Product Info */}
         <div className="flex flex-col">
-          {/* Room Badge */}
-          <Badge variant="rounded" className={ROOM_COLORS[product.room]}>
+          <Badge variant="primary" size="md">
             {ROOM_LABELS[product.room]}
           </Badge>
 

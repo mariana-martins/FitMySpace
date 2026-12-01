@@ -1,6 +1,6 @@
 import { formatPrice, formatDimensions } from '@/lib/utils';
-import { ROOM_LABELS, ROOM_COLORS } from '@/lib/constants';
-import { Badge } from '@/components/atoms/Badge';
+import { Badge } from '@/components/design-system';
+import { ROOM_LABELS } from '@/lib/constants';
 import { type Product } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
               {product.name}
             </Link>
           </h3>
-          <Badge variant="square" className={'bg-slate-100 text-slate-600 '}>
+          <Badge variant="secondary" size="sm" shape="rounded">
             {product.store.name}
           </Badge>
         </div>
@@ -44,7 +44,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <span className="text-base sm:text-lg font-semibold text-slate-900">
             {formatPrice(product.price, product.currency)}
           </span>
-          <Badge variant="rounded" className={ROOM_COLORS[product.room]}>
+          <Badge variant="primary" size="sm">
             {ROOM_LABELS[product.room]}
           </Badge>
         </div>
