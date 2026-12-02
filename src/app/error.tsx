@@ -2,7 +2,7 @@
 
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { PageLayout } from '@/components/templates/PageLayout';
-import { Button } from '@/components/atoms/Button';
+import { Button } from '@/components/design-system';
 import { useEffect } from 'react';
 
 export default function ErrorPage({

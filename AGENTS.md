@@ -38,7 +38,7 @@ rules below are its essentials.
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
 - **Migrating legacy components** (`atoms/Input`, `SearchInput`,
-  `atoms/Button`...) follows `docs/migration-plan.md` only: its order, one legacy
+  `atoms/Select`...) follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was

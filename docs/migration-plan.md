@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 8 of 32 design-system
-  components, 15 of 15 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 9 of 32 design-system
+  components, 14 of 14 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -136,6 +136,23 @@ with `useTransition` around the navigation in SearchBar, FilterBar, the page lin
 N", to set `aria-busy` and dim the old grid while the new results load. That PR follows SearchBar and
 FilterBar, which change that navigation anyway, and it removes `SearchResultsRegion`.
 
+Done: Button, the first of the forms. The not-found and error pages, the search form's submit, the
+results' "Try again" (the error boundary and the out-of-range page) and the product page's actions
+take it. `variant="default"` becomes the default (`primary`, `fill`); the product page's outline
+becomes `appearance="outline"` with `variant="secondary"`, the second action as the Product Details
+pattern shows it. The design system's sizes sit one step above the legacy ones at the same name, so
+the legacy `lg` (48px) becomes `md`: the product page's actions, as in the pattern, and the search
+submit, the height of the search input beside it. The "Buy at the store" button keeps its icon, now
+by name (`icon="arrow-up-right"`, `iconPosition="end"`) with the pattern's `VisuallyHidden` "(opens
+in a new tab)" in place of the raw Lucide element, and the app's `gap-2` goes with it: the size's own
+gap spaces the icon. The app's `h-auto min-h-12 text-center` and `rounded-full` go too: the Button's
+CSS Module is unlayered, so it wins over Tailwind's utilities layer and those classes did nothing.
+For the same reason the desktop submit hides on phones through a wrapper `div`, not `hidden` on the
+Button. The design system's `type` default is `"button"`, so a button in a form no longer submits by
+accident; the search form already passes `type="submit"`, and no other call site sits in a form. No
+`link` or `ghost` variant was in use. The journeys find every button by role and name, and the names
+did not change, so no selector moved.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -166,13 +183,13 @@ Storybook → Patterns that already composes the replacement.
 
 ### Forms and actions
 
-| Legacy                                         | Design system                                  | What changes                                                                                                                                                                                                                                                                                                                                                            |
-| ---------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `atoms/Button`                                 | `Button` (and `Link`)                          | `variant="default"` becomes the default (`primary`, `fill`); `outline` becomes `appearance="outline"`; `ghost` becomes `appearance="ghost"`. `link` is not a button: use `Link`. Sizes `sm` / `md` / `lg` keep their names. Icons are names from the registry (`icon="trash-2"`), never elements. An icon-only button must have `aria-label`, and the types enforce it. |
-| `atoms/Input`                                  | `TextField` (or `Input` inside a custom label) | `error` + `errorId` become `invalid` + `error`, which go together: `invalid` without `error` does not compile. `TextField` needs a visible `label` and wires the hint and the error to the input.                                                                                                                                                                       |
-| `atoms/Select`                                 | `SelectField` (or `Select` with `SelectItem`)  | The Radix parts (`SelectTrigger`, `SelectContent`, …) become `Select` + `SelectItem` / `SelectGroup`. `SelectField` adds the visible label, hint and error like `TextField`.                                                                                                                                                                                            |
-| `molecules/SearchInput`, `organisms/SearchBar` | `SearchField`                                  | `label` and `onSearch` stay. `searchButtonLabel` becomes `submitLabel`, a controlled `value` pairs with `onValueChange`, and Clear is built in (`onClear`, `clearLabel`). Pattern: Product Search.                                                                                                                                                                      |
-| `atoms/CustomLink`                             | `Link`                                         | `isActive` becomes `aria-current="page"`. `appearance="standalone"` for navigation, `inline` inside text. Pattern: Main Navigation.                                                                                                                                                                                                                                     |
+| Legacy                                         | Design system                                  | What changes                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `atoms/Button`                                 | `Button` (and `Link`)                          | `variant="default"` becomes the default (`primary`, `fill`); `outline` becomes `appearance="outline"`; `ghost` becomes `appearance="ghost"`. `link` is not a button: use `Link`. Sizes `sm`/`md`/`lg` become `xs`/`sm`/`md`. Icons are names from the registry (`icon="trash-2"`), never elements. An icon-only button must have `aria-label`, and the types enforce it. |
+| `atoms/Input`                                  | `TextField` (or `Input` inside a custom label) | `error` + `errorId` become `invalid` + `error`, which go together: `invalid` without `error` does not compile. `TextField` needs a visible `label` and wires the hint and the error to the input.                                                                                                                                                                        |
+| `atoms/Select`                                 | `SelectField` (or `Select` with `SelectItem`)  | The Radix parts (`SelectTrigger`, `SelectContent`, …) become `Select` + `SelectItem` / `SelectGroup`. `SelectField` adds the visible label, hint and error like `TextField`.                                                                                                                                                                                             |
+| `molecules/SearchInput`, `organisms/SearchBar` | `SearchField`                                  | `label` and `onSearch` stay. `searchButtonLabel` becomes `submitLabel`, a controlled `value` pairs with `onValueChange`, and Clear is built in (`onClear`, `clearLabel`). Pattern: Product Search.                                                                                                                                                                       |
+| `atoms/CustomLink`                             | `Link`                                         | `isActive` becomes `aria-current="page"`. `appearance="standalone"` for navigation, `inline` inside text. Pattern: Main Navigation.                                                                                                                                                                                                                                      |
 
 ### Organisms (each one is a pattern)
 

@@ -1,11 +1,16 @@
 'use client';
 
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
-import { ArrowLeft, ExternalLink, Ruler, Store, Tag } from 'lucide-react';
+import {
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  Button,
+} from '@/components/design-system';
 import { canGoBackWithinSite, isPlainLeftClick } from '@/lib/navigation';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { ArrowLeft, Ruler, Store, Tag } from 'lucide-react';
 import { formatPrice, formatDimensions } from '@/lib/utils';
-import { Badge } from '@/components/design-system';
-import { Button } from '@/components/atoms/Button';
 import { ROOM_LABELS } from '@/lib/constants';
 import { useRouter } from 'next/navigation';
 import { type Product } from '@/types';
@@ -142,19 +147,14 @@ export function ProductDetail({ product }: ProductDetailProps) {
           {/* Action Buttons */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             {product.store.url && (
-              <Button asChild size="lg" className="flex-1 h-auto min-h-12 gap-2 text-center">
+              <Button asChild size="md" icon="arrow-up-right" iconPosition="end" className="flex-1">
                 <a href={product.store.url} target="_blank" rel="noopener noreferrer">
-                  <span>Buy at {product.store.name}</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Buy at {product.store.name}
+                  <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
                 </a>
               </Button>
             )}
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="flex-1 h-auto min-h-12 text-center"
-            >
+            <Button asChild variant="secondary" appearance="outline" size="md" className="flex-1">
               <Link href="/">Continue Shopping</Link>
             </Button>
           </div>
