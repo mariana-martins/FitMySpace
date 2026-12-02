@@ -44,7 +44,7 @@ function MSWProvider({ children }: { children: React.ReactNode }) {
       .then(({ worker }) => {
         worker
           .start({
-            onUnhandledRequest: 'bypass',
+            onUnhandledFrame: 'bypass',
             quiet: true, // Reduce console logs
           })
           .catch(() => {

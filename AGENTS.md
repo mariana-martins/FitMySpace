@@ -51,8 +51,8 @@ rules below are its essentials.
   plain helpers shared by components in `utils/` (e.g. `joinIds` for
   `aria-describedby`, `UTILITY_VARIANTS` with the icon and label of each, shared by `Alert`, `Toast`, the field errors and the variant types of `Button` and `Badge`). Reuse them instead of copying a helper into a component.
   Sidebar: `Design System/Components/<Category>/<Name>` with the categories
-  Actions, Forms, Navigation, Display, Feedback, Overlays, Typography and Utilities (add one in
-  `.storybook/preview.tsx` when needed).
+  Actions, Forms, Navigation, Display, Feedback, Overlays, Typography and Utilities (add one to
+  `storySorts` in `.storybook/main.ts` when needed).
 - **Folder per component** in `ui/`: `Name.tsx`, `Name.types.ts`,
   `Name.module.css`, `Name.test.tsx`, `Name.stories.tsx` and an `index.tsx`
   barrel that exports the component and its types (`export type`). `Button` is
@@ -150,7 +150,7 @@ rules below are its essentials.
   - Groups: **Page Sections** (a piece of a page, Atomic Design's organisms), **Tasks**
     (something people do from start to finish), **Pages** (Page Layout, the template, and
     whole pages) and **Guides** (choosing between components). Add a pattern to its group in
-    `.storybook/preview.tsx` and to its group's grid in `patterns/Overview.stories.tsx`.
+    `storySorts` in `.storybook/main.ts` and to its group's grid in `patterns/Overview.stories.tsx`.
   - The meta description has the same sections: the problem, `### What It Solves` (what goes
     wrong without it), `### When to Use` (with what it is not for), `### Anatomy`,
     `### Accessibility` and `### In the App`. A component page links to its patterns under
@@ -193,11 +193,14 @@ rules below are its essentials.
   add its text/background and border/focus pairs there.
 - **Storybook MCP**: `.mcp.json` registers `@storybook/addon-mcp` as `storybook`
   (`http://localhost:6006/mcp`), live only while `npm run storybook` runs. Its
-  `docs-show` returns the stories and the props table (`experimentalDocgenServer`
-  in `.storybook/main.ts`, dev server only). Its examples import from
+  `docs-show` returns the stories and the props table (server docgen, on by default
+  since Storybook 11). Its examples import from
   `'fitmyspace'`, the package name, because Storybook rewrites every import of a
   project file to it; that is not an importable path: import from
-  `@/components/design-system` instead.
+  `@/components/design-system` instead. Without a dev server,
+  `npx storybook tools docs show --id <id>` prints the same props and examples (ids from
+  `npx storybook tools docs list`), and `npx storybook tools test run --changed` runs only the
+  stories your uncommitted changes affect, before the full `npm run test:storybook`.
 
 ## Code style
 

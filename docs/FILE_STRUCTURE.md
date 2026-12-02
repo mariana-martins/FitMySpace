@@ -13,7 +13,7 @@ FitMySpace/
 │   ├── ci.yml                        # Format, lint, types, tokens, unit, Storybook, build, e2e, visual
 │   └── storybook-pages.yml           # Publishes the Storybook to GitHub Pages after CI on main
 ├── .husky/                           # pre-commit, commit-msg (commitlint), pre-push (e2e)
-├── .storybook/                       # main.ts, manager.ts, preview.tsx (sidebar order, decorator)
+├── .storybook/                       # main.ts (sidebar order), manager.ts, preview.tsx (decorator)
 │
 ├── docs/
 │   ├── adr/                          # Architecture Decision Records (NNNN-title.md)

@@ -30,7 +30,7 @@ jest.mock('next/navigation', () => ({
 // Setup MSW (only if server is available)
 try {
   const { server } = require('./src/mocks/server');
-  beforeAll(() => server.listen({ onUnhandledRequest: 'bypass' }));
+  beforeAll(() => server.listen({ onUnhandledFrame: 'bypass' }));
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 } catch (e) {
