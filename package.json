@@ -95,7 +95,7 @@
     "jest-axe": "^11.0.0",
     "jest-environment-jsdom": "^30.5.1",
     "lint-staged": "^17.5.0",
-    "msw": "^2.15.0",
+    "msw": "^3.0.8",
     "playwright": "^1.63.0",
     "prettier": "^3.9.6",
     "prettier-plugin-sort-imports": "^1.8.11",
