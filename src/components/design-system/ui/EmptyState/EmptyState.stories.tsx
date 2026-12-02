@@ -1,5 +1,5 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import { EmptyState } from './';
 
@@ -83,8 +83,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'No products found' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Clear filters' })).toBeVisible();
   },

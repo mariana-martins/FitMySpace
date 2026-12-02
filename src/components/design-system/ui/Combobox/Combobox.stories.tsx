@@ -1,4 +1,4 @@
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { useState } from 'react';
@@ -135,8 +135,7 @@ const options = rooms.filter((room) => room.label.toLowerCase().includes(query.t
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('combobox', { name: 'Room' });
     await expect(input).toHaveAttribute('aria-expanded', 'false');
     await expect(input).toHaveAccessibleDescription('Type to see the rooms you saved.');
@@ -151,12 +150,10 @@ const options = rooms.filter((room) => room.label.toLowerCase().includes(query.t
  * its own list on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: 'Room' });
 
     await userEvent.type(input, 'room');
@@ -206,8 +203,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('combobox')).toHaveLength(3);
   },
 });
@@ -260,8 +256,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Store' })).toBeEnabled();
   },
 });
@@ -280,8 +275,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Room' })).toBeDisabled();
   },
 });
@@ -319,8 +313,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Room' })).toHaveAttribute(
       'aria-invalid',
       'true',
@@ -430,18 +423,15 @@ export const RoomSearch = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Go to a room' })).toHaveValue('');
   },
 });
 
-export const RoomSearchInteraction = meta.story({
-  ...RoomSearch.input,
+export const RoomSearchInteraction = RoomSearch.extend({
   name: 'Room Search (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('combobox', { name: 'Go to a room' });
 
     await userEvent.type(input, 'garage');

@@ -6,7 +6,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Checkbox } from '../Checkbox';
 import { Text } from '../Typography';
@@ -184,11 +184,10 @@ export const Default = meta.story({
  * its own panel on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
+  play: async ({ userEvent }) => {
     const trigger = page().getByRole('button', { name: 'Stores' });
     await userEvent.click(trigger);
 
@@ -417,19 +416,16 @@ export const StoreFilter = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Stores' })).toBeEnabled();
     await expect(canvas.getByRole('status')).toHaveTextContent('24 products');
   },
 });
 
-export const StoreFilterInteraction = meta.story({
-  ...StoreFilter.input,
+export const StoreFilterInteraction = StoreFilter.extend({
   name: 'Store Filter (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Stores' }));
     await userEvent.click(await page().findByRole('checkbox', { name: 'Tok&Stok' }));
     await userEvent.click(page().getByRole('checkbox', { name: 'Etna' }));

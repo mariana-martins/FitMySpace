@@ -1,6 +1,6 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Card } from '../Card';
 import { Skeleton } from './';
 
@@ -183,8 +183,7 @@ export const LoadingCards = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('region', { name: 'Products' })).toHaveAttribute(
       'aria-busy',
       'true',

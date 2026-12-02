@@ -115,8 +115,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const list = canvas.getByRole('list', { name: 'Your rooms' });
     await expect(within(list).getAllByRole('listitem')).toHaveLength(3);
   },
@@ -344,8 +343,7 @@ export const NavigationExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('link')).toHaveLength(3);
     await expect(canvas.getByRole('link', { name: 'Bathroom' })).toHaveAttribute(
       'data-link-stretched',
@@ -440,8 +438,7 @@ export const ChoicesExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Order updates' })).toBeChecked();
     await expect(
       canvas.getByRole('checkbox', { name: 'Show only products that fit' }),

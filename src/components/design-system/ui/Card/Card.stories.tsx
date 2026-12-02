@@ -1,7 +1,7 @@
-import { expect, within } from 'storybook/test';
 import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
+import { expect } from 'storybook/test';
 import { Card, CardMedia } from './';
 import Image from 'next/image';
 import { Link } from '../Link';
@@ -84,8 +84,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Bathroom' })).toBeVisible();
   },
 });

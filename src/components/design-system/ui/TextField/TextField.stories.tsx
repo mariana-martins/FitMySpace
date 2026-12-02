@@ -1,5 +1,5 @@
-import { expect, userEvent, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
 import { Button } from '../Button';
@@ -105,8 +105,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAccessibleDescription('Shown on your saved rooms.');
   },
@@ -116,12 +115,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAccessibleDescription('Shown on your saved rooms.');
     await userEvent.type(input, 'Studio');
@@ -160,8 +157,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
@@ -229,8 +225,7 @@ export const Required = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Room width' })).toBeRequired();
   },
 });
@@ -265,8 +260,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const depth = canvas.getByRole('textbox', { name: 'Room depth' });
     await expect(depth).toHaveAttribute('aria-invalid', 'true');
     await expect(depth).toHaveAccessibleDescription(
@@ -308,8 +302,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Ceiling height' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Saved on' })).toHaveAttribute('readonly');
   },
@@ -443,8 +436,7 @@ export const FormExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(
       canvas.getByText('Fields marked with an asterisk (*) are required.'),
     ).toBeVisible();
@@ -455,12 +447,10 @@ export const FormExample = meta.story({
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction = meta.story({
-  ...FormExample.input,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(
       canvas.getByText('Fields marked with an asterisk (*) are required.'),
     ).toBeVisible();

@@ -1,5 +1,4 @@
 import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import { expect, userEvent, within } from 'storybook/test';
 import { Heading, Text } from '../../ui/Typography';
 import { SelectField } from '../../ui/SelectField';
 import { List, ListItem } from '../../ui/List';
@@ -7,6 +6,7 @@ import { SelectItem } from '../../ui/Select';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
 import { Switch } from '../../ui/Switch';
+import { expect } from 'storybook/test';
 import { useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -192,8 +192,7 @@ export const Preferences = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Order updates' })).toBeChecked();
     await expect(canvas.getByRole('status')).toBeEmptyDOMElement();
   },
@@ -203,12 +202,10 @@ export const Preferences = meta.story({
  * Preferences (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const PreferencesInteraction = meta.story({
-  ...Preferences.input,
+export const PreferencesInteraction = Preferences.extend({
   name: 'Preferences (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const priceAlerts = canvas.getByRole('switch', { name: 'Price alerts' });
     await userEvent.click(priceAlerts);
     await expect(priceAlerts).toBeChecked();

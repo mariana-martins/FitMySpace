@@ -94,8 +94,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('In stock')).toBeVisible();
   },
 });
@@ -213,8 +212,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const inStock = canvas.getByText('In stock');
     await expect(inStock.querySelector('svg')?.closest('[aria-hidden="true"]')).not.toBeNull();
   },
@@ -257,8 +255,7 @@ export const LongText = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const shortBadge = canvas.getByText('Bathroom');
     const longBadge = canvas.getByText('The Home Organisation Company');
     const column = shortBadge.parentElement;
@@ -329,8 +326,7 @@ export const ProductCardLabels = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const card = canvas.getByRole('article', { name: 'Bamboo shower caddy' });
     await expect(card).toHaveTextContent('Bathroom');
     await expect(within(card).queryByRole('button')).not.toBeInTheDocument();

@@ -1,5 +1,5 @@
-import { expect, userEvent, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { SearchField } from './';
 
 const meta = preview.meta({
@@ -96,8 +96,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('search', { name: 'Search products' })).toBeInTheDocument();
   },
 });
@@ -106,12 +105,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('search', { name: 'Search products' })).toBeInTheDocument();
     await userEvent.type(canvas.getByRole('searchbox', { name: 'Search products' }), 'basket');
     await expect(canvas.getByRole('button', { name: 'Clear search' })).toBeInTheDocument();
@@ -179,8 +176,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('searchbox', { name: 'Search products' });
     await expect(input).toHaveAttribute('aria-invalid', 'true');
     await expect(input).toHaveAccessibleDescription(

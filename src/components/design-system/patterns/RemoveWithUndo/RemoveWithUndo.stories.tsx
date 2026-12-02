@@ -7,8 +7,8 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../../ui/Toast';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { expect, waitFor, within } from 'storybook/test';
 import { EmptyState } from '../../ui/EmptyState';
 import { List, ListItem } from '../../ui/List';
 import { Heading } from '../../ui/Typography';
@@ -212,8 +212,7 @@ export const RemoveWithUndo = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Your saved products' })).toBeVisible();
     await expect(canvas.getAllByRole('button', { name: /^Remove / })).toHaveLength(4);
     await expect(canvas.getByRole('button', { name: 'Remove Oak wall shelf' })).toBeEnabled();
@@ -224,12 +223,10 @@ export const RemoveWithUndo = meta.story({
  * Remove with Undo (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const RemoveWithUndoInteraction = meta.story({
-  ...RemoveWithUndo.input,
+export const RemoveWithUndoInteraction = RemoveWithUndo.extend({
   name: 'Remove with Undo (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
 
     await userEvent.click(canvas.getByRole('button', { name: 'Remove Oak wall shelf' }));

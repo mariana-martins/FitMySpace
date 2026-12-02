@@ -1,7 +1,7 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import { expect, within } from 'storybook/test';
 import { Heading } from '../../ui/Typography';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 
 /* ---------------------------------------------------------------
  * Product page header (pattern)
@@ -85,8 +85,7 @@ export const ProductPageHeader = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Bamboo shower caddy',

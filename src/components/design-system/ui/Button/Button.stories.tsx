@@ -1,6 +1,6 @@
-import { expect, fn, userEvent, within } from 'storybook/test';
 import { Caption, Label } from '../Typography';
 import { UTILITY_VARIANTS } from '../../utils';
+import { expect, fn } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Button } from './';
 
@@ -86,8 +86,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     await expect(button).toBeInTheDocument();
     await expect(button).toHaveAttribute('type', 'button');
@@ -130,8 +129,7 @@ export const FillVariants = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
   },
@@ -211,8 +209,7 @@ export const GhostVariants = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
   },
@@ -247,8 +244,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Extra Small' })).toBeInTheDocument();
   },
@@ -319,8 +315,7 @@ export const IconOnly = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const addBtn = canvas.getByRole('button', { name: 'Add item' });
     await expect(addBtn).toBeInTheDocument();
     await expect(addBtn).toHaveAttribute('aria-label', 'Add item');
@@ -395,8 +390,7 @@ export const LongLabel = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const longButton = canvas.getByRole('button', { name: 'View at Howards Storage World' });
     const shortButton = canvas.getByRole('button', { name: 'Save' });
     // The long label wraps, so its button is taller; neither is wider than the column.
@@ -534,8 +528,7 @@ export const AllVariantsPseudoStates = meta.story({
       ))}
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('table', { name: 'Fill' })).toBeInTheDocument();
     await expect(canvas.getByRole('table', { name: 'Outline' })).toBeInTheDocument();
     await expect(canvas.getByRole('table', { name: 'Ghost' })).toBeInTheDocument();
@@ -589,8 +582,7 @@ export const AsChild = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Visit Example' });
     await expect(link).toBeInTheDocument();
     await expect(link.tagName).toBe('A');
@@ -627,8 +619,7 @@ export const ClickBehaviour = meta.story({
       },
     },
   },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Save' })).toBeEnabled();
     await expect(args.onClick).not.toHaveBeenCalled();
   },
@@ -638,13 +629,10 @@ export const ClickBehaviour = meta.story({
  * Click Behaviour: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const ClickBehaviourInteraction = meta.story({
-  ...ClickBehaviour.input,
+export const ClickBehaviourInteraction = ClickBehaviour.extend({
   name: 'Click Behaviour: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
     await expect(args.onClick).toHaveBeenCalledTimes(1);
 

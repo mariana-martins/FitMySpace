@@ -1,4 +1,5 @@
-import { expect, userEvent, within } from 'storybook/test';
+import type { UserEventObject } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
 import { LabelledField } from '../../docs';
 import preview from '#.storybook/preview';
@@ -47,7 +48,12 @@ const meta = preview.meta({
 });
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */
-async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, optionName: string) {
+async function chooseOption(
+  userEvent: UserEventObject,
+  canvasElement: HTMLElement,
+  trigger: HTMLElement,
+  optionName: string,
+) {
   await userEvent.click(trigger);
   const page = within(canvasElement.ownerDocument.body);
   await userEvent.click(await page.findByRole('option', { name: optionName }));
@@ -113,8 +119,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const select = canvas.getByRole('combobox', { name: 'Store' });
     await expect(select).toHaveTextContent('Choose a store');
   },
@@ -124,15 +129,13 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const select = canvas.getByRole('combobox', { name: 'Store' });
     await expect(select).toHaveTextContent('Choose a store');
-    await chooseOption(canvasElement, select, 'Muji');
+    await chooseOption(userEvent, canvasElement, select, 'Muji');
     await expect(select).toHaveTextContent('Muji');
   },
 });
@@ -186,8 +189,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Small' })).toBeInTheDocument();
   },
@@ -278,8 +280,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Delivery store' })).toBeDisabled();
     const pickupStore = canvas.getByRole('combobox', { name: 'Pickup store' });
     await expect(pickupStore).toHaveAttribute('aria-invalid', 'true');
@@ -397,8 +398,7 @@ export const SortMenu = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const sort = canvas.getByRole('combobox', { name: 'Sort by' });
     await expect(sort).toHaveTextContent('Relevance');
   },
@@ -408,15 +408,13 @@ export const SortMenu = meta.story({
  * Sort Menu (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SortMenuInteraction = meta.story({
-  ...SortMenu.input,
+export const SortMenuInteraction = SortMenu.extend({
   name: 'Sort Menu (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const sort = canvas.getByRole('combobox', { name: 'Sort by' });
     await expect(sort).toHaveTextContent('Relevance');
-    await chooseOption(canvasElement, sort, 'Newest');
+    await chooseOption(userEvent, canvasElement, sort, 'Newest');
     await expect(sort).toHaveTextContent('Newest');
   },
 });

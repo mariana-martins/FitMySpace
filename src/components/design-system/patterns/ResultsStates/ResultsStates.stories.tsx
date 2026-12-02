@@ -1,8 +1,8 @@
-import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { SAMPLE_PRODUCTS, SampleProductGrid } from '../../docs';
 import { Heading, Text } from '../../ui/Typography';
 import { useEffect, useRef, useState } from 'react';
 import { EmptyState } from '../../ui/EmptyState';
+import { expect, waitFor } from 'storybook/test';
 import { Skeleton } from '../../ui/Skeleton';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
@@ -208,8 +208,7 @@ export const Loading = meta.story({
       source: { code: sourceCode },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('region', { name: 'Storage products' })).toHaveAttribute(
       'aria-busy',
       'true',
@@ -233,8 +232,7 @@ export const Products = meta.story({
       source: { code: sourceCode },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(16);
   },
@@ -256,8 +254,7 @@ export const NoProducts = meta.story({
       source: { code: sourceCode },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Nothing fits these filters' })).toBeVisible();
     await expect(canvas.getByRole('status')).toHaveTextContent('No products match these filters');
   },
@@ -279,8 +276,7 @@ export const Failed = meta.story({
       source: { code: sourceCode },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent('We could not load the products');
     await expect(canvas.getByRole('button', { name: 'Try again' })).toBeEnabled();
   },
@@ -290,12 +286,10 @@ export const Failed = meta.story({
  * Failed (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FailedInteraction = meta.story({
-  ...Failed.input,
+export const FailedInteraction = Failed.extend({
   name: 'Failed (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Try again' }));
     await expect(canvas.getByRole('heading', { name: 'Storage products' })).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('Loading products…');
@@ -308,12 +302,10 @@ export const FailedInteraction = meta.story({
  * No Products (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const NoProductsInteraction = meta.story({
-  ...NoProducts.input,
+export const NoProductsInteraction = NoProducts.extend({
   name: 'No Products (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }));
     await expect(canvas.getByRole('heading', { name: 'Storage products' })).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');

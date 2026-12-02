@@ -92,8 +92,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const navigation = canvas.getByRole('navigation', { name: 'Breadcrumb' });
     await expect(within(navigation).getAllByRole('listitem')).toHaveLength(4);
     await expect(
@@ -205,8 +204,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const compactTrail = canvas.getByRole('navigation', {
       name: 'Breadcrumb with an icon-only home',
     });

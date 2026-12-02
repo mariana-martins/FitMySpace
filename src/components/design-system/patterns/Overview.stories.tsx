@@ -2,11 +2,11 @@ import { FoundationPage, InlineCode, LinkCard, LinkCardGrid, TokenGroup } from '
 import { Pagination, PaginationItem, PaginationLink } from '../ui/Pagination';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../ui/Breadcrumb';
 import { SearchField } from '../ui/SearchField';
-import { expect, within } from 'storybook/test';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
 import { Skeleton } from '../ui/Skeleton';
 import { Text } from '../ui/Typography';
+import { expect } from 'storybook/test';
 import { Switch } from '../ui/Switch';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
@@ -509,8 +509,7 @@ export const Overview = meta.story({
       </TokenGroup>
     </FoundationPage>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Patterns', level: 2 })).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Product Search' })).toHaveAttribute(
       'href',

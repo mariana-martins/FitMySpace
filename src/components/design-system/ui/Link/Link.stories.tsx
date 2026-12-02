@@ -1,5 +1,5 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Text } from '../Typography';
 import { Link } from './';
 
@@ -92,8 +92,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Recent arrivals' })).toHaveAttribute(
       'href',
       '#recent',
@@ -144,8 +143,7 @@ export const AllAppearances = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const inlineLink = canvas.getByRole('link', { name: 'returns policy' });
     const standaloneLink = canvas.getByRole('link', { name: 'About us' });
     await expect(getComputedStyle(inlineLink).textDecorationLine).toBe('underline');
@@ -215,8 +213,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const ikea = canvas.getByRole('link', { name: 'IKEA (opens in a new tab)' });
     await expect(ikea).toHaveAttribute('target', '_blank');
   },

@@ -1,6 +1,6 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { SampleFooter } from '../../docs';
+import { expect } from 'storybook/test';
 
 /* ---------------------------------------------------------------
  * Footer (pattern)
@@ -70,8 +70,7 @@ export const Footer = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('contentinfo')).toBeInTheDocument();
     await expect(canvas.getByRole('navigation', { name: 'Shop by room' })).toBeInTheDocument();
     await expect(canvas.getByRole('link', { name: 'How we check prices' })).toBeVisible();

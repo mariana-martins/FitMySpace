@@ -16,7 +16,7 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../../ui/Toast';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { TextField } from '../../ui/TextField';
 import { List, ListItem } from '../../ui/List';
 import { Heading } from '../../ui/Typography';
@@ -236,8 +236,7 @@ function handleSubmit(event) {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Add room' })).toBeEnabled();
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
@@ -247,12 +246,10 @@ function handleSubmit(event) {
  * Dialog Form (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DialogFormInteraction = meta.story({
-  ...DialogForm.input,
+export const DialogFormInteraction = DialogForm.extend({
   name: 'Dialog Form (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const trigger = canvas.getByRole('button', { name: 'Add room' });
     await userEvent.click(trigger);

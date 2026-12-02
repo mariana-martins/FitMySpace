@@ -1,5 +1,5 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Text } from './';
 
 const meta = preview.meta({
@@ -37,8 +37,7 @@ export const Default = meta.story({
       description: 'Typography scale variant.',
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const text = canvas.getByText(/Organising your space/);
     await expect(text.tagName).toBe('P');
   },

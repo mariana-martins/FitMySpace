@@ -1,8 +1,8 @@
-import { expect, userEvent, within } from 'storybook/test';
 import type { CheckboxCheckedState } from './';
 import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { useRef, useState } from 'react';
+import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
 import { Button } from '../Button';
 import { Checkbox } from './';
@@ -103,8 +103,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const checkbox = canvas.getByRole('checkbox', { name: 'Waterproof' });
     await expect(checkbox).toHaveAccessibleDescription(
       'Safe to use in bathrooms and on balconies.',
@@ -116,12 +115,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const checkbox = canvas.getByRole('checkbox', { name: 'Waterproof' });
     await expect(checkbox).toHaveAccessibleDescription(
       'Safe to use in bathrooms and on balconies.',
@@ -159,8 +156,7 @@ export const AllVariants = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox', { name: 'Secondary' })).toBeChecked();
     await expect(canvas.getByRole('checkbox', { name: 'Secondary mixed' })).toBePartiallyChecked();
   },
@@ -189,8 +185,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox', { name: 'Large' })).toBeChecked();
     await expect(canvas.getByRole('checkbox', { name: 'Small' })).toBeChecked();
   },
@@ -217,8 +212,7 @@ export const States = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox', { name: 'Unchecked' })).not.toBeChecked();
     await expect(canvas.getByRole('checkbox', { name: 'Checked' })).toBeChecked();
     await expect(canvas.getByRole('checkbox', { name: 'Mixed' })).toBePartiallyChecked();
@@ -267,8 +261,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const terms = canvas.getByRole('checkbox', { name: 'I accept the terms of sale' });
     await expect(terms).toHaveAttribute('aria-invalid', 'true');
     await expect(terms).toHaveAccessibleDescription(
@@ -297,8 +290,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const included = canvas.getByRole('checkbox', { name: 'Included in the price' });
     await expect(included).toBeDisabled();
     await expect(included).toBeChecked();
@@ -423,8 +415,7 @@ export const SelectAll = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Features' })).toBeInTheDocument();
     const allFeatures = canvas.getByRole('checkbox', { name: 'All features' });
     await expect(allFeatures).toBePartiallyChecked();
@@ -435,12 +426,10 @@ export const SelectAll = meta.story({
  * Select All Group (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SelectAllInteraction = meta.story({
-  ...SelectAll.input,
+export const SelectAllInteraction = SelectAll.extend({
   name: 'Select All Group (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('group', { name: 'Features' })).toBeInTheDocument();
     const allFeatures = canvas.getByRole('checkbox', { name: 'All features' });
     await expect(allFeatures).toBePartiallyChecked();
@@ -519,8 +508,7 @@ export const FormExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const terms = canvas.getByRole('checkbox', { name: 'I accept the terms of sale' });
     await expect(terms).not.toBeChecked();
     await expect(terms).not.toHaveAttribute('aria-invalid');
@@ -531,12 +519,10 @@ export const FormExample = meta.story({
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction = meta.story({
-  ...FormExample.input,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Place order' }));
     const terms = canvas.getByRole('checkbox', { name: 'I accept the terms of sale' });
     await expect(terms).toHaveFocus();

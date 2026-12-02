@@ -1,7 +1,7 @@
-import { expect, within } from 'storybook/test';
 import { Caption, Text } from '../Typography';
 import { formatTokenLabel } from '../../docs';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { DS_ICONS, Icon } from './';
 import { Button } from '../Button';
 import { Badge } from '../Badge';
@@ -93,9 +93,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // Resting state: the icon is drawn, and the text next to it is the only name.
     await expect(canvas.getByText('Room · Rua do Alecrim, 12')).toBeVisible();
     await expect(canvas.queryByRole('img')).not.toBeInTheDocument();
@@ -137,9 +135,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('xs · 12px')).toBeVisible();
     await expect(canvas.getByText('lg · 24px')).toBeVisible();
   },
@@ -208,9 +204,7 @@ export const UsedInTheDesignSystem = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // The gallery draws exactly the registry: one box per entry, no hand-written list.
     await expect(canvas.getAllByRole('listitem')).toHaveLength(ICON_NAMES.length);
     await expect(canvas.getByText('Triangle Alert')).toBeVisible();
@@ -260,9 +254,7 @@ export const HiddenOrNamed = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Open the listing' })).toBeVisible();
     await expect(canvas.getByText('Fits the room')).toBeVisible();
     await expect(canvas.getByRole('img', { name: 'The room has a bath' })).toBeVisible();
@@ -312,9 +304,7 @@ export const BesideText = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('Updated 2 hours ago')).toBeVisible();
     await expect(canvas.getByText('Living room')).toBeVisible();
     await expect(canvas.queryByRole('img')).not.toBeInTheDocument();

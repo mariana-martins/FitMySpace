@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from 'storybook/test';
 import { LabelledField } from '../../docs';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Text } from '../Typography';
 import { Button } from '../Button';
 import { useState } from 'react';
@@ -88,8 +88,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAttribute('type', 'text');
   },
@@ -99,12 +98,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAttribute('type', 'text');
     await userEvent.type(input, 'Living room');
@@ -149,8 +146,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
@@ -201,8 +197,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const search = canvas.getByRole('searchbox', { name: 'Search furniture' });
     await expect(search).not.toHaveAccessibleDescription();
   },
@@ -244,8 +239,7 @@ export const WithUnit = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Depth' })).toHaveAccessibleDescription('cm');
   },
 });
@@ -297,8 +291,7 @@ export const WithEndAction = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const password = canvas.getByLabelText('Password');
     await expect(password).toHaveAttribute('type', 'password');
   },
@@ -308,12 +301,10 @@ export const WithEndAction = meta.story({
  * With End Action: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const WithEndActionInteraction = meta.story({
-  ...WithEndAction.input,
+export const WithEndActionInteraction = WithEndAction.extend({
   name: 'With End Action: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const password = canvas.getByLabelText('Password');
     await expect(password).toHaveAttribute('type', 'password');
     await userEvent.click(canvas.getByRole('button', { name: 'Show password' }));
@@ -361,8 +352,7 @@ export const Invalid = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room depth' });
     await expect(input).toHaveAttribute('aria-invalid', 'true');
     await expect(input).toHaveAccessibleDescription('Error: Enter a depth of at least 1 cm. cm');
@@ -404,8 +394,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Read-only' })).toHaveAttribute('readonly');
   },

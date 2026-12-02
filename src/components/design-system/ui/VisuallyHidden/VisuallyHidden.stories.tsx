@@ -1,7 +1,7 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { TextField } from '../TextField';
+import { expect } from 'storybook/test';
 import { Caption } from '../Typography';
 import type { ReactNode } from 'react';
 import { Button } from '../Button';
@@ -84,8 +84,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Remove Oak wall shelf' })).toBeVisible();
   },
 });
@@ -123,8 +122,7 @@ export const ErrorPrefix = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Width' })).toHaveAccessibleDescription(
       /Error: Enter a width above 0 cm\./,
     );
@@ -156,8 +154,7 @@ export const NewTab = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('link', { name: 'View at IKEA (opens in a new tab)' }),
     ).toBeVisible();
@@ -199,8 +196,7 @@ export const LiveStatus = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Loading products…');
   },
 });

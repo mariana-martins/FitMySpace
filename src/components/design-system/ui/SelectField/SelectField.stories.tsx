@@ -1,5 +1,6 @@
-import { expect, userEvent, within } from 'storybook/test';
+import type { UserEventObject } from 'storybook/test';
 import { SelectGroup, SelectItem } from '../Select';
+import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
@@ -54,7 +55,12 @@ const meta = preview.meta({
 });
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */
-async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, optionName: string) {
+async function chooseOption(
+  userEvent: UserEventObject,
+  canvasElement: HTMLElement,
+  trigger: HTMLElement,
+  optionName: string,
+) {
   await userEvent.click(trigger);
   const page = within(canvasElement.ownerDocument.body);
   await userEvent.click(await page.findByRole('option', { name: optionName }));
@@ -127,8 +133,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const select = canvas.getByRole('combobox', { name: 'Room' });
     await expect(select).toHaveAccessibleDescription('Shows products made for this room.');
   },
@@ -138,15 +143,13 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const select = canvas.getByRole('combobox', { name: 'Room' });
     await expect(select).toHaveAccessibleDescription('Shows products made for this room.');
-    await chooseOption(canvasElement, select, 'Kitchen');
+    await chooseOption(userEvent, canvasElement, select, 'Kitchen');
     await expect(select).toHaveTextContent('Kitchen');
   },
 });
@@ -188,8 +191,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Small' })).toBeInTheDocument();
   },
@@ -226,8 +228,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Store' })).toHaveAttribute(
       'aria-expanded',
       'false',
@@ -239,12 +240,10 @@ export const WithIcon = meta.story({
  * With Icons and Groups: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const WithIconInteraction = meta.story({
-  ...WithIcon.input,
+export const WithIconInteraction = WithIcon.extend({
   name: 'With Icons and Groups: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Store' }));
     const page = within(canvasElement.ownerDocument.body);
     await expect(await page.findByRole('group', { name: 'Storage' })).toBeInTheDocument();
@@ -283,8 +282,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const room = canvas.getByRole('combobox', { name: 'Room' });
     await expect(room).toHaveAttribute('aria-invalid', 'true');
     await expect(room).toHaveAccessibleDescription(
@@ -319,8 +317,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Delivery slot' })).toBeDisabled();
   },
 });
@@ -472,8 +469,7 @@ export const FormExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Room' })).not.toHaveAttribute(
       'aria-invalid',
     );
@@ -487,13 +483,16 @@ export const FormExample = meta.story({
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction = meta.story({
-  ...FormExample.input,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await chooseOption(canvasElement, canvas.getByRole('combobox', { name: 'Room' }), 'Kitchen');
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await chooseOption(
+      userEvent,
+      canvasElement,
+      canvas.getByRole('combobox', { name: 'Room' }),
+      'Kitchen',
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Save search' }));
     const store = canvas.getByRole('combobox', { name: 'Store' });
     await expect(store).toHaveFocus();

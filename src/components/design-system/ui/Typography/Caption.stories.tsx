@@ -1,5 +1,5 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Caption } from './';
 
 const meta = preview.meta({
@@ -29,8 +29,7 @@ export const Default = meta.story({
       description: 'Rendered HTML element.',
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const caption = canvas.getByText('Last updated 3 hours ago');
     await expect(caption.tagName).toBe('SPAN');
   },

@@ -84,8 +84,7 @@ export const MainNavigation = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const navigation = canvas.getByRole('navigation', { name: 'Main navigation' });
     await expect(within(navigation).getByRole('link', { name: 'Recent arrivals' })).toHaveAttribute(
       'aria-current',

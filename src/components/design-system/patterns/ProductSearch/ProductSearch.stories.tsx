@@ -1,6 +1,6 @@
-import { expect, userEvent, within } from 'storybook/test';
 import { SearchField } from '../../ui/SearchField';
 import { EmptyState } from '../../ui/EmptyState';
+import { expect, within } from 'storybook/test';
 import { List, ListItem } from '../../ui/List';
 import { Combobox } from '../../ui/Combobox';
 import { Text } from '../../ui/Typography';
@@ -142,8 +142,7 @@ export const ProductSearch = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('searchbox', { name: 'Search products' })).toBeInTheDocument();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 products');
   },
@@ -153,12 +152,10 @@ export const ProductSearch = meta.story({
  * Product Search (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const ProductSearchInteraction = meta.story({
-  ...ProductSearch.input,
+export const ProductSearchInteraction = ProductSearch.extend({
   name: 'Product Search (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole('searchbox', { name: 'Search products' });
     await userEvent.type(input, 'a{Enter}');
     await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -277,19 +274,16 @@ export const WithSuggestions = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('search', { name: 'Products' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Search products' })).toHaveValue('');
   },
 });
 
-export const WithSuggestionsInteraction = meta.story({
-  ...WithSuggestions.input,
+export const WithSuggestionsInteraction = WithSuggestions.extend({
   name: 'With Suggestions (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const input = canvas.getByRole('combobox', { name: 'Search products' });
 

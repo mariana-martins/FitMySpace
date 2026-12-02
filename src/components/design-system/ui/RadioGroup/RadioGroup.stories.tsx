@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import { RadioGroup, RadioGroupItem } from './';
 import preview from '#.storybook/preview';
 import { useRef, useState } from 'react';
@@ -126,8 +126,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAccessibleDescription('Free delivery on orders over €50.');
   },
@@ -137,12 +136,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAccessibleDescription('Free delivery on orders over €50.');
     await userEvent.click(canvas.getByText('Express'));
@@ -176,8 +173,7 @@ export const AllVariants = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const secondary = canvas.getByRole('radiogroup', { name: 'Secondary' });
     await expect(within(secondary).getByRole('radio', { name: 'Express' })).toBeChecked();
   },
@@ -212,8 +208,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('radiogroup', { name: 'Small' })).toBeInTheDocument();
   },
@@ -249,8 +244,7 @@ export const WithHints = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: 'Express' })).toHaveAccessibleDescription(
       'Next working day. €9.',
     );
@@ -285,8 +279,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAttribute('aria-invalid', 'true');
     await expect(group).toHaveAccessibleDescription(
@@ -326,8 +319,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: 'Store pickup' })).toBeDisabled();
     await expect(canvas.getByRole('radio', { name: 'Card' })).toBeDisabled();
   },
@@ -437,8 +429,7 @@ export const FormExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('radiogroup', { name: 'Delivery' })).not.toHaveAttribute(
       'aria-invalid',
     );
@@ -450,12 +441,10 @@ export const FormExample = meta.story({
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction = meta.story({
-  ...FormExample.input,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Place order' }));
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAttribute('aria-invalid', 'true');

@@ -1,5 +1,5 @@
-import { expect, userEvent, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Label, Caption } from './';
 
 const meta = preview.meta({
@@ -30,8 +30,7 @@ export const Default = meta.story({
       description: 'Typography scale variant.',
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const label = canvas.getByText('Field Label');
     await expect(label.tagName).toBe('SPAN');
   },
@@ -83,8 +82,7 @@ export const FormExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const label = canvas.getByText('Email Address');
     await expect(label.tagName).toBe('LABEL');
     await expect(label).toHaveAttribute('for', 'email-demo');
@@ -98,12 +96,10 @@ export const FormExample = meta.story({
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction = meta.story({
-  ...FormExample.input,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const label = canvas.getByText('Email Address');
     await expect(label.tagName).toBe('LABEL');
     await expect(label).toHaveAttribute('for', 'email-demo');

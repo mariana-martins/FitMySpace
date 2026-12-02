@@ -1,5 +1,5 @@
-import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Heading } from './';
 
 const meta = preview.meta({
@@ -41,8 +41,7 @@ export const Default = meta.story({
       description: 'When set, uses the larger display scale.',
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const heading = canvas.getByRole('heading', { level: 2 });
     await expect(heading).toBeInTheDocument();
     await expect(heading).toHaveTextContent('The quick brown fox');
@@ -70,8 +69,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 2 })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 3 })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 4 })).toBeInTheDocument();

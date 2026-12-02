@@ -8,12 +8,12 @@ import {
   TokenRow,
 } from '../../docs';
 import { useId, useState, useSyncExternalStore } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
 import type { CSSProperties, ReactNode } from 'react';
 import type { DocumentedToken } from '../../docs';
 import { Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
+import { expect } from 'storybook/test';
 
 const meta = preview.meta({
   title: 'Design System/Foundation/Motion',
@@ -271,8 +271,7 @@ export const SemanticMotion = meta.story({
       </TokenGroup>
     </FoundationPage>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Duration' })).toBeInTheDocument();
   },
 });
@@ -281,12 +280,10 @@ export const SemanticMotion = meta.story({
  * Semantic Motion: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SemanticMotionInteraction = meta.story({
-  ...SemanticMotion.input,
+export const SemanticMotionInteraction = SemanticMotion.extend({
   name: 'Semantic Motion: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const durationSelect = canvas.getByRole('combobox', { name: 'Duration' });
     await userEvent.selectOptions(durationSelect, '--ds-semantic-motion-duration-slow');
     await expect(durationSelect).toHaveValue('--ds-semantic-motion-duration-slow');

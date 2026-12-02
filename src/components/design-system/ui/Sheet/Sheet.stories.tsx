@@ -8,7 +8,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Checkbox } from '../Checkbox';
 import { Text } from '../Typography';
@@ -177,11 +177,10 @@ export const Default = meta.story({
  * its own sheet on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
+  play: async ({ userEvent }) => {
     const trigger = page().getByRole('button', { name: 'Filters' });
     await userEvent.click(trigger);
 

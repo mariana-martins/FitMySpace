@@ -7,6 +7,7 @@ import {
   ToastTitle,
   ToastViewport,
 } from './';
+import type { StoryContext } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import preview from '#.storybook/preview';
@@ -61,8 +62,7 @@ const meta = preview.meta({
  * one that raised and closed a card showed it flying past before anyone pressed a
  * button. Raising, announcing, the action and the timer are covered in Toast.test.tsx.
  */
-async function expectRestingStack(canvasElement: HTMLElement) {
-  const canvas = within(canvasElement);
+async function expectRestingStack(canvas: StoryContext['canvas']) {
   await expect(canvas.getByRole('region', { name: /Notifications/ })).toBeInTheDocument();
   await expect(canvas.queryByRole('listitem')).not.toBeInTheDocument();
 }
@@ -138,9 +138,9 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Save room' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Save room' })).toBeEnabled();
   },
 });
 
@@ -209,20 +209,12 @@ export const AllVariants = meta.story({
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise an information' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise a success' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise a warning' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise an error' }),
-    ).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Raise an information' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise a success' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise a warning' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise an error' })).toBeEnabled();
   },
 });
 
@@ -286,9 +278,9 @@ export const WithAction = meta.story({
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Remove items' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Remove items' })).toBeEnabled();
   },
 });
 
@@ -338,9 +330,9 @@ export const AutoDismiss = meta.story({
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Copy link' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Copy link' })).toBeEnabled();
   },
 });
 
@@ -415,9 +407,7 @@ export const SeveralAtOnce = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // Newest last in the source, so it sits nearest the bottom edge.
     const region = canvas.getByRole('region', { name: /Notifications/ });
     const titles = within(region)

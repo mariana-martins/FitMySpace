@@ -1,4 +1,4 @@
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import type { ReactNode } from 'react';
@@ -116,8 +116,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
       'href',
       '#main-content',
@@ -129,12 +128,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const skipLink = canvas.getByRole('link', { name: 'Skip to content' });
     await userEvent.tab();
     await expect(skipLink).toHaveFocus();
@@ -189,8 +186,7 @@ export const AnotherTarget = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Skip to results' })).toHaveAttribute(
       'href',
       '#results',

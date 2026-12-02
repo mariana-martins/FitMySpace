@@ -1,5 +1,5 @@
-import { expect, userEvent, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Label } from '../Typography';
 import { useState } from 'react';
 import { Switch } from './';
@@ -101,8 +101,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const switchControl = canvas.getByRole('switch', { name: 'Email me new storage ideas' });
     await expect(switchControl).toHaveAccessibleDescription('One email a week, at most.');
   },
@@ -112,12 +111,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const switchControl = canvas.getByRole('switch', { name: 'Email me new storage ideas' });
     await expect(switchControl).toHaveAccessibleDescription('One email a week, at most.');
     await userEvent.click(canvas.getByText('Email me new storage ideas'));
@@ -149,8 +146,7 @@ export const AllVariants = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Secondary' })).toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'Secondary off' })).not.toBeChecked();
   },
@@ -179,8 +175,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Large' })).toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'Small' })).toBeChecked();
   },
@@ -206,8 +201,7 @@ export const States = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Off' })).not.toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'On' })).toBeChecked();
   },
@@ -254,8 +248,7 @@ export const WithError = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const sms = canvas.getByRole('switch', { name: 'Send me order updates by SMS' });
     await expect(sms).toHaveAttribute('aria-invalid', 'true');
     await expect(sms).toHaveAccessibleDescription(
@@ -291,8 +284,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const orderUpdates = canvas.getByRole('switch', { name: 'Order updates' });
     await expect(orderUpdates).toBeDisabled();
     await expect(orderUpdates).toBeChecked();
@@ -398,8 +390,7 @@ export const SettingsGroup = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();
     await expect(canvas.getByRole('switch', { name: 'Price alerts' })).toBeInTheDocument();
   },
@@ -409,12 +400,10 @@ export const SettingsGroup = meta.story({
  * Settings Group (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SettingsGroupInteraction = meta.story({
-  ...SettingsGroup.input,
+export const SettingsGroupInteraction = SettingsGroup.extend({
   name: 'Settings Group (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();
     const priceAlerts = canvas.getByRole('switch', { name: 'Price alerts' });
     await userEvent.click(priceAlerts);

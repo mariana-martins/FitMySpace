@@ -1,11 +1,11 @@
 import { SAMPLE_PRODUCTS, SampleFooter, SampleProductGrid, SampleSiteHeader } from '../../docs';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
 import { Heading, Text } from '../../ui/Typography';
-import { expect, within } from 'storybook/test';
 import { List, ListItem } from '../../ui/List';
 import { SkipLink } from '../../ui/SkipLink';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 
 /* ---------------------------------------------------------------
  * Page layout (pattern)
@@ -180,8 +180,7 @@ export const PageLayout = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
       'href',
       '#main-content',

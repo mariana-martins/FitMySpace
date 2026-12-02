@@ -7,8 +7,8 @@ import {
   AlertDialogFooter,
   AlertDialogTitle,
 } from '../../ui/AlertDialog';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { expect, waitFor, within } from 'storybook/test';
 import { Heading, Text } from '../../ui/Typography';
 import { EmptyState } from '../../ui/EmptyState';
 import { List, ListItem } from '../../ui/List';
@@ -221,8 +221,7 @@ export const DeleteConfirmation = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Delete Bedroom' })).toBeEnabled();
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3);
   },
@@ -232,12 +231,10 @@ export const DeleteConfirmation = meta.story({
  * Delete Confirmation (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DeleteConfirmationInteraction = meta.story({
-  ...DeleteConfirmation.input,
+export const DeleteConfirmationInteraction = DeleteConfirmation.extend({
   name: 'Delete Confirmation (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
 
     // Cancel: the focus goes back to the button that opened the dialog.

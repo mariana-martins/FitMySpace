@@ -7,9 +7,9 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '../../ui/Pagination';
-import { expect, userEvent, within } from 'storybook/test';
 import { Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import type { MouseEvent } from 'react';
 import { useState } from 'react';
 
@@ -190,8 +190,7 @@ export const PaginatedResults = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('Showing 1–12 of 47 storage products')).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Page 2' })).toHaveAttribute(
       'href',
@@ -208,12 +207,10 @@ export const PaginatedResults = meta.story({
  * Paginated Results (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const PaginatedResultsInteraction = meta.story({
-  ...PaginatedResults.input,
+export const PaginatedResultsInteraction = PaginatedResults.extend({
   name: 'Paginated Results (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('link', { name: 'Page 2' }));
     await expect(canvas.getByText('Showing 13–24 of 47 storage products')).toHaveFocus();
     await expect(canvas.getByText('Oak wall shelf no. 13')).toBeVisible();

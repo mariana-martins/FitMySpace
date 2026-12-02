@@ -1,4 +1,4 @@
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { SampleSiteHeader } from '../../docs';
 import preview from '#.storybook/preview';
 
@@ -76,8 +76,7 @@ export const WideScreen = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('banner')).toBeInTheDocument();
     const navigation = canvas.getByRole('navigation', { name: 'Main navigation' });
     await expect(within(navigation).getByRole('link', { name: 'Recent arrivals' })).toHaveAttribute(
@@ -134,8 +133,7 @@ export const OnAPhone = meta.story({
       story: { height: '480px' },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Open the menu' })).toBeEnabled();
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
@@ -145,12 +143,10 @@ export const OnAPhone = meta.story({
  * On a Phone (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const OnAPhoneInteraction = meta.story({
-  ...OnAPhone.input,
+export const OnAPhoneInteraction = OnAPhone.extend({
   name: 'On a Phone (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const menuButton = canvas.getByRole('button', { name: 'Open the menu' });
     await userEvent.click(menuButton);

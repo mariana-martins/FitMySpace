@@ -1,5 +1,5 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../ui/Tooltip';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import type { IconName } from '../../ui/Icon';
 import type { KeyboardEvent } from 'react';
 import preview from '#.storybook/preview';
@@ -152,8 +152,7 @@ export const IconToolbar = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const toolbar = canvas.getByRole('toolbar', { name: 'Results tools' });
     const buttons = within(toolbar).getAllByRole('button');
     await expect(buttons).toHaveLength(4);
@@ -166,12 +165,10 @@ export const IconToolbar = meta.story({
  * Icon Toolbar (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const IconToolbarInteraction = meta.story({
-  ...IconToolbar.input,
+export const IconToolbarInteraction = IconToolbar.extend({
   name: 'Icon Toolbar (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Filters' })).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');

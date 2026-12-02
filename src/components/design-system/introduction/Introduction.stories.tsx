@@ -8,7 +8,6 @@ import { TextareaField } from '../ui/TextareaField';
 import { version } from '../../../../package.json';
 import { SelectField } from '../ui/SelectField';
 import { SearchField } from '../ui/SearchField';
-import { expect, within } from 'storybook/test';
 import { EmptyState } from '../ui/EmptyState';
 import { TextField } from '../ui/TextField';
 import { List, ListItem } from '../ui/List';
@@ -18,6 +17,7 @@ import { Skeleton } from '../ui/Skeleton';
 import { Combobox } from '../ui/Combobox';
 import { Checkbox } from '../ui/Checkbox';
 import { SelectItem } from '../ui/Select';
+import { expect } from 'storybook/test';
 import { Switch } from '../ui/Switch';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
@@ -1260,8 +1260,7 @@ export const Welcome = meta.story({
       </div>
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Motion' })).toHaveAttribute(
       'href',
       './?path=/story/design-system-foundation-motion--semantic-motion',

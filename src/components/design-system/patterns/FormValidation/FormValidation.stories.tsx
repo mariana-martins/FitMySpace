@@ -1,5 +1,4 @@
 import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import { expect, userEvent, within } from 'storybook/test';
 import { TextareaField } from '../../ui/TextareaField';
 import { SelectField } from '../../ui/SelectField';
 import type { FormEvent, MouseEvent } from 'react';
@@ -10,6 +9,7 @@ import { Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
+import { expect } from 'storybook/test';
 import { Alert } from '../../ui/Alert';
 import { formText } from '../../docs';
 import { Link } from '../../ui/Link';
@@ -326,8 +326,7 @@ export const FormValidation = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(
       canvas.getByText('Fields marked with an asterisk (*) are required.'),
     ).toBeVisible();
@@ -340,12 +339,10 @@ export const FormValidation = meta.story({
  * Form Validation (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormValidationInteraction = meta.story({
-  ...FormValidation.input,
+export const FormValidationInteraction = FormValidation.extend({
   name: 'Form Validation (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: 'Room name' }), 'Study');
     await userEvent.type(canvas.getByRole('textbox', { name: 'Width' }), '320');
     await userEvent.type(canvas.getByRole('textbox', { name: 'Depth' }), '12');

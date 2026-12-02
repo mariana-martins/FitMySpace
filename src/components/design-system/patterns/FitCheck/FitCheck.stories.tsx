@@ -1,7 +1,7 @@
 import { Heading, Label, Text } from '../../ui/Typography';
-import { expect, userEvent, within } from 'storybook/test';
 import { SelectField } from '../../ui/SelectField';
 import type { AlertVariant } from '../../ui/Alert';
+import { expect, within } from 'storybook/test';
 import { SelectItem } from '../../ui/Select';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
@@ -224,8 +224,7 @@ export const FitCheck = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Fits, with 4 cm to spare in depth');
     await expect(canvas.getByRole('combobox', { name: 'Your space' })).toHaveTextContent(
       'Bathroom niche',
@@ -237,12 +236,10 @@ export const FitCheck = meta.story({
  * Fit Check (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FitCheckInteraction = meta.story({
-  ...FitCheck.input,
+export const FitCheckInteraction = FitCheck.extend({
   name: 'Fit Check (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const spacePicker = canvas.getByRole('combobox', { name: 'Your space' });
 

@@ -1,8 +1,8 @@
 import { Heading, Text } from '../../ui/Typography';
-import { expect, within } from 'storybook/test';
 import { Card, CardMedia } from '../../ui/Card';
 import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
+import { expect } from 'storybook/test';
 import { Badge } from '../../ui/Badge';
 import { Link } from '../../ui/Link';
 import Image from 'next/image';
@@ -99,8 +99,7 @@ export const ProductCard = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
     await expect(canvas.getAllByRole('link')).toHaveLength(2);
     await expect(canvas.getByRole('link', { name: 'Oak wall shelf' })).toHaveAttribute(

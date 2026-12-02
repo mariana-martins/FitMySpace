@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { Button } from '../Button';
@@ -520,8 +520,7 @@ export const SessionExpired = meta.story({
  * safe answer, the scrim that does not close, and Escape.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   parameters: {
@@ -532,7 +531,7 @@ export const DefaultInteraction = meta.story({
       },
     },
   },
-  play: async () => {
+  play: async ({ userEvent }) => {
     await userEvent.click(page().getByRole('button', { name: 'Delete Bedroom' }));
 
     const dialog = await page().findByRole('alertdialog', { name: 'Delete “Bedroom”?' });

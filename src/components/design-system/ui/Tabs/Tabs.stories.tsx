@@ -1,7 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './';
-import { expect, userEvent, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 
 import type { TabsListProps } from './';
 
@@ -133,8 +133,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('tablist', { name: 'Product information' })).toBeVisible();
     await expect(canvas.getByRole('tab', { name: 'Details' })).toHaveAttribute(
       'aria-selected',
@@ -152,13 +151,10 @@ export const Default = meta.story({
  * its own selection on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('tab', { name: 'Measurements' }));
     await expect(canvas.getByRole('tabpanel', { name: 'Measurements' })).toBeVisible();
 
@@ -224,8 +220,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('tablist')).toHaveLength(2);
   },
 });
@@ -277,8 +272,7 @@ export const WithIcon = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('tab', { name: 'Measurements' })).toBeVisible();
   },
 });
@@ -325,8 +319,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('tab', { name: 'Stores' })).toBeDisabled();
   },
 });
@@ -388,8 +381,7 @@ export const Vertical = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('tablist', { name: 'Rooms' })).toHaveAttribute(
       'aria-orientation',
       'vertical',
@@ -497,8 +489,7 @@ export const ScrollingList = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('tab')).toHaveLength(6);
   },
 });

@@ -7,7 +7,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from './';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import type { PaginationSize } from './';
 import type { MouseEvent } from 'react';
@@ -139,8 +139,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Page 5' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -152,12 +151,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('link', { name: 'Page 5' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -217,8 +214,7 @@ export const LongRanges = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const firstPage = canvas.getByRole('navigation', { name: 'First page of 20' });
     await expect(within(firstPage).getByRole('link', { name: 'Previous page' })).toHaveAttribute(
       'aria-disabled',

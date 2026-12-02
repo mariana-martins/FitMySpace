@@ -1,4 +1,4 @@
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import preview from '#.storybook/preview';
 import { Button } from '../Button';
@@ -121,8 +121,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toBeVisible();
     await expect(
       canvas.getByRole('heading', { name: 'This order ships from two stores' }),
@@ -234,8 +233,7 @@ export const WithoutTitle = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent(
       'Error: The bank did not accept this card.',
     );
@@ -348,8 +346,7 @@ export const LiveUpdate = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Save room' })).toBeEnabled();
     await expect(canvas.getByRole('status')).toBeInTheDocument();
   },
@@ -359,12 +356,10 @@ export const LiveUpdate = meta.story({
  * Live Update (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const LiveUpdateInteraction = meta.story({
-  ...LiveUpdate.input,
+export const LiveUpdateInteraction = LiveUpdate.extend({
   name: 'Live Update (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save room' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('Information: Saving…');
     await waitFor(

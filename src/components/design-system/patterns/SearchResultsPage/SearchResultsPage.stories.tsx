@@ -9,7 +9,6 @@ import {
 } from '../../ui/Pagination';
 import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid } from '../../docs';
 import { Heading, Label, Text } from '../../ui/Typography';
-import { expect, userEvent, within } from 'storybook/test';
 import type { CSSProperties, MouseEvent } from 'react';
 import { Select, SelectItem } from '../../ui/Select';
 import { SearchField } from '../../ui/SearchField';
@@ -18,6 +17,7 @@ import type { SampleRoom } from '../../docs';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
+import { expect } from 'storybook/test';
 import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
@@ -364,8 +364,7 @@ export const SearchResultsPage = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Find storage that fits',
     );
@@ -377,12 +376,10 @@ export const SearchResultsPage = meta.story({
  * Search Results Page (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SearchResultsPageInteraction = meta.story({
-  ...SearchResultsPage.input,
+export const SearchResultsPageInteraction = SearchResultsPage.extend({
   name: 'Search Results Page (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const status = canvas.getByRole('status');
 
     await userEvent.click(canvas.getByRole('link', { name: 'Page 2' }));

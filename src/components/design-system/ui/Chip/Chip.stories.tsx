@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import type { ComponentProps } from 'react';
 import preview from '#.storybook/preview';
 
@@ -101,8 +101,7 @@ export const Default = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const chip = canvas.getByRole('button', { name: 'Bathroom' });
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
   },
@@ -112,12 +111,10 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const chip = canvas.getByRole('button', { name: 'Bathroom' });
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(chip);
@@ -162,8 +159,7 @@ export const AllSizes = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Medium selected' })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -223,8 +219,7 @@ export const Disabled = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Garage' })).toBeDisabled();
   },
 });
@@ -360,8 +355,7 @@ export const RoomFilterExample = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Filter by room' })).toBeInTheDocument();
   },
 });
@@ -370,12 +364,10 @@ export const RoomFilterExample = meta.story({
  * Room Filter (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const RoomFilterExampleInteraction = meta.story({
-  ...RoomFilterExample.input,
+export const RoomFilterExampleInteraction = RoomFilterExample.extend({
   name: 'Room Filter (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const group = canvas.getByRole('group', { name: 'Filter by room' });
     await userEvent.click(within(group).getByRole('button', { name: 'Kitchen' }));
     await userEvent.click(within(group).getByRole('button', { name: 'Bathroom' }));

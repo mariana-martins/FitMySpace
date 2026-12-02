@@ -1,5 +1,6 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
+import type { UserEventObject } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { Caption } from '../Typography';
 import { Button } from '../Button';
@@ -49,7 +50,7 @@ function page() {
 }
 
 /** Opens the bubble with the pointer, checks it, then leaves: the bubble goes with the pointer. */
-async function openAndLeave(triggerName: string, tipText: string) {
+async function openAndLeave(userEvent: UserEventObject, triggerName: string, tipText: string) {
   const trigger = page().getByRole('button', { name: triggerName });
 
   await userEvent.hover(trigger);
@@ -141,12 +142,11 @@ export const Default = meta.story({
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction = meta.story({
-  ...Default.input,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
-    await openAndLeave('Clear filters', 'Clears every filter in this search.');
+  play: async ({ userEvent }) => {
+    await openAndLeave(userEvent, 'Clear filters', 'Clears every filter in this search.');
   },
 });
 
@@ -260,12 +260,11 @@ export const OnIconButton = meta.story({
  * On an Icon-only Button: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const OnIconButtonInteraction = meta.story({
-  ...OnIconButton.input,
+export const OnIconButtonInteraction = OnIconButton.extend({
   name: 'On an Icon-only Button: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
-    await openAndLeave('Filters', 'Opens the filters for this search.');
+  play: async ({ userEvent }) => {
+    await openAndLeave(userEvent, 'Filters', 'Opens the filters for this search.');
   },
 });
 
@@ -310,12 +309,11 @@ export const LongText = meta.story({
  * Long Text (It Wraps at 240px): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const LongTextInteraction = meta.story({
-  ...LongText.input,
+export const LongTextInteraction = LongText.extend({
   name: 'Long Text (It Wraps at 240px): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
-    await openAndLeave('Why this fits', 'Sizes are measured with the doors open');
+  play: async ({ userEvent }) => {
+    await openAndLeave(userEvent, 'Why this fits', 'Sizes are measured with the doors open');
   },
 });
 

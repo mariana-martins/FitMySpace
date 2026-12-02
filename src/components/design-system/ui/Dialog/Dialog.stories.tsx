@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { TextField } from '../TextField';
 import { Button } from '../Button';
@@ -563,7 +563,7 @@ export const BrowserBehaviour = meta.story({
       },
     },
   },
-  play: async () => {
+  play: async ({ userEvent }) => {
     await userEvent.click(page().getByRole('button', { name: 'Add room' }));
 
     // The required marker sits inside the label, so the field is found by its

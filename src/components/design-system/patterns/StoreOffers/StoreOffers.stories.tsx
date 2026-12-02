@@ -213,8 +213,7 @@ export const StoreOffers = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const offers = canvas.getAllByRole('listitem');
     await expect(offers).toHaveLength(4);
     await expect(within(offers[0]).getByRole('heading', { level: 3 })).toHaveTextContent('Kmart');

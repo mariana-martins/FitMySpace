@@ -1,8 +1,8 @@
-import { expect, userEvent, within } from 'storybook/test';
 import { Caption, Text } from '../../ui/Typography';
 import { EmptyState } from '../../ui/EmptyState';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
+import { expect } from 'storybook/test';
 import { Link } from '../../ui/Link';
 import { useState } from 'react';
 
@@ -85,8 +85,7 @@ export const NotFound = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'We could not find that page',
     );
@@ -167,8 +166,7 @@ export const SomethingWentWrongPage = meta.story({
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Something went wrong on our side',
     );
@@ -180,12 +178,10 @@ export const SomethingWentWrongPage = meta.story({
  * Something Went Wrong (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SomethingWentWrongInteraction = meta.story({
-  ...SomethingWentWrongPage.input,
+export const SomethingWentWrongInteraction = SomethingWentWrongPage.extend({
   name: 'Something Went Wrong (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const tryAgain = canvas.getByRole('button', { name: 'Try again' });
     await userEvent.click(tryAgain);
     await expect(canvas.getByRole('status')).toHaveTextContent('Still not working');
