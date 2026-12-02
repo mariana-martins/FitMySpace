@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Button,
   EmptyState,
   getPaginationRange,
   Pagination,
@@ -15,7 +16,6 @@ import { requestStatusFocus, useResultsStatus } from './SearchResultsRegion';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
-import { Button } from '@/components/atoms/Button';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
 import { usePathname } from 'next/navigation';
 import { type MouseEvent } from 'react';

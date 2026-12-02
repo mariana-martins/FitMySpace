@@ -37,7 +37,7 @@ describe('NotFound Page', () => {
 
     expect(link.querySelector('button')).not.toBeInTheDocument();
     expect(link.closest('button')).not.toBeInTheDocument();
-    expect(link).toHaveClass('inline-flex', 'bg-indigo-600');
+    expect(link).toHaveClass('button', 'fill-primary');
   });
 
   it('has centered layout', () => {

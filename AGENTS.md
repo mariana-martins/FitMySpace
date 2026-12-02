@@ -38,7 +38,7 @@ rules below are its essentials.
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
 - **Migrating legacy components** (`atoms/Input`, `SearchInput`,
-  `atoms/Button`...) follows `docs/migration-plan.md` only: its order, one legacy
+  `atoms/Select`...) follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
@@ -248,7 +248,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run tokens:check` — `tokens.css` and `tokens.docs.json` match the token JSON (run
   `npm run tokens:build` if it does not).
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
-  pagination, the product 404 and the keyboard path, the last also in WebKit),
+  pagination, the product 404 and the keyboard path, the last also in WebKit, plus
+  the phone layout on a Pixel 7 viewport),
   against a production build. Find things by role and accessible name only, so a
   journey survives the swap from a legacy component to a design-system one.
 - `npm run test:visual` — Playwright screenshots of the stories of the components
@@ -324,3 +325,13 @@ with a new one instead of rewriting it.
   few `use_figma` calls as possible, and save long scripts to a file before
   running them so a blocked call loses nothing.
 - Code Connect needs an Organization plan and is not available.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

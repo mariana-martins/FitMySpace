@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, useState, useEffect, useId } from 'react';
-import { Button } from '@/components/atoms/Button/Button';
+import { Button } from '@/components/design-system';
 import { Input } from '@/components/atoms/Input';
 import { Label } from '@radix-ui/react-label';
 import { Search, X } from 'lucide-react';
@@ -28,7 +28,6 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     const [value, setValue] = useState(propValue?.toString() || '');
     const [isFocused, setIsFocused] = useState(false);
 
-    // Sync internal state with prop value when it changes (e.g. from URL)
     useEffect(() => {
       setValue(propValue?.toString() || '');
     }, [propValue]);
@@ -49,7 +48,6 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     const handleClear = () => {
       setValue('');
       onSearch?.('');
-      // Optional: focus back to input
     };
 
     const inputId = useId();
@@ -104,10 +102,11 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               </button>
             )}
           </div>
-          {/* External Desktop Search Button */}
-          <Button type="submit" size="lg" className="rounded-full shrink-0 hidden sm:flex">
-            {_searchButtonLabel || 'Search'}
-          </Button>
+          <div className="hidden sm:block shrink-0">
+            <Button type="submit" size="md">
+              {_searchButtonLabel || 'Search'}
+            </Button>
+          </div>
           {/* Mobile search submit button */}
           <button
             type="submit"

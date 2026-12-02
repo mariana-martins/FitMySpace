@@ -36,7 +36,12 @@ export default defineConfig({
     env: { NEXT_TELEMETRY_DISABLED: '1', PORT: String(PORT) },
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: 'phone.spec.ts' },
+    /*
+     * A phone: the small-screen layout (menu button, the search form's round submit, the product
+     * actions in one column) that no desktop journey sees. Chromium, so CI installs no other browser.
+     */
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: 'phone.spec.ts' },
     /*
      * The Safari engine, and only for the keyboard path: focus order and the skip link are what
      * differs most between engines, and nothing else in the repo touches WebKit. Widening this to

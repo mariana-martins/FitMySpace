@@ -3,7 +3,7 @@
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { QueryErrorResetBoundary } from '@tanstack/react-query';
 import { useResultsStatus } from './SearchResultsRegion';
-import { Button } from '@/components/atoms/Button';
+import { Button } from '@/components/design-system';
 
 function SearchResultsErrorFallback({ resetErrorBoundary }: FallbackProps) {
   // The alert carries the news; a leftover "Loading products…" would contradict it.

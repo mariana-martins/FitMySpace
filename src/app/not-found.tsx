@@ -1,5 +1,5 @@
 import { PageLayout } from '@/components/templates/PageLayout';
-import { Button } from '@/components/atoms/Button';
+import { Button } from '@/components/design-system';
 import Link from 'next/link';
 
 export default function NotFound() {

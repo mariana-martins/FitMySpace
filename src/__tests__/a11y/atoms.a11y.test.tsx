@@ -12,37 +12,9 @@ import { render } from '@/__tests__/utils';
 expect.extend(toHaveNoViolations);
 
 // Import components
-import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 
 describe('Atoms Accessibility', () => {
-  describe('Button', () => {
-    it('should have no accessibility violations with default variant', async () => {
-      const { container } = render(<Button>Click me</Button>);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-
-    it('should have no violations when disabled', async () => {
-      const { container } = render(<Button disabled>Disabled Button</Button>);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-
-    it('should have no violations with all variants', async () => {
-      const { container } = render(
-        <div>
-          <Button variant="default">Default</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="link">Link</Button>
-        </div>,
-      );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
   describe('Input', () => {
     it('should have no accessibility violations with aria-label', async () => {
       const { container } = render(<Input aria-label="Enter your name" placeholder="Name" />);

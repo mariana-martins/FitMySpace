@@ -29,7 +29,7 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 
 ## 🚀 Getting Started
 
-Prerequisites: Node.js 20.9+ (required by Next.js 16) and npm.
+Prerequisites: Node.js 22.12+ (see `engines` in `package.json`) and npm.
 
 ```bash
 # Clone the repository
@@ -55,7 +55,7 @@ npm test
 # Run accessibility tests
 npm test -- --testPathPatterns="a11y"
 
-# App journeys in a real browser (Chromium; the keyboard path also in WebKit)
+# App journeys in a real browser (Chromium; the keyboard path also in WebKit; the phone layout on a Pixel 7)
 npx playwright install chromium webkit   # once
 npm run test:e2e
 npm run test:e2e:ui      # the same journeys in Playwright's UI Mode
