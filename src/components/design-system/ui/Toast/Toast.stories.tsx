@@ -7,15 +7,16 @@ import {
   ToastTitle,
   ToastViewport,
 } from './';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import type { StoryContext } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
+import preview from '#.storybook/preview';
 import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { ToastProps, ToastVariant } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Feedback/Toast',
   component: Toast,
   tags: ['autodocs'],
@@ -54,18 +55,14 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Toast>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /*
  * The plays only check the resting state. A play runs as soon as the page loads, so
  * one that raised and closed a card showed it flying past before anyone pressed a
  * button. Raising, announcing, the action and the timer are covered in Toast.test.tsx.
  */
-async function expectRestingStack(canvasElement: HTMLElement) {
-  const canvas = within(canvasElement);
+async function expectRestingStack(canvas: StoryContext['canvas']) {
   await expect(canvas.getByRole('region', { name: /Notifications/ })).toBeInTheDocument();
   await expect(canvas.queryByRole('listitem')).not.toBeInTheDocument();
 }
@@ -94,7 +91,7 @@ function SaveRoomToast({ variant }: Pick<ToastProps, 'variant'>) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     variant: 'success',
   },
@@ -141,11 +138,11 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Save room' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Save room' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants
@@ -178,7 +175,7 @@ const VARIANTS: { variant: ToastVariant; trigger: string; title: string; detail:
   },
 ];
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <ToastProvider>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
@@ -212,22 +209,14 @@ export const AllVariants: Story = {
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise an information' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise a success' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise a warning' }),
-    ).toBeEnabled();
-    await expect(
-      within(canvasElement).getByRole('button', { name: 'Raise an error' }),
-    ).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Raise an information' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise a success' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise a warning' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Raise an error' })).toBeEnabled();
   },
-};
+});
 
 function VariantTrigger({
   variant,
@@ -266,7 +255,7 @@ function VariantTrigger({
  * With an action
  * --------------------------------------------------------------- */
 
-export const WithAction: Story = {
+export const WithAction = meta.story({
   name: 'With an Action',
   render: () => (
     <ToastProvider>
@@ -289,11 +278,11 @@ export const WithAction: Story = {
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Remove items' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Remove items' })).toBeEnabled();
   },
-};
+});
 
 function ActionToast() {
   const [open, setOpen] = useState(false);
@@ -319,7 +308,7 @@ function ActionToast() {
  * Closing on its own
  * --------------------------------------------------------------- */
 
-export const AutoDismiss: Story = {
+export const AutoDismiss = meta.story({
   name: 'Closing on Its Own (Rare)',
   render: () => (
     <ToastProvider>
@@ -341,11 +330,11 @@ export const AutoDismiss: Story = {
     },
   },
   // The page waits for the reader: no card until a button is pressed.
-  play: async ({ canvasElement }) => {
-    await expectRestingStack(canvasElement);
-    await expect(within(canvasElement).getByRole('button', { name: 'Copy link' })).toBeEnabled();
+  play: async ({ canvas }) => {
+    await expectRestingStack(canvas);
+    await expect(canvas.getByRole('button', { name: 'Copy link' })).toBeEnabled();
   },
-};
+});
 
 function TimedToast() {
   const [copied, setCopied] = useState(false);
@@ -385,7 +374,7 @@ const QUEUE: { variant: ToastVariant; title: string; detail: string }[] = [
   },
 ];
 
-export const SeveralAtOnce: Story = {
+export const SeveralAtOnce = meta.story({
   name: 'Several at Once',
   render: () => (
     <ToastProvider>
@@ -418,9 +407,7 @@ export const SeveralAtOnce: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // Newest last in the source, so it sits nearest the bottom edge.
     const region = canvas.getByRole('region', { name: /Notifications/ });
     const titles = within(region)
@@ -429,4 +416,4 @@ export const SeveralAtOnce: Story = {
     await expect(titles).toHaveLength(3);
     await expect(titles[2]).toContain('Could not save the room');
   },
-};
+});

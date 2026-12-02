@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Text } from '../../ui/Typography';
-import { expect, within } from 'storybook/test';
 import { Card, CardMedia } from '../../ui/Card';
+import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
+import { expect } from 'storybook/test';
 import { Badge } from '../../ui/Badge';
 import { Link } from '../../ui/Link';
 import Image from 'next/image';
@@ -11,7 +11,7 @@ import Image from 'next/image';
  * Product card (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Product Card',
   tags: ['autodocs'],
   parameters: {
@@ -37,16 +37,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Product card
  * --------------------------------------------------------------- */
 
-export const ProductCard: Story = {
+export const ProductCard = meta.story({
   name: 'Product Card (A11y)',
   render: () => (
     <ul
@@ -102,8 +99,7 @@ export const ProductCard: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
     await expect(canvas.getAllByRole('link')).toHaveLength(2);
     await expect(canvas.getByRole('link', { name: 'Oak wall shelf' })).toHaveAttribute(
@@ -111,4 +107,4 @@ export const ProductCard: Story = {
       'true',
     );
   },
-};
+});

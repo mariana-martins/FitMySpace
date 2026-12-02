@@ -1,6 +1,6 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from './';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 
 const DEFAULT_TRAIL = (
   <>
@@ -23,7 +23,7 @@ const DEFAULT_TRAIL = (
   </>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Navigation/Breadcrumb',
   component: Breadcrumb,
   tags: ['autodocs'],
@@ -55,16 +55,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Breadcrumb>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'md',
     separator: 'chevron',
@@ -95,21 +92,20 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const navigation = canvas.getByRole('navigation', { name: 'Breadcrumb' });
     await expect(within(navigation).getAllByRole('listitem')).toHaveLength(4);
     await expect(
       within(navigation).getByRole('link', { name: 'Bamboo shower caddy' }),
     ).toHaveAttribute('aria-current', 'page');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <Breadcrumb size="md" aria-label="Medium breadcrumb">
@@ -155,13 +151,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -208,8 +204,7 @@ export const WithIcon: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const compactTrail = canvas.getByRole('navigation', {
       name: 'Breadcrumb with an icon-only home',
     });
@@ -218,13 +213,13 @@ export const WithIcon: Story = {
       '#home',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Separators
  * --------------------------------------------------------------- */
 
-export const Separators: Story = {
+export const Separators = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <Breadcrumb separator="chevron" aria-label="Breadcrumb with chevron separator">
@@ -270,13 +265,13 @@ export const Separators: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <Breadcrumb>
@@ -316,4 +311,4 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});

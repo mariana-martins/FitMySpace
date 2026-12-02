@@ -16,11 +16,11 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../../ui/Toast';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { TextField } from '../../ui/TextField';
 import { List, ListItem } from '../../ui/List';
 import { Heading } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -30,7 +30,7 @@ import { formText } from '../../docs';
  * Dialog form (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Dialog Form',
   tags: ['autodocs'],
   parameters: {
@@ -57,10 +57,7 @@ const meta = {
       story: { height: '420px' },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const NAME_MISSING = 'Enter a name for the room, such as Study.';
 
@@ -176,7 +173,7 @@ function AddRoomDialog() {
  * Dialog form
  * --------------------------------------------------------------- */
 
-export const DialogForm: Story = {
+export const DialogForm = meta.story({
   name: 'Dialog Form (A11y)',
   render: () => <AddRoomDialog />,
   parameters: {
@@ -239,23 +236,20 @@ function handleSubmit(event) {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Add room' })).toBeEnabled();
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Dialog Form (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DialogFormInteraction: Story = {
-  ...DialogForm,
+export const DialogFormInteraction = DialogForm.extend({
   name: 'Dialog Form (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const trigger = canvas.getByRole('button', { name: 'Add room' });
     await userEvent.click(trigger);
@@ -273,4 +267,4 @@ export const DialogFormInteraction: Story = {
     await expect(canvas.getByText('Study')).toBeInTheDocument();
     await expect(await page.findByText('Room added')).toBeInTheDocument();
   },
-};
+});

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Label, Caption } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Typography/Label',
   component: Label,
   tags: ['autodocs'],
@@ -16,12 +16,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Label>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'Field Label',
     size: 'md',
@@ -33,14 +30,13 @@ export const Default: Story = {
       description: 'Typography scale variant.',
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const label = canvas.getByText('Field Label');
     await expect(label.tagName).toBe('SPAN');
   },
-};
+});
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <Label size="lg">Label Large — 1rem / 500</Label>
@@ -55,9 +51,9 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -86,8 +82,7 @@ export const FormExample: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const label = canvas.getByText('Email Address');
     await expect(label.tagName).toBe('LABEL');
     await expect(label).toHaveAttribute('for', 'email-demo');
@@ -95,18 +90,16 @@ export const FormExample: Story = {
     const input = canvas.getByLabelText('Email Address');
     await expect(input).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction: Story = {
-  ...FormExample,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const label = canvas.getByText('Email Address');
     await expect(label.tagName).toBe('LABEL');
     await expect(label).toHaveAttribute('for', 'email-demo');
@@ -116,4 +109,4 @@ export const FormExampleInteraction: Story = {
     await userEvent.click(label);
     await expect(input).toHaveFocus();
   },
-};
+});

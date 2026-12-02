@@ -8,15 +8,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Checkbox } from '../Checkbox';
 import { Text } from '../Typography';
 import { Button } from '../Button';
 
 import type { SheetContentProps } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Overlays/Sheet',
   component: SheetContent,
   tags: ['autodocs'],
@@ -49,10 +49,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof SheetContent>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* The sheet opens in a portal at the end of <body>, outside the story's own
    node, so the queries for it go through the document. */
@@ -105,7 +102,7 @@ function FilterSheet({
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     side: 'end',
     size: 'sm',
@@ -170,7 +167,7 @@ export const Default: Story = {
     await expect(page().getByRole('button', { name: 'Filters' })).toBeEnabled();
     await expect(page().queryByRole('dialog')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
@@ -180,11 +177,10 @@ export const Default: Story = {
  * its own sheet on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
+  play: async ({ userEvent }) => {
     const trigger = page().getByRole('button', { name: 'Filters' });
     await userEvent.click(trigger);
 
@@ -196,7 +192,7 @@ export const DefaultInteraction: Story = {
     await waitFor(() => expect(page().queryByRole('dialog')).not.toBeInTheDocument());
     await expect(trigger).toHaveFocus();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sides
@@ -208,7 +204,7 @@ const SIDES = [
   { side: 'bottom', label: 'From the bottom' },
 ] as const;
 
-export const AllSides: Story = {
+export const AllSides = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {SIDES.map(({ side, label }) => (
@@ -254,13 +250,13 @@ export const AllSides: Story = {
     await expect(page().getByRole('button', { name: 'From the start' })).toBeEnabled();
     await expect(page().getByRole('button', { name: 'From the bottom' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {(['sm', 'md'] as const).map((size) => (
@@ -300,7 +296,7 @@ export const AllSizes: Story = {
     await expect(page().getByRole('button', { name: 'Small sheet' })).toBeEnabled();
     await expect(page().getByRole('button', { name: 'Medium sheet' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long body
@@ -337,7 +333,7 @@ function FilterSheetWithStores() {
   );
 }
 
-export const LongBody: Story = {
+export const LongBody = meta.story({
   name: 'Long Body (Only the Body Scrolls)',
   render: () => <FilterSheetWithStores />,
   parameters: {
@@ -351,4 +347,4 @@ export const LongBody: Story = {
   play: async () => {
     await expect(page().getByRole('button', { name: 'Stores' })).toBeEnabled();
   },
-};
+});

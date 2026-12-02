@@ -8,23 +8,23 @@ import {
   PaginationPrevious,
 } from '../../ui/Pagination';
 import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Label, Text } from '../../ui/Typography';
-import { expect, userEvent, within } from 'storybook/test';
 import type { CSSProperties, MouseEvent } from 'react';
 import { Select, SelectItem } from '../../ui/Select';
 import { SearchField } from '../../ui/SearchField';
 import { EmptyState } from '../../ui/EmptyState';
 import type { SampleRoom } from '../../docs';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
+import { expect } from 'storybook/test';
 import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
  * Search results page (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Search Results Page',
   tags: ['autodocs'],
   parameters: {
@@ -54,10 +54,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const filterRowStyle: CSSProperties = {
   display: 'grid',
@@ -331,7 +328,7 @@ function PageLinks({ page, pageCount, hrefFor, onPick }: PageLinksProps) {
  * Search results page
  * --------------------------------------------------------------- */
 
-export const SearchResultsPage: Story = {
+export const SearchResultsPage = meta.story({
   name: 'Search Results Page (A11y)',
   render: () => <SearchResultsPageRecipe />,
   parameters: {
@@ -367,25 +364,22 @@ export const SearchResultsPage: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Find storage that fits',
     );
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products. Showing 1–8');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Search Results Page (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SearchResultsPageInteraction: Story = {
-  ...SearchResultsPage,
+export const SearchResultsPageInteraction = SearchResultsPage.extend({
   name: 'Search Results Page (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const status = canvas.getByRole('status');
 
     await userEvent.click(canvas.getByRole('link', { name: 'Page 2' }));
@@ -405,4 +399,4 @@ export const SearchResultsPageInteraction: Story = {
     await expect(searchBox).toHaveFocus();
     await expect(status).toHaveTextContent('16 products. Showing 1–8');
   },
-};
+});

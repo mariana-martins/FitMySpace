@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import { Heading, Text } from '../Typography';
+import preview from '#.storybook/preview';
 import { Badge } from './';
 
 import type { BadgeAppearance, BadgeVariant } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/Badge',
   component: Badge,
   tags: ['autodocs'],
@@ -39,10 +39,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Badge>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const VARIANTS: BadgeVariant[] = ['primary', 'secondary', ...UTILITY_VARIANTS];
 const APPEARANCES: BadgeAppearance[] = ['soft', 'fill'];
@@ -51,7 +48,7 @@ const APPEARANCES: BadgeAppearance[] = ['soft', 'fill'];
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'In stock',
     variant: 'success',
@@ -97,17 +94,16 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('In stock')).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants
  * --------------------------------------------------------------- */
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {APPEARANCES.map((appearance) => (
@@ -136,13 +132,13 @@ export const AllVariants: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes and shapes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   name: 'All Sizes and Shapes',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -181,13 +177,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
@@ -216,18 +212,17 @@ export const WithIcon: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const inStock = canvas.getByText('In stock');
     await expect(inStock.querySelector('svg')?.closest('[aria-hidden="true"]')).not.toBeNull();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long text in a narrow space
  * --------------------------------------------------------------- */
 
-export const LongText: Story = {
+export const LongText = meta.story({
   name: 'Long Text in a Narrow Space',
   render: () => (
     <div
@@ -260,8 +255,7 @@ export const LongText: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const shortBadge = canvas.getByText('Bathroom');
     const longBadge = canvas.getByText('The Home Organisation Company');
     const column = shortBadge.parentElement;
@@ -278,13 +272,13 @@ export const LongText: Story = {
     await expect(longBox.right).toBeLessThanOrEqual(columnBox.right);
     await expect(longBadge.scrollWidth).toBeLessThanOrEqual(longBadge.clientWidth);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Product card labels (recipe)
  * --------------------------------------------------------------- */
 
-export const ProductCardLabels: Story = {
+export const ProductCardLabels = meta.story({
   name: 'Product Card Labels (A11y)',
   render: () => (
     <article
@@ -332,10 +326,9 @@ export const ProductCardLabels: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const card = canvas.getByRole('article', { name: 'Bamboo shower caddy' });
     await expect(card).toHaveTextContent('Bathroom');
     await expect(within(card).queryByRole('button')).not.toBeInTheDocument();
   },
-};
+});

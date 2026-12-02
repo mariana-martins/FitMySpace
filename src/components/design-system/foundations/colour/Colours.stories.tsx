@@ -7,19 +7,16 @@ import {
   InlineCode,
   TokenGroup,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { DocumentedToken } from '../../docs';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Colour',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const HEX_PATTERN = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
 
@@ -175,7 +172,7 @@ function paletteKey(token: DocumentedToken): string {
   return token.path.length > 2 ? token.path[1] : 'base';
 }
 
-export const CorePalettes: Story = {
+export const CorePalettes = meta.story({
   parameters: {
     a11y: {
       config: {
@@ -215,7 +212,7 @@ export const CorePalettes: Story = {
       ))}
     </FoundationPage>
   ),
-};
+});
 
 /* --- Semantic Colours --- */
 
@@ -250,7 +247,7 @@ function semanticLabel(token: DocumentedToken): string {
   ]);
 }
 
-export const SemanticColours: Story = {
+export const SemanticColours = meta.story({
   render: () => (
     <FoundationPage
       title="Semantic Colours"
@@ -274,4 +271,4 @@ export const SemanticColours: Story = {
       )}
     </FoundationPage>
   ),
-};
+});

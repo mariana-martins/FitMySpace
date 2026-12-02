@@ -3,21 +3,21 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../ui/Breadcrumb';
 import { Caption, Heading, Label, Text } from '../ui/Typography';
 import { LinkCard, LinkCardGrid, StorybookLink } from '../docs';
 import { RadioGroup, RadioGroupItem } from '../ui/RadioGroup';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Tabs, TabsList, TabsTrigger } from '../ui/Tabs';
 import { TextareaField } from '../ui/TextareaField';
 import { version } from '../../../../package.json';
 import { SelectField } from '../ui/SelectField';
 import { SearchField } from '../ui/SearchField';
-import { expect, within } from 'storybook/test';
 import { EmptyState } from '../ui/EmptyState';
 import { TextField } from '../ui/TextField';
 import { List, ListItem } from '../ui/List';
 import { DS_ICONS, Icon } from '../ui/Icon';
+import preview from '#.storybook/preview';
 import { Skeleton } from '../ui/Skeleton';
 import { Combobox } from '../ui/Combobox';
 import { Checkbox } from '../ui/Checkbox';
 import { SelectItem } from '../ui/Select';
+import { expect } from 'storybook/test';
 import { Switch } from '../ui/Switch';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
@@ -27,15 +27,12 @@ import { Link } from '../ui/Link';
 import { Chip } from '../ui/Chip';
 import { Card } from '../ui/Card';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Introduction',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ------------------------------------------------------------------ */
 /*  Shared inline styles                                               */
@@ -1236,7 +1233,7 @@ const PatternsSection = () => (
 /*  Exported Story                                                     */
 /* ------------------------------------------------------------------ */
 
-export const Welcome: Story = {
+export const Welcome = meta.story({
   parameters: {
     docs: {
       description: {
@@ -1263,8 +1260,7 @@ export const Welcome: Story = {
       </div>
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Motion' })).toHaveAttribute(
       'href',
       './?path=/story/design-system-foundation-motion--semantic-motion',
@@ -1289,4 +1285,4 @@ export const Welcome: Story = {
     await expect(canvas.queryByRole('combobox')).not.toBeInTheDocument();
     await expect(canvas.queryByRole('button', { name: 'Kitchen' })).not.toBeInTheDocument();
   },
-};
+});

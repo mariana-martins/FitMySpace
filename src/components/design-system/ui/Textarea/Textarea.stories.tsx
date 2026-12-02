@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
 import { LabelledField } from '../../docs';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Text } from '../Typography';
 import { Textarea } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/Textarea',
   component: Textarea,
   tags: ['autodocs'],
@@ -34,16 +34,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Textarea>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     placeholder: 'e.g. Two people, start with the shelf',
     size: 'md',
@@ -98,35 +95,32 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAttribute('rows', '4');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAttribute('rows', '4');
     await userEvent.type(textarea, 'Two people.');
     await expect(textarea).toHaveValue('Two people.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -165,18 +159,17 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Rows
  * --------------------------------------------------------------- */
 
-export const WithRows: Story = {
+export const WithRows = meta.story({
   name: 'Rows and Limits',
   render: () => (
     <div
@@ -211,21 +204,20 @@ export const WithRows: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Gate code' })).toHaveAttribute('rows', '1');
     await expect(canvas.getByRole('textbox', { name: 'Assembly notes' })).toHaveAttribute(
       'rows',
       '8',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Resize
  * --------------------------------------------------------------- */
 
-export const WithResize: Story = {
+export const WithResize = meta.story({
   name: 'Resizing',
   render: () => (
     <div
@@ -263,17 +255,16 @@ export const WithResize: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'None' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Invalid
  * --------------------------------------------------------------- */
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   render: () => (
     <div style={{ width: '26rem', maxWidth: '100%' }}>
       <LabelledField label="Delivery instructions">
@@ -306,19 +297,18 @@ export const Invalid: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Delivery instructions' });
     await expect(textarea).toHaveAttribute('aria-invalid', 'true');
     await expect(textarea).toHaveAccessibleDescription('Error: Add the gate code, such as 4821.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
     <div
@@ -348,18 +338,17 @@ export const Disabled: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Read-only' })).toHaveAttribute('readonly');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -409,4 +398,4 @@ export const PseudoStates: Story = {
       focus: ['.pseudo-focus'],
     },
   },
-};
+});

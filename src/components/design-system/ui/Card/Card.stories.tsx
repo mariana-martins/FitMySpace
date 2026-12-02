@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, within } from 'storybook/test';
 import { Heading, Text } from '../Typography';
+import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
+import { expect } from 'storybook/test';
 import { Card, CardMedia } from './';
 import Image from 'next/image';
 import { Link } from '../Link';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/Card',
   component: Card,
   tags: ['autodocs'],
@@ -38,16 +38,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Card>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     appearance: 'raised',
     padding: 'md',
@@ -87,17 +84,16 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Bathroom' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Appearances
  * --------------------------------------------------------------- */
 
-export const AllAppearances: Story = {
+export const AllAppearances = meta.story({
   name: 'Raised and Outline',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
@@ -130,13 +126,13 @@ export const AllAppearances: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Paddings
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   name: 'All Paddings',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '1.5rem' }}>
@@ -163,13 +159,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Media
  * --------------------------------------------------------------- */
 
-export const WithMedia: Story = {
+export const WithMedia = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '1.5rem' }}>
       {(['square', 'landscape', 'wide'] as const).map((aspectRatio) => (
@@ -195,7 +191,7 @@ export const WithMedia: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
@@ -218,7 +214,7 @@ function LinkedCard({ title, className }: { title: string; className?: string })
   );
 }
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', padding: '0.5rem' }}>
@@ -242,4 +238,4 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible a'],
     },
   },
-};
+});

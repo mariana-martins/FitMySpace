@@ -22,8 +22,11 @@ rule behind each step. When a rule changes, it changes there.
   `Name.test.tsx`, `Name.stories.tsx` and an `index.tsx` barrel, plus one line in the entry
   point `index.ts`. `ref` is a prop, not `forwardRef`. Icons come from the `Icon` registry,
   screen-reader text from `VisuallyHidden`. [Folder and API rules →][rules]
-- **4. Stories.** The same order and shape as the `Button` stories, with a description for every
-  control. A `play` that clicks or types goes in a hidden `Interaction (Test Only)` copy.
+- **4. Stories.** CSF 4, in the same order and shape as the `Button` stories, with a description
+  for every control. Every state the component can reach (an error, loading, empty, open or
+  long-text state) has a story. `play` takes `canvas` and `userEvent` from its context, and a
+  `play` that clicks or types goes in a hidden `Interaction (Test Only)` copy made with
+  `Story.extend()`.
   [Story rules →][rules]
 - **5. Patterns.** If a pattern drew around the missing component, switch it to the new one, take
   it off the Overview's "Not in the design system yet" list, and link the pattern from the

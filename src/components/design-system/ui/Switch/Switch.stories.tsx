@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { Label } from '../Typography';
 import { useState } from 'react';
 import { Switch } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/Switch',
   component: Switch,
   tags: ['autodocs'],
@@ -39,16 +39,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Switch>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Email me new storage ideas',
     hint: 'One email a week, at most.',
@@ -104,35 +101,32 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const switchControl = canvas.getByRole('switch', { name: 'Email me new storage ideas' });
     await expect(switchControl).toHaveAccessibleDescription('One email a week, at most.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const switchControl = canvas.getByRole('switch', { name: 'Email me new storage ideas' });
     await expect(switchControl).toHaveAccessibleDescription('One email a week, at most.');
     await userEvent.click(canvas.getByText('Email me new storage ideas'));
     await expect(switchControl).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants
  * --------------------------------------------------------------- */
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Switch variant="primary" label="Primary" defaultChecked />
@@ -152,18 +146,17 @@ export const AllVariants: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Secondary' })).toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'Secondary off' })).not.toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Switch size="lg" label="Large" defaultChecked />
@@ -182,18 +175,17 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Large' })).toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'Small' })).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * States
  * --------------------------------------------------------------- */
 
-export const States: Story = {
+export const States = meta.story({
   name: 'On and Off',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -209,18 +201,17 @@ export const States: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Off' })).not.toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'On' })).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <div
@@ -257,21 +248,20 @@ export const WithError: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const sms = canvas.getByRole('switch', { name: 'Send me order updates by SMS' });
     await expect(sms).toHaveAttribute('aria-invalid', 'true');
     await expect(sms).toHaveAccessibleDescription(
       'Message and data rates may apply. Error: Confirm your phone number to receive text messages.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div
       style={{
@@ -294,19 +284,18 @@ export const Disabled: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const orderUpdates = canvas.getByRole('switch', { name: 'Order updates' });
     await expect(orderUpdates).toBeDisabled();
     await expect(orderUpdates).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -339,7 +328,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible button'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Settings group (recipe)
@@ -387,7 +376,7 @@ function NotificationSettings() {
   );
 }
 
-export const SettingsGroup: Story = {
+export const SettingsGroup = meta.story({
   name: 'Settings Group (A11y)',
   render: () => <NotificationSettings />,
   parameters: {
@@ -401,27 +390,24 @@ export const SettingsGroup: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();
     await expect(canvas.getByRole('switch', { name: 'Price alerts' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Settings Group (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SettingsGroupInteraction: Story = {
-  ...SettingsGroup,
+export const SettingsGroupInteraction = SettingsGroup.extend({
   name: 'Settings Group (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();
     const priceAlerts = canvas.getByRole('switch', { name: 'Price alerts' });
     await userEvent.click(priceAlerts);
     await expect(priceAlerts).toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'SMS alerts' })).toBeDisabled();
   },
-};
+});

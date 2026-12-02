@@ -16,14 +16,14 @@ import {
   PopoverTrigger,
 } from '../../ui/Popover';
 import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid } from '../../docs';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { SampleProduct, SampleRoom } from '../../docs';
+import { expect, waitFor, within } from 'storybook/test';
 import { Select, SelectItem } from '../../ui/Select';
 import { Label, Text } from '../../ui/Typography';
 import type { CSSProperties, Ref } from 'react';
 import type { IconName } from '../../ui/Icon';
 import { Checkbox } from '../../ui/Checkbox';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import { Chip } from '../../ui/Chip';
@@ -32,7 +32,7 @@ import { Chip } from '../../ui/Chip';
  * Filter bar (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Filter Bar',
   tags: ['autodocs'],
   parameters: {
@@ -63,10 +63,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ROOM_ICONS: Record<SampleRoom, IconName> = {
   Bathroom: 'bath',
@@ -244,7 +241,7 @@ function FilterBarRecipe() {
   );
 }
 
-export const FilterBar: Story = {
+export const FilterBar = meta.story({
   name: 'Filter Bar (A11y)',
   render: () => <FilterBarRecipe />,
   parameters: {
@@ -293,24 +290,21 @@ export const FilterBar: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Filter by room' })).toBeInTheDocument();
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');
     await expect(canvas.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Filter Bar (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FilterBarInteraction: Story = {
-  ...FilterBar,
+export const FilterBarInteraction = FilterBar.extend({
   name: 'Filter Bar (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Kitchen' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Bathroom' }));
     await expect(canvas.getByRole('button', { name: 'Kitchen' })).toHaveAttribute(
@@ -323,7 +317,7 @@ export const FilterBarInteraction: Story = {
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');
     await expect(canvas.getByRole('button', { name: 'Bathroom' })).toHaveFocus();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Store filter in a popover (on a wide screen)
@@ -414,7 +408,7 @@ function StorePopoverRecipe() {
   );
 }
 
-export const StoreFilterInAPopover: Story = {
+export const StoreFilterInAPopover = meta.story({
   name: 'Store Filter in a Popover (A11y)',
   render: () => <StorePopoverRecipe />,
   parameters: {
@@ -452,22 +446,19 @@ export const StoreFilterInAPopover: Story = {
       story: { height: '640px' },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Stores' })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');
   },
-};
+});
 
-export const StoreFilterInAPopoverInteraction: Story = {
-  ...StoreFilterInAPopover,
+export const StoreFilterInAPopoverInteraction = StoreFilterInAPopover.extend({
   name: 'Store Filter in a Popover (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Stores' }));
 
@@ -480,7 +471,7 @@ export const StoreFilterInAPopoverInteraction: Story = {
     await waitFor(() => expect(page.queryByRole('dialog')).not.toBeInTheDocument());
     await expect(canvas.getByRole('button', { name: 'Stores (1)' })).toHaveFocus();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Filters in a sheet (on a phone)
@@ -568,7 +559,7 @@ function FilterSheetRecipe() {
   );
 }
 
-export const FiltersInASheet: Story = {
+export const FiltersInASheet = meta.story({
   name: 'Filters in a Sheet (A11y)',
   render: () => <FilterSheetRecipe />,
   parameters: {
@@ -605,23 +596,20 @@ export const FiltersInASheet: Story = {
       story: { height: '640px' },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Filters' })).toBeEnabled();
     await expect(canvas.getByRole('status')).toHaveTextContent('16 products');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Filters in a Sheet (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FiltersInASheetInteraction: Story = {
-  ...FiltersInASheet,
+export const FiltersInASheetInteraction = FiltersInASheet.extend({
   name: 'Filters in a Sheet (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Filters' }));
 
@@ -637,4 +625,4 @@ export const FiltersInASheetInteraction: Story = {
     await expect(trigger).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 products');
   },
-};
+});

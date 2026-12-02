@@ -7,12 +7,12 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../../ui/Toast';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { EmptyState } from '../../ui/EmptyState';
 import { List, ListItem } from '../../ui/List';
 import { Heading } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
@@ -20,7 +20,7 @@ import { useRef, useState } from 'react';
  * Remove with undo (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Remove with Undo',
   tags: ['autodocs'],
   parameters: {
@@ -47,10 +47,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const SAVED_ITEMS = ['Bamboo shower caddy', 'Oak wall shelf', 'Linen storage box', 'Woven basket'];
 
@@ -177,7 +174,7 @@ function SavedList() {
  * Remove with undo
  * --------------------------------------------------------------- */
 
-export const RemoveWithUndo: Story = {
+export const RemoveWithUndo = meta.story({
   name: 'Remove with Undo (A11y)',
   render: () => <SavedList />,
   parameters: {
@@ -215,24 +212,21 @@ export const RemoveWithUndo: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Your saved products' })).toBeVisible();
     await expect(canvas.getAllByRole('button', { name: /^Remove / })).toHaveLength(4);
     await expect(canvas.getByRole('button', { name: 'Remove Oak wall shelf' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Remove with Undo (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const RemoveWithUndoInteraction: Story = {
-  ...RemoveWithUndo,
+export const RemoveWithUndoInteraction = RemoveWithUndo.extend({
   name: 'Remove with Undo (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
 
     await userEvent.click(canvas.getByRole('button', { name: 'Remove Oak wall shelf' }));
@@ -250,4 +244,4 @@ export const RemoveWithUndoInteraction: Story = {
     const savedList = restored.closest('ul');
     await expect(savedList?.children[1]).toHaveTextContent('Oak wall shelf');
   },
-};
+});

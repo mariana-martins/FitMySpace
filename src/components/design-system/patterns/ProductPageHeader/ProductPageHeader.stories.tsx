@@ -1,13 +1,13 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, within } from 'storybook/test';
 import { Heading } from '../../ui/Typography';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 
 /* ---------------------------------------------------------------
  * Product page header (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Product Page Header',
   tags: ['autodocs'],
   parameters: {
@@ -30,16 +30,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Product page header
  * --------------------------------------------------------------- */
 
-export const ProductPageHeader: Story = {
+export const ProductPageHeader = meta.story({
   name: 'Product Page Header (A11y)',
   render: () => (
     <div
@@ -88,8 +85,7 @@ export const ProductPageHeader: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Bamboo shower caddy',
@@ -99,4 +95,4 @@ export const ProductPageHeader: Story = {
       'page',
     );
   },
-};
+});

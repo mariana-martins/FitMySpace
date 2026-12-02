@@ -114,7 +114,9 @@ rules below are its essentials.
   `tokens.css` or `tokens.docs.json` by hand. Never name a token key `value` inside a group (e.g.
   `text.value`): Style Dictionary reads it as the token's value and outputs
   `[object Object]`. Use `default`.
-- **Stories** mirror `Button.stories.tsx`:
+- **Stories** mirror `Button.stories.tsx`, in CSF 4 (`docs/adr/0009-csf-4-stories.md`):
+  - `import preview from '#.storybook/preview'`, then `const meta = preview.meta({...})` and
+    `export const Name = meta.story({...})`; no `Meta`, `StoryObj` or `satisfies`;
   - title `Design System/Components/Name`, `tags: ['autodocs']`;
   - meta `docs.description.component` with `### Best Practices` and
     `### Key Features`;
@@ -123,17 +125,23 @@ rules below are its essentials.
   - then `AllSizes`, `WithIcon` (named 'With Icons'), `Disabled`, and
     `PseudoStates` (named 'Interactive Pseudo States', using
     `storybook-addon-pseudo-states`);
+  - every state the component can reach that the stories above do not show gets its own story:
+    an error, loading, empty, open or long-text state (e.g. `WithError`, `LongText`);
   - recipes that show this one component in a real setting, e.g. 'Form Example (A11y)'
     (a composition of several components is a pattern, see **Patterns**);
   - every story has a `/* --- Name --- */` header comment,
     `parameters.docs.description.story`, a `play` test where it adds value, and
     `docs.source.code` when the render is complex;
+  - `play` takes `canvas` and `userEvent` from its context (`play: async ({ canvas, userEvent })`),
+    never `within(canvasElement)` or the `userEvent` import; a helper that clicks receives that
+    `userEvent` as an argument. `canvas` sees only the story, so what Radix renders in a portal
+    (a dialog, a select list, a toast) is found with `within(document.body)`;
   - a visible story's `play` only checks the resting state. Storybook runs it on
     every load, so a play that clicks, types, hovers or opens something leaves the
     story changed before anyone touches it (a list flashes open, an error shows up).
-    Put the interaction in a copy named `NameInteraction`: spread the story
-    (`...Name`), name it 'Name: Interaction (Test Only)', add
-    `tags: ['!dev', '!autodocs']` and give it the interactive `play`. It is hidden
+    Put the interaction in a copy named `NameInteraction`: `Name.extend({...})`, named
+    'Name: Interaction (Test Only)', with `tags: ['!dev', '!autodocs']` and the interactive
+    `play`. It is hidden
     from the sidebar and the docs page, and `npm run test:storybook` still runs it;
   - layouts use inline `style`, not meta decorators or shared style constants;
   - the global decorator in `.storybook/preview.tsx` centres every story on both axes. A

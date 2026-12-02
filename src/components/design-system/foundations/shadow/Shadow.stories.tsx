@@ -6,19 +6,16 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { DocumentedToken } from '../../docs';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Shadow',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const surfaceStyle: CSSProperties = {
   borderRadius: 'var(--ds-radii-lg)',
@@ -96,7 +93,7 @@ const LayeredScene = () => (
 );
 
 /* --- Semantic Shadow --- */
-export const SemanticShadow: Story = {
+export const SemanticShadow = meta.story({
   render: () => (
     <FoundationPage
       title="Shadow"
@@ -132,4 +129,4 @@ export const SemanticShadow: Story = {
       </TokenGroup>
     </FoundationPage>
   ),
-};
+});

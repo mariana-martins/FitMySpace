@@ -8,20 +8,17 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { DocumentedToken } from '../../docs';
 import { DS_ICONS, Icon } from '../../ui/Icon';
+import preview from '#.storybook/preview';
 import type { ReactNode } from 'react';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Size',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Layout widths are drawn at 1/16 scale, so the widest container (1280px) is an 80px bar. */
 const LAYOUT_PREVIEW_SCALE = 16;
@@ -164,7 +161,7 @@ const previewByGroup: Record<string, (token: DocumentedToken) => ReactNode> = {
 };
 
 /* --- Semantic Size --- */
-export const SemanticSize: Story = {
+export const SemanticSize = meta.story({
   render: () => (
     <FoundationPage
       title="Size"
@@ -206,4 +203,4 @@ export const SemanticSize: Story = {
       </TokenGroup>
     </FoundationPage>
   ),
-};
+});

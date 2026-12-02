@@ -1,10 +1,10 @@
-import { expect, fn, userEvent, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Caption, Label } from '../Typography';
 import { UTILITY_VARIANTS } from '../../utils';
+import { expect, fn } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Button } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Actions/Button',
   component: Button,
   tags: ['autodocs'],
@@ -42,16 +42,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Button>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'Button',
     variant: 'primary',
@@ -89,19 +86,18 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     await expect(button).toBeInTheDocument();
     await expect(button).toHaveAttribute('type', 'button');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants — Fill
  * --------------------------------------------------------------- */
 
-export const FillVariants: Story = {
+export const FillVariants = meta.story({
   name: 'All Variants (Fill)',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -133,18 +129,17 @@ export const FillVariants: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants — Outline
  * --------------------------------------------------------------- */
 
-export const OutlineVariants: Story = {
+export const OutlineVariants = meta.story({
   name: 'All Variants (Outline)',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -176,13 +171,13 @@ export const OutlineVariants: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants — Ghost
  * --------------------------------------------------------------- */
 
-export const GhostVariants: Story = {
+export const GhostVariants = meta.story({
   name: 'All Variants (Ghost)',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -214,18 +209,17 @@ export const GhostVariants: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
       <Button variant="primary" size="lg" appearance="fill">
@@ -250,18 +244,17 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Extra Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -293,13 +286,13 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Icon-only
  * --------------------------------------------------------------- */
 
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
       <Button variant="primary" appearance="fill" size="md" icon="plus" aria-label="Add item" />
@@ -322,19 +315,18 @@ export const IconOnly: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const addBtn = canvas.getByRole('button', { name: 'Add item' });
     await expect(addBtn).toBeInTheDocument();
     await expect(addBtn).toHaveAttribute('aria-label', 'Add item');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
       <Button disabled variant="primary" appearance="fill" size="md">
@@ -359,13 +351,13 @@ export const Disabled: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long label
  * --------------------------------------------------------------- */
 
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   render: () => (
     <div
       style={{
@@ -398,8 +390,7 @@ export const LongLabel: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const longButton = canvas.getByRole('button', { name: 'View at Howards Storage World' });
     const shortButton = canvas.getByRole('button', { name: 'Save' });
     // The long label wraps, so its button is taller; neither is wider than the column.
@@ -407,13 +398,13 @@ export const LongLabel: Story = {
     const columnWidth = longButton.parentElement?.offsetWidth ?? 0;
     await expect(longButton.offsetWidth).toBeLessThanOrEqual(columnWidth);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -444,7 +435,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants — Pseudo States
@@ -465,7 +456,7 @@ function toTitleCase(word: string) {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-export const AllVariantsPseudoStates: Story = {
+export const AllVariantsPseudoStates = meta.story({
   name: 'All Variants (Pseudo States)',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -537,8 +528,7 @@ export const AllVariantsPseudoStates: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('table', { name: 'Fill' })).toBeInTheDocument();
     await expect(canvas.getByRole('table', { name: 'Outline' })).toBeInTheDocument();
     await expect(canvas.getByRole('table', { name: 'Ghost' })).toBeInTheDocument();
@@ -558,13 +548,13 @@ export const AllVariantsPseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * asChild
  * --------------------------------------------------------------- */
 
-export const AsChild: Story = {
+export const AsChild = meta.story({
   name: 'asChild (Link)',
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
@@ -592,19 +582,18 @@ export const AsChild: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Visit Example' });
     await expect(link).toBeInTheDocument();
     await expect(link.tagName).toBe('A');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Click behaviour
  * --------------------------------------------------------------- */
 
-export const ClickBehaviour: Story = {
+export const ClickBehaviour = meta.story({
   args: {
     onClick: fn(),
   },
@@ -630,24 +619,20 @@ export const ClickBehaviour: Story = {
       },
     },
   },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Save' })).toBeEnabled();
     await expect(args.onClick).not.toHaveBeenCalled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Click Behaviour: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const ClickBehaviourInteraction: Story = {
-  ...ClickBehaviour,
+export const ClickBehaviourInteraction = ClickBehaviour.extend({
   name: 'Click Behaviour: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
     await expect(args.onClick).toHaveBeenCalledTimes(1);
 
@@ -665,4 +650,4 @@ export const ClickBehaviourInteraction: Story = {
     await expect(disabledLink).toHaveAttribute('aria-disabled', 'true');
     await expect(canvasElement.ownerDocument.location.hash).not.toBe('#disabled-link-target');
   },
-};
+});

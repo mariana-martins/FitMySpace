@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Label, Text } from '../../ui/Typography';
-import { expect, userEvent, within } from 'storybook/test';
 import { SelectField } from '../../ui/SelectField';
 import type { AlertVariant } from '../../ui/Alert';
+import { expect, within } from 'storybook/test';
 import { SelectItem } from '../../ui/Select';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 import { Alert } from '../../ui/Alert';
 import { useState } from 'react';
 
@@ -12,7 +12,7 @@ import { useState } from 'react';
  * Fit check (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Fit Check',
   tags: ['autodocs'],
   parameters: {
@@ -38,10 +38,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const DIMENSIONS = ['width', 'depth', 'height'] as const;
 type Dimension = (typeof DIMENSIONS)[number];
@@ -187,7 +184,7 @@ function FitCheckRecipe() {
  * Fit check
  * --------------------------------------------------------------- */
 
-export const FitCheck: Story = {
+export const FitCheck = meta.story({
   name: 'Fit Check (A11y)',
   render: () => <FitCheckRecipe />,
   parameters: {
@@ -227,25 +224,22 @@ export const FitCheck: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Fits, with 4 cm to spare in depth');
     await expect(canvas.getByRole('combobox', { name: 'Your space' })).toHaveTextContent(
       'Bathroom niche',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Fit Check (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FitCheckInteraction: Story = {
-  ...FitCheck,
+export const FitCheckInteraction = FitCheck.extend({
   name: 'Fit Check (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     const spacePicker = canvas.getByRole('combobox', { name: 'Your space' });
 
@@ -264,4 +258,4 @@ export const FitCheckInteraction: Story = {
     );
     await expect(canvas.getByText(/Product 48 cm · space 40 cm · 8 cm short/)).toBeVisible();
   },
-};
+});

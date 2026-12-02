@@ -9,15 +9,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { AlertDialogContentProps } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Overlays/AlertDialog',
   component: AlertDialogContent,
   tags: ['autodocs'],
@@ -52,10 +52,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof AlertDialogContent>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* The dialog opens in a portal at the end of <body>, outside the story's own
    node, so every query goes through the document. */
@@ -111,7 +108,7 @@ function DeleteRoomDialog(contentProps: AlertDialogContentProps) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'sm',
     initialFocus: 'cancel',
@@ -169,7 +166,7 @@ export const Default: Story = {
   play: async () => {
     await expectClosed('Delete Bedroom');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
@@ -180,7 +177,7 @@ const SIZE_TRIGGERS = [
   { size: 'md', label: 'Medium alert dialog' },
 ] as const;
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {SIZE_TRIGGERS.map(({ size, label }) => (
@@ -233,13 +230,13 @@ export const AllSizes: Story = {
     await expectClosed('Small alert dialog');
     await expectClosed('Medium alert dialog');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Where the focus starts
  * --------------------------------------------------------------- */
 
-export const InitialFocus: Story = {
+export const InitialFocus = meta.story({
   name: 'Initial Focus (Cancel, Action or Title)',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -338,7 +335,7 @@ export const InitialFocus: Story = {
     await expectClosed('Expire my session');
     await expectClosed('Why the estimate changes');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long body
@@ -351,7 +348,7 @@ const AFFECTED_ITEMS = [
   'One note: “the shelf above the bed needs the long anchors”.',
 ];
 
-export const LongBody: Story = {
+export const LongBody = meta.story({
   name: 'Long Body (Only the Body Scrolls)',
   render: () => (
     <AlertDialog>
@@ -416,7 +413,7 @@ export const LongBody: Story = {
   play: async () => {
     await expectClosed('Delete Bedroom');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Session expired (recipe)
@@ -478,7 +475,7 @@ function ExpiredSessionDialog() {
   );
 }
 
-export const SessionExpired: Story = {
+export const SessionExpired = meta.story({
   name: 'Session Expired (A11y)',
   render: () => <ExpiredSessionDialog />,
   parameters: {
@@ -512,7 +509,7 @@ export const SessionExpired: Story = {
     await expect(page().getByRole('button', { name: 'Expire my session' })).toBeEnabled();
     await expect(page().queryByRole('alertdialog')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
@@ -523,8 +520,7 @@ export const SessionExpired: Story = {
  * safe answer, the scrim that does not close, and Escape.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   parameters: {
@@ -535,7 +531,7 @@ export const DefaultInteraction: Story = {
       },
     },
   },
-  play: async () => {
+  play: async ({ userEvent }) => {
     await userEvent.click(page().getByRole('button', { name: 'Delete Bedroom' }));
 
     const dialog = await page().findByRole('alertdialog', { name: 'Delete “Bedroom”?' });
@@ -554,4 +550,4 @@ export const DefaultInteraction: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     await expect(page().getByRole('button', { name: 'Delete Bedroom' })).toHaveFocus();
   },
-};
+});

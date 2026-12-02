@@ -14,6 +14,7 @@ A decision that changes gets a new record that supersedes the old one; the old o
 | [0006](0006-migration-order.md)                   | Migrate one component across the whole app at a time       | Accepted |
 | [0007](0007-visual-regression-with-playwright.md) | Visual regression with Playwright                          | Accepted |
 | [0008](0008-e2e-before-migration.md)              | A small app E2E suite before the migration                 | Accepted |
+| [0009](0009-csf-4-stories.md)                     | Stories in CSF 4, with the play context's `canvas`         | Accepted |
 
 New record: copy the shape of an existing one (Status, Context, Decision, Consequences) and add
 it to the table.

@@ -2,8 +2,11 @@
   "name": "fitmyspace",
   "version": "0.7.0",
   "private": true,
+  "imports": {
+    "#.storybook/preview": "./.storybook/preview.tsx"
+  },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "next dev",

@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
 import { Button } from '../Button';
@@ -7,7 +7,7 @@ import { TextareaField } from './';
 import { useState } from 'react';
 import { useRef } from 'react';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/TextareaField',
   component: TextareaField,
   tags: ['autodocs'],
@@ -38,16 +38,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TextareaField>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Assembly notes',
     hint: 'Shown to the assembly team.',
@@ -113,35 +110,32 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAccessibleDescription('Shown to the assembly team.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAccessibleDescription('Shown to the assembly team.');
     await userEvent.type(textarea, 'Start with the shelf.');
     await expect(textarea).toHaveValue('Start with the shelf.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -168,18 +162,17 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Required
  * --------------------------------------------------------------- */
 
-export const Required: Story = {
+export const Required = meta.story({
   render: () => (
     <div
       style={{
@@ -209,18 +202,17 @@ export const Required: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Delivery instructions' })).toBeRequired();
     await expect(canvas.getByText('*')).toHaveAttribute('aria-hidden', 'true');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <div
@@ -257,21 +249,20 @@ export const WithError: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const instructions = canvas.getByRole('textbox', { name: 'Delivery instructions' });
     await expect(instructions).toHaveAttribute('aria-invalid', 'true');
     await expect(instructions).toHaveAccessibleDescription(
       'Up to 280 characters. Error: Tell us how the courier gets in, in 280 characters or fewer.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
     <div
@@ -300,18 +291,17 @@ export const Disabled: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Assembly notes' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Saved note' })).toHaveAttribute('readonly');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -347,7 +337,7 @@ export const PseudoStates: Story = {
       focus: ['.pseudo-focus'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form example (recipe)
@@ -400,7 +390,7 @@ function RoomOrderForm() {
   );
 }
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => <RoomOrderForm />,
   parameters: {
@@ -414,24 +404,21 @@ export const FormExample: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const notes = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(notes).toHaveValue('');
     await expect(notes).not.toHaveAttribute('aria-invalid');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction: Story = {
-  ...FormExample,
+export const FormExampleInteraction = FormExample.extend({
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Place order' }));
     const notes = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(notes).toHaveFocus();
@@ -441,4 +428,4 @@ export const FormExampleInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Place order' }));
     await expect(notes).not.toHaveAttribute('aria-invalid');
   },
-};
+});

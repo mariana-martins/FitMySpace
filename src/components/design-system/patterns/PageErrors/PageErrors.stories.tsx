@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
 import { Caption, Text } from '../../ui/Typography';
 import { EmptyState } from '../../ui/EmptyState';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
+import { expect } from 'storybook/test';
 import { Link } from '../../ui/Link';
 import { useState } from 'react';
 
@@ -10,7 +10,7 @@ import { useState } from 'react';
  * Page errors (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Page Errors',
   tags: ['autodocs'],
   parameters: {
@@ -38,16 +38,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Not found
  * --------------------------------------------------------------- */
 
-export const NotFound: Story = {
+export const NotFound = meta.story({
   name: 'Not Found (A11y)',
   render: () => (
     <EmptyState
@@ -88,14 +85,13 @@ export const NotFound: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'We could not find that page',
     );
     await expect(canvas.getByRole('link', { name: 'Search for storage' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Something went wrong
@@ -142,7 +138,7 @@ function SomethingWentWrong() {
   );
 }
 
-export const SomethingWentWrongPage: Story = {
+export const SomethingWentWrongPage = meta.story({
   name: 'Something Went Wrong (A11y)',
   render: () => <SomethingWentWrong />,
   parameters: {
@@ -170,28 +166,25 @@ export const SomethingWentWrongPage: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Something went wrong on our side',
     );
     await expect(canvas.getByText(`Reference for support: ${ERROR_REFERENCE}`)).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Something Went Wrong (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SomethingWentWrongInteraction: Story = {
-  ...SomethingWentWrongPage,
+export const SomethingWentWrongInteraction = SomethingWentWrongPage.extend({
   name: 'Something Went Wrong (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const tryAgain = canvas.getByRole('button', { name: 'Try again' });
     await userEvent.click(tryAgain);
     await expect(canvas.getByRole('status')).toHaveTextContent('Still not working');
     await expect(tryAgain).toHaveFocus();
   },
-};
+});

@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import type { ComponentProps } from 'react';
+import preview from '#.storybook/preview';
 
 import { Label, Text } from '../Typography';
 import type { IconName } from '../Icon';
@@ -8,7 +8,7 @@ import { Button } from '../Button';
 import { useState } from 'react';
 import { Chip } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Actions/Chip',
   component: Chip,
   tags: ['autodocs'],
@@ -40,10 +40,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Chip>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
@@ -61,7 +58,7 @@ function ChipPlayground({ selected, onSelectedChange, ...chipProps }: ComponentP
   return <Chip {...chipProps} selected={isSelected} onSelectedChange={handleSelectedChange} />;
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'Bathroom',
     selected: false,
@@ -104,36 +101,33 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const chip = canvas.getByRole('button', { name: 'Bathroom' });
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const chip = canvas.getByRole('button', { name: 'Bathroom' });
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(chip);
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(chip);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -165,20 +159,19 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Medium selected' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -201,13 +194,13 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem' }}>
       <Chip size="md" selected={false} disabled>
@@ -226,17 +219,16 @@ export const Disabled: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Garage' })).toBeDisabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -271,7 +263,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Room filter (recipe)
@@ -349,7 +341,7 @@ function RoomFilter() {
   );
 }
 
-export const RoomFilterExample: Story = {
+export const RoomFilterExample = meta.story({
   name: 'Room Filter (A11y)',
   render: () => <RoomFilter />,
   parameters: {
@@ -363,22 +355,19 @@ export const RoomFilterExample: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('group', { name: 'Filter by room' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Room Filter (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const RoomFilterExampleInteraction: Story = {
-  ...RoomFilterExample,
+export const RoomFilterExampleInteraction = RoomFilterExample.extend({
   name: 'Room Filter (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const group = canvas.getByRole('group', { name: 'Filter by room' });
     await userEvent.click(within(group).getByRole('button', { name: 'Kitchen' }));
     await userEvent.click(within(group).getByRole('button', { name: 'Bathroom' }));
@@ -391,4 +380,4 @@ export const RoomFilterExampleInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('63 products');
   },
-};
+});

@@ -6,18 +6,15 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Layer',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** One sheet per step up the stack: the row's own layer is the top sheet. */
 const StackSample = ({ depth }: { depth: number }) => (
@@ -143,7 +140,7 @@ const LayeredScene = () => (
 );
 
 /* --- Semantic Layers --- */
-export const SemanticLayers: Story = {
+export const SemanticLayers = meta.story({
   render: () => {
     const layerTokens = getTokens('semantic', 'layer');
 
@@ -184,4 +181,4 @@ export const SemanticLayers: Story = {
       </FoundationPage>
     );
   },
-};
+});

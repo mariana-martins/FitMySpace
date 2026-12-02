@@ -1,4 +1,4 @@
-import type { StorybookConfig } from '@storybook/nextjs-vite';
+import { defineMain } from '@storybook/nextjs-vite/node';
 
 /*
  * `storybook build` makes the static site published on GitHub Pages. It has
@@ -9,8 +9,7 @@ import type { StorybookConfig } from '@storybook/nextjs-vite';
 const isStaticBuild = process.argv.includes('build');
 
 const devServerAddons = ['@storybook/addon-vitest', '@storybook/addon-mcp'];
-
-const config: StorybookConfig = {
+export default defineMain({
   stories: [
     '../src/components/design-system/**/*.mdx',
     '../src/components/design-system/**/*.stories.@(js|jsx|mjs|ts|tsx)',
@@ -102,5 +101,4 @@ const config: StorybookConfig = {
       ],
     },
   ],
-};
-export default config;
+});

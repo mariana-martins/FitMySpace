@@ -1,7 +1,7 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { TextField } from '../TextField';
+import { expect } from 'storybook/test';
 import { Caption } from '../Typography';
 import type { ReactNode } from 'react';
 import { Button } from '../Button';
@@ -15,7 +15,7 @@ import { Link } from '../Link';
  * directly. This page explains when and how.
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Utilities/VisuallyHidden',
   component: VisuallyHidden,
   tags: ['autodocs'],
@@ -45,10 +45,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof VisuallyHidden>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** What is seen above, what a screen reader hears below. */
 function SeenAndHeard({ heard, children }: { heard: string; children: ReactNode }) {
@@ -66,7 +63,7 @@ function SeenAndHeard({ heard, children }: { heard: string; children: ReactNode 
  * Default: a name that needs its row
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   render: () => (
     <SeenAndHeard heard="“Remove Oak wall shelf, button”">
       <Button variant="secondary" appearance="outline" size="sm">
@@ -87,17 +84,16 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Remove Oak wall shelf' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * A prefix the colour gives
  * --------------------------------------------------------------- */
 
-export const ErrorPrefix: Story = {
+export const ErrorPrefix = meta.story({
   name: 'A Prefix the Colour Gives',
   render: () => (
     <SeenAndHeard heard="“Width, edit text, invalid entry, Error: Enter a width above 0 cm.”">
@@ -126,19 +122,18 @@ export const ErrorPrefix: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Width' })).toHaveAccessibleDescription(
       /Error: Enter a width above 0 cm\./,
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * What the arrow means
  * --------------------------------------------------------------- */
 
-export const NewTab: Story = {
+export const NewTab = meta.story({
   name: 'What the Arrow Means',
   render: () => (
     <SeenAndHeard heard="“View at IKEA (opens in a new tab), link”">
@@ -159,19 +154,18 @@ export const NewTab: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(
       canvas.getByRole('link', { name: 'View at IKEA (opens in a new tab)' }),
     ).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * A status nobody needs to see
  * --------------------------------------------------------------- */
 
-export const LiveStatus: Story = {
+export const LiveStatus = meta.story({
   name: 'A Status Nobody Needs to See',
   render: () => (
     <SeenAndHeard heard="“Loading products…”, read as soon as it changes">
@@ -202,8 +196,7 @@ export const LiveStatus: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Loading products…');
   },
-};
+});

@@ -16,13 +16,13 @@ import {
   ToastTitle,
   ToastViewport,
 } from '../../ui/Toast';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { Heading, Text } from '../../ui/Typography';
 import type { FormEvent, ReactNode } from 'react';
 import { EmptyState } from '../../ui/EmptyState';
 import { TextField } from '../../ui/TextField';
 import { List, ListItem } from '../../ui/List';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { Alert } from '../../ui/Alert';
 import { formText } from '../../docs';
@@ -32,7 +32,7 @@ import { useState } from 'react';
  * Choosing feedback (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Guides/Choosing Feedback',
   tags: ['autodocs'],
   parameters: {
@@ -63,10 +63,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** The frame of each situation: what is going on, then the screen it happens on. */
 function Situation({ context, children }: { context: string; children: ReactNode }) {
@@ -125,7 +122,7 @@ function WrongValue() {
   );
 }
 
-export const FieldError: Story = {
+export const FieldError = meta.story({
   name: 'A Value Is Wrong: Field Error',
   render: () => <WrongValue />,
   parameters: {
@@ -136,20 +133,17 @@ export const FieldError: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Width' })).not.toHaveAttribute(
       'aria-invalid',
     );
   },
-};
+});
 
-export const FieldErrorInteraction: Story = {
-  ...FieldError,
+export const FieldErrorInteraction = FieldError.extend({
   name: 'A Value Is Wrong: Field Error: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save the space' }));
     await expect(canvas.getByRole('textbox', { name: 'Width' })).toHaveAttribute(
       'aria-invalid',
@@ -157,13 +151,13 @@ export const FieldErrorInteraction: Story = {
     );
     await expect(canvas.getByText('Enter a width above 0 cm.')).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Something to know here: alert
  * --------------------------------------------------------------- */
 
-export const InlineAlert: Story = {
+export const InlineAlert = meta.story({
   name: 'Something to Know Here: Alert',
   render: () => (
     <Situation context="A wardrobe is sold only for pickup, and it is too deep for most lifts.">
@@ -190,11 +184,10 @@ export const InlineAlert: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Pickup only');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * An action finished: toast
@@ -241,7 +234,7 @@ function FinishedAction() {
   );
 }
 
-export const FinishedToast: Story = {
+export const FinishedToast = meta.story({
   name: 'An Action Finished: Toast',
   render: () => <FinishedAction />,
   parameters: {
@@ -253,29 +246,26 @@ export const FinishedToast: Story = {
       story: { height: '320px' },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Save the room' })).toBeEnabled();
   },
-};
+});
 
-export const FinishedToastInteraction: Story = {
-  ...FinishedToast,
+export const FinishedToastInteraction = FinishedToast.extend({
   name: 'An Action Finished: Toast: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save the room' }));
     await expect(canvas.getByText('Saved')).toBeVisible();
     await expect(await within(document.body).findByText('Room saved')).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Nothing found: empty state
  * --------------------------------------------------------------- */
 
-export const NothingFound: Story = {
+export const NothingFound = meta.story({
   name: 'Nothing Found: Empty State',
   render: () => (
     <Situation context="A search for “sofa” on a storage site finds nothing.">
@@ -298,17 +288,16 @@ export const NothingFound: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'No products for “sofa”' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Cannot be undone: alert dialog
  * --------------------------------------------------------------- */
 
-export const CannotBeUndone: Story = {
+export const CannotBeUndone = meta.story({
   name: 'Cannot Be Undone: Alert Dialog',
   render: () => (
     <Situation context="Deleting a room also removes the 12 products saved in it.">
@@ -358,19 +347,16 @@ export const CannotBeUndone: Story = {
       story: { height: '360px' },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Delete room' })).toBeEnabled();
     await expect(within(document.body).queryByRole('alertdialog')).not.toBeInTheDocument();
   },
-};
+});
 
-export const CannotBeUndoneInteraction: Story = {
-  ...CannotBeUndone,
+export const CannotBeUndoneInteraction = CannotBeUndone.extend({
   name: 'Cannot Be Undone: Alert Dialog: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const page = within(document.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Delete room' }));
     await expect(await page.findByRole('alertdialog')).toBeInTheDocument();
@@ -378,4 +364,4 @@ export const CannotBeUndoneInteraction: Story = {
     await userEvent.click(page.getByRole('button', { name: 'Keep room' }));
     await waitFor(() => expect(page.queryByRole('alertdialog')).not.toBeInTheDocument());
   },
-};
+});

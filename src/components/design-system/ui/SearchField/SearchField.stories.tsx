@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { SearchField } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/SearchField',
   component: SearchField,
   tags: ['autodocs'],
@@ -36,16 +36,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof SearchField>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Search products',
     hint: 'Search by product, room or store.',
@@ -99,33 +96,30 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('search', { name: 'Search products' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('search', { name: 'Search products' })).toBeInTheDocument();
     await userEvent.type(canvas.getByRole('searchbox', { name: 'Search products' }), 'basket');
     await expect(canvas.getByRole('button', { name: 'Clear search' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -152,13 +146,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <div style={{ width: '36rem', maxWidth: '100%' }}>
@@ -182,21 +176,20 @@ export const WithError: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('searchbox', { name: 'Search products' });
     await expect(input).toHaveAttribute('aria-invalid', 'true');
     await expect(input).toHaveAccessibleDescription(
       'Search by product, room or store. Error: Enter at least 2 characters to search.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -229,4 +222,4 @@ export const PseudoStates: Story = {
       focusWithin: ['.pseudo-focus-within [role="presentation"]'],
     },
   },
-};
+});

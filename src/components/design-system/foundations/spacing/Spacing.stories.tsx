@@ -7,17 +7,14 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Spacing',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const groupDescriptions: Record<string, string> = {
   inset:
@@ -30,7 +27,7 @@ const groupDescriptions: Record<string, string> = {
 };
 
 /* --- Semantic Spacing --- */
-export const SemanticSpacing: Story = {
+export const SemanticSpacing = meta.story({
   render: () => (
     <FoundationPage
       title="Semantic Spacing"
@@ -73,4 +70,4 @@ export const SemanticSpacing: Story = {
       ))}
     </FoundationPage>
   ),
-};
+});

@@ -1,6 +1,6 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
 import { Checkbox } from '../Checkbox';
 import { List, ListItem } from './';
@@ -14,7 +14,7 @@ import { Link } from '../Link';
  * List
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/List',
   component: List,
   tags: ['autodocs'],
@@ -50,10 +50,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof List>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ROOMS = [
   { name: 'Bathroom', icon: 'bath', saved: 12 },
@@ -65,7 +62,7 @@ const ROOMS = [
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   argTypes: {
     appearance: {
       control: { type: 'select' },
@@ -118,18 +115,17 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const list = canvas.getByRole('list', { name: 'Your rooms' });
     await expect(within(list).getAllByRole('listitem')).toHaveLength(3);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Appearances
  * --------------------------------------------------------------- */
 
-export const AllAppearances: Story = {
+export const AllAppearances = meta.story({
   render: () => (
     <div
       style={{
@@ -158,13 +154,13 @@ export const AllAppearances: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -193,13 +189,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons and pictures
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div
@@ -257,13 +253,13 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ width: '28rem', maxWidth: '100%', padding: '0.5rem 1rem' }}>
@@ -302,13 +298,13 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible a'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Links (recipe)
  * --------------------------------------------------------------- */
 
-export const NavigationExample: Story = {
+export const NavigationExample = meta.story({
   name: 'Links (A11y)',
   render: () => (
     <div style={{ width: '28rem', maxWidth: '100%' }}>
@@ -347,21 +343,20 @@ export const NavigationExample: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('link')).toHaveLength(3);
     await expect(canvas.getByRole('link', { name: 'Bathroom' })).toHaveAttribute(
       'data-link-stretched',
       'true',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Actions (recipe)
  * --------------------------------------------------------------- */
 
-export const ActionsExample: Story = {
+export const ActionsExample = meta.story({
   name: 'Actions (A11y)',
   render: () => (
     <div style={{ width: '28rem', maxWidth: '100%' }}>
@@ -402,13 +397,13 @@ export const ActionsExample: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Choices (recipe)
  * --------------------------------------------------------------- */
 
-export const ChoicesExample: Story = {
+export const ChoicesExample = meta.story({
   name: 'Choices (A11y)',
   render: () => (
     <div style={{ width: '28rem', maxWidth: '100%' }}>
@@ -443,11 +438,10 @@ export const ChoicesExample: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Order updates' })).toBeChecked();
     await expect(
       canvas.getByRole('checkbox', { name: 'Show only products that fit' }),
     ).not.toBeChecked();
   },
-};
+});

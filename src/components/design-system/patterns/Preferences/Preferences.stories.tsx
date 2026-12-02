@@ -1,19 +1,19 @@
 import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
 import { Heading, Text } from '../../ui/Typography';
 import { SelectField } from '../../ui/SelectField';
 import { List, ListItem } from '../../ui/List';
 import { SelectItem } from '../../ui/Select';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 import { Switch } from '../../ui/Switch';
+import { expect } from 'storybook/test';
 import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Preferences (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Preferences',
   tags: ['autodocs'],
   parameters: {
@@ -38,10 +38,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const sectionStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: '1rem' };
 
@@ -162,7 +159,7 @@ function PreferencesPage() {
  * Preferences
  * --------------------------------------------------------------- */
 
-export const Preferences: Story = {
+export const Preferences = meta.story({
   name: 'Preferences (A11y)',
   render: () => <PreferencesPage />,
   parameters: {
@@ -195,23 +192,20 @@ export const Preferences: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Order updates' })).toBeChecked();
     await expect(canvas.getByRole('status')).toBeEmptyDOMElement();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Preferences (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const PreferencesInteraction: Story = {
-  ...Preferences,
+export const PreferencesInteraction = Preferences.extend({
   name: 'Preferences (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const priceAlerts = canvas.getByRole('switch', { name: 'Price alerts' });
     await userEvent.click(priceAlerts);
     await expect(priceAlerts).toBeChecked();
@@ -222,4 +216,4 @@ export const PreferencesInteraction: Story = {
     await expect(canvas.getByRole('status')).toHaveTextContent('Units saved: inches.');
     await expect(canvas.getByRole('region', { name: 'Notifications' })).toBeInTheDocument();
   },
-};
+});

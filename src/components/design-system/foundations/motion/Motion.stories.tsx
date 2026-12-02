@@ -8,22 +8,19 @@ import {
   TokenRow,
 } from '../../docs';
 import { useId, useState, useSyncExternalStore } from 'react';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
 import type { CSSProperties, ReactNode } from 'react';
 import type { DocumentedToken } from '../../docs';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
+import { expect } from 'storybook/test';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Motion',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const CUBIC_BEZIER_PATTERN = /^cubic-bezier\(([^)]+)\)$/;
@@ -235,7 +232,7 @@ const MotionDemo = () => {
 };
 
 /* --- Semantic Motion --- */
-export const SemanticMotion: Story = {
+export const SemanticMotion = meta.story({
   render: () => (
     <FoundationPage
       title="Motion"
@@ -274,22 +271,19 @@ export const SemanticMotion: Story = {
       </TokenGroup>
     </FoundationPage>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Duration' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Semantic Motion: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SemanticMotionInteraction: Story = {
-  ...SemanticMotion,
+export const SemanticMotionInteraction = SemanticMotion.extend({
   name: 'Semantic Motion: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     const durationSelect = canvas.getByRole('combobox', { name: 'Duration' });
     await userEvent.selectOptions(durationSelect, '--ds-semantic-motion-duration-slow');
     await expect(durationSelect).toHaveValue('--ds-semantic-motion-duration-slow');
@@ -299,4 +293,4 @@ export const SemanticMotionInteraction: Story = {
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   },
-};
+});

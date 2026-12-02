@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, within } from 'storybook/test';
 import { Caption, Text } from '../Typography';
 import { formatTokenLabel } from '../../docs';
+import preview from '#.storybook/preview';
+import { expect } from 'storybook/test';
 import { DS_ICONS, Icon } from './';
 import { Button } from '../Button';
 import { Badge } from '../Badge';
@@ -13,7 +13,7 @@ import type { IconName, IconSize } from './';
  * Icon
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/Icon',
   component: Icon,
   tags: ['autodocs'],
@@ -45,10 +45,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Icon>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ICON_NAMES = Object.keys(DS_ICONS) as IconName[];
 
@@ -56,7 +53,7 @@ const ICON_NAMES = Object.keys(DS_ICONS) as IconName[];
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'md',
     label: '',
@@ -96,14 +93,12 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // Resting state: the icon is drawn, and the text next to it is the only name.
     await expect(canvas.getByText('Room · Rua do Alecrim, 12')).toBeVisible();
     await expect(canvas.queryByRole('img')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
@@ -113,7 +108,7 @@ const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const SIZE_PIXELS: Record<IconSize, number> = { xs: 12, sm: 16, md: 20, lg: 24 };
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', alignItems: 'flex-end', gap: '32px' }}>
       {SIZES.map((size) => (
@@ -140,19 +135,17 @@ export const AllSizes: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('xs · 12px')).toBeVisible();
     await expect(canvas.getByText('lg · 24px')).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Used in the design system (the registry)
  * --------------------------------------------------------------- */
 
-export const UsedInTheDesignSystem: Story = {
+export const UsedInTheDesignSystem = meta.story({
   render: () => (
     <div style={{ padding: '32px' }}>
       <Text size="sm" as="span" style={{ display: 'block', marginBlockEnd: '24px' }}>
@@ -211,20 +204,18 @@ export const UsedInTheDesignSystem: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     // The gallery draws exactly the registry: one box per entry, no hand-written list.
     await expect(canvas.getAllByRole('listitem')).toHaveLength(ICON_NAMES.length);
     await expect(canvas.getByText('Triangle Alert')).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Hidden or named (recipe)
  * --------------------------------------------------------------- */
 
-export const HiddenOrNamed: Story = {
+export const HiddenOrNamed = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', gap: '48px', flexWrap: 'wrap' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -263,9 +254,7 @@ export const HiddenOrNamed: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Open the listing' })).toBeVisible();
     await expect(canvas.getByText('Fits the room')).toBeVisible();
     await expect(canvas.getByRole('img', { name: 'The room has a bath' })).toBeVisible();
@@ -273,13 +262,13 @@ export const HiddenOrNamed: Story = {
     // The named row holds exactly three images: the icons on the left stay hidden.
     await expect(canvas.getAllByRole('img')).toHaveLength(3);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Beside text (recipe)
  * --------------------------------------------------------------- */
 
-export const BesideText: Story = {
+export const BesideText = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <span style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -315,11 +304,9 @@ export const BesideText: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
+  play: async ({ canvas }) => {
     await expect(canvas.getByText('Updated 2 hours ago')).toBeVisible();
     await expect(canvas.getByText('Living room')).toBeVisible();
     await expect(canvas.queryByRole('img')).not.toBeInTheDocument();
   },
-};
+});

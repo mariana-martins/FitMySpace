@@ -7,8 +7,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from './';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import type { PaginationSize } from './';
 import type { MouseEvent } from 'react';
 import { useState } from 'react';
@@ -72,7 +72,7 @@ function ProductPages({
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Navigation/Pagination',
   component: Pagination,
   tags: ['autodocs'],
@@ -105,16 +105,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Pagination>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'md',
   },
@@ -142,25 +139,22 @@ export const Default: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Page 5' })).toHaveAttribute(
       'aria-current',
       'page',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('link', { name: 'Page 5' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -171,13 +165,13 @@ export const DefaultInteraction: Story = {
       'page',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <ProductPages initialPage={2} pageCount={5} size="md" aria-label="Medium pagination" />
@@ -195,13 +189,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long ranges
  * --------------------------------------------------------------- */
 
-export const LongRanges: Story = {
+export const LongRanges = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <ProductPages initialPage={1} pageCount={20} aria-label="First page of 20" />
@@ -220,8 +214,7 @@ export const LongRanges: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     const firstPage = canvas.getByRole('navigation', { name: 'First page of 20' });
     await expect(within(firstPage).getByRole('link', { name: 'Previous page' })).toHaveAttribute(
       'aria-disabled',
@@ -230,13 +223,13 @@ export const LongRanges: Story = {
     const middlePage = canvas.getByRole('navigation', { name: 'Middle page of 20' });
     await expect(within(middlePage).getAllByText('More pages')).toHaveLength(2);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <Pagination aria-label="Pagination states">
@@ -282,4 +275,4 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});

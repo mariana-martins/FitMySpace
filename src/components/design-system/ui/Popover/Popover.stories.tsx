@@ -6,8 +6,8 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from './';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, waitFor, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Checkbox } from '../Checkbox';
 import { Text } from '../Typography';
 import { Switch } from '../Switch';
@@ -16,7 +16,7 @@ import { useState } from 'react';
 
 import type { PopoverContentProps } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Overlays/Popover',
   component: PopoverContent,
   tags: ['autodocs'],
@@ -48,10 +48,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof PopoverContent>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* The panel opens in a portal at the end of <body>, outside the story's own
    node, so the queries for it go through the document. */
@@ -99,7 +96,7 @@ function StorePopover(contentProps: PopoverContentProps) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'sm',
     side: 'bottom',
@@ -177,7 +174,7 @@ export const Default: Story = {
     );
     await expect(page().queryByRole('dialog')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
@@ -187,11 +184,10 @@ export const Default: Story = {
  * its own panel on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async () => {
+  play: async ({ userEvent }) => {
     const trigger = page().getByRole('button', { name: 'Stores' });
     await userEvent.click(trigger);
 
@@ -206,13 +202,13 @@ export const DefaultInteraction: Story = {
     await waitFor(() => expect(page().queryByRole('dialog')).not.toBeInTheDocument());
     await expect(trigger).toHaveFocus();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {(['sm', 'md'] as const).map((size) => (
@@ -250,13 +246,13 @@ export const AllSizes: Story = {
     await expect(page().getByRole('button', { name: 'Small popover' })).toBeEnabled();
     await expect(page().getByRole('button', { name: 'Medium popover' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Without a footer
  * --------------------------------------------------------------- */
 
-export const WithoutFooter: Story = {
+export const WithoutFooter = meta.story({
   name: 'Without a Footer (Display Options)',
   render: () => (
     <Popover>
@@ -301,7 +297,7 @@ export const WithoutFooter: Story = {
       'false',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Store filter (recipe)
@@ -381,7 +377,7 @@ function StoreFilterRecipe() {
   );
 }
 
-export const StoreFilter: Story = {
+export const StoreFilter = meta.story({
   name: 'Store Filter (A11y)',
   render: () => <StoreFilterRecipe />,
   parameters: {
@@ -420,19 +416,16 @@ export const StoreFilter: Story = {
       },
     },
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Stores' })).toBeEnabled();
     await expect(canvas.getByRole('status')).toHaveTextContent('24 products');
   },
-};
+});
 
-export const StoreFilterInteraction: Story = {
-  ...StoreFilter,
+export const StoreFilterInteraction = StoreFilter.extend({
   name: 'Store Filter (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Stores' }));
     await userEvent.click(await page().findByRole('checkbox', { name: 'Tok&Stok' }));
     await userEvent.click(page().getByRole('checkbox', { name: 'Etna' }));
@@ -442,4 +435,4 @@ export const StoreFilterInteraction: Story = {
     await waitFor(() => expect(page().queryByRole('dialog')).not.toBeInTheDocument());
     await expect(canvas.getByRole('button', { name: 'Stores (2)' })).toHaveFocus();
   },
-};
+});
