@@ -1,6 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openHomePage, tabKey, tabUntil } from './support';
+import {
+  expectedCardsOnFirstPage,
+  openHomePage,
+  productCards,
+  searchThroughApi,
+  tabKey,
+  tabUntil,
+} from './support';
 
 /*
  * The keyboard path, and the only suite that also runs in WebKit (docs/adr/0008): focus order is what
@@ -21,10 +28,19 @@ async function searchByKeyboard(page: Page): Promise<void> {
     'the search field',
   );
 
+  const matches = await searchThroughApi(page, { query: 'basket' });
   await page.keyboard.type('basket');
   await page.keyboard.press('Enter');
 
   await expect(page).toHaveURL(/query=basket/);
+  /*
+   * The URL changes before the results stream in. Tabbing on while they load walks past the loading
+   * cards, which hold no links, and can run out of presses: wait for the new summary and cards.
+   */
+  await expect(page.getByRole('region', { name: 'Search results' }).getByRole('status')).toHaveText(
+    new RegExp(`^Showing 1(–\\d+)? of ${matches.total} product`),
+  );
+  await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(matches.total));
 }
 
 test.describe('keyboard', () => {
