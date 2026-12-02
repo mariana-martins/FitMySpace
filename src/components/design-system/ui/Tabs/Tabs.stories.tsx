@@ -1,11 +1,11 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
+import preview from '#.storybook/preview';
 
 import type { TabsListProps } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Navigation/Tabs',
   component: TabsList,
   tags: ['autodocs'],
@@ -37,10 +37,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TabsList>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
@@ -99,7 +96,7 @@ function ProductTabs(listProps: TabsListProps) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'md',
   },
@@ -145,7 +142,7 @@ export const Default: Story = {
     );
     await expect(canvas.getByRole('tabpanel', { name: 'Details' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
@@ -155,8 +152,8 @@ export const Default: Story = {
  * its own selection on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -172,13 +169,13 @@ export const DefaultInteraction: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('tabpanel', { name: 'Stores' })).toHaveFocus();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -231,13 +228,13 @@ export const AllSizes: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('tablist')).toHaveLength(2);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <Tabs defaultValue="details" style={{ width: '36rem', maxWidth: '100%' }}>
@@ -284,13 +281,13 @@ export const WithIcon: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('tab', { name: 'Measurements' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <Tabs defaultValue="details" style={{ width: '36rem', maxWidth: '100%' }}>
       <TabsList aria-label="Product information">
@@ -332,13 +329,13 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('tab', { name: 'Stores' })).toBeDisabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Vertical
  * --------------------------------------------------------------- */
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   name: 'Vertical (Tabs on the Side)',
   render: () => (
     <Tabs
@@ -398,13 +395,13 @@ export const Vertical: Story = {
       'vertical',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive pseudo states
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <Tabs defaultValue="selected" style={{ width: '40rem', maxWidth: '100%' }}>
@@ -450,7 +447,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Many tabs on a narrow screen (recipe)
@@ -465,7 +462,7 @@ const ROOMS = [
   { id: 'laundry', name: 'Laundry' },
 ];
 
-export const ScrollingList: Story = {
+export const ScrollingList = meta.story({
   name: 'Narrow Screen (The Row Scrolls)',
   render: () => (
     <Tabs defaultValue="living-room" style={{ width: '20rem', maxWidth: '100%' }}>
@@ -504,4 +501,4 @@ export const ScrollingList: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('tab')).toHaveLength(6);
   },
-};
+});

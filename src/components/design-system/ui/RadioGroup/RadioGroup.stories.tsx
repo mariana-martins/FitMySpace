@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { RadioGroup, RadioGroupItem } from './';
+import preview from '#.storybook/preview';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
@@ -14,7 +14,7 @@ const DELIVERY_OPTIONS = (
   </>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
@@ -47,16 +47,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof RadioGroup>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Delivery',
     hint: 'Free delivery on orders over €50.',
@@ -134,14 +131,14 @@ export const Default: Story = {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAccessibleDescription('Free delivery on orders over €50.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -151,13 +148,13 @@ export const DefaultInteraction: Story = {
     await userEvent.click(canvas.getByText('Express'));
     await expect(canvas.getByRole('radio', { name: 'Express' })).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants
  * --------------------------------------------------------------- */
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem' }}>
       <RadioGroup label="Primary" variant="primary" defaultValue="express">
@@ -184,13 +181,13 @@ export const AllVariants: Story = {
     const secondary = canvas.getByRole('radiogroup', { name: 'Secondary' });
     await expect(within(secondary).getByRole('radio', { name: 'Express' })).toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
       <RadioGroup label="Large" size="lg" defaultValue="standard">
@@ -220,13 +217,13 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('radiogroup', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('radiogroup', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Hints and horizontal layout
  * --------------------------------------------------------------- */
 
-export const WithHints: Story = {
+export const WithHints = meta.story({
   name: 'Option Hints and Horizontal Layout',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -258,13 +255,13 @@ export const WithHints: Story = {
       'Next working day. €9.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <RadioGroup
@@ -296,13 +293,13 @@ export const WithError: Story = {
       'Free delivery on orders over €50. Error: Choose how to receive the order.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
       <RadioGroup label="Delivery" defaultValue="standard">
@@ -334,13 +331,13 @@ export const Disabled: Story = {
     await expect(canvas.getByRole('radio', { name: 'Store pickup' })).toBeDisabled();
     await expect(canvas.getByRole('radio', { name: 'Card' })).toBeDisabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
@@ -373,7 +370,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible button'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form example (recipe)
@@ -426,7 +423,7 @@ function DeliveryForm() {
   );
 }
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => <DeliveryForm />,
   parameters: {
@@ -447,14 +444,14 @@ export const FormExample: Story = {
     );
     await expect(canvas.getByRole('radio', { name: 'Standard' })).not.toBeChecked();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction: Story = {
-  ...FormExample,
+export const FormExampleInteraction = meta.story({
+  ...FormExample.input,
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -468,4 +465,4 @@ export const FormExampleInteraction: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Place order' }));
     await expect(group).not.toHaveAttribute('aria-invalid');
   },
-};
+});

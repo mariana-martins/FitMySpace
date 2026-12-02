@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { SelectGroup, SelectItem } from '../Select';
+import preview from '#.storybook/preview';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
 import { Button } from '../Button';
@@ -16,7 +16,7 @@ const ROOM_OPTIONS = (
   </>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/SelectField',
   component: SelectField,
   tags: ['autodocs'],
@@ -51,10 +51,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof SelectField>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */
 async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, optionName: string) {
@@ -67,7 +64,7 @@ async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, op
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Room',
     hint: 'Shows products made for this room.',
@@ -135,14 +132,14 @@ export const Default: Story = {
     const select = canvas.getByRole('combobox', { name: 'Room' });
     await expect(select).toHaveAccessibleDescription('Shows products made for this room.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -152,13 +149,13 @@ export const DefaultInteraction: Story = {
     await chooseOption(canvasElement, select, 'Kitchen');
     await expect(select).toHaveTextContent('Kitchen');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -196,13 +193,13 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('combobox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons and option groups
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons and Groups',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -236,14 +233,14 @@ export const WithIcon: Story = {
       'false',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With Icons and Groups: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const WithIconInteraction: Story = {
-  ...WithIcon,
+export const WithIconInteraction = meta.story({
+  ...WithIcon.input,
   name: 'With Icons and Groups: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -253,13 +250,13 @@ export const WithIconInteraction: Story = {
     await expect(await page.findByRole('group', { name: 'Storage' })).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -294,13 +291,13 @@ export const WithError: Story = {
       'Shows products made for this room. Error: Choose the room the product is for.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
       <SelectField
@@ -326,13 +323,13 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('combobox', { name: 'Delivery slot' })).toBeDisabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -381,7 +378,7 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form example (recipe)
@@ -461,7 +458,7 @@ function SaveSearchForm() {
   );
 }
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => <SaveSearchForm />,
   parameters: {
@@ -484,14 +481,14 @@ export const FormExample: Story = {
       'aria-invalid',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction: Story = {
-  ...FormExample,
+export const FormExampleInteraction = meta.story({
+  ...FormExample.input,
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -505,4 +502,4 @@ export const FormExampleInteraction: Story = {
       'aria-invalid',
     );
   },
-};
+});

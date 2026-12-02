@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Caption } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Typography/Caption',
   component: Caption,
   tags: ['autodocs'],
@@ -16,12 +16,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Caption>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'Last updated 3 hours ago',
   },
@@ -37,4 +34,4 @@ export const Default: Story = {
     const caption = canvas.getByText('Last updated 3 hours ago');
     await expect(caption.tagName).toBe('SPAN');
   },
-};
+});

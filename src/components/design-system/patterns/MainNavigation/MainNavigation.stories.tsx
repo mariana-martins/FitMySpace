@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Link } from '../../ui/Link';
 import { useState } from 'react';
 
@@ -7,7 +7,7 @@ import { useState } from 'react';
  * Main navigation (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Main Navigation',
   tags: ['autodocs'],
   parameters: {
@@ -31,10 +31,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const NAVIGATION_ITEMS = [
   { name: 'Recent arrivals', href: '#recent' },
@@ -73,7 +70,7 @@ function MainNavigationRecipe() {
  * Main navigation
  * --------------------------------------------------------------- */
 
-export const MainNavigation: Story = {
+export const MainNavigation = meta.story({
   name: 'Main Navigation (A11y)',
   render: () => <MainNavigationRecipe />,
   parameters: {
@@ -96,4 +93,4 @@ export const MainNavigation: Story = {
     );
     await expect(within(navigation).getAllByRole('listitem')).toHaveLength(3);
   },
-};
+});

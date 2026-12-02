@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Text } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Typography/Text',
   component: Text,
   tags: ['autodocs'],
@@ -16,12 +16,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Text>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children:
       'Organising your space should feel natural, not overwhelming. FitMySpace helps you find the right place for everything — one room at a time.',
@@ -45,9 +42,9 @@ export const Default: Story = {
     const text = canvas.getByText(/Organising your space/);
     await expect(text.tagName).toBe('P');
   },
-};
+});
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <Text size="lg">Body Large — 1.125rem / 400</Text>
@@ -62,4 +59,4 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});

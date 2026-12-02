@@ -1,17 +1,17 @@
 import { SAMPLE_PRODUCTS, SampleFooter, SampleProductGrid, SampleSiteHeader } from '../../docs';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Text } from '../../ui/Typography';
 import { expect, within } from 'storybook/test';
 import { List, ListItem } from '../../ui/List';
 import { SkipLink } from '../../ui/SkipLink';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 
 /* ---------------------------------------------------------------
  * Page layout (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Page Layout',
   tags: ['autodocs'],
   parameters: {
@@ -40,10 +40,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const columnStyle: CSSProperties = {
   width: '100%',
@@ -150,7 +147,7 @@ function RoomPage() {
  * Room page
  * --------------------------------------------------------------- */
 
-export const PageLayout: Story = {
+export const PageLayout = meta.story({
   name: 'Room Page (A11y)',
   render: () => <RoomPage />,
   parameters: {
@@ -195,4 +192,4 @@ export const PageLayout: Story = {
     await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     await expect(canvas.getByRole('region', { name: 'Popular in bathrooms' })).toBeInTheDocument();
   },
-};
+});

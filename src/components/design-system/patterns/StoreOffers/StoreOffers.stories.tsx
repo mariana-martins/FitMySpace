@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Caption, Heading, Text } from '../../ui/Typography';
 import { formatPrice, priceStyle } from '../../docs';
 import { expect, within } from 'storybook/test';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 import { Badge } from '../../ui/Badge';
 import { Link } from '../../ui/Link';
 import { Card } from '../../ui/Card';
@@ -11,7 +11,7 @@ import { Card } from '../../ui/Card';
  * Store offers (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Store Offers',
   tags: ['autodocs'],
   parameters: {
@@ -39,10 +39,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 interface Offer {
   store: string;
@@ -180,7 +177,7 @@ function StoreOffersRecipe() {
  * Store offers
  * --------------------------------------------------------------- */
 
-export const StoreOffers: Story = {
+export const StoreOffers = meta.story({
   name: 'Store Offers (A11y)',
   render: () => <StoreOffersRecipe />,
   parameters: {
@@ -227,4 +224,4 @@ export const StoreOffers: Story = {
       canvas.getByRole('link', { name: 'View at Kmart (opens in a new tab)' }),
     ).toHaveAttribute('target', '_blank');
   },
-};
+});

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { LabelledField } from '../../docs';
+import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { Button } from '../Button';
 import { useState } from 'react';
 import { Input } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/Input',
   component: Input,
   tags: ['autodocs'],
@@ -34,16 +34,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Input>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     placeholder: 'e.g. Living room',
     size: 'md',
@@ -96,14 +93,14 @@ export const Default: Story = {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAttribute('type', 'text');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -113,13 +110,13 @@ export const DefaultInteraction: Story = {
     await userEvent.type(input, 'Living room');
     await expect(input).toHaveValue('Living room');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -157,13 +154,13 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div
@@ -209,13 +206,13 @@ export const WithIcon: Story = {
     const search = canvas.getByRole('searchbox', { name: 'Search furniture' });
     await expect(search).not.toHaveAccessibleDescription();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With unit
  * --------------------------------------------------------------- */
 
-export const WithUnit: Story = {
+export const WithUnit = meta.story({
   render: () => (
     <div
       style={{
@@ -251,7 +248,7 @@ export const WithUnit: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('textbox', { name: 'Depth' })).toHaveAccessibleDescription('cm');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With end action
@@ -286,7 +283,7 @@ function PasswordWithToggle() {
   );
 }
 
-export const WithEndAction: Story = {
+export const WithEndAction = meta.story({
   render: () => <PasswordWithToggle />,
   parameters: {
     docs: {
@@ -305,14 +302,14 @@ export const WithEndAction: Story = {
     const password = canvas.getByLabelText('Password');
     await expect(password).toHaveAttribute('type', 'password');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With End Action: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const WithEndActionInteraction: Story = {
-  ...WithEndAction,
+export const WithEndActionInteraction = meta.story({
+  ...WithEndAction.input,
   name: 'With End Action: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -323,13 +320,13 @@ export const WithEndActionInteraction: Story = {
     await expect(password).toHaveAttribute('type', 'text');
     await expect(canvas.getByRole('button', { name: 'Hide password' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Invalid
  * --------------------------------------------------------------- */
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   render: () => (
     <div style={{ width: '20rem', maxWidth: '100%' }}>
       <LabelledField label="Room depth">
@@ -370,13 +367,13 @@ export const Invalid: Story = {
     await expect(input).toHaveAttribute('aria-invalid', 'true');
     await expect(input).toHaveAccessibleDescription('Error: Enter a depth of at least 1 cm. cm');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
     <div
@@ -412,13 +409,13 @@ export const Disabled: Story = {
     await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Read-only' })).toHaveAttribute('readonly');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -458,4 +455,4 @@ export const PseudoStates: Story = {
       focusWithin: ['.pseudo-focus-within'],
     },
   },
-};
+});

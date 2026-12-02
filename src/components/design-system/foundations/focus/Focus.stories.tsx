@@ -6,18 +6,15 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { CSSProperties, ReactNode } from 'react';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Focus',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ring = 'var(--ds-semantic-focus-ring-width) solid var(--ds-semantic-focus-ring-colour)';
 
@@ -91,7 +88,7 @@ const previewByToken: Record<string, ReactNode> = {
 };
 
 /* --- Focus Ring --- */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
   render: () => (
     <FoundationPage
       title="Focus"
@@ -129,4 +126,4 @@ export const FocusRing: Story = {
       </TokenGroup>
     </FoundationPage>
   ),
-};
+});

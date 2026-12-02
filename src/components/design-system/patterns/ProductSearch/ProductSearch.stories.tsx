@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { SearchField } from '../../ui/SearchField';
 import { EmptyState } from '../../ui/EmptyState';
 import { List, ListItem } from '../../ui/List';
 import { Combobox } from '../../ui/Combobox';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
@@ -15,7 +15,7 @@ import type { FormEvent } from 'react';
  * Product search (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Product Search',
   tags: ['autodocs'],
   parameters: {
@@ -46,10 +46,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const PRODUCTS = ['Bamboo shower caddy', 'Oak wall shelf', 'Linen storage basket', 'Wire basket'];
 
@@ -131,7 +128,7 @@ function ProductSearchRecipe() {
  * Product search
  * --------------------------------------------------------------- */
 
-export const ProductSearch: Story = {
+export const ProductSearch = meta.story({
   name: 'Product Search (A11y)',
   render: () => <ProductSearchRecipe />,
   parameters: {
@@ -150,14 +147,14 @@ export const ProductSearch: Story = {
     await expect(canvas.getByRole('searchbox', { name: 'Search products' })).toBeInTheDocument();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 products');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Product Search (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const ProductSearchInteraction: Story = {
-  ...ProductSearch,
+export const ProductSearchInteraction = meta.story({
+  ...ProductSearch.input,
   name: 'Product Search (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -181,7 +178,7 @@ export const ProductSearchInteraction: Story = {
     await expect(input).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 products');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With suggestions
@@ -255,7 +252,7 @@ function SuggestionsRecipe() {
   );
 }
 
-export const WithSuggestions: Story = {
+export const WithSuggestions = meta.story({
   name: 'With Suggestions (A11y)',
   render: () => <SuggestionsRecipe />,
   parameters: {
@@ -285,10 +282,10 @@ export const WithSuggestions: Story = {
     await expect(canvas.getByRole('search', { name: 'Products' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Search products' })).toHaveValue('');
   },
-};
+});
 
-export const WithSuggestionsInteraction: Story = {
-  ...WithSuggestions,
+export const WithSuggestionsInteraction = meta.story({
+  ...WithSuggestions.input,
   name: 'With Suggestions (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -308,4 +305,4 @@ export const WithSuggestionsInteraction: Story = {
     await userEvent.type(input, 'shelf{Enter}');
     await expect(canvas.getByText('1 product for “shelf”')).toBeInTheDocument();
   },
-};
+});

@@ -7,17 +7,14 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Radii',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const groupDescriptions: Record<string, string> = {
   interactive:
@@ -29,7 +26,7 @@ const groupDescriptions: Record<string, string> = {
 };
 
 /* --- Semantic Radii --- */
-export const SemanticRadii: Story = {
+export const SemanticRadii = meta.story({
   render: () => (
     <FoundationPage
       title="Semantic Radii"
@@ -73,4 +70,4 @@ export const SemanticRadii: Story = {
       ))}
     </FoundationPage>
   ),
-};
+});

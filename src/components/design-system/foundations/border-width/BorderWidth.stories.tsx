@@ -6,19 +6,16 @@ import {
   TokenGroup,
   TokenRow,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { CSSProperties, ReactNode } from 'react';
 import type { DocumentedToken } from '../../docs';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Border Width',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const sampleStyle: CSSProperties = {
   width: '64px',
@@ -80,7 +77,7 @@ const previewByRole: Record<string, (token: DocumentedToken) => ReactNode> = {
 };
 
 /* --- Semantic Border Width --- */
-export const SemanticBorderWidth: Story = {
+export const SemanticBorderWidth = meta.story({
   render: () => (
     <FoundationPage
       title="Border Width"
@@ -107,4 +104,4 @@ export const SemanticBorderWidth: Story = {
       </TokenGroup>
     </FoundationPage>
   ),
-};
+});

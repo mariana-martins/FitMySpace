@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { SampleFooter } from '../../docs';
 
 /* ---------------------------------------------------------------
  * Footer (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Footer',
   tags: ['autodocs'],
   parameters: {
@@ -32,16 +32,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Footer
  * --------------------------------------------------------------- */
 
-export const Footer: Story = {
+export const Footer = meta.story({
   name: 'Footer (A11y)',
   render: () => (
     <div style={{ width: '56rem', maxWidth: '100%' }}>
@@ -79,4 +76,4 @@ export const Footer: Story = {
     await expect(canvas.getByRole('navigation', { name: 'Shop by room' })).toBeInTheDocument();
     await expect(canvas.getByRole('link', { name: 'How we check prices' })).toBeVisible();
   },
-};
+});

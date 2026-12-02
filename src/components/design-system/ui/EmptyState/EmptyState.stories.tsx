@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Button } from '../Button';
 import { EmptyState } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/EmptyState',
   component: EmptyState,
   tags: ['autodocs'],
@@ -34,16 +34,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof EmptyState>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: 'No products found',
     description: 'Try fewer filters or a broader search, such as basket or shelf.',
@@ -91,13 +88,13 @@ export const Default: Story = {
     await expect(canvas.getByRole('heading', { name: 'No products found' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Clear filters' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div
@@ -136,4 +133,4 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});

@@ -7,9 +7,9 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '../../ui/Pagination';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import type { MouseEvent } from 'react';
 import { useState } from 'react';
 
@@ -17,7 +17,7 @@ import { useState } from 'react';
  * Paginated results (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Paginated Results',
   tags: ['autodocs'],
   parameters: {
@@ -44,10 +44,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const PRODUCT_COUNT = 47;
 const PRODUCTS_PER_PAGE = 12;
@@ -143,7 +140,7 @@ function PaginatedResultsRecipe() {
  * Paginated results
  * --------------------------------------------------------------- */
 
-export const PaginatedResults: Story = {
+export const PaginatedResults = meta.story({
   name: 'Paginated Results (A11y)',
   render: () => <PaginatedResultsRecipe />,
   parameters: {
@@ -205,14 +202,14 @@ export const PaginatedResults: Story = {
       'page',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Paginated Results (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const PaginatedResultsInteraction: Story = {
-  ...PaginatedResults,
+export const PaginatedResultsInteraction = meta.story({
+  ...PaginatedResults.input,
   name: 'Paginated Results (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -226,4 +223,4 @@ export const PaginatedResultsInteraction: Story = {
       'page',
     );
   },
-};
+});

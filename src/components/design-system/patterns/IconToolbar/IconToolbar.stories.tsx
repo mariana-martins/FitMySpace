@@ -1,8 +1,8 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../ui/Tooltip';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import type { IconName } from '../../ui/Icon';
 import type { KeyboardEvent } from 'react';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
@@ -10,7 +10,7 @@ import { useRef, useState } from 'react';
  * Icon toolbar (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Icon Toolbar',
   tags: ['autodocs'],
   parameters: {
@@ -37,10 +37,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 interface Tool {
   label: string;
@@ -123,7 +120,7 @@ function ResultsToolbar() {
  * Icon toolbar
  * --------------------------------------------------------------- */
 
-export const IconToolbar: Story = {
+export const IconToolbar = meta.story({
   name: 'Icon Toolbar (A11y)',
   render: () => <ResultsToolbar />,
   parameters: {
@@ -163,14 +160,14 @@ export const IconToolbar: Story = {
     // One tab stop for the whole row.
     await expect(buttons.filter((button) => button.tabIndex === 0)).toHaveLength(1);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Icon Toolbar (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const IconToolbarInteraction: Story = {
-  ...IconToolbar,
+export const IconToolbarInteraction = meta.story({
+  ...IconToolbar.input,
   name: 'Icon Toolbar (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -188,4 +185,4 @@ export const IconToolbarInteraction: Story = {
     await expect(canvas.getByRole('button', { name: 'Filters' })).toHaveFocus();
     await expect(canvas.getByRole('button', { name: 'Reset' })).toHaveAttribute('tabindex', '-1');
   },
-};
+});

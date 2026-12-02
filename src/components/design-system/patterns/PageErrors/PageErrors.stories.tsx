@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Caption, Text } from '../../ui/Typography';
 import { EmptyState } from '../../ui/EmptyState';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { Link } from '../../ui/Link';
 import { useState } from 'react';
@@ -10,7 +10,7 @@ import { useState } from 'react';
  * Page errors (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Page Errors',
   tags: ['autodocs'],
   parameters: {
@@ -38,16 +38,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Not found
  * --------------------------------------------------------------- */
 
-export const NotFound: Story = {
+export const NotFound = meta.story({
   name: 'Not Found (A11y)',
   render: () => (
     <EmptyState
@@ -95,7 +92,7 @@ export const NotFound: Story = {
     );
     await expect(canvas.getByRole('link', { name: 'Search for storage' })).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Something went wrong
@@ -142,7 +139,7 @@ function SomethingWentWrong() {
   );
 }
 
-export const SomethingWentWrongPage: Story = {
+export const SomethingWentWrongPage = meta.story({
   name: 'Something Went Wrong (A11y)',
   render: () => <SomethingWentWrong />,
   parameters: {
@@ -177,14 +174,14 @@ export const SomethingWentWrongPage: Story = {
     );
     await expect(canvas.getByText(`Reference for support: ${ERROR_REFERENCE}`)).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Something Went Wrong (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SomethingWentWrongInteraction: Story = {
-  ...SomethingWentWrongPage,
+export const SomethingWentWrongInteraction = meta.story({
+  ...SomethingWentWrongPage.input,
   name: 'Something Went Wrong (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -194,4 +191,4 @@ export const SomethingWentWrongInteraction: Story = {
     await expect(canvas.getByRole('status')).toHaveTextContent('Still not working');
     await expect(tryAgain).toHaveFocus();
   },
-};
+});

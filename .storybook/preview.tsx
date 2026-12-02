@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/nextjs-vite';
+import { definePreview } from '@storybook/nextjs-vite';
 import type { CSSProperties } from 'react';
 
 /* Design System tokens (CSS custom properties) */
@@ -8,6 +8,9 @@ import '../src/components/design-system/tokens/tokens.css';
 import '../src/app/globals.css';
 
 /* DM Sans, the same next/font files the app loads (docs/adr/0002) */
+import storybookAddonPseudoStates from 'storybook-addon-pseudo-states';
+import addonDocs from '@storybook/addon-docs';
+import addonA11y from '@storybook/addon-a11y';
 import { dmSans } from '../src/app/fonts';
 
 // On <html>, not on a decorator's wrapper: overlays portal to <body> and must see the variable too.
@@ -34,7 +37,7 @@ function centredCanvasStyle(viewMode: string): CSSProperties {
   };
 }
 
-const preview: Preview = {
+export default definePreview({
   decorators: [
     (Story, context) => {
       const fillsTheFrame = context.parameters.layout === 'fullscreen';
@@ -67,6 +70,5 @@ const preview: Preview = {
       test: 'error',
     },
   },
-};
-
-export default preview;
+  addons: [addonA11y(), addonDocs(), storybookAddonPseudoStates()],
+});

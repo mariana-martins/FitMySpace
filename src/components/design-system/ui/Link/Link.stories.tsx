@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { Link } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Navigation/Link',
   component: Link,
   tags: ['autodocs'],
@@ -36,16 +36,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Link>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     href: '#recent',
     children: 'Recent arrivals',
@@ -102,13 +99,13 @@ export const Default: Story = {
       '#recent',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Appearances
  * --------------------------------------------------------------- */
 
-export const AllAppearances: Story = {
+export const AllAppearances = meta.story({
   name: 'Inline and Standalone',
   render: () => (
     <div
@@ -154,13 +151,13 @@ export const AllAppearances: Story = {
     await expect(getComputedStyle(inlineLink).textDecorationLine).toBe('underline');
     await expect(getComputedStyle(standaloneLink).textDecorationLine).toBe('none');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem' }}>
       <Link href="#large" appearance="standalone" size="lg">
@@ -185,13 +182,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Opens in a new tab
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'Opens in a New Tab',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -223,13 +220,13 @@ export const WithIcon: Story = {
     const ikea = canvas.getByRole('link', { name: 'IKEA (opens in a new tab)' });
     await expect(ikea).toHaveAttribute('target', '_blank');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -276,4 +273,4 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});

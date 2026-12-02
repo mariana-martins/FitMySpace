@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Heading } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Typography/Heading',
   component: Heading,
   tags: ['autodocs'],
@@ -16,12 +16,9 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Heading>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: 'The quick brown fox jumps over the lazy dog',
     level: 2,
@@ -50,9 +47,9 @@ export const Default: Story = {
     await expect(heading).toBeInTheDocument();
     await expect(heading).toHaveTextContent('The quick brown fox');
   },
-};
+});
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <Heading level={2} size="lg">
@@ -79,9 +76,9 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('heading', { level: 3 })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 4 })).toBeInTheDocument();
   },
-};
+});
 
-export const DisplayScale: Story = {
+export const DisplayScale = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <Heading level={1} displaySize="lg">
@@ -99,9 +96,9 @@ export const DisplayScale: Story = {
       },
     },
   },
-};
+});
 
-export const AllLevels: Story = {
+export const AllLevels = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Heading level={1} size="lg">
@@ -131,4 +128,4 @@ export const AllLevels: Story = {
       },
     },
   },
-};
+});

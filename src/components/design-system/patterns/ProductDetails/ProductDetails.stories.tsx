@@ -2,10 +2,10 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/Tabs';
 import { formatPrice, priceStyle, SHELF_IMAGE } from '../../docs';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Label, Text } from '../../ui/Typography';
 import { expect, userEvent, within } from 'storybook/test';
 import { Card, CardMedia } from '../../ui/Card';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { Badge } from '../../ui/Badge';
 import { useState } from 'react';
@@ -15,7 +15,7 @@ import Image from 'next/image';
  * Product details (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Product Details',
   tags: ['autodocs'],
   parameters: {
@@ -46,10 +46,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const PRODUCT = {
   name: 'Bamboo shower caddy',
@@ -203,7 +200,7 @@ function ProductDetailsRecipe() {
  * Product details
  * --------------------------------------------------------------- */
 
-export const ProductDetails: Story = {
+export const ProductDetails = meta.story({
   name: 'Product Details (A11y)',
   render: () => <ProductDetailsRecipe />,
   parameters: {
@@ -277,14 +274,14 @@ export const ProductDetails: Story = {
       'Three open shelves',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Product Details (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const ProductDetailsInteraction: Story = {
-  ...ProductDetails,
+export const ProductDetailsInteraction = meta.story({
+  ...ProductDetails.input,
   name: 'Product Details (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -301,4 +298,4 @@ export const ProductDetailsInteraction: Story = {
       'Width48 cm',
     );
   },
-};
+});

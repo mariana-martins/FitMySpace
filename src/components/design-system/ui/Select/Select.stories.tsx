@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
 import { LabelledField } from '../../docs';
+import preview from '#.storybook/preview';
 import { Select, SelectItem } from './';
 
 const STORE_OPTIONS = (
@@ -12,7 +12,7 @@ const STORE_OPTIONS = (
   </>
 );
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/Select',
   component: Select,
   tags: ['autodocs'],
@@ -44,10 +44,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Select>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */
 async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, optionName: string) {
@@ -60,7 +57,7 @@ async function chooseOption(canvasElement: HTMLElement, trigger: HTMLElement, op
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     placeholder: 'Choose a store',
     size: 'md',
@@ -121,14 +118,14 @@ export const Default: Story = {
     const select = canvas.getByRole('combobox', { name: 'Store' });
     await expect(select).toHaveTextContent('Choose a store');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -138,13 +135,13 @@ export const DefaultInteraction: Story = {
     await chooseOption(canvasElement, select, 'Muji');
     await expect(select).toHaveTextContent('Muji');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -194,13 +191,13 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('combobox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('combobox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -224,13 +221,13 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled and invalid
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled and Invalid',
   render: () => (
     <div
@@ -290,13 +287,13 @@ export const Disabled: Story = {
       'Error: Choose the store where you will collect the order.',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -360,13 +357,13 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Sort menu (recipe)
  * --------------------------------------------------------------- */
 
-export const SortMenu: Story = {
+export const SortMenu = meta.story({
   name: 'Sort Menu (A11y)',
   render: () => (
     <div
@@ -405,14 +402,14 @@ export const SortMenu: Story = {
     const sort = canvas.getByRole('combobox', { name: 'Sort by' });
     await expect(sort).toHaveTextContent('Relevance');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Sort Menu (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const SortMenuInteraction: Story = {
-  ...SortMenu,
+export const SortMenuInteraction = meta.story({
+  ...SortMenu.input,
   name: 'Sort Menu (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -422,4 +419,4 @@ export const SortMenuInteraction: Story = {
     await chooseOption(canvasElement, sort, 'Newest');
     await expect(sort).toHaveTextContent('Newest');
   },
-};
+});

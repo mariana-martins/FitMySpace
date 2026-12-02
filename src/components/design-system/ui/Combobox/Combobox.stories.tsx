@@ -1,12 +1,12 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import preview from '#.storybook/preview';
 import { Text } from '../Typography';
 import { useState } from 'react';
 import { Combobox } from './';
 
 import type { ComboboxOption, ComboboxProps } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/Combobox',
   component: Combobox,
   tags: ['autodocs'],
@@ -38,10 +38,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Combobox>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ROOMS: ComboboxOption[] = [
   { value: 'bathroom', label: 'Bathroom', icon: 'bath' },
@@ -84,7 +81,7 @@ function FilteredCombobox({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Room',
     hint: 'Type to see the rooms you saved.',
@@ -144,7 +141,7 @@ const options = rooms.filter((room) => room.label.toLowerCase().includes(query.t
     await expect(input).toHaveAttribute('aria-expanded', 'false');
     await expect(input).toHaveAccessibleDescription('Type to see the rooms you saved.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
@@ -154,8 +151,8 @@ const options = rooms.filter((room) => room.label.toLowerCase().includes(query.t
  * its own list on load.
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -177,13 +174,13 @@ export const DefaultInteraction: Story = {
     await waitFor(() => expect(page().queryByRole('listbox')).not.toBeInTheDocument());
     await expect(input).toHaveValue('Bedroom');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
@@ -213,7 +210,7 @@ export const AllSizes: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('combobox')).toHaveLength(3);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
@@ -232,7 +229,7 @@ const STORES: ComboboxOption[] = [
   },
 ];
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <FilteredCombobox
@@ -267,13 +264,13 @@ export const WithIcon: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('combobox', { name: 'Store' })).toBeEnabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => <FilteredCombobox label="Room" defaultInputValue="Kitchen" disabled />,
   parameters: {
     docs: {
@@ -287,13 +284,13 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('combobox', { name: 'Room' })).toBeDisabled();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With an error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'With an Error',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -329,13 +326,13 @@ export const WithError: Story = {
       'true',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive pseudo states
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -374,7 +371,7 @@ export const PseudoStates: Story = {
       focusWithin: ['.pseudo-focus-within'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Room search (recipe)
@@ -411,7 +408,7 @@ function RoomSearchRecipe() {
   );
 }
 
-export const RoomSearch: Story = {
+export const RoomSearch = meta.story({
   name: 'Room Search (A11y)',
   render: () => <RoomSearchRecipe />,
   parameters: {
@@ -437,10 +434,10 @@ export const RoomSearch: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('combobox', { name: 'Go to a room' })).toHaveValue('');
   },
-};
+});
 
-export const RoomSearchInteraction: Story = {
-  ...RoomSearch,
+export const RoomSearchInteraction = meta.story({
+  ...RoomSearch.input,
   name: 'Room Search (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -462,4 +459,4 @@ export const RoomSearchInteraction: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByText('Showing Bedroom.')).toBeVisible();
   },
-};
+});

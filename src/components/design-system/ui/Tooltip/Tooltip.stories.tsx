@@ -1,13 +1,13 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import preview from '#.storybook/preview';
 import { Caption } from '../Typography';
 import { Button } from '../Button';
 
 import type { TooltipContentProps } from './';
 import type { IconName } from '../Icon';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Overlays/Tooltip',
   component: TooltipContent,
   tags: ['autodocs'],
@@ -41,10 +41,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TooltipContent>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** The bubble is portalled to the end of <body>, outside the story's own node. */
 function page() {
@@ -89,7 +86,7 @@ function ClearFiltersTooltip(contentProps: TooltipContentProps) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     side: 'top',
     align: 'center',
@@ -138,20 +135,20 @@ export const Default: Story = {
     await expect(page().getByRole('button', { name: 'Clear filters' })).toBeEnabled();
     await expect(page().queryByRole('tooltip')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async () => {
     await openAndLeave('Clear filters', 'Clears every filter in this search.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sides
@@ -159,7 +156,7 @@ export const DefaultInteraction: Story = {
 
 const SIDES = ['top', 'right', 'bottom', 'left'] as const;
 
-export const AllSides: Story = {
+export const AllSides = meta.story({
   render: () => (
     <div style={{ padding: '120px 96px', display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
       <TooltipProvider>
@@ -193,7 +190,7 @@ export const AllSides: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * On an icon-only button
@@ -209,7 +206,7 @@ const TOOLBAR: { icon: IconName; label: string; tip: string }[] = [
   },
 ];
 
-export const OnIconButton: Story = {
+export const OnIconButton = meta.story({
   name: 'On an Icon-only Button',
   render: () => (
     <div style={{ padding: '96px 32px' }}>
@@ -257,26 +254,26 @@ export const OnIconButton: Story = {
     await expect(page().getByRole('button', { name: 'Filters' })).toBeEnabled();
     await expect(page().queryByRole('tooltip')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * On an Icon-only Button: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const OnIconButtonInteraction: Story = {
-  ...OnIconButton,
+export const OnIconButtonInteraction = meta.story({
+  ...OnIconButton.input,
   name: 'On an Icon-only Button: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async () => {
     await openAndLeave('Filters', 'Opens the filters for this search.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long text
  * --------------------------------------------------------------- */
 
-export const LongText: Story = {
+export const LongText = meta.story({
   name: 'Long Text (It Wraps at 240px)',
   render: () => (
     <div style={{ padding: '120px 32px', display: 'flex', justifyContent: 'center' }}>
@@ -307,26 +304,26 @@ export const LongText: Story = {
     await expect(page().getByRole('button', { name: 'Why this fits' })).toBeEnabled();
     await expect(page().queryByRole('tooltip')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long Text (It Wraps at 240px): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const LongTextInteraction: Story = {
-  ...LongText,
+export const LongTextInteraction = meta.story({
+  ...LongText.input,
   name: 'Long Text (It Wraps at 240px): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async () => {
     await openAndLeave('Why this fits', 'Sizes are measured with the doors open');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * A disabled control (recipe)
  * --------------------------------------------------------------- */
 
-export const DisabledControl: Story = {
+export const DisabledControl = meta.story({
   name: 'A Disabled Control (No Tooltip)',
   render: () => (
     <div style={{ padding: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -357,4 +354,4 @@ export const DisabledControl: Story = {
     await expect(page().getByText('Sharing opens once the room has an item in it.')).toBeVisible();
     await expect(page().queryByRole('tooltip')).not.toBeInTheDocument();
   },
-};
+});

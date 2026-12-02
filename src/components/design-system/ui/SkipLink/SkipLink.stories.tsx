@@ -1,6 +1,6 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Text } from '../Typography';
+import preview from '#.storybook/preview';
 import type { ReactNode } from 'react';
 import { Link } from '../Link';
 import { SkipLink } from './';
@@ -9,7 +9,7 @@ import { SkipLink } from './';
  * SkipLink
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Navigation/SkipLink',
   component: SkipLink,
   tags: ['autodocs'],
@@ -38,10 +38,7 @@ const meta = {
       story: { height: '120px' },
     },
   },
-} satisfies Meta<typeof SkipLink>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** A small page: the link first, then a header with links, then the main content. */
 function SamplePage({
@@ -90,7 +87,7 @@ function SamplePage({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   argTypes: {
     targetId: {
       control: { type: 'text' },
@@ -126,14 +123,14 @@ export const Default: Story = {
       '#main-content',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -144,13 +141,13 @@ export const DefaultInteraction: Story = {
     // Focused, it slides back into view.
     await waitFor(() => expect(getComputedStyle(skipLink).transform).toBe('none'));
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <SamplePage skipLink={<SkipLink className="pseudo-focus pseudo-focus-visible" />} />
@@ -167,13 +164,13 @@ export const PseudoStates: Story = {
       focusVisible: ['.pseudo-focus-visible'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Another target (recipe)
  * --------------------------------------------------------------- */
 
-export const AnotherTarget: Story = {
+export const AnotherTarget = meta.story({
   name: 'Another Target (A11y)',
   render: () => (
     <SamplePage
@@ -199,4 +196,4 @@ export const AnotherTarget: Story = {
       '#results',
     );
   },
-};
+});

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Text } from '../../ui/Typography';
 import { expect, within } from 'storybook/test';
 import { Card, CardMedia } from '../../ui/Card';
+import preview from '#.storybook/preview';
 import { SHELF_IMAGE } from '../../docs';
 import { Badge } from '../../ui/Badge';
 import { Link } from '../../ui/Link';
@@ -11,7 +11,7 @@ import Image from 'next/image';
  * Product card (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Product Card',
   tags: ['autodocs'],
   parameters: {
@@ -37,16 +37,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Product card
  * --------------------------------------------------------------- */
 
-export const ProductCard: Story = {
+export const ProductCard = meta.story({
   name: 'Product Card (A11y)',
   render: () => (
     <ul
@@ -111,4 +108,4 @@ export const ProductCard: Story = {
       'true',
     );
   },
-};
+});

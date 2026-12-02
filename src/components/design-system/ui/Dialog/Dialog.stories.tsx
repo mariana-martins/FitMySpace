@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from './';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import preview from '#.storybook/preview';
 import { TextField } from '../TextField';
 import { Button } from '../Button';
 import { useState } from 'react';
@@ -17,7 +17,7 @@ import { useState } from 'react';
 import type { DialogContentProps } from './';
 import type { FormEvent } from 'react';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Overlays/Dialog',
   component: DialogContent,
   tags: ['autodocs'],
@@ -53,10 +53,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DialogContent>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* The dialog opens in a portal at the end of <body>, outside the story's own
    node, so every query goes through the document. */
@@ -111,7 +108,7 @@ function EditRoomDialog(contentProps: DialogContentProps) {
   );
 }
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     size: 'md',
     initialFocus: 'first',
@@ -173,7 +170,7 @@ export const Default: Story = {
   play: async () => {
     await expectClosed('Edit room');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
@@ -185,7 +182,7 @@ const SIZE_TRIGGERS = [
   { size: 'lg', label: 'Large dialog' },
 ] as const;
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {SIZE_TRIGGERS.map(({ size, label }) => (
@@ -237,13 +234,13 @@ export const AllSizes: Story = {
     await expectClosed('Medium dialog');
     await expectClosed('Large dialog');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Read-only
  * --------------------------------------------------------------- */
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   name: 'Read-only (Focus on the Title)',
   render: () => (
     <Dialog>
@@ -293,7 +290,7 @@ export const ReadOnly: Story = {
   play: async () => {
     await expectClosed('Why this fits');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Long content
@@ -308,7 +305,7 @@ const MEASUREMENTS = [
   'Delivery: two people, because each panel weighs 28kg.',
 ];
 
-export const LongContent: Story = {
+export const LongContent = meta.story({
   name: 'Long Content (Only the Body Scrolls)',
   render: () => (
     <Dialog>
@@ -374,7 +371,7 @@ export const LongContent: Story = {
   play: async () => {
     await expectClosed('Delivery checklist');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form example (recipe)
@@ -443,7 +440,7 @@ function SaveRoomForm() {
   );
 }
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => <SaveRoomForm />,
   parameters: {
@@ -484,13 +481,13 @@ export const FormExample: Story = {
   play: async () => {
     await expectClosed('Add room');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Confirmation (recipe)
  * --------------------------------------------------------------- */
 
-export const Confirmation: Story = {
+export const Confirmation = meta.story({
   render: () => (
     <Dialog>
       <DialogTrigger asChild>
@@ -544,7 +541,7 @@ export const Confirmation: Story = {
   play: async () => {
     await expectClosed('Delete room');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Browser behaviour (test only)
@@ -554,7 +551,7 @@ export const Confirmation: Story = {
  * jsdom cannot show: the exit animation, and the form recipe end to end.
  * --------------------------------------------------------------- */
 
-export const BrowserBehaviour: Story = {
+export const BrowserBehaviour = meta.story({
   name: 'Browser Behaviour (Test Only)',
   tags: ['!dev', '!autodocs'],
   render: () => <SaveRoomForm />,
@@ -586,4 +583,4 @@ export const BrowserBehaviour: Story = {
     await expect(page().getByText('Room added: Study')).toBeInTheDocument();
     await expect(page().getByRole('button', { name: 'Add room' })).toHaveFocus();
   },
-};
+});

@@ -1,10 +1,10 @@
 import { FoundationPage, InlineCode, LinkCard, LinkCardGrid, TokenGroup } from '../docs';
 import { Pagination, PaginationItem, PaginationLink } from '../ui/Pagination';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../ui/Breadcrumb';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { SearchField } from '../ui/SearchField';
 import { expect, within } from 'storybook/test';
 import type { CSSProperties } from 'react';
+import preview from '#.storybook/preview';
 import { Skeleton } from '../ui/Skeleton';
 import { Text } from '../ui/Typography';
 import { Switch } from '../ui/Switch';
@@ -22,15 +22,12 @@ import { Card } from '../ui/Card';
  * rules every pattern follows, and a card for each one.
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Overview',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ruleListStyle: CSSProperties = {
   margin: 0,
@@ -393,7 +390,7 @@ const GuidesGrid = () => (
  * Overview
  * --------------------------------------------------------------- */
 
-export const Overview: Story = {
+export const Overview = meta.story({
   parameters: {
     docs: {
       description: {
@@ -522,4 +519,4 @@ export const Overview: Story = {
     // The previews are pictures: their controls are not exposed.
     await expect(canvas.queryByRole('searchbox')).not.toBeInTheDocument();
   },
-};
+});

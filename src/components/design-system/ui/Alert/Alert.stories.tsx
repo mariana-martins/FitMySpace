@@ -1,13 +1,13 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { UTILITY_VARIANTS } from '../../utils';
+import preview from '#.storybook/preview';
 import { Button } from '../Button';
 import { useState } from 'react';
 import { Alert } from './';
 
 import type { AlertVariant } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Feedback/Alert',
   component: Alert,
   tags: ['autodocs'],
@@ -44,10 +44,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Alert>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const EXAMPLES: Record<AlertVariant, { title: string; message: string }> = {
   information: {
@@ -72,7 +69,7 @@ const EXAMPLES: Record<AlertVariant, { title: string; message: string }> = {
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     variant: 'information',
     appearance: 'soft',
@@ -131,13 +128,13 @@ export const Default: Story = {
       canvas.getByRole('heading', { name: 'This order ships from two stores' }),
     ).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All variants
  * --------------------------------------------------------------- */
 
-export const AllVariants: Story = {
+export const AllVariants = meta.story({
   render: () => (
     <div
       style={{
@@ -168,13 +165,13 @@ export const AllVariants: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Soft and fill
  * --------------------------------------------------------------- */
 
-export const SoftAndFill: Story = {
+export const SoftAndFill = meta.story({
   name: 'Soft and Fill',
   render: () => (
     <div
@@ -205,13 +202,13 @@ export const SoftAndFill: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Without a title
  * --------------------------------------------------------------- */
 
-export const WithoutTitle: Story = {
+export const WithoutTitle = meta.story({
   name: 'Without a Title',
   render: () => (
     <div
@@ -244,13 +241,13 @@ export const WithoutTitle: Story = {
     );
     await expect(canvas.queryByRole('heading')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div
@@ -283,7 +280,7 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Live update (recipe)
@@ -332,7 +329,7 @@ function SaveRoomStatus() {
   );
 }
 
-export const LiveUpdate: Story = {
+export const LiveUpdate = meta.story({
   name: 'Live Update (A11y)',
   render: () => <SaveRoomStatus />,
   parameters: {
@@ -356,14 +353,14 @@ export const LiveUpdate: Story = {
     await expect(canvas.getByRole('button', { name: 'Save room' })).toBeEnabled();
     await expect(canvas.getByRole('status')).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Live Update (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const LiveUpdateInteraction: Story = {
-  ...LiveUpdate,
+export const LiveUpdateInteraction = meta.story({
+  ...LiveUpdate.input,
   name: 'Live Update (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -377,4 +374,4 @@ export const LiveUpdateInteraction: Story = {
       },
     );
   },
-};
+});

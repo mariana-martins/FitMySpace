@@ -1,5 +1,4 @@
 import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { TextareaField } from '../../ui/TextareaField';
 import { SelectField } from '../../ui/SelectField';
@@ -8,6 +7,7 @@ import { TextField } from '../../ui/TextField';
 import { Checkbox } from '../../ui/Checkbox';
 import { SelectItem } from '../../ui/Select';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import { Alert } from '../../ui/Alert';
@@ -18,7 +18,7 @@ import { Link } from '../../ui/Link';
  * Form validation (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Form Validation',
   tags: ['autodocs'],
   parameters: {
@@ -46,10 +46,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* Field ids double as the targets of the summary links. */
 const FIELD_IDS = {
@@ -287,7 +284,7 @@ function AddRoomForm() {
  * Form validation
  * --------------------------------------------------------------- */
 
-export const FormValidation: Story = {
+export const FormValidation = meta.story({
   name: 'Form Validation (A11y)',
   render: () => <AddRoomForm />,
   parameters: {
@@ -337,14 +334,14 @@ export const FormValidation: Story = {
     // No summary until a failed submit.
     await expect(canvas.queryByRole('heading', { name: /problem/ })).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Validation (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormValidationInteraction: Story = {
-  ...FormValidation,
+export const FormValidationInteraction = meta.story({
+  ...FormValidation.input,
   name: 'Form Validation (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -376,4 +373,4 @@ export const FormValidationInteraction: Story = {
       'aria-invalid',
     );
   },
-};
+});

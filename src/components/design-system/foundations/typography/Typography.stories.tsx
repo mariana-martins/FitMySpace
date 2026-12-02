@@ -8,20 +8,17 @@ import {
   StorybookLink,
   TokenGroup,
 } from '../../docs';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type { CSSProperties, ReactNode } from 'react';
 import type { DocumentedToken } from '../../docs';
 import { Text } from '../../ui/Typography';
+import preview from '#.storybook/preview';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Foundation/Typography',
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const SPECIMEN_TEXT = 'Find storage that fits your space';
 
@@ -166,7 +163,7 @@ const TextStyleSpecimen = ({ label, tokens }: { label: string; tokens: Documente
 };
 
 /* --- Type Scale --- */
-export const TypeScale: Story = {
+export const TypeScale = meta.story({
   render: () => (
     <FoundationPage
       title="Typography"
@@ -200,4 +197,4 @@ export const TypeScale: Story = {
       ))}
     </FoundationPage>
   ),
-};
+});

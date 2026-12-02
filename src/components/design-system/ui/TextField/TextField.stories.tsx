@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
 import { Button } from '../Button';
 import { useState } from 'react';
 import { TextField } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Forms/TextField',
   component: TextField,
   tags: ['autodocs'],
@@ -40,16 +40,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof TextField>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: 'Room name',
     hint: 'Shown on your saved rooms.',
@@ -113,14 +110,14 @@ export const Default: Story = {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAccessibleDescription('Shown on your saved rooms.');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Default: interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DefaultInteraction: Story = {
-  ...Default,
+export const DefaultInteraction = meta.story({
+  ...Default.input,
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -130,13 +127,13 @@ export const DefaultInteraction: Story = {
     await userEvent.type(input, 'Studio');
     await expect(input).toHaveValue('Studio');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -168,13 +165,13 @@ export const AllSizes: Story = {
     await expect(canvas.getByRole('textbox', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('textbox', { name: 'Small' })).toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * With icons
  * --------------------------------------------------------------- */
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
     <div
@@ -212,13 +209,13 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Required
  * --------------------------------------------------------------- */
 
-export const Required: Story = {
+export const Required = meta.story({
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
       <TextField label="Room width" inputMode="decimal" unit="cm" required />
@@ -236,13 +233,13 @@ export const Required: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('textbox', { name: 'Room width' })).toBeRequired();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Error
  * --------------------------------------------------------------- */
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Error State',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -276,13 +273,13 @@ export const WithError: Story = {
       'Measure wall to wall. Error: Enter a room depth above 0 cm. cm',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
     <div
@@ -316,13 +313,13 @@ export const Disabled: Story = {
     await expect(canvas.getByRole('textbox', { name: 'Ceiling height' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Saved on' })).toHaveAttribute('readonly');
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
-export const PseudoStates: Story = {
+export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <div
@@ -355,7 +352,7 @@ export const PseudoStates: Story = {
       focusWithin: ['.pseudo-focus-within'],
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form example (recipe)
@@ -432,7 +429,7 @@ function RoomDimensionsForm() {
   );
 }
 
-export const FormExample: Story = {
+export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: () => <RoomDimensionsForm />,
   parameters: {
@@ -452,14 +449,14 @@ export const FormExample: Story = {
       canvas.getByText('Fields marked with an asterisk (*) are required.'),
     ).toBeVisible();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Form Example (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const FormExampleInteraction: Story = {
-  ...FormExample,
+export const FormExampleInteraction = meta.story({
+  ...FormExample.input,
   name: 'Form Example (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -476,4 +473,4 @@ export const FormExampleInteraction: Story = {
       'aria-invalid',
     );
   },
-};
+});

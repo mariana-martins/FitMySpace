@@ -1,12 +1,12 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { SampleSiteHeader } from '../../docs';
+import preview from '#.storybook/preview';
 
 /* ---------------------------------------------------------------
  * Site header (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Site Header',
   tags: ['autodocs'],
   parameters: {
@@ -34,16 +34,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Wide screen
  * --------------------------------------------------------------- */
 
-export const WideScreen: Story = {
+export const WideScreen = meta.story({
   name: 'Wide Screen (A11y)',
   render: () => (
     <div style={{ width: '56rem', maxWidth: '100%' }}>
@@ -88,13 +85,13 @@ export const WideScreen: Story = {
       'page',
     );
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * On a phone
  * --------------------------------------------------------------- */
 
-export const OnAPhone: Story = {
+export const OnAPhone = meta.story({
   name: 'On a Phone (A11y)',
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
@@ -142,14 +139,14 @@ export const OnAPhone: Story = {
     await expect(canvas.getByRole('button', { name: 'Open the menu' })).toBeEnabled();
     await expect(within(document.body).queryByRole('dialog')).not.toBeInTheDocument();
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * On a Phone (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const OnAPhoneInteraction: Story = {
-  ...OnAPhone,
+export const OnAPhoneInteraction = meta.story({
+  ...OnAPhone.input,
   name: 'On a Phone (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -175,4 +172,4 @@ export const OnAPhoneInteraction: Story = {
       'page',
     );
   },
-};
+});

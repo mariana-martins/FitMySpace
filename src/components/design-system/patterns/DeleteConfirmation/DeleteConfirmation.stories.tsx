@@ -9,11 +9,11 @@ import {
 } from '../../ui/AlertDialog';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Heading, Text } from '../../ui/Typography';
 import { EmptyState } from '../../ui/EmptyState';
 import { List, ListItem } from '../../ui/List';
 import type { IconName } from '../../ui/Icon';
+import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
@@ -21,7 +21,7 @@ import { useRef, useState } from 'react';
  * Delete confirmation (pattern)
  * --------------------------------------------------------------- */
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Delete Confirmation',
   tags: ['autodocs'],
   parameters: {
@@ -48,10 +48,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const ROOMS: { name: string; items: number; icon: IconName }[] = [
   { name: 'Bathroom', items: 4, icon: 'bath' },
@@ -180,7 +177,7 @@ function RoomList() {
  * Delete confirmation
  * --------------------------------------------------------------- */
 
-export const DeleteConfirmation: Story = {
+export const DeleteConfirmation = meta.story({
   name: 'Delete Confirmation (A11y)',
   render: () => <RoomList />,
   parameters: {
@@ -229,14 +226,14 @@ export const DeleteConfirmation: Story = {
     await expect(canvas.getByRole('button', { name: 'Delete Bedroom' })).toBeEnabled();
     await expect(canvas.getAllByRole('listitem')).toHaveLength(3);
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Delete Confirmation (A11y): interaction (test only)
  * --------------------------------------------------------------- */
 
-export const DeleteConfirmationInteraction: Story = {
-  ...DeleteConfirmation,
+export const DeleteConfirmationInteraction = meta.story({
+  ...DeleteConfirmation.input,
   name: 'Delete Confirmation (A11y): Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
   play: async ({ canvasElement }) => {
@@ -266,4 +263,4 @@ export const DeleteConfirmationInteraction: Story = {
     await waitFor(() => expect(page.queryByRole('alertdialog')).not.toBeInTheDocument());
     await expect(canvas.getByRole('button', { name: 'Delete Bathroom' })).toHaveFocus();
   },
-};
+});

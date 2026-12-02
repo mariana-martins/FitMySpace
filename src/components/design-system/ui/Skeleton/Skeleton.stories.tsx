@@ -1,10 +1,10 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, within } from 'storybook/test';
+import preview from '#.storybook/preview';
 import { Card } from '../Card';
 import { Skeleton } from './';
 
-const meta = {
+const meta = preview.meta({
   title: 'Design System/Components/Display/Skeleton',
   component: Skeleton,
   tags: ['autodocs'],
@@ -33,16 +33,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Skeleton>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /* ---------------------------------------------------------------
  * Default (with controls)
  * --------------------------------------------------------------- */
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     shape: 'text',
     size: 'md',
@@ -83,13 +80,13 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Shapes
  * --------------------------------------------------------------- */
 
-export const AllShapes: Story = {
+export const AllShapes = meta.story({
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
       <Skeleton shape="circle" width="3rem" />
@@ -108,13 +105,13 @@ export const AllShapes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Text sizes
  * --------------------------------------------------------------- */
 
-export const AllSizes: Story = {
+export const AllSizes = meta.story({
   render: () => (
     <div
       style={{
@@ -141,13 +138,13 @@ export const AllSizes: Story = {
       },
     },
   },
-};
+});
 
 /* ---------------------------------------------------------------
  * Loading card (recipe)
  * --------------------------------------------------------------- */
 
-export const LoadingCards: Story = {
+export const LoadingCards = meta.story({
   name: 'Loading Product Cards (A11y)',
   render: () => (
     <section aria-label="Products" aria-busy="true" style={{ width: '100%' }}>
@@ -194,4 +191,4 @@ export const LoadingCards: Story = {
     );
     await expect(canvas.getByRole('status')).toHaveTextContent('Loading products…');
   },
-};
+});
