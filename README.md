@@ -55,7 +55,7 @@ npm test
 # Run accessibility tests
 npm test -- --testPathPatterns="a11y"
 
-# App journeys in a real browser (Chromium; the keyboard path also in WebKit)
+# App journeys in a real browser (Chromium; the keyboard path also in WebKit; the phone layout on a Pixel 7)
 npx playwright install chromium webkit   # once
 npm run test:e2e
 npm run test:e2e:ui      # the same journeys in Playwright's UI Mode

@@ -63,7 +63,7 @@ jobs:
       - run: npm run build
 
   e2e:
-    name: App journeys (Chromium and WebKit)
+    name: App journeys (Chromium, WebKit and phone)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

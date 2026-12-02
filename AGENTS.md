@@ -248,7 +248,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run tokens:check` — `tokens.css` and `tokens.docs.json` match the token JSON (run
   `npm run tokens:build` if it does not).
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
-  pagination, the product 404 and the keyboard path, the last also in WebKit),
+  pagination, the product 404 and the keyboard path, the last also in WebKit, plus
+  the phone layout on a Pixel 7 viewport),
   against a production build. Find things by role and accessible name only, so a
   journey survives the swap from a legacy component to a design-system one.
 - `npm run test:visual` — Playwright screenshots of the stories of the components

@@ -54,7 +54,7 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ Test utilities and custom render functions
 - ✅ MSW server setup for tests
 - ✅ Playwright journeys (`e2e/app/`) against a production build: search, filters, pagination, the
-  product 404 and the keyboard path, the last also in WebKit
+  product 404 and the keyboard path, the last also in WebKit, plus the phone layout
 
 ### Phase 7: Polish & Optimization
 
