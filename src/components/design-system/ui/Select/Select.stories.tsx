@@ -37,6 +37,7 @@ const meta = preview.meta({
           '- **Radix Select** — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native `<select>` submits the value inside a `<form>`.\n' +
           '- **Styled list** — the list opens below the trigger, as wide as it, with a check mark on the chosen option and a pale brand highlight.\n' +
           '- **Same box as Input** — border, focus halo, sizes (40/48/56px) and colours match `Input`, so the two line up in a form.\n' +
+          '- **Width from its parent** — like a native `<select>`, it has no width of its own: a field column or a grid cell that stretches its children makes it fill the space, and anywhere else it is as wide as its value. Give it a width (a class, or the column it sits in) when its options differ in length, so it does not change size on each choice (see Width in a Layout).\n' +
           '- **Placeholder** — shown in the placeholder colour until a value is chosen.\n' +
           '- **Decorative icons** — the chevron and `iconStart` are hidden from screen readers.\n' +
           '- **Pass-through** — state props (`value`, `onValueChange`, `name`, `required`…) go to the Radix root and the rest (`id`, `aria-*`…) to the trigger; `ref` points to the trigger `<button>`.\n\n' +
@@ -291,6 +292,89 @@ export const Disabled = meta.story({
 });
 
 /* ---------------------------------------------------------------
+ * Width in a Layout
+ * --------------------------------------------------------------- */
+
+export const WidthInLayout = meta.story({
+  name: 'Width in a Layout',
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1rem',
+        width: '22rem',
+        maxWidth: '100%',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.5rem',
+          padding: '0.75rem',
+          border: '1px dashed var(--ds-semantic-colour-border-default-base)',
+          alignItems: 'flex-start',
+        }}
+      >
+        <Label as="label" htmlFor="width-start" size="sm">
+          Aligned to the start
+        </Label>
+        <Select id="width-start" size="sm" defaultValue="ikea">
+          {STORE_OPTIONS}
+        </Select>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.5rem',
+          padding: '0.75rem',
+          border: '1px dashed var(--ds-semantic-colour-border-default-base)',
+        }}
+      >
+        <Label as="label" htmlFor="width-stretch" size="sm">
+          Stretched by its column
+        </Label>
+        <Select id="width-stretch" size="sm" defaultValue="ikea">
+          {STORE_OPTIONS}
+        </Select>
+      </div>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The select has no width of its own, like a native `<select>`. In a column that aligns its children to the start, such as a filter beside the results, it is as wide as its value; in a column that stretches them, such as a form field, it fills the column. To keep one width whatever is chosen, give it a width: a class on the select, or the column it sits in. The dashed lines mark the columns.',
+      },
+      source: {
+        code: `<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>\n  <Label as="label" htmlFor="store" size="sm">Store</Label>\n  <Select id="store" size="sm" defaultValue="ikea">…</Select>\n</div>`,
+      },
+    },
+  },
+  play: async ({ canvas }) => {
+    const startAligned = canvas.getByRole('combobox', { name: 'Aligned to the start' });
+    const stretched = canvas.getByRole('combobox', { name: 'Stretched by its column' });
+    const startColumn = startAligned.parentElement;
+    const stretchColumn = stretched.parentElement;
+    if (!startColumn || !stretchColumn) throw new Error('The selects have no column');
+
+    // The space inside a column: its width less its padding.
+    function innerWidth(column: HTMLElement) {
+      const { paddingInlineStart, paddingInlineEnd } = getComputedStyle(column);
+      return column.clientWidth - parseFloat(paddingInlineStart) - parseFloat(paddingInlineEnd);
+    }
+
+    // Only the stretched one fills its column: the other keeps the width of its value.
+    await expect(stretched.getBoundingClientRect().width).toBeCloseTo(innerWidth(stretchColumn), 0);
+    await expect(startAligned.getBoundingClientRect().width).toBeLessThan(
+      innerWidth(startColumn) / 2,
+    );
+  },
+});
+
+/* ---------------------------------------------------------------
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
@@ -379,7 +463,13 @@ export const SortMenu = meta.story({
       <Label as="label" htmlFor="sort-results" size="sm" style={{ whiteSpace: 'nowrap' }}>
         Sort by
       </Label>
-      <Select id="sort-results" size="sm" defaultValue="relevance" iconStart="arrow-up-down">
+      <Select
+        id="sort-results"
+        size="sm"
+        defaultValue="relevance"
+        iconStart="arrow-up-down"
+        style={{ flex: 1 }}
+      >
         <SelectItem value="relevance">Relevance</SelectItem>
         <SelectItem value="price-ascending">Price: low to high</SelectItem>
         <SelectItem value="price-descending">Price: high to low</SelectItem>
@@ -391,10 +481,10 @@ export const SortMenu = meta.story({
     docs: {
       description: {
         story:
-          'A recipe for a results toolbar: the bare `Select` next to a short inline label. The `Label` uses `htmlFor`, so the select is named "Sort by" and clicking the label focuses it. No placeholder: a sort order always has a value.',
+          'A recipe for a results toolbar: the bare `Select` next to a short inline label. The `Label` uses `htmlFor`, so the select is named "Sort by" and clicking the label focuses it. The select takes the rest of the row (`flex: 1`), so it keeps its width whichever order is chosen. No placeholder: a sort order always has a value.',
       },
       source: {
-        code: `<Label as="label" htmlFor="sort-results" size="sm">Sort by</Label>\n<Select id="sort-results" size="sm" defaultValue="relevance" iconStart="arrow-up-down">\n  <SelectItem value="relevance">Relevance</SelectItem>\n  <SelectItem value="price-ascending">Price: low to high</SelectItem>\n  …\n</Select>`,
+        code: `<Label as="label" htmlFor="sort-results" size="sm">Sort by</Label>\n<Select id="sort-results" size="sm" defaultValue="relevance" iconStart="arrow-up-down" style={{ flex: 1 }}>\n  <SelectItem value="relevance">Relevance</SelectItem>\n  <SelectItem value="price-ascending">Price: low to high</SelectItem>\n  …\n</Select>`,
       },
     },
   },
