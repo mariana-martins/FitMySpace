@@ -80,6 +80,20 @@ describe('CardMedia — rendering', () => {
     );
     expect(screen.getByTestId('media')).toHaveClass(`ratio-${aspectRatio}`);
   });
+
+  it('applies a ratio per breakpoint, from the initial one up', () => {
+    render(
+      <CardMedia
+        data-testid="media"
+        aspectRatio={{ initial: 'landscape', sm: 'square', xl: 'wide' }}
+      >
+        <Image src="/caddy.jpg" alt="" fill sizes="100vw" />
+      </CardMedia>,
+    );
+    const media = screen.getByTestId('media');
+    expect(media).toHaveClass('ratio-landscape', 'sm-ratio-square', 'xl-ratio-wide');
+    expect(media.className).not.toMatch(/\b(md|lg)-ratio-/);
+  });
 });
 
 /* ===============================================================

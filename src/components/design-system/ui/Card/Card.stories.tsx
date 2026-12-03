@@ -28,7 +28,7 @@ const meta = preview.meta({
           '### Key Features\n' +
           '- **2 appearances** — `raised` (a soft shadow, default) and `outline` (a 1px border, for flat or dense layouts).\n' +
           '- **3 paddings** (`sm` 16px, `md` 24px, `lg` 32px), each with a matching gap between the children.\n' +
-          '- **`CardMedia`** — a `square`, `landscape` (4:3) or `wide` (16:9) frame that crops `<img>`, Next.js `<Image fill>` or `<video>`, with a placeholder colour while it loads.\n' +
+          "- **`CardMedia`** — a `square`, `landscape` (4:3) or `wide` (16:9) frame that crops `<img>`, Next.js `<Image fill>` or `<video>`, with a placeholder colour while it loads. The ratio can change with the screen width: `aspectRatio={{ initial: 'landscape', sm: 'square' }}`.\n" +
           '- **`asChild`** — Radix `Slot` merges the card styles onto your element.\n' +
           '- **High contrast** — a raised card gains a border in Windows High Contrast, where shadows disappear.\n\n' +
           '### Patterns\n' +
@@ -190,6 +190,44 @@ export const WithMedia = meta.story({
         code: `<Card padding="sm">\n  <CardMedia aspectRatio="square">\n    <Image src={product.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" />\n  </CardMedia>\n  …\n</Card>`,
       },
     },
+  },
+});
+
+/* ---------------------------------------------------------------
+ * Media ratio by screen width
+ * --------------------------------------------------------------- */
+
+export const ResponsiveMedia = meta.story({
+  name: 'Media Ratio by Screen Width',
+  render: () => (
+    <Card padding="sm" style={{ width: '20rem', maxWidth: '100%' }}>
+      <CardMedia
+        data-testid="responsive-media"
+        aspectRatio={{ initial: 'landscape', sm: 'square' }}
+      >
+        <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="20rem" />
+      </CardMedia>
+      <Text size="sm" style={{ margin: 0 }}>
+        Landscape on a phone, square from 640px up.
+      </Text>
+    </Card>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass an object to change the ratio with the screen width: `initial` applies from 0, and `sm`, `md`, `lg` or `xl` from that breakpoint up (640, 768, 1024, 1280px). A product grid of one column on a phone uses `landscape` there, so a full-width square picture does not fill the screen, and `square` once the grid has columns. Resize the window, or pick a phone viewport in the toolbar, to see it change.',
+      },
+      source: {
+        code: `<CardMedia aspectRatio={{ initial: 'landscape', sm: 'square' }}>\n  <Image src={product.image} alt="" fill sizes="…" />\n</CardMedia>`,
+      },
+    },
+  },
+  play: async ({ canvas }) => {
+    const media = canvas.getByTestId('responsive-media');
+    const { width, height } = media.getBoundingClientRect();
+    const expectedRatio = window.matchMedia('(width >= 640px)').matches ? 1 : 4 / 3;
+    await expect(width / height).toBeCloseTo(expectedRatio, 1);
   },
 });
 

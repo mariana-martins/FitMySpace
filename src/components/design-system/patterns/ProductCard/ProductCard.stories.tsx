@@ -26,14 +26,15 @@ const meta = preview.meta({
           '- A list (`<ul>`), each product a `Card` rendered as `<li>` with `asChild`.\n' +
           '- `CardMedia` — the picture, cropped to a square.\n' +
           '- Two `Badge` — the room (`primary`) and the store (`secondary`, `rounded`).\n' +
-          '- `Heading` with a `stretched` `Link` — the name, and the click area of the whole card.\n' +
+          '- `Heading` with a `stretched` `Link` — the name, and the click area of the whole card. `animated={false}`, because a name can wrap: the underline then shows under every line.\n' +
           '- `Text` — the price.\n\n' +
           '### Accessibility\n' +
           '- **One link per product**, named by its title: a screen reader lists "Oak wall shelf", not "image, link, Bathroom, IKEA…".\n' +
           '- **The image is decorative** (`alt=""`) because the title already names the product; describe it only when the picture adds something the text does not say.\n' +
           '- **The list tells the size of the grid**: screen readers announce "list, 2 items".\n\n' +
           '### In the App\n' +
-          '- Wrap Next.js `<Link>` with `asChild` inside the title, and use Next.js `<Image fill>` with `sizes` matching the grid column.',
+          '- Wrap Next.js `<Link>` with `asChild` inside the title, and use Next.js `<Image fill>` with `sizes` matching the grid column.\n' +
+          "- On a phone the grid has one column: `aspectRatio={{ initial: 'landscape', sm: 'square' }}` keeps a full-width picture from filling the screen.",
       },
     },
   },
@@ -75,6 +76,7 @@ export const ProductCard = meta.story({
               <Link
                 href={`#${productName.toLowerCase().replaceAll(' ', '-')}`}
                 appearance="standalone"
+                animated={false}
                 stretched
               >
                 {productName}
@@ -95,7 +97,7 @@ export const ProductCard = meta.story({
           'Two products in the grid. Hover or tab to a card: the whole card is the link, and the focus ring wraps it.',
       },
       source: {
-        code: `<ul>\n  <Card asChild padding="sm">\n    <li>\n      <CardMedia aspectRatio="square">\n        <Image src={product.image} alt="" fill sizes="…" />\n      </CardMedia>\n      <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n      <Heading level={3} size="sm">\n        <Link asChild appearance="standalone" stretched>\n          <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n        </Link>\n      </Heading>\n      <Text size="sm">{formatPrice(product.price)}</Text>\n    </li>\n  </Card>\n</ul>`,
+        code: `<ul>\n  <Card asChild padding="sm">\n    <li>\n      <CardMedia aspectRatio={{ initial: 'landscape', sm: 'square' }}>\n        <Image src={product.image} alt="" fill sizes="…" />\n      </CardMedia>\n      <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n      <Heading level={3} size="sm">\n        <Link asChild appearance="standalone" animated={false} stretched>\n          <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n        </Link>\n      </Heading>\n      <Text size="sm">{formatPrice(product.price)}</Text>\n    </li>\n  </Card>\n</ul>`,
       },
     },
   },

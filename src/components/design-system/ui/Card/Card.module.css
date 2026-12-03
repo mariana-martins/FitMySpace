@@ -9,7 +9,8 @@
  *
  * Appearance classes: .raised (shadow) | .outline (border)
  * Padding classes: .padding-{sm|md|lg}
- * Ratio classes: .ratio-{square|landscape|wide}
+ * Ratio classes: .ratio-{square|landscape|wide}, and .{sm|md|lg|xl}-ratio-{…}
+ * from each breakpoint up
  *
  * A card holding a `<Link stretched>` (marked [data-link-stretched])
  * lifts on hover: the whole card is that link's click area.
@@ -97,6 +98,71 @@
 
 .ratio-wide {
   aspect-ratio: 16 / 9;
+}
+
+/*
+ * A responsive ratio (`{ initial, sm, md, lg, xl }`): each breakpoint's classes from its width up,
+ * smallest first, so the largest that matches wins. Widths from semantic.breakpoint.*.
+ */
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .sm-ratio-square {
+    aspect-ratio: 1;
+  }
+
+  .sm-ratio-landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sm-ratio-wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* semantic.breakpoint.md */
+@media (width >= 768px) {
+  .md-ratio-square {
+    aspect-ratio: 1;
+  }
+
+  .md-ratio-landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .md-ratio-wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .lg-ratio-square {
+    aspect-ratio: 1;
+  }
+
+  .lg-ratio-landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lg-ratio-wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* semantic.breakpoint.xl */
+@media (width >= 1280px) {
+  .xl-ratio-square {
+    aspect-ratio: 1;
+  }
+
+  .xl-ratio-landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .xl-ratio-wide {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 /* ---------------------------------------------------------------

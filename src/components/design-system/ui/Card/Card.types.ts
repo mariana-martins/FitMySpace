@@ -7,6 +7,15 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 export type CardAppearance = 'raised' | 'outline';
 export type CardPadding = 'sm' | 'md' | 'lg';
 export type CardMediaAspectRatio = 'square' | 'landscape' | 'wide';
+/** The `semantic.breakpoint.*` widths a ratio can change at: sm 640, md 768, lg 1024, xl 1280. */
+export type CardMediaBreakpoint = 'sm' | 'md' | 'lg' | 'xl';
+/**
+ * A ratio per screen width, smallest first: `initial` applies from 0, and each breakpoint from its
+ * width up, until a larger one is set. E.g. `{ initial: 'landscape', sm: 'square' }`.
+ */
+export type CardMediaResponsiveAspectRatio = { initial: CardMediaAspectRatio } & Partial<
+  Record<CardMediaBreakpoint, CardMediaAspectRatio>
+>;
 
 /* ---------------------------------------------------------------
  * Card props
@@ -40,8 +49,11 @@ export interface CardProps extends ComponentPropsWithoutRef<'div'> {
  * --------------------------------------------------------------- */
 
 export interface CardMediaProps extends ComponentPropsWithoutRef<'div'> {
-  /** `square` (1:1), `landscape` (4:3, default) or `wide` (16:9). */
-  aspectRatio?: CardMediaAspectRatio;
+  /**
+   * `square` (1:1), `landscape` (4:3, default) or `wide` (16:9). Pass an object to change it with
+   * the screen width, e.g. `{ initial: 'landscape', sm: 'square' }`.
+   */
+  aspectRatio?: CardMediaAspectRatio | CardMediaResponsiveAspectRatio;
   /** The image or video. Give it `alt=""` when the card title already names it. */
   children: ReactNode;
 }
