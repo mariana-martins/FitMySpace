@@ -51,15 +51,24 @@ describe('Organisms Accessibility', () => {
   });
 
   describe('ProductCard', () => {
+    // The card is a <li>, so it is checked inside the <ul> the grid gives it.
     it('should have no accessibility violations', async () => {
-      const { container } = render(<ProductCard product={mockProduct} />);
+      const { container } = render(
+        <ul>
+          <ProductCard product={mockProduct} />
+        </ul>,
+      );
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
 
     it('should have no violations without dimensions', async () => {
       const productWithoutDimensions = { ...mockProduct, dimensions: undefined };
-      const { container } = render(<ProductCard product={productWithoutDimensions} />);
+      const { container } = render(
+        <ul>
+          <ProductCard product={productWithoutDimensions} />
+        </ul>,
+      );
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });

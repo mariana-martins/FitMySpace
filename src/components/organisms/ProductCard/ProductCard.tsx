@@ -1,57 +1,65 @@
-import { formatPrice, formatDimensions } from '@/lib/utils';
-import { Badge } from '@/components/design-system';
+import { Badge, Card, CardMedia, Heading, Link, Text } from '@/components/design-system';
+import { cn, formatPrice, formatDimensions } from '@/lib/utils';
+import styles from './ProductCard.module.css';
 import { ROOM_LABELS } from '@/lib/constants';
 import { type Product } from '@/types';
+import NextLink from 'next/link';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export interface ProductCardProps {
   product: Product;
 }
 
+/** Landscape while the grid is one column (a phone), square once it has columns. */
+export const PRODUCT_IMAGE_RATIO = { initial: 'landscape', sm: 'square' } as const;
+
+/** The width of one grid column (ProductGrid: 1, 2, 3, then 4 columns in a 1280px page). */
+const IMAGE_SIZES =
+  '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 300px';
+
+/*
+ * One product in a grid, as the Product Card pattern composes it: a Card rendered
+ * as <li>, its picture in CardMedia, the room and store as Badges, the name as a
+ * Heading whose stretched Link makes the whole card the click area, and the price
+ * resting at the bottom. The description and dimensions are the app's own lines;
+ * the pattern shows the card's core, and the page adds what a catalogue needs.
+ */
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group relative flex flex-col h-full rounded-lg border border-slate-100 bg-white shadow-md p-3 sm:p-4 transition-shadow hover:shadow-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-indigo-600 has-[a:focus-visible]:ring-offset-2">
-      <div className="relative mb-3 sm:mb-4 aspect-[4/3] sm:aspect-square w-full overflow-hidden rounded-md bg-slate-50">
-        <Image
-          src={product.image}
-          alt=""
-          fill
-          className="object-cover transition-transform group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          unoptimized={product.image.startsWith('data:')}
-        />
-      </div>
-      <div className="flex flex-col flex-grow space-y-1.5 sm:space-y-2">
-        <div className="flex flex-col items-start justify-between gap-1.5 sm:gap-2">
-          <h3 className="text-sm sm:text-base font-medium text-slate-900 line-clamp-2">
-            <Link
-              href={`/products/${product.id}`}
-              className="after:absolute after:inset-0 after:rounded-lg focus:outline-none"
-            >
-              {product.name}
-            </Link>
-          </h3>
+    <Card asChild padding="sm">
+      <li>
+        <CardMedia aspectRatio={PRODUCT_IMAGE_RATIO}>
+          <Image
+            src={product.image}
+            alt=""
+            fill
+            sizes={IMAGE_SIZES}
+            unoptimized={product.image.startsWith('data:')}
+          />
+        </CardMedia>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="primary" size="sm">
+            {ROOM_LABELS[product.room]}
+          </Badge>
           <Badge variant="secondary" size="sm" shape="rounded">
             {product.store.name}
           </Badge>
         </div>
-
-        <p className="text-xs sm:text-sm font-light text-slate-600 line-clamp-2">
+        <Heading level={3} size="sm">
+          <Link asChild appearance="standalone" animated={false} stretched>
+            <NextLink href={`/products/${product.id}`}>{product.name}</NextLink>
+          </Link>
+        </Heading>
+        <Text size="sm" className={cn('line-clamp-2', styles.subtle)}>
           {product.description}
-        </p>
-        <div className="flex items-center justify-between mt-auto pt-1.5 sm:pt-2">
-          <span className="text-base sm:text-lg font-semibold text-slate-900">
-            {formatPrice(product.price, product.currency)}
-          </span>
-          <Badge variant="primary" size="sm">
-            {ROOM_LABELS[product.room]}
-          </Badge>
-        </div>
+        </Text>
         {product.dimensions && (
-          <p className="text-xs text-slate-500">{formatDimensions(product.dimensions)}</p>
+          <Text size="sm" className={styles.subtle}>
+            {formatDimensions(product.dimensions)}
+          </Text>
         )}
-      </div>
-    </article>
+        <p className={styles.price}>{formatPrice(product.price, product.currency)}</p>
+      </li>
+    </Card>
   );
 }

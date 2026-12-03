@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <PageLayout>
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-20 xl:px-24">
         <ProductDetail product={product} />
       </div>
     </PageLayout>

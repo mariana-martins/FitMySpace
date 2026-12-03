@@ -14,7 +14,7 @@ const navigation = [
 ];
 
 const barStyles =
-  'w-full h-16 sm:h-20 max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4';
+  'w-full h-16 sm:h-20 max-w-7xl mx-auto flex items-center justify-between px-6 sm:px-10 lg:px-20 xl:px-24 gap-4';
 
 const brandLinkStyles =
   'text-xl sm:text-2xl font-semibold text-brand-primary transition-colors hover:text-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 rounded-sm shrink-0';

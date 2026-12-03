@@ -1,18 +1,16 @@
-import { Card, EmptyState, Skeleton, type IconName } from '@/components/design-system';
-import { ProductCard } from '@/components/organisms/ProductCard';
+import { Card, CardMedia, EmptyState, Skeleton, type IconName } from '@/components/design-system';
+import { PRODUCT_IMAGE_RATIO, ProductCard } from '@/components/organisms/ProductCard';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
 import { type Product } from '@/types';
 import { cn } from '@/lib/utils';
 
-export interface ProductGridProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ProductGridProps extends React.HTMLAttributes<HTMLElement> {
   products?: Product[];
   emptyTitle?: string;
   emptyDescription?: string;
   emptyIcon?: IconName;
   loading?: boolean;
-  /** How many placeholder cards the loading state shows: as many as the page will. */
   loadingCount?: number;
-  /** Set to false where a status line above the grid already says the products are loading. */
   announceLoading?: boolean;
 }
 
@@ -57,32 +55,36 @@ export function ProductGrid({
   }
 
   return (
-    <div className={cn(GRID_CLASSES, className)} role="list" aria-label="Product grid" {...props}>
+    // `role="list"` is written out on purpose: with `list-style: none`, Safari stops
+    // announcing the grid as a list and how long it is.
+    // eslint-disable-next-line jsx-a11y/no-redundant-roles
+    <ul className={cn(GRID_CLASSES, className)} role="list" aria-label="Product grid" {...props}>
       {products.map((product) => (
-        <div key={product.id} role="listitem" className="h-full">
-          <ProductCard product={product} />
-        </div>
+        <ProductCard key={product.id} product={product} />
       ))}
-    </div>
+    </ul>
   );
 }
 
-/** Laid out like ProductCard (image, name, store, description, price and room), so the page holds still when the products arrive. */
+/**
+ * Laid out like ProductCard (image, the room and store badges, name, description and the price
+ * at the foot), so the page holds still when the products arrive.
+ */
 function LoadingCard() {
   return (
     <Card asChild padding="sm">
       <li>
-        {/* Skeleton's CSS module is unlayered and beats Tailwind's aspect classes, so a frame sets the ratio. */}
-        <div className="aspect-[4/3] w-full sm:aspect-square">
+        {/* The card's own frame, so the placeholder takes the picture's ratio at every width. */}
+        <CardMedia aspectRatio={PRODUCT_IMAGE_RATIO}>
           <Skeleton shape="rectangle" height="100%" />
+        </CardMedia>
+        <div className="flex flex-wrap items-center gap-2">
+          <Skeleton size="sm" width="25%" />
+          <Skeleton size="sm" width="35%" />
         </div>
         <Skeleton size="md" width="85%" />
-        <Skeleton size="sm" width="35%" />
         <Skeleton size="sm" lines={2} />
-        <div className="flex items-center justify-between">
-          <Skeleton size="lg" width="30%" />
-          <Skeleton size="sm" width="25%" />
-        </div>
+        <Skeleton size="md" width="30%" />
       </li>
     </Card>
   );
