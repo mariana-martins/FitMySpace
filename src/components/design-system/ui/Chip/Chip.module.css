@@ -4,8 +4,11 @@
  * Token variables live in tokens.css (loaded globally).
  *
  * Structure:
- *   .chip — the native <button> (pill shape, edge, text style)
- *   .icon — decorative icon slot; holds the check mark when selected
+ *   .chip      — the native <button> (pill shape, edge, text style)
+ *   .icon-slot — holds the decorative icon and the check mark, stacked;
+ *                .collapsible when there is no icon, so it takes no room
+ *                until the chip is selected
+ *   .icon      — one mark: .leading-icon (the `icon` prop) or .check
  *
  * States: [aria-pressed='true'] (selected), :hover, :active,
  * :focus-visible and :disabled on the button itself.
@@ -37,15 +40,76 @@
   border-radius: var(--ds-component-chip-shape-radii);
   box-shadow: inset 0 0 0 var(--chip-inset-edge) var(--chip-border-colour);
   cursor: pointer;
+  /* The text swaps at once when the fill is about half way, which its easing reaches in a fifth of
+     the time: fading both, dark text on a pale fill and white text on a dark one cross the same
+     middle tone, where the label all but disappears. */
   transition-property: background-color, border-color, box-shadow, color;
-  transition-duration: var(--ds-semantic-motion-duration-fast);
+  transition-duration:
+    var(--ds-semantic-motion-duration-fast), var(--ds-semantic-motion-duration-fast),
+    var(--ds-semantic-motion-duration-fast), 0s;
   transition-timing-function: var(--ds-semantic-motion-easing-standard);
+  transition-delay: 0s, 0s, 0s, calc(var(--ds-semantic-motion-duration-fast) / 4);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .icon {
   --icon-size: var(--chip-icon-size);
+}
+
+/* The leading icon and the check mark share one slot, stacked. */
+.icon-slot {
+  display: inline-grid;
+  flex-shrink: 0;
+  inline-size: var(--chip-icon-size);
+  overflow: hidden;
+  transition-property: inline-size, margin-inline-end;
+  transition-duration: var(--ds-component-chip-motion-duration);
+  transition-timing-function: var(--ds-component-chip-motion-easing);
+}
+
+/* A mark that leaves shrinks, turns and fades fast; the one that comes in waits until the other is
+   half gone, then grows back. Each state carries the timing of the move into it. */
+.icon-slot > .icon {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition-property: opacity, transform;
+  transition-duration: var(--ds-component-chip-motion-duration-exit);
+  transition-timing-function: var(--ds-component-chip-motion-easing-exit);
+  transition-delay: 0s;
+}
+
+.chip:not([aria-pressed='true']) .leading-icon,
+.chip[aria-pressed='true'] .check {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--ds-component-chip-motion-duration);
+  transition-timing-function: var(--ds-component-chip-motion-easing-enter);
+  transition-delay: calc(var(--ds-component-chip-motion-duration-exit) / 2);
+}
+
+/* The check mark is drawn as a pen would, from the short stroke to the long one. The dash is
+   longer than the path (about 23 units of the 24-unit box), so an offset of minus its length hides
+   the whole stroke. */
+.check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: -24;
+  transition: stroke-dashoffset var(--ds-component-chip-motion-duration-exit)
+    var(--ds-component-chip-motion-easing-exit);
+}
+
+.chip[aria-pressed='true'] .check path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--ds-component-chip-motion-duration)
+    var(--ds-component-chip-motion-easing-enter)
+    calc(var(--ds-component-chip-motion-duration-exit) / 2);
+}
+
+/* Without an icon the slot takes no room, and its negative margin cancels the gap. */
+.chip:not([aria-pressed='true']) .collapsible {
+  inline-size: 0;
+  margin-inline-end: calc(-1 * var(--chip-gap));
 }
 
 /* Selected -------------------------------------------------------- */
@@ -68,7 +132,7 @@
   }
 
   .chip[aria-pressed='true']:hover:not(:disabled) {
-    --chip-background: var(--ds-component-chip-background-selected);
+    --chip-background: var(--ds-component-chip-background-selected-hover);
     --chip-border-colour: var(--ds-component-chip-border-selected-hover);
   }
 }
@@ -120,7 +184,10 @@
  * --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .chip {
+  .chip,
+  .icon-slot,
+  .icon-slot > .icon,
+  .chip .check path {
     transition: none;
   }
 }

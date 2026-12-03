@@ -13,8 +13,10 @@ import type { ChipProps } from './Chip.types';
  *
  * A toggle button for filters. The text never changes with the
  * state (MDN: a toggle's label stays the same); `aria-pressed`
- * carries the state, and a check mark plus a thicker brand edge
- * show it, so it never relies on colour alone.
+ * carries the state, and a check mark plus a thicker edge show
+ * it, so it never relies on colour alone. The check mark slides
+ * in and out, so moving the selection from one chip to another
+ * reads as one motion.
  *
  * The ref points to the <button>.
  * --------------------------------------------------------------- */
@@ -36,8 +38,6 @@ export function Chip({ ref, ...props }: ChipProps & { ref?: Ref<HTMLButtonElemen
     if (!event.defaultPrevented) onSelectedChange?.(!selected);
   };
 
-  const leadingIcon = selected ? 'check' : icon;
-
   return (
     <button
       ref={ref}
@@ -47,7 +47,14 @@ export function Chip({ ref, ...props }: ChipProps & { ref?: Ref<HTMLButtonElemen
       onClick={handleClick}
       {...rest}
     >
-      {leadingIcon && <Icon className={styles.icon}>{DS_ICONS[leadingIcon].icon}</Icon>}
+      {/* Both marks stay in the DOM, so the CSS can fade one into the other and, without an icon,
+          grow the slot from nothing: the chip widens smoothly instead of jumping. */}
+      <span className={clsx(styles['icon-slot'], !icon && styles.collapsible)}>
+        {icon && (
+          <Icon className={clsx(styles.icon, styles['leading-icon'])}>{DS_ICONS[icon].icon}</Icon>
+        )}
+        <Icon className={clsx(styles.icon, styles.check)}>{DS_ICONS.check.icon}</Icon>
+      </span>
       {children}
     </button>
   );

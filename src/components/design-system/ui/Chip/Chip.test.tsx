@@ -87,22 +87,32 @@ describe('Chip — selection', () => {
     expect(screen.getByRole('button', { name: 'Bathroom', pressed: true })).toBeInTheDocument();
   });
 
-  it('shows a decorative check mark in place of the icon while selected', () => {
-    const { container, rerender } = render(
+  it('keeps the icon and a decorative check mark in one slot, so the CSS can swap them', () => {
+    const { container } = render(
       <Chip size="md" selected={false} icon="bath">
         Bathroom
       </Chip>,
     );
-    expect(container.querySelector('.lucide-bath')).toBeInTheDocument();
 
-    rerender(
-      <Chip size="md" selected icon="bath">
-        Bathroom
+    const icon = container.querySelector('.lucide-bath');
+    const checkMark = container.querySelector('.lucide-check');
+    expect(icon).toBeInTheDocument();
+    expect(checkMark).toBeInTheDocument();
+    expect(icon?.parentElement?.parentElement).toBe(checkMark?.parentElement?.parentElement);
+    expect(checkMark?.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('renders the check mark without an icon too, so it can grow in when the chip is selected', () => {
+    const { container } = render(
+      <Chip size="md" selected={false}>
+        Kitchen
       </Chip>,
     );
-    expect(container.querySelector('.lucide-bath')).not.toBeInTheDocument();
-    const checkMark = container.querySelector('svg');
-    expect(checkMark?.closest('[aria-hidden="true"]')).not.toBeNull();
+
+    expect(
+      container.querySelector('.lucide-check')?.closest('[aria-hidden="true"]'),
+    ).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Kitchen' })).toBeInTheDocument();
   });
 
   it('calls onClick first and skips the change when it prevents the default', async () => {

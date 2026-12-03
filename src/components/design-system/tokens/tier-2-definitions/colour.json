@@ -13,7 +13,15 @@
           "active": { "value": "{colour.sage.900}" },
           "soft": {
             "value": "{colour.sage.100}",
-            "comment": "Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour."
+            "comment": "Pale tint for quiet surfaces: a soft Badge, a Chip at rest. Pair it with the matching text colour."
+          },
+          "soft-hover": {
+            "value": "{colour.sage.200}",
+            "comment": "The soft tint under the pointer, for a control that rests on it (a Chip)."
+          },
+          "soft-active": {
+            "value": "{colour.sage.300}",
+            "comment": "The soft tint while pressed, for a control that rests on it (a Chip)."
           }
         },
         "subtle": {

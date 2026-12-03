@@ -258,6 +258,11 @@ describe('Chip tokens — contrast', () => {
     ['hovered', 'component.chip.text.default', 'component.chip.background.hover'],
     ['pressed', 'component.chip.text.default', 'component.chip.background.active'],
     ['selected', 'component.chip.text.selected', 'component.chip.background.selected'],
+    [
+      'selected and hovered',
+      'component.chip.text.selected',
+      'component.chip.background.selected-hover',
+    ],
   ])('%s text is readable', (_state, textToken, backgroundToken) => {
     expect(contrastRatio(textToken, backgroundToken)).toBeGreaterThanOrEqual(TEXT_MINIMUM);
   });
