@@ -21,6 +21,7 @@ import {
   House,
   ImageIcon,
   Info,
+  LampDesk,
   Mail,
   MapPin,
   Menu,
@@ -32,6 +33,7 @@ import {
   Ruler,
   Search,
   SearchX,
+  Shirt,
   SlidersHorizontal,
   Sofa,
   Sparkles,
@@ -39,6 +41,9 @@ import {
   Store,
   Trash,
   TriangleAlert,
+  Warehouse,
+  WashingMachine,
+  Wheat,
   X,
 } from 'lucide-react';
 
@@ -87,8 +92,14 @@ export const DS_ICONS = {
     icon: <ArrowUpRight focusable="false" />,
     usedIn: 'Link, when the link opens a new tab',
   },
-  bath: { icon: <Bath focusable="false" />, usedIn: 'Chip and Breadcrumb stories (room example)' },
-  bed: { icon: <Bed focusable="false" />, usedIn: 'Chip stories (room example)' },
+  bath: {
+    icon: <Bath focusable="false" />,
+    usedIn: "Chip and Breadcrumb stories (room example), the app's room filter",
+  },
+  bed: {
+    icon: <Bed focusable="false" />,
+    usedIn: "Chip stories (room example), the app's room filter",
+  },
   check: {
     icon: <Check focusable="false" />,
     usedIn: 'Checkbox, Chip, Select, and the docs copy button',
@@ -113,7 +124,10 @@ export const DS_ICONS = {
     usedIn: 'The success variant of Alert and Toast',
   },
   clock: { icon: <Clock focusable="false" />, usedIn: 'Alert and Badge stories (example)' },
-  'cooking-pot': { icon: <CookingPot focusable="false" />, usedIn: 'Chip stories (room example)' },
+  'cooking-pot': {
+    icon: <CookingPot focusable="false" />,
+    usedIn: "Chip stories (room example), the app's room filter",
+  },
   copy: { icon: <Copy focusable="false" />, usedIn: 'The docs copy button' },
   download: { icon: <Download focusable="false" />, usedIn: 'Button stories (example)' },
   eye: { icon: <Eye focusable="false" />, usedIn: 'Input stories (show a password)' },
@@ -125,6 +139,7 @@ export const DS_ICONS = {
     icon: <Info focusable="false" />,
     usedIn: 'The information variant of Alert and Toast',
   },
+  'lamp-desk': { icon: <LampDesk focusable="false" />, usedIn: "The app's room filter (office)" },
   mail: { icon: <Mail focusable="false" />, usedIn: 'Input and TextField stories (example)' },
   'map-pin': { icon: <MapPin focusable="false" />, usedIn: 'Alert stories (example)' },
   menu: { icon: <Menu focusable="false" />, usedIn: 'Site Header pattern (the phone menu button)' },
@@ -142,11 +157,15 @@ export const DS_ICONS = {
   ruler: { icon: <Ruler focusable="false" />, usedIn: 'Input stories (a measured size)' },
   search: { icon: <Search focusable="false" />, usedIn: 'SearchField, and the search recipes' },
   'search-x': { icon: <SearchX focusable="false" />, usedIn: 'EmptyState, its default icon' },
+  shirt: { icon: <Shirt focusable="false" />, usedIn: "The app's room filter (closet)" },
   'sliders-horizontal': {
     icon: <SlidersHorizontal focusable="false" />,
-    usedIn: 'EmptyState and Tooltip stories (example)',
+    usedIn: "EmptyState and Tooltip stories (example), the app's Filters button",
   },
-  sofa: { icon: <Sofa focusable="false" />, usedIn: 'Chip stories (room example)' },
+  sofa: {
+    icon: <Sofa focusable="false" />,
+    usedIn: "Chip stories (room example), the app's room filter",
+  },
   sparkles: { icon: <Sparkles focusable="false" />, usedIn: 'Badge stories (example)' },
   star: { icon: <Star focusable="false" />, usedIn: 'Button stories (example)' },
   store: { icon: <Store focusable="false" />, usedIn: 'Select and SelectField stories (example)' },
@@ -155,6 +174,12 @@ export const DS_ICONS = {
     icon: <TriangleAlert focusable="false" />,
     usedIn: 'The warning variant of Alert and Toast',
   },
+  warehouse: { icon: <Warehouse focusable="false" />, usedIn: "The app's room filter (garage)" },
+  'washing-machine': {
+    icon: <WashingMachine focusable="false" />,
+    usedIn: "The app's room filter (laundry)",
+  },
+  wheat: { icon: <Wheat focusable="false" />, usedIn: "The app's room filter (pantry)" },
   x: {
     icon: <X focusable="false" />,
     usedIn: 'The Close of Dialog and Toast, the Clear of SearchField',
