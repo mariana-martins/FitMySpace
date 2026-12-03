@@ -19,7 +19,9 @@ export type LinkSize = 'sm' | 'md' | 'lg';
  *     or "See all" link, or a card title. No resting underline: one
  *     slides in on hover and stays on the current page
  *     (`aria-current="page"`). With `size` it takes a Label style;
- *     without it, the font of its parent (e.g. a Heading).
+ *     without it, the font of its parent (e.g. a Heading). With
+ *     `animated={false}` the underline shows at once, under every
+ *     line, for a title that can wrap (e.g. a card title).
  *
  * `asChild` (Radix Slot) renders the child instead of an <a>, e.g.
  * Next.js `<Link>`, and merges the styles and props onto it.
@@ -37,11 +39,17 @@ type LinkNativeProps = Omit<ComponentPropsWithoutRef<'a'>, keyof LinkBaseProps |
 type LinkInlineProps = LinkBaseProps & {
   appearance?: 'inline';
   size?: never;
+  animated?: never;
 } & LinkNativeProps;
 
 type LinkStandaloneProps = LinkBaseProps & {
   appearance: 'standalone';
   size?: LinkSize;
+  /**
+   * Whether the hover underline slides in (default). Set it to false for a link that can wrap onto
+   * two lines, such as a card title: the sliding underline is drawn once, under the last line.
+   */
+  animated?: boolean;
 } & LinkNativeProps;
 
 export type LinkProps = LinkInlineProps | LinkStandaloneProps;

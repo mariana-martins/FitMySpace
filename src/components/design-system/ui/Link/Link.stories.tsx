@@ -1,6 +1,6 @@
+import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
-import { Text } from '../Typography';
 import { Link } from './';
 
 const meta = preview.meta({
@@ -27,6 +27,7 @@ const meta = preview.meta({
           "- **3 sizes** for standalone links (`sm`, `md`, `lg`), on the `Label` styles, or the parent's font when `size` is left out.\n" +
           '- **`asChild`** — Radix `Slot` merges the styles and props onto Next.js `<Link>` or any router link.\n' +
           '- **`stretched`** — makes a whole `Card` the click area of its title link, with the focus ring around the card.\n' +
+          '- **`animated={false}`** — for a standalone link that can wrap, such as a card title: the underline shows at once under every line, where the sliding one would cross only the last.\n' +
           '- **Motion and contrast** — the animation stops with `prefers-reduced-motion`, and Windows High Contrast gets a real underline.\n\n' +
           '### Patterns\n' +
           '- [Main Navigation](?path=/docs/design-system-patterns-page-sections-main-navigation--docs) — a named `<nav>` of standalone links with the current page marked.\n' +
@@ -70,6 +71,11 @@ export const Default = meta.story({
       options: ['sm', 'md', 'lg'],
       description:
         'Type size of a standalone link, on the `Label` styles. Leave it out to take the font of the parent, e.g. a card title. An inline link always takes the size of its text.',
+    },
+    animated: {
+      control: 'boolean',
+      description:
+        'Standalone only. Set it to false for a link that can wrap, such as a card title: the underline then shows at once under every line instead of sliding in under the last one.',
     },
     opensInNewTab: {
       control: 'boolean',
@@ -148,6 +154,44 @@ export const AllAppearances = meta.story({
     const standaloneLink = canvas.getByRole('link', { name: 'About us' });
     await expect(getComputedStyle(inlineLink).textDecorationLine).toBe('underline');
     await expect(getComputedStyle(standaloneLink).textDecorationLine).toBe('none');
+  },
+});
+
+/* ---------------------------------------------------------------
+ * Wrapping title
+ * --------------------------------------------------------------- */
+
+export const WrappingTitle = meta.story({
+  name: 'Wrapping Title (No Slide)',
+  render: () => (
+    <div style={{ display: 'flex', gap: '2rem', width: '24rem', maxWidth: '100%' }}>
+      <Heading level={3} size="sm" style={{ width: '10rem' }}>
+        <Link href="#sliding" appearance="standalone">
+          Clear acrylic pantry organiser set
+        </Link>
+      </Heading>
+      <Heading level={3} size="sm" style={{ width: '10rem' }}>
+        <Link href="#static" appearance="standalone" animated={false}>
+          Clear acrylic pantry organiser set
+        </Link>
+      </Heading>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A card title can wrap onto two or three lines. The sliding underline (left) is one bar drawn under the whole box, so it crosses only the last line and slides across the width of the longest one. With `animated={false}` (right) the underline is a text decoration: it shows at once on hover, under every line. Hover both to compare.',
+      },
+      source: {
+        code: `<Heading level={3} size="sm">\n  <Link asChild appearance="standalone" animated={false} stretched>\n    <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n  </Link>\n</Heading>`,
+      },
+    },
+  },
+  play: async ({ canvas }) => {
+    const [slidingLink, staticLink] = canvas.getAllByRole('link');
+    await expect(getComputedStyle(slidingLink).backgroundImage).not.toBe('none');
+    await expect(getComputedStyle(staticLink).backgroundImage).toBe('none');
   },
 });
 
