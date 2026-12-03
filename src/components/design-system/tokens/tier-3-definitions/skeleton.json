@@ -20,6 +20,13 @@
         "radii-circle": {
           "value": "{semantic.radii.surface.full}"
         },
+        "aspect-ratio-rectangle": {
+          "value": "{semantic.aspect-ratio.landscape}",
+          "comment": "A rectangle without a height, the shape of a card picture."
+        },
+        "aspect-ratio-circle": {
+          "value": "{semantic.aspect-ratio.square}"
+        },
         "circle-size": {
           "value": "{semantic.size.thumbnail.sm}",
           "comment": "The size of a circle without a width, such as a small avatar."

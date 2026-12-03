@@ -32,6 +32,17 @@
         "background": {
           "value": "{semantic.colour.background.default.hover}",
           "comment": "Shown while the image loads or when it has transparent areas."
+        },
+        "aspect-ratio": {
+          "square": {
+            "value": "{semantic.aspect-ratio.square}"
+          },
+          "landscape": {
+            "value": "{semantic.aspect-ratio.landscape}"
+          },
+          "wide": {
+            "value": "{semantic.aspect-ratio.wide}"
+          }
         }
       },
       "motion": {

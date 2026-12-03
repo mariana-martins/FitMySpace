@@ -45,6 +45,7 @@ export default defineMain({
             'Typography',
             'Spacing',
             'Size',
+            'Aspect Ratio',
             'Radii',
             'Border Width',
             'Shadow',

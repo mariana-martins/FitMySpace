@@ -467,6 +467,30 @@ const RadiiPreview = () => {
   );
 };
 
+const AspectRatioPreview = () => {
+  const ratios = [
+    'var(--ds-aspect-ratio-1-1)',
+    'var(--ds-aspect-ratio-4-3)',
+    'var(--ds-aspect-ratio-16-9)',
+  ];
+  return (
+    <div style={{ display: 'flex', gap: '8px', height: '32px', alignItems: 'flex-end' }}>
+      {ratios.map((ratio) => (
+        <div
+          key={ratio}
+          style={{
+            height: '32px',
+            aspectRatio: ratio,
+            backgroundColor: 'var(--ds-semantic-colour-background-brand-base)',
+            borderRadius: 'var(--ds-radii-sm)',
+            flexShrink: 0,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
 const TypographyPreview = () => (
   <div
     style={{
@@ -638,6 +662,13 @@ const FoundationGrid = () => (
         title="Size"
         description="Control heights, icon sizes, click targets, image slots, and layout widths."
         preview={<SizePreview />}
+      />
+      <LinkCard
+        headingLevel={4}
+        path="/story/design-system-foundation-aspect-ratio--semantic-aspect-ratio"
+        title="Aspect Ratio"
+        description="Square, landscape, and wide frames that crop pictures so a grid of cards lines up."
+        preview={<AspectRatioPreview />}
       />
       <LinkCard
         headingLevel={4}

@@ -3,6 +3,9 @@
  */
 
 :root {
+  --ds-aspect-ratio-1-1: 1;
+  --ds-aspect-ratio-4-3: 4 / 3;
+  --ds-aspect-ratio-16-9: 16 / 9;
   --ds-border-width-none: 0px;
   --ds-border-width-thin: 1px;
   --ds-border-width-thick: 2px;
@@ -143,6 +146,9 @@
   --ds-font-letter-spacing-tight: -0.02em;
   --ds-font-letter-spacing-normal: 0em;
   --ds-font-letter-spacing-wide: 0.02em;
+  --ds-semantic-aspect-ratio-square: var(--ds-aspect-ratio-1-1);
+  --ds-semantic-aspect-ratio-landscape: var(--ds-aspect-ratio-4-3);
+  --ds-semantic-aspect-ratio-wide: var(--ds-aspect-ratio-16-9);
   --ds-semantic-border-width-none: var(--ds-border-width-none);
   --ds-semantic-border-width-default: var(--ds-border-width-thin);
   --ds-semantic-border-width-interactive: var(--ds-border-width-thick);
@@ -852,6 +858,9 @@
   --ds-component-card-shadow-hover: var(--ds-semantic-shadow-card-hover);
   --ds-component-card-media-radii: var(--ds-semantic-radii-surface-md);
   --ds-component-card-media-background: var(--ds-semantic-colour-background-default-hover);
+  --ds-component-card-media-aspect-ratio-square: var(--ds-semantic-aspect-ratio-square);
+  --ds-component-card-media-aspect-ratio-landscape: var(--ds-semantic-aspect-ratio-landscape);
+  --ds-component-card-media-aspect-ratio-wide: var(--ds-semantic-aspect-ratio-wide);
   --ds-component-card-motion-duration: var(--ds-semantic-motion-duration-fast);
   --ds-component-card-motion-easing: var(--ds-semantic-motion-easing-standard);
   --ds-component-card-padding-sm: var(--ds-semantic-spacing-inset-md);
@@ -1246,6 +1255,8 @@
   --ds-component-skeleton-shape-radii-text: var(--ds-semantic-radii-surface-sm);
   --ds-component-skeleton-shape-radii-rectangle: var(--ds-semantic-radii-surface-md);
   --ds-component-skeleton-shape-radii-circle: var(--ds-semantic-radii-surface-full);
+  --ds-component-skeleton-shape-aspect-ratio-rectangle: var(--ds-semantic-aspect-ratio-landscape);
+  --ds-component-skeleton-shape-aspect-ratio-circle: var(--ds-semantic-aspect-ratio-square);
   --ds-component-skeleton-shape-circle-size: var(--ds-semantic-size-thumbnail-sm);
   --ds-component-skeleton-motion-duration: var(--ds-semantic-motion-duration-deliberate);
   --ds-component-skeleton-motion-easing: var(--ds-semantic-motion-easing-standard);
