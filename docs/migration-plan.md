@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 10 of 32 design-system
-  components, 12 of 12 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 11 of 32 design-system
+  components, 11 of 11 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -169,6 +169,20 @@ floating label that showed only on focus. Phones get the same "Search" text butt
 the round icon-only submit and the wrapper that hid the other one are gone. The query is trimmed
 before it reaches the URL. The journeys keep their names ("Search products", "Search", "Clear
 search"), so no selector moved.
+
+Done: Select, in the store filter of `FilterBar`. The Radix parts (`SelectTrigger`,
+`SelectContent`, …) became `Select` + `SelectItem`, and the visible label is a `Label` with
+`htmlFor` in place of the `<span>` the trigger pointed at with `aria-labelledby`. The trigger
+takes `size="sm"`, the height the Filter Bar pattern uses for its selects, and keeps its 180px
+width, so it does not change size with each store name. That width exposed a fault in the
+component: its `inline-size: 100%`, unlayered, beat the app's width class in Tailwind's utilities
+layer, so the trigger filled the whole row. The `Select` now has no width of its own, like a native
+`<select>`: a column that stretches its children still fills it (`SelectField`, the patterns), and
+anywhere else it is as wide as its value or the width it is given (story "Width in a Layout").
+"All Stores" is now the chosen value while no store is in the URL (`value={currentStore || 'all'}`),
+not the placeholder: it shows in the text colour and is checked in the list. Choosing it still
+clears the filter through `handleStoreFilter`. The journeys find the trigger by role and name
+("Filter by store", the option names), and neither changed, so no selector moved.
 
 ## Every migration PR
 
