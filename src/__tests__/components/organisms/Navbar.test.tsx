@@ -10,7 +10,17 @@ jest.mock('@/hooks/useSearch', () => ({
   }),
 }));
 
+let mockPathname = '/';
+
+jest.mock('next/navigation', () => ({
+  usePathname: () => mockPathname,
+}));
+
 describe('Navbar', () => {
+  beforeEach(() => {
+    mockPathname = '/';
+  });
+
   it('renders navigation with correct aria-label', () => {
     render(<Navbar />);
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
@@ -45,6 +55,24 @@ describe('Navbar', () => {
   it('About Us links to /about', () => {
     render(<Navbar />);
     expect(screen.getByRole('link', { name: 'About Us' })).toHaveAttribute('href', '/about');
+  });
+
+  it('marks the link to the current page with aria-current, and only that one', () => {
+    mockPathname = '/about';
+    render(<Navbar />);
+
+    expect(screen.getByRole('link', { name: 'About Us' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Recent Arrivals' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
+
+  it('marks no link as current on a page outside the navigation', () => {
+    render(<Navbar />);
+
+    for (const name of ['Recent Arrivals', 'About Us']) {
+      expect(screen.getByRole('link', { name })).not.toHaveAttribute('aria-current');
+    }
   });
 
   // Mobile menu tests use userEvent: it fires pointerdown/mousedown before click like a real tap,
