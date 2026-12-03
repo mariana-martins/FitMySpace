@@ -1,7 +1,7 @@
 # Migrating the app onto the design system
 
 How the app's legacy components (`src/components/atoms`, `molecules`, `organisms`, `templates`;
-the atoms are all done) are replaced by the design system (`src/components/design-system`). The decisions behind it are in
+the atoms and the molecules are all done) are replaced by the design system (`src/components/design-system`). The decisions behind it are in
 [ADR 0006](adr/0006-migration-order.md) (one component across the whole app at a time) and
 [ADR 0008](adr/0008-e2e-before-migration.md) (the journeys run on every migration PR).
 
@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 12 of 32 design-system
-  components, 10 of 10 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 14 of 32 design-system
+  components, 9 of 9 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -45,8 +45,8 @@ component migrates.
 
 Done. A comparison of every visible text's computed colour, with the old rule and the new, on
 every page at desktop and phone widths, with the store list and the phone menu open, found one
-element that changed: the store filter's trigger, which now carries `text-brand-secondary` until
-FilterBar migrates. The other changes were `sr-only` headings. `e2e/app/design-system.spec.ts`
+element that changed: the store filter's trigger, which carried `text-brand-secondary` until
+FilterBar migrated. The other changes were `sr-only` headings. `e2e/app/design-system.spec.ts`
 checks the body colour.
 
 ## The order
@@ -57,8 +57,8 @@ The adoption report's "nothing imports" line is the check that it can go.
 1. **Drop-in:** SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton (with SkeletonCard and
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
-3. **Organisms the patterns mirror:** RoomFilter with FilterBar, ProductCard, ProductGrid with
-   SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
+3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard, ProductGrid
+   with SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
 start of the window above the sticky header.
@@ -100,8 +100,8 @@ old `variant` named the shape, so `square` became `shape="rounded"` and `rounded
 default `shape="pill"`; the new `variant` is the colour role — `primary` for the room, `secondary`
 for the store, both in the default `soft` appearance — and the sizes follow the patterns, `sm` in
 the card and `md` on the product page. The nine per-room colours of `ROOM_COLORS` go away with the
-badge: one colour per role, not per room. The constant itself stays, because `RoomFilter` still
-tints its chips by room until it migrates.
+badge: one colour per role, not per room. The constant itself stayed until `RoomFilter` migrated,
+since it tinted its buttons by room; it went with RoomFilter.
 The migration found two faults in the component, fixed in it rather than worked around in the app:
 in the product page's flex column the badge stretched to the column's width, and a store name too
 long for a narrow card spilled out of its badge. A badge now keeps the width of its text and wraps
@@ -193,6 +193,51 @@ page, so the state does not rest on colour. In `Navbar`, Next.js `<Link>` is imp
 Header pattern. `Navbar`'s tests now check `aria-current`, which only the CustomLink test did.
 With `src/components/atoms` gone, `npm run adoption` skips a tier that has no folder. The journeys
 find the links by role and name ("Recent Arrivals", "About Us"), so no selector moved.
+
+Done: RoomFilter with FilterBar, the first of the organisms. The legacy `RoomFilter` — a row of
+per-room coloured buttons — becomes one `Chip` per room (`size="sm"`, `selected`,
+`onSelectedChange`), and the per-room colours of `ROOM_COLORS` go away with it: one colour per
+chip, not per room. The `RoomFilter` molecule and its test are deleted, since nothing imports them
+any more (ADR 0006). `ROOM_LABELS` stays — the product card and the product page read it.
+`FilterBar` takes the Filter Bar pattern's anatomy: a visible `Label` naming a `role="group"` of
+chips, and a `Label` with `htmlFor` and the store `Select` at the end of the row. As in the pattern,
+the row is a grid whose two fields are subgrids, so both labels share one line and the 32px chips
+sit centred on the 40px trigger; with `items-end` the labels were 8px apart. The chips column takes
+the free width, so the store filter sits against the end edge, under the page's content edge. The
+store trigger keeps its 180px width and `size="sm"`. On a phone the same controls go in a `Sheet`
+(`side="end"`, `size="sm"`, `initialFocus="first"`) behind a "Filters" button (`outline`,
+`size="sm"`, `sliders-horizontal`), because the row would push the products off the first screen.
+The button counts the filters in use, as the pattern does ("Filters (2)"), so a phone shows that a
+filter is on while the sheet is closed. The app applies filters at once — every change updates the
+URL — so the sheet keeps no draft. It is modal, though, which hides the page's status line from
+screen readers while it is open, and covers the results: its footer carries a status line of its own
+("4 products", read from the query `SearchResults` fills, through `useCachedSearchState`, which
+makes no request and adds no query to the cache) and a "Show products" button that closes it and
+gives the focus back to the trigger. The map row's "the sort order" and "with `Checkbox`es" are not
+adopted: the app has no sort order and a single-select store filter, so the sheet carries the same
+chips and store `Select` as the desktop row. The journeys find the chips by role and name
+("Kitchen") and the store trigger by role and name ("Filter by store", the option names), and
+neither changed, so no selector moved; a phone journey now opens the sheet, applies a room and
+closes it. The migration also gave the `Chip` more colour, in the component: at rest it sits on the
+pale brand tint with dark brand text and a brand edge, so the row carries the brand before any
+filter is on, and the selected chip takes the full brand fill with white text, the check mark and a
+darker edge. Its hover and pressed tints are two new semantic roles, `background.brand.soft-hover`
+and `soft-active`. Moving the selection from one chip to another is one motion, where before the
+widths jumped in a single frame: in the old chip the check mark shrinks, turns and fades in 160ms;
+halfway through, the new chip's mark grows back and its check mark is drawn in, short stroke first,
+in 240ms, while both chips resize (the `Chip`'s new `motion` tokens). The label changes colour in
+one step when the fill is half way, because fading text and fill together crossed the same middle
+tone and the label all but vanished. With reduced motion it changes at once. Each room chip carries
+a decorative icon from the registry, as in the Chip's Room Filter story (`cooking-pot`, `wheat`,
+`bath`, `shirt`, `lamp-desk`, `sofa`, `bed`, `warehouse`, `washing-machine`; five of them new to
+`DS_ICONS`), and the check mark takes its place while the chip is on. The chips and the store select
+show a choice at once, through `useOptimistic` in a transition, as the Next.js guide on interactive
+apps does: the URL changes only once the server has rendered the new results (about 85ms in
+development, more over a real network), and until then they showed the old filter, so the animation
+started late. Each change sends both filters, taken from the last choice rather than the URL,
+through `useSearch`'s new `setFilters`, which replaces `handleRoomFilter` and `handleStoreFilter`: a
+store picked before the room reached the URL used to drop the room. A journey holds the server's
+answer to check both.
 
 ## Every migration PR
 

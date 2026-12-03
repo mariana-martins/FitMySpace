@@ -1,6 +1,12 @@
+import {
+  keepPreviousData,
+  useQuery,
+  useQueryClient,
+  useSuspenseQuery,
+} from '@tanstack/react-query';
 import { ProductSearchResponseSchema, ProductArraySchema, ProductSchema } from '@/lib/schemas';
 import { type Product, type ProductSearchResponse, type SearchParams } from '@/types';
-import { keepPreviousData, useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useCallback, useSyncExternalStore } from 'react';
 import { productKeys } from '@/lib/query-keys';
 import { API_BASE_URL } from '@/config';
 
@@ -124,6 +130,26 @@ export function useSuspenseSearchProducts(searchParams: SearchParams) {
     queryKey: productKeys.list(searchParams),
     queryFn: () => fetchProducts(searchParams),
   });
+}
+
+/**
+ * Follows a search that another component fetches (`SearchResults`), with no request of its own and
+ * without adding the query to the cache. An observer would add it, and a query already in the cache
+ * when the server's results stream in is hydrated late, so `SearchResults` would fetch it again.
+ *
+ * @param searchParams - Search filters, parsed the same way as the component that fetches them
+ * @returns The query's state, or undefined until the query is in the cache
+ */
+export function useCachedSearchState(searchParams: SearchParams) {
+  const queryClient = useQueryClient();
+  const subscribe = useCallback(
+    (onChange: () => void) => queryClient.getQueryCache().subscribe(onChange),
+    [queryClient],
+  );
+  const getState = () =>
+    queryClient.getQueryState<ProductSearchResponse, Error>(productKeys.list(searchParams));
+
+  return useSyncExternalStore(subscribe, getState, getState);
 }
 
 /**

@@ -11,8 +11,9 @@ import {
 /*
  * The journeys on a phone (the `phone` project, a Pixel 7 viewport with touch). The desktop journeys
  * never see what only the small screen shows: the menu button, the search form beside its button, the
- * product actions stacked in one column. A responsive class that loses to a design-system CSS Module
- * (Tailwind's utilities sit in a cascade layer, the modules do not) shows up here and nowhere else.
+ * filters in a sheet, the product actions stacked in one column. A responsive class that loses to a
+ * design-system CSS Module (Tailwind's utilities sit in a cascade layer, the modules do not) shows up
+ * here and nowhere else.
  */
 
 /** Neither the page nor anything in it is wider than the screen, so nothing scrolls sideways. */
@@ -63,6 +64,39 @@ test.describe('phone', () => {
 
     await expect(page).toHaveURL(/\/about$/);
     await expect(menu).toBeHidden();
+  });
+
+  test('the filters open in a sheet that counts the results and gives the focus back', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+
+    const matches = await searchThroughApi(page, { room: 'kitchen' });
+    // The desktop row is hidden on a phone, so these are the sheet's controls, not a second copy.
+    await expect(page.getByRole('button', { name: 'Kitchen' })).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Filters', exact: true }).tap();
+    const sheet = page.getByRole('dialog', { name: 'Filters' });
+    await expect(sheet).toBeVisible();
+
+    await sheet.getByRole('button', { name: 'Kitchen' }).tap();
+
+    // The filter applies at once, and the sheet stays open to say what it left.
+    await expect(page).toHaveURL(/room=kitchen/);
+    await expect(sheet.getByRole('button', { name: 'Kitchen' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(sheet.getByRole('status')).toHaveText(
+      `${matches.total} ${matches.total === 1 ? 'product' : 'products'}`,
+    );
+
+    await sheet.getByRole('button', { name: 'Show products' }).tap();
+
+    await expect(sheet).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeFocused();
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(matches.total));
+    await expectNoSidewaysScroll(page);
   });
 
   test('a product page fits the screen and stacks its actions', async ({ page }) => {

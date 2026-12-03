@@ -57,49 +57,41 @@ describe('useSearch', () => {
     });
   });
 
-  describe('handleRoomFilter', () => {
-    it('sets room filter', () => {
+  describe('setFilters', () => {
+    it('sets the room and the store', () => {
       const { result } = renderHook(() => useSearch());
 
       act(() => {
-        result.current.handleRoomFilter(Room.KITCHEN);
+        result.current.setFilters({ room: Room.KITCHEN, store: '1' });
       });
 
-      expect(mockPush).toHaveBeenCalledWith('/?room=kitchen', { scroll: false });
+      expect(mockPush).toHaveBeenCalledWith('/?room=kitchen&store=1', { scroll: false });
     });
 
-    it('toggles off room filter when same room selected', () => {
+    it('clears a filter given null, keeping the query and dropping the page', () => {
+      mockSearchParams.set('query', 'bins');
+      mockSearchParams.set('room', Room.KITCHEN);
+      mockSearchParams.set('store', '1');
+      mockSearchParams.set('page', '3');
+      const { result } = renderHook(() => useSearch());
+
+      act(() => {
+        result.current.setFilters({ room: null, store: '1' });
+      });
+
+      expect(mockPush).toHaveBeenCalledWith('/?query=bins&store=1', { scroll: false });
+    });
+
+    it('takes both filters from the caller, not from the URL', () => {
+      // The URL still has the kitchen, but the caller already moved to the pantry.
       mockSearchParams.set('room', Room.KITCHEN);
       const { result } = renderHook(() => useSearch());
 
       act(() => {
-        result.current.handleRoomFilter(Room.KITCHEN);
+        result.current.setFilters({ room: Room.PANTRY, store: '2' });
       });
 
-      expect(mockPush).toHaveBeenCalledWith('/', { scroll: false });
-    });
-  });
-
-  describe('handleStoreFilter', () => {
-    it('sets store filter', () => {
-      const { result } = renderHook(() => useSearch());
-
-      act(() => {
-        result.current.handleStoreFilter('1');
-      });
-
-      expect(mockPush).toHaveBeenCalledWith('/?store=1', { scroll: false });
-    });
-
-    it('clears store filter when "all" is selected', () => {
-      mockSearchParams.set('store', '1');
-      const { result } = renderHook(() => useSearch());
-
-      act(() => {
-        result.current.handleStoreFilter('all');
-      });
-
-      expect(mockPush).toHaveBeenCalledWith('/', { scroll: false });
+      expect(mockPush).toHaveBeenCalledWith('/?room=pantry&store=2', { scroll: false });
     });
   });
 
