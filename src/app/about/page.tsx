@@ -54,7 +54,7 @@ const techStack = [
 export default function AboutPage() {
   return (
     <PageLayout>
-      <div className="px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-20 xl:px-24">
         {/* Breadcrumb Navigation */}
         <Breadcrumb className="max-w-3xl mx-auto mb-8">
           <BreadcrumbItem>

@@ -2,7 +2,7 @@ import { Slot } from '@radix-ui/react-slot';
 import styles from './Card.module.css';
 import clsx from 'clsx';
 
-import type { CardMediaProps, CardProps } from './Card.types';
+import type { CardMediaBreakpoint, CardMediaProps, CardProps } from './Card.types';
 import type { Ref } from 'react';
 
 /* ---------------------------------------------------------------
@@ -38,18 +38,22 @@ export function Card({ ref, ...props }: CardProps & { ref?: Ref<HTMLDivElement> 
  * CardMedia
  * --------------------------------------------------------------- */
 
+const BREAKPOINTS: CardMediaBreakpoint[] = ['sm', 'md', 'lg', 'xl'];
+
+/** One class per ratio: `ratio-square`, then `sm-ratio-landscape` and so on for each breakpoint. */
+function ratioClasses(aspectRatio: NonNullable<CardMediaProps['aspectRatio']>): string[] {
+  if (typeof aspectRatio === 'string') return [styles[`ratio-${aspectRatio}`]];
+
+  const atBreakpoints = BREAKPOINTS.filter((breakpoint) => aspectRatio[breakpoint]).map(
+    (breakpoint) => styles[`${breakpoint}-ratio-${aspectRatio[breakpoint]}`],
+  );
+  return [styles[`ratio-${aspectRatio.initial}`], ...atBreakpoints];
+}
+
 export function CardMedia({ ref, ...props }: CardMediaProps & { ref?: Ref<HTMLDivElement> }) {
   const { aspectRatio = 'landscape', className, ...rest } = props;
 
   return (
-    <div
-      ref={ref}
-      className={clsx(
-        styles.media,
-        styles[`ratio-${aspectRatio}` as keyof typeof styles],
-        className,
-      )}
-      {...rest}
-    />
+    <div ref={ref} className={clsx(styles.media, ratioClasses(aspectRatio), className)} {...rest} />
   );
 }

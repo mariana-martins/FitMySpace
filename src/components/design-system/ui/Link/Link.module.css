@@ -9,7 +9,8 @@
  *                 and stays while aria-current="page"
  * Size classes (standalone only): .size-{sm|md|lg}; without one, the
  * standalone link takes the font of its parent (e.g. a card title).
- * Modifiers: .stretched (click area over the nearest positioned ancestor)
+ * Modifiers: .stretched (click area over the nearest positioned ancestor),
+ * .static-underline (standalone, an underline under each line, no slide)
  * --------------------------------------------------------------- */
 
 .link {
@@ -84,6 +85,22 @@
 .size-lg {
   --link-font: var(--ds-component-link-size-lg-font);
   --link-letter-spacing: var(--ds-component-link-size-lg-letter-spacing);
+}
+
+/*
+ * No sliding underline: a real text decoration, shown at once on hover, sits under every line of a
+ * link that wraps (a card title). The gradient is one box and would draw a single bar under the
+ * last line.
+ */
+.static-underline {
+  background-image: none;
+}
+
+.static-underline:hover,
+.static-underline[aria-current='page'] {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--ds-component-link-underline-active-width);
+  text-underline-offset: var(--ds-component-link-underline-offset);
 }
 
 /* New tab icon ---------------------------------------------------- */

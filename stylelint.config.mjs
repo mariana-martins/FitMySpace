@@ -32,6 +32,9 @@ const RADIX_RUNTIME_PROPERTIES = {
 /** A `--ds-*` token that is not semantic (tier 2) or component (tier 3), i.e. tier 1. */
 const TIER_ONE_TOKEN = '/var\\(\\s*--ds-(?!semantic-|component-)/';
 
+/** A value that is only a semantic (tier 2) or component (tier 3) token. */
+const ALLOWED_TOKEN = '/^var\\(\\s*--ds-(semantic|component)-[a-z0-9-]+\\s*\\)$/';
+
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-recommended'],
@@ -59,6 +62,14 @@ export default {
               'src/components/design-system/tokens/tokens.css',
               RADIX_RUNTIME_PROPERTIES,
             ],
+          },
+        ],
+        // A frame's shape is a token like any other value: never `aspect-ratio: 4 / 3`.
+        'declaration-property-value-allowed-list': [
+          { 'aspect-ratio': [ALLOWED_TOKEN] },
+          {
+            message:
+              'Read the aspect ratio from a token (semantic.aspect-ratio.* or a component one)',
           },
         ],
         // Component styles use tier 2 and tier 3 only, so theming can swap them.

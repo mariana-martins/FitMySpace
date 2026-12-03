@@ -57,8 +57,9 @@ The adoption report's "nothing imports" line is the check that it can go.
 1. **Drop-in:** SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton (with SkeletonCard and
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
-3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard, ProductGrid
-   with SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
+3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
+   ProductGrid with SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every
+   page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
 start of the window above the sticky header.
@@ -238,6 +239,33 @@ started late. Each change sends both filters, taken from the last choice rather 
 through `useSearch`'s new `setFilters`, which replaces `handleRoomFilter` and `handleStoreFilter`: a
 store picked before the room reached the URL used to drop the room. A journey holds the server's
 answer to check both.
+
+Done: ProductCard, the second of the organisms. The legacy card, a styled `<article>` whose Tailwind
+`after:` pseudo-element stretched the title link, becomes the Product Card pattern's composition: a
+`Card` rendered as `<li>`, its picture in `CardMedia`, the room and the store as two `Badge`s
+(`primary`, and `secondary` `rounded`), and the name as a `Heading` whose `stretched` `Link` makes
+the whole card the click area. Two gaps in the design system were closed on the way: `CardMedia`
+takes a ratio per breakpoint (`{ initial: 'landscape', sm: 'square' }`), so a one-column grid on a
+phone no longer shows a full-width square, and its ratios come from new aspect-ratio tokens in the
+three tiers, with a Foundation page; and a standalone `Link` takes `animated={false}`, because the
+sliding underline is one bar under the last line of a name that wraps; without the slide it is a
+text decoration under every line. The description and the dimensions are the app's own lines, in a
+subtle `Text`: the pattern shows the card's core, a catalogue needs the two, and the search journey
+reads the term off the description. The price is a plain `<p>` in the card's CSS Module (the
+`label-lg` shorthand, tabular figures), not a `Text`: `Text`'s margin reset is unlayered and beat
+Tailwind's `mt-auto`, so the prices in a row did not line up at the foot. The card is a smart
+component (it formats the price and the dimensions), so it stays in `organisms/`; its look now comes
+from the design system, and the hover lift is the `Card`'s own, in place of the legacy shadow and
+image zoom. `ProductGrid` renders a real `<ul>`, the cards its `<li>`s, in place of a `<div
+role="list">` of wrapper `<div role="listitem">`s, so it matches the loading grid. The journeys find
+the grid by role and name, the cards by `listitem` and the link by the product's name; none of those
+moved, so no selector changed. `npm run adoption` does not move: the card stays in the legacy
+folder, and `Card`, `Link` and the typography were already imported by the grid, the navbar and the
+results summary. The pages, the header and the footer share wider side margins (24, 40, 80 and 96px
+from the phone up), the Recent Arrivals breadcrumb lines up with the grid, and the room chips wrap
+five over four with 12px between them; below 1024px the store select sits under them, where beside
+them it left one chip alone on a third line. The loading card draws its picture in the same
+`CardMedia`, so it takes the same ratio.
 
 ## Every migration PR
 

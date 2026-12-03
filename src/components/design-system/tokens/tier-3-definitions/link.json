@@ -31,10 +31,11 @@
         },
         "active-width": {
           "value": "{semantic.border-width.selected}",
-          "comment": "The underline of a hovered link and of the current page: it marks a selection, like an active tab."
+          "comment": "The underline of a hovered link and of the current page: it marks a selection, like an active tab. The same width whether it slides in (a gradient) or shows at once (`animated` false, a text decoration)."
         },
         "offset": {
-          "value": "{semantic.spacing.inset.xs}"
+          "value": "{semantic.spacing.inset.xs}",
+          "comment": "The gap under the text: the padding below a sliding underline, the `text-underline-offset` of an inline link and of a link with `animated` false."
         }
       },
       "shape": {
@@ -45,7 +46,8 @@
       },
       "motion": {
         "duration": {
-          "value": "{semantic.motion.duration.relaxed}"
+          "value": "{semantic.motion.duration.relaxed}",
+          "comment": "The colour change, and the underline sliding in on a standalone link. With `animated` false only the colour moves."
         },
         "easing": {
           "value": "{semantic.motion.easing.move}"

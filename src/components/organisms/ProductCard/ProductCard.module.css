@@ -1,0 +1,11 @@
+/* The app's own lines under the name: the description and the dimensions. */
+.subtle {
+  color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+.price {
+  margin-block-start: auto;
+  font: var(--ds-semantic-typography-label-lg-shorthand);
+  letter-spacing: var(--ds-semantic-typography-label-lg-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}

@@ -31,7 +31,6 @@ export interface FilterBarProps {
 
 const rooms = Object.values(Room);
 
-/** A decorative icon per room, to scan the row; the check mark takes its place while a chip is on. */
 const ROOM_ICONS: Record<Room, IconName> = {
   [Room.KITCHEN]: 'cooking-pot',
   [Room.PANTRY]: 'wheat',
@@ -79,7 +78,6 @@ function useChosenFilters() {
 
 interface FilterControlsProps {
   idPrefix: string;
-  /** Classes of each field (label and control): a subgrid in the desktop row, a column in the sheet. */
   fieldClassName: string;
   stores: Pick<Store, 'id' | 'name'>[];
   chosen: ChosenFilters;
@@ -105,7 +103,7 @@ function FilterControls({
         <div
           role="group"
           aria-labelledby={`${idPrefix}-room-filter-label`}
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-3 md:max-w-[34rem]"
         >
           {rooms.map((room) => (
             <Chip
@@ -196,10 +194,11 @@ export function FilterBar({ stores }: FilterBarProps) {
 
   return (
     <>
-      <div className="hidden md:grid grid-cols-[1fr_auto] grid-rows-[auto_auto] items-center gap-x-6 gap-y-2">
+      {/* On a tablet the store sits under the rooms: beside them, the chips would leave one alone. */}
+      <div className="hidden md:flex md:flex-col md:gap-6 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_auto] lg:items-start lg:gap-x-10 lg:gap-y-3">
         <FilterControls
           idPrefix="desktop"
-          fieldClassName="grid grid-rows-subgrid row-span-2 items-center"
+          fieldClassName="flex flex-col items-start gap-3 lg:grid lg:grid-rows-subgrid lg:row-span-2"
           {...controls}
         />
       </div>
@@ -218,7 +217,7 @@ export function FilterBar({ stores }: FilterBarProps) {
               <div className="flex flex-col gap-6">
                 <FilterControls
                   idPrefix="sheet"
-                  fieldClassName="flex flex-col gap-2"
+                  fieldClassName="flex flex-col gap-3"
                   {...controls}
                 />
               </div>

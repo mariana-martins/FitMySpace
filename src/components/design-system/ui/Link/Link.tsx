@@ -17,13 +17,16 @@ import type { Ref } from 'react';
  * The standalone underline is a background gradient, not a border:
  * it grows from the left on hover and leaves towards the right,
  * because only `background-size` is animated while the position
- * jumps between the two ends.
+ * jumps between the two ends. A gradient on an inline-block is one
+ * box, so a link that wraps gets one underline under its last line:
+ * `animated={false}` swaps it for a text decoration under each line.
  * --------------------------------------------------------------- */
 
 export function Link({ ref, ...props }: LinkProps & { ref?: Ref<HTMLAnchorElement> }) {
   const {
     appearance = 'inline',
     size,
+    animated = true,
     opensInNewTab = false,
     stretched = false,
     asChild = false,
@@ -42,6 +45,7 @@ export function Link({ ref, ...props }: LinkProps & { ref?: Ref<HTMLAnchorElemen
         styles.link,
         styles[appearance],
         appearance === 'standalone' && size && styles[`size-${size}` as keyof typeof styles],
+        appearance === 'standalone' && !animated && styles['static-underline'],
         stretched && styles.stretched,
         className,
       )}

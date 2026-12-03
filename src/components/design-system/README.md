@@ -14,6 +14,7 @@ design-system/
 │   │   ├── typography.json    # Font families, raw sizes, weights, and letter-spacing
 │   │   ├── spacing.json       # Base 4px scale (4–128px), also used by sizes
 │   │   ├── size.json          # Layout widths (400/560/640/720/768/1024/1280px)
+│   │   ├── aspect-ratio.json  # Raw frame ratios (1:1, 4:3, 16:9)
 │   │   ├── border-width.json  # Raw stroke widths (0/1/2/4px)
 │   │   ├── radii.json         # Raw border-radius pixel values
 │   │   ├── motion.json        # Durations on 80ms steps and easing curves
@@ -24,6 +25,7 @@ design-system/
 │   │   ├── colour.json         # Semantic backgrounds, text, borders and focus halos (e.g. brand, utility)
 │   │   ├── typography.json    # Display, heading, body, control, label, and caption roles (+ generated shorthand)
 │   │   ├── spacing.json       # Inset (padding), control padding, gap, and section layout spacing
+│   │   ├── aspect-ratio.json  # Picture frames (square, landscape, wide)
 │   │   ├── size.json          # Control heights, icons, checkbox/radio boxes, switch tracks and knobs, badge heights, click targets, thumbnails, containers, prose width
 │   │   ├── border-width.json  # Stroke roles (default, interactive, selected, indicator, halo)
 │   │   ├── radii.json         # Interactive, container, and surface border radiuses
@@ -35,7 +37,7 @@ design-system/
 │   │   ├── alert-dialog.json  # AlertDialog surface, edge, shadow, header text, footer divider, spacing and motion
 │   │   ├── alert.json         # Alert background, text and border for each utility colour, soft and fill, plus padding and gaps
 │   │   ├── badge.json         # Badge fill and soft colours, sizes, and shapes
-│   │   ├── card.json          # Card surface, border, shadow, media frame, padding and gap
+│   │   ├── card.json          # Card surface, border, shadow, media frame and ratios, padding and gap
 │   │   ├── breadcrumb.json    # Breadcrumb link, current page and separator colours, sizes, target height
 │   │   ├── button.json        # Button variant colours, sizes, shapes, and icon sizing
 │   │   ├── checkbox.json      # Checkbox box, mark, label, hint and error colours and sizes
@@ -54,7 +56,7 @@ design-system/
 │   │   ├── select.json        # Select + SelectField trigger, list, option, and group-label styling
 │   │   ├── sheet.json         # Sheet surface, edge, shadow, header text, footer divider, spacing and motion
 │   │   ├── skip-link.json     # SkipLink fill, text, shadow, layer, padding, offset from the window edge, motion
-│   │   ├── skeleton.json      # Skeleton pulse colours, shape radii, motion, and text sizes
+│   │   ├── skeleton.json      # Skeleton pulse colours, shape radii and ratios, motion, and text sizes
 │   │   ├── switch.json        # Switch track edge and fill, knob, label, hint and error colours and sizes
 │   │   ├── tabs.json          # Tabs list, trigger and selected-bar colours, sizes, motion
 │   │   ├── textarea.json      # Textarea + TextareaField colours, states, halo, and sizes
@@ -79,6 +81,7 @@ design-system/
 │   ├── LinkCard.tsx               # LinkCard + LinkCardGrid: whole-card links to other Storybook pages
 │   ├── LinkCard.module.css
 │   ├── LinkCard.test.tsx
+│   ├── iconSizeStyle.ts           # Sizes an Icon box to any CSS length (a size token or a percentage)
 │   ├── priceStyle.ts              # The price type style shared by the product patterns
 │   ├── sampleImages.ts            # Inline SVG pictures for stories and patterns (SHELF_IMAGE)
 │   ├── sampleProducts.tsx         # Sample catalogue + SampleProductGrid for the search patterns
@@ -94,6 +97,7 @@ design-system/
 ├── contributing/    # Storybook page: new-component checklist and accessibility, linking to AGENTS.md
 │   └── Contributing.mdx
 ├── foundations/     # One Storybook page per tier-2 token file
+│   ├── aspect-ratio/AspectRatio.stories.tsx
 │   ├── border-width/BorderWidth.stories.tsx
 │   ├── colour/Colours.stories.tsx
 │   ├── focus/Focus.stories.tsx
@@ -329,7 +333,7 @@ Baselines are made only on Linux, by CI (ADR 0007). When the visual job fails it
 
 ### Foundation docs helpers
 
-Each tier-2 token file has a Foundation page in `foundations/` (Colour, Typography, Spacing, Size, Radii, Border Width, Layer, Shadow, Focus, Motion). The pages never keep their own token lists: they read `tokens.docs.json` through `docs/tokens.ts` (`getTokens('semantic', 'spacing')`, `groupTokens(tokens, 2)`, `formatTokenLabel`) and render it with `docs/FoundationPage` (`FoundationPage`, `TokenGroup`, `TokenRow`, `InlineCode`). To link from a story to another Storybook page use `StorybookLink` (a story renders in an iframe, so a plain link would open inside it); in a `docs.description` Markdown string a plain `[text](?path=/docs/...)` link already works. A new token shows up on its page after `npm run tokens:build`; only the prose (group descriptions) is written by hand.
+Each tier-2 token file has a Foundation page in `foundations/` (Colour, Typography, Spacing, Size, Aspect Ratio, Radii, Border Width, Layer, Shadow, Focus, Motion). The pages never keep their own token lists: they read `tokens.docs.json` through `docs/tokens.ts` (`getTokens('semantic', 'spacing')`, `groupTokens(tokens, 2)`, `formatTokenLabel`) and render it with `docs/FoundationPage` (`FoundationPage`, `TokenGroup`, `TokenRow`, `InlineCode`). To link from a story to another Storybook page use `StorybookLink` (a story renders in an iframe, so a plain link would open inside it); in a `docs.description` Markdown string a plain `[text](?path=/docs/...)` link already works. A new token shows up on its page after `npm run tokens:build`; only the prose (group descriptions) is written by hand.
 
 The Introduction page uses `docs/LinkCard` inside a `LinkCardGrid` (a list) to link to each foundation and component page. The title's link stretches over the whole card with `::after`, so the link's name stays the title; the preview is `aria-hidden` and `inert`, so real components can be rendered in it without taking focus.
 

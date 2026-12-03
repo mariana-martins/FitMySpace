@@ -1,1 +1,1 @@
-export { ProductCard, type ProductCardProps } from './ProductCard';
+export { PRODUCT_IMAGE_RATIO, ProductCard, type ProductCardProps } from './ProductCard';

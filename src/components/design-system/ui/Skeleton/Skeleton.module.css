@@ -31,13 +31,13 @@
 
 .rectangle {
   inline-size: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--ds-component-skeleton-shape-aspect-ratio-rectangle);
   border-radius: var(--ds-component-skeleton-shape-radii-rectangle);
 }
 
 .circle {
   inline-size: var(--ds-component-skeleton-shape-circle-size);
-  aspect-ratio: 1;
+  aspect-ratio: var(--ds-component-skeleton-shape-aspect-ratio-circle);
   border-radius: var(--ds-component-skeleton-shape-radii-circle);
 }
 

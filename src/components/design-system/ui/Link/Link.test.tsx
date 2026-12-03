@@ -89,6 +89,34 @@ describe('Link — appearance', () => {
     expect(screen.getByRole('link')).toBeInTheDocument();
   });
 
+  it('slides its underline in by default, and drops the slide with animated={false}', () => {
+    render(
+      <>
+        <Link href="/recent" appearance="standalone">
+          Recent arrivals
+        </Link>
+        <Link href="/products/1" appearance="standalone" animated={false}>
+          Clear acrylic pantry organiser set
+        </Link>
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Recent arrivals' })).not.toHaveClass(
+      'static-underline',
+    );
+    expect(screen.getByRole('link', { name: /pantry organiser/ })).toHaveClass('static-underline');
+    expect(screen.getByRole('link', { name: /pantry organiser/ })).not.toHaveAttribute('animated');
+  });
+
+  it('does not accept animated on an inline link', () => {
+    render(
+      // @ts-expect-error -- an inline link keeps its resting underline and has no slide to drop
+      <Link href="/returns" animated={false}>
+        returns policy
+      </Link>,
+    );
+    expect(screen.getByRole('link')).not.toHaveClass('static-underline');
+  });
+
   it('passes aria-current through for the current page', () => {
     render(
       <Link href="/recent" appearance="standalone" aria-current="page">
