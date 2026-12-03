@@ -12,16 +12,18 @@ export function useSearch() {
   const searchParams = useSearchParams();
 
   /**
-   * Updates a specific URL search parameter and pushes the new URL.
+   * Sets URL search parameters (null removes one) and pushes the new URL.
    * Resets to page 1 on any filter change (page 1 is implicit, matching usePagination).
    * Keeps the scroll position so the filters stay in view while results update.
    */
-  const updateParams = (key: string, value: string | null) => {
+  const updateParams = (changes: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (value) {
-      params.set(key, value);
-    } else {
-      params.delete(key);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
     }
     params.delete('page');
     const queryString = params.toString();
@@ -33,32 +35,16 @@ export function useSearch() {
    * @param query - The search text
    */
   const handleSearch = (query: string) => {
-    updateParams('query', query || null);
+    updateParams({ query: query || null });
   };
 
   /**
-   * Toggles the room filter. If the room is already selected, it removes the filter.
-   * @param room - The room category to filter by
+   * Sets the room and store filters together. The caller passes both, from the choice the person
+   * last made, so a change made before the previous one reached the URL does not undo it.
+   * @param filters - The room and the store id to filter by; null clears one
    */
-  const handleRoomFilter = (room: Room) => {
-    const currentRoom = searchParams.get('room');
-    if (currentRoom === room) {
-      updateParams('room', null);
-    } else {
-      updateParams('room', room);
-    }
-  };
-
-  /**
-   * Updates the store filter.
-   * @param storeId - The store ID to filter by, or 'all' to clear the filter
-   */
-  const handleStoreFilter = (storeId: string) => {
-    if (storeId === 'all') {
-      updateParams('store', null);
-    } else {
-      updateParams('store', storeId);
-    }
+  const setFilters = ({ room, store }: { room: Room | null; store: string | null }) => {
+    updateParams({ room, store });
   };
 
   const currentQuery = searchParams.get('query') || '';
@@ -68,8 +54,7 @@ export function useSearch() {
 
   return {
     handleSearch,
-    handleRoomFilter,
-    handleStoreFilter,
+    setFilters,
     currentQuery,
     currentRoom,
     currentStore,

@@ -1,4 +1,4 @@
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import type { ComponentProps } from 'react';
 import preview from '#.storybook/preview';
 
@@ -7,6 +7,18 @@ import type { IconName } from '../Icon';
 import { Button } from '../Button';
 import { useState } from 'react';
 import { Chip } from './';
+
+/** The box of a chip's check mark, which the CSS fades in while the chip is selected. */
+function checkMarkOf(chip: HTMLElement): HTMLElement {
+  const checkMark = chip.querySelector('.lucide-check')?.parentElement;
+  if (!checkMark) throw new Error('The chip has no check mark');
+  return checkMark;
+}
+
+/** The width of the slot that holds a chip's check mark: none while a chip without an icon is off. */
+function checkSlotWidth(chip: HTMLElement): number {
+  return checkMarkOf(chip).parentElement?.getBoundingClientRect().width ?? 0;
+}
 
 const meta = preview.meta({
   title: 'Design System/Components/Actions/Chip',
@@ -30,7 +42,9 @@ const meta = preview.meta({
           '- **Show the result:** Update the list right away and say how many items match, e.g. in a live region near the results.\n\n' +
           '### Key Features\n' +
           '- **Native toggle** — `<button type="button" aria-pressed>`: Enter and Space work, and screen readers announce the state.\n' +
-          '- **Not colour alone** — a selected chip gains a check mark and a 2px brand edge, drawn with an inset shadow so the layout never shifts.\n' +
+          '- **Brand at rest, filled when on** — a chip rests on a pale brand tint, so a row of filters carries the brand; the selected one takes the full brand fill with white text.\n' +
+          '- **Not colour alone** — a selected chip gains a check mark and a 2px darker edge, drawn with an inset shadow so the layout never shifts.\n' +
+          '- **Motion** — the mark that leaves shrinks, turns and fades; then the check mark is drawn in, short stroke first, while the chip widens around it, so moving the selection from one chip to another reads as one motion. The text changes colour in one step, when the fill is half way, so it never fades into it. With reduced motion everything changes at once.\n' +
           '- **2 sizes** — `sm` (32px) and `md` (40px), the Button heights, so chips and buttons line up.\n' +
           '- **Decorative icon** — `icon` is hidden from screen readers and swaps for the check mark while selected.\n' +
           '- **High contrast** — a selected chip uses the system highlight colours in Windows High Contrast.\n\n' +
@@ -152,7 +166,7 @@ export const AllSizes = meta.story({
     docs: {
       description: {
         story:
-          'Two sizes with the Button heights: `md` (40px) and `sm` (32px). Each is shown off and on: the selected chip adds a check mark, a pale brand fill and a thicker edge.',
+          'Two sizes with the Button heights: `md` (40px) and `sm` (32px). Each is shown off and on: a chip rests on a pale brand tint, and the selected one adds a check mark, a full brand fill and a thicker edge.',
       },
       source: {
         code: `<Chip size="md" selected={false}>Medium</Chip>\n<Chip size="md" selected>Medium selected</Chip>\n<Chip size="sm" selected={false}>Small</Chip>`,
@@ -160,10 +174,15 @@ export const AllSizes = meta.story({
     },
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Medium selected' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    const resting = canvas.getByRole('button', { name: 'Medium' });
+    const selected = canvas.getByRole('button', { name: 'Medium selected' });
+    await expect(selected).toHaveAttribute('aria-pressed', 'true');
+
+    // The check mark shows only on the selected chip; the resting one keeps no room for it.
+    await expect(getComputedStyle(checkMarkOf(selected)).opacity).toBe('1');
+    await expect(getComputedStyle(checkMarkOf(resting)).opacity).toBe('0');
+    await expect(checkSlotWidth(resting)).toBe(0);
+    await expect(checkSlotWidth(selected)).toBeGreaterThan(0);
   },
 });
 
@@ -376,8 +395,12 @@ export const RoomFilterExampleInteraction = RoomFilterExample.extend({
       'true',
     );
     await expect(canvas.getByRole('status')).toHaveTextContent('36 products');
+    const kitchen = within(group).getByRole('button', { name: 'Kitchen' });
+    // The check mark fades in over the room's icon, and out again once the filters are cleared.
+    await waitFor(() => expect(getComputedStyle(checkMarkOf(kitchen)).opacity).toBe('1'));
 
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('63 products');
+    await waitFor(() => expect(getComputedStyle(checkMarkOf(kitchen)).opacity).toBe('0'));
   },
 });

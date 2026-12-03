@@ -15,16 +15,21 @@
       },
       "background": {
         "default": {
-          "value": "{semantic.colour.background.default.base}"
+          "value": "{semantic.colour.background.brand.soft}",
+          "comment": "A pale brand tint, so a row of filters carries the brand before any is on."
         },
         "hover": {
-          "value": "{semantic.colour.background.default.hover}"
+          "value": "{semantic.colour.background.brand.soft-hover}"
         },
         "active": {
-          "value": "{semantic.colour.background.default.active}"
+          "value": "{semantic.colour.background.brand.soft-active}"
         },
         "selected": {
-          "value": "{semantic.colour.background.brand.soft}"
+          "value": "{semantic.colour.background.brand.base}",
+          "comment": "A full brand fill: the chip that is on stands out from the tinted ones."
+        },
+        "selected-hover": {
+          "value": "{semantic.colour.background.brand.hover}"
         },
         "disabled": {
           "value": "{semantic.colour.background.disabled}"
@@ -32,16 +37,17 @@
       },
       "border": {
         "default": {
-          "value": "{semantic.colour.border.default.base}"
-        },
-        "hover": {
-          "value": "{semantic.colour.border.default.active}"
-        },
-        "selected": {
           "value": "{semantic.colour.border.brand.base}"
         },
-        "selected-hover": {
+        "hover": {
           "value": "{semantic.colour.border.brand.hover}"
+        },
+        "selected": {
+          "value": "{semantic.colour.border.brand.active}",
+          "comment": "Darker than the fill, so the thicker selected edge still shows."
+        },
+        "selected-hover": {
+          "value": "{semantic.colour.border.brand.active}"
         },
         "disabled": {
           "value": "{semantic.colour.border.disabled}"
@@ -49,10 +55,11 @@
       },
       "text": {
         "default": {
-          "value": "{semantic.colour.text.default.base}"
+          "value": "{semantic.colour.text.brand.hover}",
+          "comment": "The darker brand text: it stays readable on the tint at rest, under the pointer and pressed."
         },
         "selected": {
-          "value": "{semantic.colour.text.brand.active}"
+          "value": "{semantic.colour.text.inverse}"
         },
         "disabled": {
           "value": "{semantic.colour.text.disabled}"
@@ -98,6 +105,26 @@
           "iconSize": {
             "value": "{semantic.size.icon.sm}"
           }
+        }
+      },
+      "motion": {
+        "duration": {
+          "value": "{semantic.motion.duration.moderate}",
+          "comment": "How long the chip takes to grow or shrink around its mark, and a mark to come in."
+        },
+        "duration-exit": {
+          "value": "{semantic.motion.duration.fast}",
+          "comment": "How long the mark that leaves takes to go. The one that comes in starts halfway through, so the two never sit on top of each other."
+        },
+        "easing": {
+          "value": "{semantic.motion.easing.move}"
+        },
+        "easing-enter": {
+          "value": "{semantic.motion.easing.enter}"
+        },
+        "easing-exit": {
+          "value": "{semantic.motion.easing.standard}",
+          "comment": "Fast at the start, so the mark that leaves is mostly gone before the next one comes in."
         }
       }
     }

@@ -48,7 +48,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
           <SearchBar className="max-w-xl mx-auto" />
         </section>
 
-        <section className="mb-4">
+        <section className="mb-6">
           <FilterBar stores={stores} />
         </section>
 

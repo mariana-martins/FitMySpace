@@ -48,8 +48,8 @@ FitMySpace/
 │   │   └── design-system/            # noindex check page; goes with the last legacy component
 │   │
 │   ├── components/
-│   │   ├── molecules/, organisms/,   # Legacy app components (Atomic Design), being migrated;
-│   │   │   templates/                #   no atoms are left
+│   │   ├── organisms/, templates/,   # Legacy app components (Atomic Design), being migrated;
+│   │   │   (molecules/ is gone)      #   no atoms are left
 │   │   └── design-system/            # See its README.md
 │   │       ├── ui/                   # One folder per component (Name.tsx, .types.ts, .module.css,
 │   │       │                         #   .test.tsx, .stories.tsx, index.tsx)

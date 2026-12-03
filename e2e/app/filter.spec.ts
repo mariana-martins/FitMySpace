@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import {
   chooseStoreFilter,
@@ -10,6 +10,22 @@ import {
 
 /** The store id of `IKEA` in `src/mocks/data.ts`, which is what the filter sends as `?store=`. */
 const IKEA_STORE_ID = '2';
+
+/**
+ * Holds every server render of a client navigation (the requests Next.js marks with an `rsc`
+ * header) until the returned function is called, so a test can act while the URL is still the old one.
+ */
+async function holdNavigations(page: Page): Promise<() => void> {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/*', async (route) => {
+    if (route.request().headers()['rsc']) await released;
+    await route.fallback();
+  });
+  return release;
+}
 
 test.describe('filters', () => {
   test('a room filter narrows the results and toggles off', async ({ page }) => {
@@ -63,5 +79,28 @@ test.describe('filters', () => {
 
     await expect(page).toHaveURL(/room=kitchen/);
     await expect(page).not.toHaveURL(/page=/);
+  });
+
+  test('a filter shows at once, and a second one chosen before the page updates keeps it', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+    const release = await holdNavigations(page);
+
+    const pantry = page.getByRole('button', { name: 'Pantry' });
+    await pantry.click();
+
+    // The server has not answered: the URL is still the old one, but the chip already says pressed.
+    await expect(pantry).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).not.toHaveURL(/room=/);
+
+    await chooseStoreFilter(page, 'IKEA');
+    await expect(page.getByRole('combobox', { name: 'Filter by store' })).toHaveText('IKEA');
+
+    release();
+
+    await expect(page).toHaveURL(new RegExp(`room=pantry&store=${IKEA_STORE_ID}`));
+    await expect(pantry).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('combobox', { name: 'Filter by store' })).toHaveText('IKEA');
   });
 });
