@@ -37,8 +37,8 @@ rules below are its essentials.
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
-- **Migrating legacy components** (`atoms/Input`, `SearchInput`,
-  `atoms/Select`...) follows `docs/migration-plan.md` only: its order, one legacy
+- **Migrating legacy components** (`atoms/Select`, `atoms/CustomLink`,
+  `organisms/FilterBar`...) follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was

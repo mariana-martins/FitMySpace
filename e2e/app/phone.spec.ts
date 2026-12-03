@@ -10,7 +10,7 @@ import {
 
 /*
  * The journeys on a phone (the `phone` project, a Pixel 7 viewport with touch). The desktop journeys
- * never see what only the small screen shows: the menu button, the search form's round submit, the
+ * never see what only the small screen shows: the menu button, the search form beside its button, the
  * product actions stacked in one column. A responsive class that loses to a design-system CSS Module
  * (Tailwind's utilities sit in a cascade layer, the modules do not) shows up here and nowhere else.
  */

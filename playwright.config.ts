@@ -38,7 +38,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: 'phone.spec.ts' },
     /*
-     * A phone: the small-screen layout (menu button, the search form's round submit, the product
+     * A phone: the small-screen layout (menu button, the search form beside its button, the product
      * actions in one column) that no desktop journey sees. Chromium, so CI installs no other browser.
      */
     { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: 'phone.spec.ts' },
