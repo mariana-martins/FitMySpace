@@ -25,8 +25,8 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 
 ### Phase 3: UI Foundation (Atomic Design)
 
-- ✅ Legacy app components in `atoms/`, `molecules/`, `organisms/` and `templates/`. They are
-  being replaced by the design system one per PR (Phase 9); `npm run adoption` lists the ones the
+- ✅ Legacy app components in `molecules/`, `organisms/` and `templates/` (the `atoms/` are all
+  migrated). They are being replaced by the design system one per PR (Phase 9); `npm run adoption` lists the ones the
   app still imports
 - ✅ Error boundaries implemented (react-error-boundary & Next.js error.tsx)
 - ✅ Loading states implemented

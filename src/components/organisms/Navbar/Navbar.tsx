@@ -1,12 +1,12 @@
 'use client';
 
-import { CustomLink } from '@/components/atoms/CustomLink/CustomLink';
+import { Link } from '@/components/design-system';
 import * as Dialog from '@radix-ui/react-dialog';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import NextLink from 'next/link';
 import { useState } from 'react';
-import Link from 'next/link';
 
 const navigation = [
   { name: 'Recent Arrivals', href: '/recent' },
@@ -35,9 +35,9 @@ export function Navbar() {
       className="w-full border-b border-slate-200 bg-white shadow-sm"
     >
       <div className={barStyles}>
-        <Link href="/" aria-label="Fit My Space Home" className={brandLinkStyles}>
+        <NextLink href="/" aria-label="Fit My Space Home" className={brandLinkStyles}>
           Fit My Space
-        </Link>
+        </NextLink>
 
         {/* Desktop Navigation Links */}
         <ul className="hidden md:flex space-x-6 shrink-0 items-center">
@@ -45,9 +45,14 @@ export function Navbar() {
             const isActive = pathname === item.href;
             return (
               <li key={item.name}>
-                <CustomLink href={item.href} isActive={isActive}>
-                  {item.name}
-                </CustomLink>
+                <Link
+                  asChild
+                  appearance="standalone"
+                  size="lg"
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  <NextLink href={item.href}>{item.name}</NextLink>
+                </Link>
               </li>
             );
           })}
@@ -72,14 +77,14 @@ export function Navbar() {
               <Dialog.Title className="sr-only">Mobile navigation menu</Dialog.Title>
 
               <div className={barStyles}>
-                <Link
+                <NextLink
                   href="/"
                   aria-label="Fit My Space Home"
                   className={brandLinkStyles}
                   onClick={closeMobileMenu}
                 >
                   Fit My Space
-                </Link>
+                </NextLink>
 
                 <Dialog.Close asChild>
                   <button type="button" className={menuButtonStyles} aria-label="Close menu">
@@ -93,7 +98,7 @@ export function Navbar() {
                   const isActive = pathname === item.href;
                   return (
                     <li key={item.name}>
-                      <Link
+                      <NextLink
                         href={item.href}
                         className={cn(
                           'block px-4 py-3 rounded-lg text-lg font-medium transition-colors',
@@ -106,7 +111,7 @@ export function Navbar() {
                         onClick={closeMobileMenu}
                       >
                         {item.name}
-                      </Link>
+                      </NextLink>
                     </li>
                   );
                 })}

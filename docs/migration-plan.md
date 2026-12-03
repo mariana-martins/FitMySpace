@@ -1,7 +1,7 @@
 # Migrating the app onto the design system
 
-How the app's legacy components (`src/components/atoms`, `molecules`, `organisms`, `templates`)
-are replaced by the design system (`src/components/design-system`). The decisions behind it are in
+How the app's legacy components (`src/components/atoms`, `molecules`, `organisms`, `templates`;
+the atoms are all done) are replaced by the design system (`src/components/design-system`). The decisions behind it are in
 [ADR 0006](adr/0006-migration-order.md) (one component across the whole app at a time) and
 [ADR 0008](adr/0008-e2e-before-migration.md) (the journeys run on every migration PR).
 
@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 11 of 32 design-system
-  components, 11 of 11 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 12 of 32 design-system
+  components, 10 of 10 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -56,7 +56,7 @@ The adoption report's "nothing imports" line is the check that it can go.
 
 1. **Drop-in:** SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton (with SkeletonCard and
    ProductGridSkeleton) and Badge. All done.
-2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink.
+2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar, ProductCard, ProductGrid with
    SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every page uses it.
 
@@ -183,6 +183,16 @@ anywhere else it is as wide as its value or the width it is given (story "Width 
 not the placeholder: it shows in the text colour and is checked in the list. Choosing it still
 clears the filter through `handleStoreFilter`. The journeys find the trigger by role and name
 ("Filter by store", the option names), and neither changed, so no selector moved.
+
+Done: CustomLink, the last atom, in the desktop links of `Navbar`. Each is a standalone `Link`,
+`size="lg"`, wrapping Next.js `<Link>` with `asChild`, as in the Main Navigation pattern, and
+`isActive` became `aria-current="page"`: the underline slides in on hover and stays on the current
+page, so the state does not rest on colour. In `Navbar`, Next.js `<Link>` is imported as
+`NextLink`, the name the pattern's code uses. The brand link and the phone menu's links are plain
+`NextLink`s with Tailwind classes, not a legacy component: they move with `Navbar` and the Site
+Header pattern. `Navbar`'s tests now check `aria-current`, which only the CustomLink test did.
+With `src/components/atoms` gone, `npm run adoption` skips a tier that has no folder. The journeys
+find the links by role and name ("Recent Arrivals", "About Us"), so no selector moved.
 
 ## Every migration PR
 

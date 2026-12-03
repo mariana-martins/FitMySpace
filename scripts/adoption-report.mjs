@@ -1,4 +1,4 @@
-import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
 /*
@@ -76,11 +76,14 @@ function readExportOwners(componentNames) {
 }
 
 function listLegacyComponents() {
-  return LEGACY_TIERS.flatMap((tier) =>
-    readdirSync(join(SOURCE_ROOT, 'components', tier), { withFileTypes: true })
+  return LEGACY_TIERS.flatMap((tier) => {
+    const tierPath = join(SOURCE_ROOT, 'components', tier);
+    // Git keeps no empty folder: once a tier's last component is deleted, its folder is gone.
+    if (!existsSync(tierPath)) return [];
+    return readdirSync(tierPath, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => `${tier}/${entry.name}`),
-  );
+      .map((entry) => `${tier}/${entry.name}`);
+  });
 }
 
 /** `@/x` and relative specifiers as a path inside `src`, or null for a package. */
