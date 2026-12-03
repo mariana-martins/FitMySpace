@@ -32,6 +32,7 @@ design-system/
 │   │   ├── layer.json         # Stacking layers (overlay, floating, toast)
 │   │   └── shadow.json        # Elevation roles (raised, floating, overlay, sunken)
 │   ├── tier-3-definitions/    # Component-level token mappings
+│   │   ├── alert-dialog.json  # AlertDialog surface, edge, shadow, header text, footer divider, spacing and motion
 │   │   ├── alert.json         # Alert background, text and border for each utility colour, soft and fill, plus padding and gaps
 │   │   ├── badge.json         # Badge fill and soft colours, sizes, and shapes
 │   │   ├── card.json          # Card surface, border, shadow, media frame, padding and gap
@@ -39,6 +40,7 @@ design-system/
 │   │   ├── button.json        # Button variant colours, sizes, shapes, and icon sizing
 │   │   ├── checkbox.json      # Checkbox box, mark, label, hint and error colours and sizes
 │   │   ├── chip.json          # Chip resting, hover, selected and disabled colours, sizes, edge
+│   │   ├── combobox.json      # Combobox list, active option, and empty-message styling
 │   │   ├── dialog.json        # Dialog surface, edge, shadow, header text, footer divider, spacing and motion
 │   │   ├── empty-state.json   # EmptyState icon circle, title and description colours, spacing
 │   │   ├── icon.json          # Icon box sizes (xs 12 / sm 16 / md 20 / lg 24px)
@@ -46,12 +48,15 @@ design-system/
 │   │   ├── link.json          # Link colours, underline widths and offset, motion, standalone sizes
 │   │   ├── list.json          # List surface, dividers, title and description colours, leading circle, row sizes
 │   │   ├── pagination.json    # Pagination page, current page, ellipsis and disabled colours, sizes, shape
+│   │   ├── popover.json       # Popover surface, edge, shadow, title and footer divider
 │   │   ├── radio-group.json   # RadioGroup circle, dot, label, hint and error colours and sizes
 │   │   ├── search-field.json  # SearchField label and hint colours, spacing
 │   │   ├── select.json        # Select + SelectField trigger, list, option, and group-label styling
+│   │   ├── sheet.json         # Sheet surface, edge, shadow, header text, footer divider, spacing and motion
 │   │   ├── skip-link.json     # SkipLink fill, text, shadow, layer, padding, offset from the window edge, motion
 │   │   ├── skeleton.json      # Skeleton pulse colours, shape radii, motion, and text sizes
 │   │   ├── switch.json        # Switch track edge and fill, knob, label, hint and error colours and sizes
+│   │   ├── tabs.json          # Tabs list, trigger and selected-bar colours, sizes, motion
 │   │   ├── textarea.json      # Textarea + TextareaField colours, states, halo, and sizes
 │   │   ├── toast.json         # Toast card surface, text and edge per variant, sizes, spacing and motion
 │   │   └── tooltip.json       # Tooltip bubble surface, text, shadow, shape, max width, padding and motion
@@ -126,6 +131,8 @@ design-system/
 ├── ui/              # Components only (colocated with stories)
 │   ├── Alert/       # Sidebar: Components/Feedback/Alert (live region: role="status", "alert" or none, set by live)
 │   │   └── … (same files as Button)
+│   ├── AlertDialog/ # Sidebar: Components/Overlays/AlertDialog (Radix AlertDialog: AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogBody, AlertDialogFooter, AlertDialogCancel, AlertDialogAction)
+│   │   └── … (same files as Button)
 │   ├── Badge/       # Sidebar: Components/Display/Badge
 │   │   └── … (same files as Button)
 │   ├── Breadcrumb/  # Sidebar: Components/Navigation/Breadcrumb (Breadcrumb, BreadcrumbItem, BreadcrumbLink)
@@ -137,11 +144,13 @@ design-system/
 │   │   ├── Button.module.css
 │   │   ├── Button.test.tsx
 │   │   └── Button.stories.tsx
+│   ├── Card/        # Sidebar: Components/Display/Card (Card + CardMedia, asChild via Radix Slot)
+│   │   └── … (same files as Button)
 │   ├── Checkbox/    # Sidebar: Components/Forms/Checkbox (Radix Checkbox)
 │   │   └── … (same files as Button)
 │   ├── Chip/        # Sidebar: Components/Actions/Chip (toggle button, aria-pressed)
 │   │   └── … (same files as Button)
-│   ├── Card/        # Sidebar: Components/Display/Card (Card + CardMedia, asChild via Radix Slot)
+│   ├── Combobox/    # Sidebar: Components/Forms/Combobox (editable combobox with list autocomplete, written by hand)
 │   │   └── … (same files as Button)
 │   ├── Dialog/      # Sidebar: Components/Overlays/Dialog (Radix Dialog: Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose)
 │   │   └── … (same files as Button)
@@ -157,6 +166,8 @@ design-system/
 │   │   └── … (same files as Button)
 │   ├── Pagination/  # Sidebar: Components/Navigation/Pagination (Pagination, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis, getPaginationRange)
 │   │   └── … (same files as Button, plus getPaginationRange.ts)
+│   ├── Popover/     # Sidebar: Components/Overlays/Popover (Radix Popover: PopoverTrigger, PopoverContent, PopoverTitle, PopoverFooter, PopoverClose)
+│   │   └── … (same files as Button)
 │   ├── RadioGroup/  # Sidebar: Components/Forms/RadioGroup (Radix RadioGroup: RadioGroup, RadioGroupItem)
 │   │   └── … (same files as Button)
 │   ├── SearchField/ # Sidebar: Components/Forms/SearchField (form role="search", Clear and Search buttons)
@@ -165,11 +176,15 @@ design-system/
 │   │   └── … (same files as Button)
 │   ├── SelectField/ # Sidebar: Components/Forms/SelectField
 │   │   └── … (same files as Button)
+│   ├── Sheet/       # Sidebar: Components/Overlays/Sheet (Radix Dialog: Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose)
+│   │   └── … (same files as Button)
 │   ├── Skeleton/    # Sidebar: Components/Display/Skeleton (loading placeholder, aria-hidden)
 │   │   └── … (same files as Button)
 │   ├── SkipLink/    # Sidebar: Components/Navigation/SkipLink (first link of the page, shown on focus)
 │   │   └── … (same files as Button)
 │   ├── Switch/      # Sidebar: Components/Forms/Switch (Radix Switch)
+│   │   └── … (same files as Button)
+│   ├── Tabs/        # Sidebar: Components/Navigation/Tabs (Radix Tabs: Tabs, TabsList, TabsTrigger, TabsContent)
 │   │   └── … (same files as Button)
 │   ├── TextField/   # Sidebar: Components/Forms/TextField
 │   │   └── … (same files as Button)
@@ -201,8 +216,8 @@ design-system/
     └── utilityVariants.test.ts
 ```
 
-- Components are built using CSS Modules with native CSS custom properties (generated by Style Dictionary) and Radix UI primitives (`@radix-ui/react-slot`, `@radix-ui/react-label`, `@radix-ui/react-checkbox`, `@radix-ui/react-radio-group`, `@radix-ui/react-select`, `@radix-ui/react-switch`, `@radix-ui/react-dialog`, `@radix-ui/react-toast`, `@radix-ui/react-tooltip`, `@radix-ui/react-visually-hidden`, and the `@radix-ui/react-use-controllable-state` and `@radix-ui/react-compose-refs` utilities). Interactive form controls with a custom look (`Checkbox`, `RadioGroup`, `Select`, `Switch`) use Radix, which keeps a hidden native input for form submission; text fields stay native `<input>` and `<textarea>`.
-- **Server rendering:** anything without client-only React renders on the server — no `'use client'`, no JavaScript to show it: `Alert`, `Icon`, `List`, `SkipLink`, `Textarea`, `TextareaField`, `Breadcrumb`, `Pagination`, `Link`, `Card`, `EmptyState`, `Skeleton`, `Typography`. `useId` works on the server, and a server component may render a client one (such as Radix `VisuallyHidden`) without becoming one. `Input` and `TextField` are client components because of a ref and a click handler, `SearchField` because of its state, and every Radix control (`Checkbox`, `RadioGroup`, `Select`, `SelectField`, `Switch`, `Dialog`, `Tooltip`, `Toast`) because of its hooks.
+- Components are built using CSS Modules with native CSS custom properties (generated by Style Dictionary) and Radix UI primitives (`@radix-ui/react-slot`, `@radix-ui/react-label`, `@radix-ui/react-checkbox`, `@radix-ui/react-radio-group`, `@radix-ui/react-select`, `@radix-ui/react-switch`, `@radix-ui/react-dialog`, `@radix-ui/react-alert-dialog`, `@radix-ui/react-popover`, `@radix-ui/react-tabs`, `@radix-ui/react-toast`, `@radix-ui/react-tooltip`, `@radix-ui/react-visually-hidden`, and the `@radix-ui/react-use-controllable-state` and `@radix-ui/react-compose-refs` utilities). Interactive form controls with a custom look (`Checkbox`, `RadioGroup`, `Select`, `Switch`) use Radix, which keeps a hidden native input for form submission; text fields stay native `<input>` and `<textarea>`.
+- **Server rendering:** anything without client-only React renders on the server — no `'use client'`, no JavaScript to show it: `Alert`, `Icon`, `List`, `SkipLink`, `Textarea`, `TextareaField`, `Breadcrumb`, `Pagination`, `Link`, `Card`, `EmptyState`, `Skeleton`, `Typography`. `useId` works on the server, and a server component may render a client one (such as Radix `VisuallyHidden`) without becoming one. `Input` and `TextField` are client components because of a ref and a click handler, `SearchField` because of its state, and every Radix control (`Checkbox`, `RadioGroup`, `Select`, `SelectField`, `Switch`, `Dialog`, `AlertDialog`, `Popover`, `Sheet`, `Tabs`, `Tooltip`, `Toast`) because of its hooks, and `Combobox` because of its state.
 - Accessibility rules (such as `aria-label` on icon-only `Button`, `htmlFor` on `Label as="label"`, and a required `error` message when `TextField`, `TextareaField`, `SelectField`, `Checkbox` or `Switch` is `invalid`) are enforced at compile time via TypeScript discriminated unions.
 - Design tokens are managed using Style Dictionary.
 - **Entry point:** the app imports from `@/components/design-system` (`index.ts`); ESLint rejects deeper imports outside the folder, except `tokens/tokens.css`. Components take `ref` as a prop (React 19), not through `forwardRef`, which ESLint rejects inside the design system.
