@@ -33,7 +33,9 @@
   align-items: center;
   gap: var(--select-gap);
   box-sizing: border-box;
-  inline-size: 100%;
+  /* No width of its own, like a native <select>: a parent that stretches its children (a field
+     column, a grid cell) makes it fill the space, anywhere else it is as wide as its value. A
+     width here would also beat the app's utility classes, which sit in a cascade layer. */
   min-inline-size: 0;
   min-block-size: var(--select-min-height);
   margin: 0;
