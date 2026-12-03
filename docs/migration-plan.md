@@ -28,8 +28,8 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 9 of 32 design-system
-  components, 14 of 14 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 10 of 32 design-system
+  components, 12 of 12 legacy components.
 
 ## Step 0: the page's text colour
 
@@ -152,6 +152,23 @@ Button. The design system's `type` default is `"button"`, so a button in a form 
 accident; the search form already passes `type="submit"`, and no other call site sits in a form. No
 `link` or `ghost` variant was in use. The journeys find every button by role and name, and the names
 did not change, so no selector moved.
+
+Done: Input with SearchInput, ahead of Select. `atoms/Input` had one importer, `SearchInput`, which
+`SearchField` replaces, so the two go in one PR: the Input stops being imported the moment
+SearchInput does (ADR 0006). Moving the legacy Input inside SearchInput first would have meant
+restyling a component deleted in the next PR, since its Tailwind classes lose to the design
+system's unlayered CSS Modules. `SearchBar` stays, thinner: it holds the URL wiring (`useSearch`),
+and the design system holds no state, so it goes with the organisms, once they have a home outside
+the legacy folders. It renders `SearchField` as the Product Search pattern does, with three
+differences from the pattern's recipe: the value is controlled and follows the URL when it changes
+without the field (Back, the home link), instead of a `defaultValue` that would keep a stale query;
+emptying the field by hand shows every product again, as the legacy one did, and Clear goes through
+the same path, so it searches once; and the field's `name` is `query`, the app's parameter, so a
+search sent before JavaScript loads still lands on results. The label is now always visible, not a
+floating label that showed only on focus. Phones get the same "Search" text button as desktops, so
+the round icon-only submit and the wrapper that hid the other one are gone. The query is trimmed
+before it reaches the URL. The journeys keep their names ("Search products", "Search", "Clear
+search"), so no selector moved.
 
 ## Every migration PR
 

@@ -49,12 +49,8 @@ test.describe('search', () => {
 
     const matches = await searchThroughApi(page, { query: 'basket' });
     await searchField(page).fill('basket');
-    // `exact`, or the Clear search button answers to it too; the filter picks the one on screen
-    // (the other one is the mobile button).
-    await page
-      .getByRole('button', { name: 'Search', exact: true })
-      .filter({ visible: true })
-      .click();
+    // `exact`, or the Clear search button answers to it too.
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
 
     await expect(page).toHaveURL(/query=basket/);
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(matches.total));

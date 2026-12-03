@@ -42,7 +42,7 @@ const meta = preview.meta({
           '- **Clear returns focus to the field**, so typing can start again at once.\n' +
           '- **Suggestions never take over the field:** the focus stays in it, the arrow keys move through the suggestions, Enter on a suggestion searches for it, and Enter with none highlighted searches for what was typed.\n\n' +
           '### In the App\n' +
-          '- The query lives in the URL (`?q=…`): read it as `defaultValue` and call `router.push` from `onSearch`. The results come from TanStack Query, never from this pattern.',
+          '- The query lives in the URL (`?query=…`): the field is controlled — it follows the URL when it changes without the field (Back, the home link) — and `onSearch` pushes the new URL; emptying the field, by hand or with Clear, clears the search. The results come from TanStack Query, never from this pattern.',
       },
     },
   },
