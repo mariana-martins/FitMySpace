@@ -81,6 +81,7 @@ design-system/
 │   ├── LinkCard.tsx               # LinkCard + LinkCardGrid: whole-card links to other Storybook pages
 │   ├── LinkCard.module.css
 │   ├── LinkCard.test.tsx
+│   ├── iconSizeStyle.ts           # Sizes an Icon box to any CSS length (a size token or a percentage)
 │   ├── priceStyle.ts              # The price type style shared by the product patterns
 │   ├── sampleImages.ts            # Inline SVG pictures for stories and patterns (SHELF_IMAGE)
 │   ├── sampleProducts.tsx         # Sample catalogue + SampleProductGrid for the search patterns

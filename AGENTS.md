@@ -113,7 +113,16 @@ rules below are its essentials.
   `border.default`. After editing JSON run `npm run tokens:build`; never edit
   `tokens.css` or `tokens.docs.json` by hand. Never name a token key `value` inside a group (e.g.
   `text.value`): Style Dictionary reads it as the token's value and outputs
-  `[object Object]`. Use `default`.
+  `[object Object]`. Use `default`. Never write braces in a token `comment` (`animated={false}`):
+  Style Dictionary reads `{…}` as a reference and the build fails.
+- **Every value is a token**: a component's CSS reads a token for each colour, size, spacing,
+  radius, border width, shadow, duration, easing and aspect ratio (`semantic.aspect-ratio.*`), never
+  a literal (`aspect-ratio: 4 / 3`, `200ms`; Stylelint rejects a literal `aspect-ratio`). Tokens
+  hold values, not behaviour: a variant that only switches something on or off (e.g. `Link`'s
+  `animated={false}`) is a prop that reuses the tier-3 tokens of the values it shares, and says so
+  in their `comment`; it adds a tier-3 token only for a value of its own. A new kind of value (as
+  aspect ratio was) gets all three tiers and a Foundation page in `foundations/`, listed in
+  `storySorts`, the Introduction and the README.
 - **Stories** mirror `Button.stories.tsx`, in CSF 4 (`docs/adr/0009-csf-4-stories.md`):
   - `import preview from '#.storybook/preview'`, then `const meta = preview.meta({...})` and
     `export const Name = meta.story({...})`; no `Meta`, `StoryObj` or `satisfies`;
