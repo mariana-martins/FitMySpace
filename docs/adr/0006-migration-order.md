@@ -1,6 +1,7 @@
 # 0006. Migrate one component across the whole app at a time
 
-- **Status:** Accepted
+- **Status:** Accepted; its deletion rule superseded for smart organisms by
+  [0010](0010-smart-organisms-stay.md)
 - **Date:** 2026-11-18
 
 ## Context
