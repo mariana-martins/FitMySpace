@@ -1,9 +1,18 @@
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  DS_ICONS,
+  Heading,
+  Icon,
+  Text,
+} from '@/components/design-system';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { PageLayout } from '@/components/templates/PageLayout';
 import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
 import { getRecentProducts } from '@/lib/products';
-import { Clock } from 'lucide-react';
+import heroStyles from '@/app/hero.module.css';
+import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
@@ -29,16 +38,18 @@ export default async function RecentPage() {
         </Breadcrumb>
 
         {/* Hero Section */}
-        <section className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 mb-6">
-            <Clock className="w-8 h-8 text-indigo-600" />
+        <section className="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center">
+          <div className={cn(heroStyles.medallion, 'mb-6')}>
+            <Icon size="lg">{DS_ICONS.clock.icon}</Icon>
           </div>
-          <h1 className="text-5xl font-semibold text-slate-900 mb-4 tracking-tight">
-            Recent Arrivals
-          </h1>
-          <p className="text-lg text-slate-600">
-            Discover the latest home organization products we&apos;ve curated just for you.
-          </p>
+          <div className="flex flex-col items-center gap-4">
+            <Heading level={1} displaySize="md">
+              Recent Arrivals
+            </Heading>
+            <Text size="lg" className={heroStyles.lead}>
+              Discover the latest home organization products we&apos;ve curated just for you.
+            </Text>
+          </div>
         </section>
 
         {/* Products Grid */}

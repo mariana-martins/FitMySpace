@@ -75,6 +75,16 @@ describe('ProductGrid', () => {
     expect(screen.getByText('Custom description')).toBeInTheDocument();
   });
 
+  it("shows the empty state's way out under its text", () => {
+    render(
+      <ProductGrid
+        products={[]}
+        emptyAction={<button type="button">Clear search and filters</button>}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Clear search and filters' })).toBeInTheDocument();
+  });
+
   it('merges custom className', () => {
     render(<ProductGrid products={mockProducts} className="custom-class" />);
     expect(screen.getByRole('list')).toHaveClass('custom-class');

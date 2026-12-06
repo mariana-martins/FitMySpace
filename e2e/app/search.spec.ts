@@ -67,6 +67,13 @@ test.describe('search', () => {
     ).toBeVisible();
     await expect(page.getByText('Try adjusting your search terms')).toBeVisible();
     await expect(productGrid(page)).toHaveCount(0);
+
+    // The empty state's one way back: a search and filters cleared at once.
+    const everything = await searchThroughApi(page);
+    await page.getByRole('button', { name: 'Clear search and filters' }).click();
+
+    await expect(page).not.toHaveURL(/query=/);
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));
   });
 
   test('clearing the search brings the rest of the catalogue back', async ({ page }) => {
@@ -76,7 +83,8 @@ test.describe('search', () => {
     await expect(page).toHaveURL(/query=pantry/);
 
     const everything = await searchThroughApi(page);
-    await page.getByRole('button', { name: 'Clear search' }).click();
+    // `exact`, or the empty state's "Clear search and filters" answers to it too.
+    await page.getByRole('button', { name: 'Clear search', exact: true }).click();
 
     await expect(page).not.toHaveURL(/query=/);
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));

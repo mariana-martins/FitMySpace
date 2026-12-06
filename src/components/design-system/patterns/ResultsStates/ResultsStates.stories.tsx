@@ -32,14 +32,20 @@ const meta = preview.meta({
           '- **Loading:** `Card`s holding `Skeleton`s, laid out like the real cards.\n' +
           '- **Products:** the grid (the Product Card pattern).\n' +
           '- **No products:** an `EmptyState` that says what to change, with one `Button`.\n' +
-          '- **Failed:** an `Alert` (`error`) that says what happened and what to do, with a "Try again" `Button`.\n\n' +
+          '- **Failed:** an `Alert` (`error`, `live="assertive"`) that says what happened and what to ' +
+          'do, with a "Try again" `Button` under it.\n\n' +
           '### Accessibility\n' +
           '- **One status line carries the news** ("Loading products…", "16 products", "No products match these filters"). It exists before the first change, so every change is read, and the skeletons stay silent.\n' +
-          '- **A failure is an alert, not a status:** `live="assertive"` interrupts, because waiting for products that will never come is worse than being interrupted.\n' +
+          '- **A failure is an alert, not a status:** `live="assertive"` interrupts, because waiting ' +
+          'for products that will never come is worse than being interrupted. Like the status line, ' +
+          'the `Alert` is on the page from the start and empty until it has something to say: a live ' +
+          'region inserted already filled is often not read. It holds text only, so the "Try again" ' +
+          'button sits under it and not inside it.\n' +
           '- **The button that was pressed disappears** ("Try again", "Clear filters"), so the focus moves to the section heading, at the top of what changed.\n' +
           '- **No layout jump:** the skeleton cards take the size of the real ones, so the page does not move when the products arrive.\n\n' +
           '### In the App\n' +
-          '- Map TanStack Query to the states: `isPending` is loading, `isError` is failed (with `refetch` behind "Try again"), and an empty `data` is no products. Show the loading state only for a first load; when filters change, keep the old products until the new ones arrive.',
+          '- Map TanStack Query to the states: `isPending` is loading, `isError` is failed (with `refetch` behind "Try again"), and an empty `data` is no products. Show the loading state only for a first load; when filters change, keep the old products until the new ones arrive.\n' +
+          '- The search page keeps both live regions in `SearchResultsRegion`, above the boundary that swaps the results: the status line and the `Alert`. `SearchResults` reports its summary with `useResultsStatus` and the failed search reports its message with `useResultsError`, so the fallback under the boundary is only the "Try again" button. Both reports come from effects, so the server HTML says "Loading products…" until the page hydrates.',
       },
     },
   },
@@ -143,27 +149,23 @@ function ResultsArea({ initialState }: { initialState: ResultsState }) {
         </EmptyState>
       )}
 
+      {/* Mounted from the start with nothing to say: a live region inserted already filled is
+          often not read. Out of the flow while empty, so it takes no space in this column. */}
+      <Alert
+        variant="error"
+        live="assertive"
+        headingLevel={3}
+        title={state === 'error' ? 'We could not load the products' : undefined}
+        style={{ position: state === 'error' ? 'static' : 'absolute' }}
+      >
+        {state === 'error' ? 'Check your connection, then try again. Your filters are kept.' : ''}
+      </Alert>
+
+      {/* role="alert" holds text, never a control: the way on sits under it, not inside it. */}
       {state === 'error' && (
-        <Alert
-          variant="error"
-          live="assertive"
-          headingLevel={3}
-          title="We could not load the products"
-        >
-          <Text as="p" size="md" style={{ margin: 0 }}>
-            Check your connection, then try again. Your filters are kept.
-          </Text>
-          <div style={{ marginBlockStart: '0.75rem' }}>
-            <Button
-              variant="error"
-              appearance="outline"
-              size="sm"
-              onClick={() => moveTo('loading')}
-            >
-              Try again
-            </Button>
-          </div>
-        </Alert>
+        <Button variant="error" appearance="outline" size="sm" onClick={() => moveTo('loading')}>
+          Try again
+        </Button>
       )}
     </section>
   );
@@ -184,12 +186,13 @@ const sourceCode = `<section aria-labelledby="results-heading" aria-busy={isPend
       </Button>
     </EmptyState>
   )}
-  {isError && (
-    <Alert variant="error" live="assertive" headingLevel={3} title="We could not load the products">
-      <Text as="p" size="md">Check your connection, then try again.</Text>
-      <Button variant="error" appearance="outline" size="sm" onClick={retry}>Try again</Button>
-    </Alert>
-  )}
+  {/* On the page from the start, empty until it has something to say. */}
+  <Alert
+    variant="error" live="assertive" headingLevel={3}
+    title={isError ? 'We could not load the products' : undefined}>
+    {isError ? 'Check your connection, then try again.' : ''}
+  </Alert>
+  {isError && <Button variant="error" appearance="outline" size="sm" onClick={retry}>Try again</Button>}
 </section>`;
 
 /* ---------------------------------------------------------------
@@ -294,7 +297,8 @@ export const FailedInteraction = Failed.extend({
     await expect(canvas.getByRole('heading', { name: 'Storage products' })).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('Loading products…');
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('16 products'));
-    await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
+    // The alert stays on the page: it is the live region, so it goes back to empty, not away.
+    await expect(canvas.getByRole('alert')).toBeEmptyDOMElement();
   },
 });
 

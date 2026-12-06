@@ -9,9 +9,11 @@ import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { PageLayout } from '@/components/templates/PageLayout';
 import { SearchBar } from '@/components/organisms/SearchBar';
 import { FilterBar } from '@/components/organisms/FilterBar';
+import { Heading, Text } from '@/components/design-system';
 import { getStores, searchProducts } from '@/lib/products';
 import { getQueryClient } from '@/lib/react-query';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
+import heroStyles from '@/app/hero.module.css';
 import { productKeys } from '@/lib/query-keys';
 import { Suspense } from 'react';
 
@@ -38,14 +40,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   return (
     <PageLayout>
       <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 sm:px-10 lg:px-20 xl:px-24">
-        <section className="mb-16 text-center max-w-2xl mx-auto">
-          <h1 className="text-balance text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 mb-4 tracking-tight">
-            Everything in its place.
-          </h1>
-          <p className="text-pretty text-lg text-slate-600 mb-14">
-            Find the perfect organizing solutions for your home.
-          </p>
-          <SearchBar className="max-w-xl mx-auto" />
+        <section className="mb-16 text-center max-w-2xl mx-auto flex flex-col items-center">
+          <div className="mb-14 flex flex-col items-center gap-4">
+            <Heading level={1} displaySize="md">
+              Everything in its place.
+            </Heading>
+            <Text size="lg" className={heroStyles.lead}>
+              Find the perfect organizing solutions for your home.
+            </Text>
+          </div>
+          <SearchBar className="w-full max-w-xl" />
         </section>
 
         <section className="mb-6">

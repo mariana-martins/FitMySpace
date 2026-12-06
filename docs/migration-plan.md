@@ -28,8 +28,9 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 14 of 32 design-system
-  components, 9 of 9 legacy components.
+  summary of "Format, lint, types, tokens and unit tests"). Today: 15 of 32 design-system
+  components, 9 of 9 legacy components — an organism that holds URL or query state stays in
+  `organisms/` as a smart component, so only the design-system side of the line moves.
 
 ## Step 0: the page's text colour
 
@@ -58,8 +59,8 @@ The adoption report's "nothing imports" line is the check that it can go.
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
-   ProductGrid with SearchResults, Navbar, Footer, ProductDetail, and PageLayout last, because every
-   page uses it.
+   ProductGrid with SearchResults (done), Navbar, Footer, ProductDetail, and PageLayout last,
+   because every page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
 start of the window above the sticky header.
@@ -127,15 +128,16 @@ effect, which only runs in the browser. Without JavaScript the line stays that w
 the server HTML carried the summary ("Showing 1–12 of 20 products"), because the line was inside
 `SearchResults`.
 
-The fix is the one the Results States pattern describes: when the filters change, keep the old
-products until the new ones arrive. Dropping the `key` alone is not enough. With `resetKeys` on the
-error boundary instead, the status line can go back inside `SearchResults` and stays mounted, so the
-server HTML is right again. But every search is a router transition, and React keeps the old page
-until the new data arrives: with the 1 second of latency of `npm run dev`, nothing changed for that
-second, not the URL, not the grid, not `aria-busy`. So it also needs a shared "search pending" state,
-with `useTransition` around the navigation in SearchBar, FilterBar, the page links and "Go to page
-N", to set `aria-busy` and dim the old grid while the new results load. That PR follows SearchBar and
-FilterBar, which change that navigation anyway, and it removes `SearchResultsRegion`.
+The fix is the one the Results States pattern describes, and still open: when the filters change,
+keep the old products until the new ones arrive. Dropping the `key` alone is not enough. With
+`resetKeys` on the error boundary instead, the status line can go back inside `SearchResults` and
+stays mounted, so the server HTML is right again. But every search is a router transition, and React
+keeps the old page until the new data arrives: with the 1 second of latency of `npm run dev`,
+nothing changed for that second, not the URL, not the grid, not `aria-busy`. So it also needs a
+shared "search pending" state, with `useTransition` around the navigation in SearchBar, FilterBar,
+the page links and "Go to page N", to set `aria-busy` and dim the old grid while the new results
+load. That PR follows SearchBar and FilterBar, which change that navigation anyway, and it removes
+`SearchResultsRegion`.
 
 Done: Button, the first of the forms. The not-found and error pages, the search form's submit, the
 results' "Try again" (the error boundary and the out-of-range page) and the product page's actions
@@ -267,12 +269,56 @@ five over four with 12px between them; below 1024px the store select sits under 
 them it left one chip alone on a third line. The loading card draws its picture in the same
 `CardMedia`, so it takes the same ratio.
 
+Done: ProductGrid with SearchResults, the third of the organisms. The grid, its loading and empty
+states and the page links already came from the design system; what was still legacy was the failed
+search — a `div role="alert"` drawn by hand in Tailwind, `text-gray-900` and all — and the empty
+state, which offered no way out. The failure is the Results States pattern's `Alert` now
+(`variant="error"`, `live="assertive"`, `headingLevel={3}`), and the button is not inside it:
+`role="alert"` holds text and never a control, and a live region inserted already filled is often
+not read. So `SearchResultsRegion` keeps the `Alert` mounted above the results, empty until
+something is wrong, and `SearchResultsErrorBoundary` writes to it with `useResultsError` the way
+`SearchResults` writes its summary with `useResultsStatus`; the fallback under the boundary is only
+the "Try again" button. An alert with nothing to say is an empty box, so it takes no space either:
+`SearchResults.module.css` gives each message its own margin instead of a `gap` on the column, which
+would charge for the empty one in every state. The migration found the same two faults in the
+Results States pattern itself — it inserted the `Alert` already filled, and held the button inside
+it — and fixed them there, so the recipe teaches what `Alert` documents. The empty state offers the
+patterns' one way out, a single navigation through `useSearch`'s new `clearSearchAndFilters`, named
+for what is set: "Clear search and filters" with a search (the Search Results Page pattern's name),
+"Clear filters" with only a room or a store (Results States'), where the text now speaks of the
+filters and not of searching, and nothing when the whole catalogue is already showing and still
+matches nothing. Every action that disappears with the state it sits in — that button, "Try again",
+and the out-of-range page's "Go to page N", which had no focus step at all — moves the focus to the
+status line, which says what took its place; the line is only focused when it has words. When the
+request fails instead, the fallback takes the request back (`cancelStatusFocus`) and puts the focus
+on its own "Try again": left waiting, it would have fired on the next summary and pulled the focus
+out of the search field. Both empty-state actions take the pattern's `variant="secondary"
+appearance="outline" size="md"` in place of the default fill. `npm run adoption` moves: `Alert` is
+in use, 15 of 32. The journeys find the new button by role and name, which made `getByRole('button',
+{ name: 'Clear search' })` answer to both buttons — it takes `exact: true` now — and the empty-state
+journey goes on to use the way out. Nothing is deleted in this step: `ProductGrid` and
+`SearchResults` hold the query and the URL, so they stay in `organisms/` as smart components, as
+`ProductCard` did ([ADR 0010](adr/0010-smart-organisms-stay.md)), and the legacy line stays at 9 of 9. The two pattern fixes do not move the visual job: it screenshots the components in
+`e2e/visual/covered-components.ts`, and no pattern is among them.
+
+The same PR took the two page heroes — the home page's and Recent Arrivals' — off their hand-written
+Tailwind type, which no step of the order owned: the `h1` is a `Heading` with `displaySize="md"` and
+the line under it a `Text size="lg"` in the subtle text colour, as the legacy grey was
+(`src/app/hero.module.css`), and the Recent Arrivals medallion draws in the brand tint
+(`background.brand.soft`, `text.brand.base`, in the same module) instead of the old indigo, its icon
+through `Icon` and `DS_ICONS` like every other icon. Space between them lives in the parent and
+never in a `mb-*` on the typography: the design system's margin reset is unlayered and beats
+Tailwind's utilities layer, the same trap the price in the card and the search submit fell into.
+`lucide-react` is now imported only by `Navbar`, `Footer`, `ProductDetail` and `about/page.tsx`,
+each of which moves with its own step.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
   migration changes a role or a name on purpose (Pagination does), update the selector in the
   same PR and say why in its description.
-- The visual job does not change: migrating the app touches no story.
+- The visual job does not change: it screenshots components, and migrating the app changes none. A
+  pattern fixed on the way is not screenshotted either.
 - `npm run adoption` goes the right way: one more design-system component in use, one fewer
   legacy component.
 - The design system is not changed to fit a legacy call site. If the app needs something the
@@ -307,18 +353,24 @@ Storybook → Patterns that already composes the replacement.
 
 ### Organisms (each one is a pattern)
 
-| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                             |
-| ---------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                          |
-| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                     |
-| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line is already above the keyed boundary in `src/app/page.tsx` (`SearchResultsRegion`). |
-| `organisms/SearchResults/SearchResultsErrorBoundary` | Page Errors                                            | `EmptyState` with its actions (`Button`, `Link`)                                                                                                                                                       |
-| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                       |
-| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                            |
-| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                |
-| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                   |
+| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                                                                                                |
+| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                                                                                           |
+| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line and the error alert sit above the keyed boundary, in `SearchResultsRegion`, so both stay mounted across searches and every change to their text is read. |
+| `organisms/SearchResults/SearchResultsErrorBoundary` | Results States (not Page Errors)                       | A failed list inside a working page is Results States: an `Alert` (`error`, `live="assertive"`) with a "Try again" `Button` under it. Page Errors is for a page that is gone or broke, as `not-found.tsx` and `error.tsx` do; the pattern says so itself.                    |
+| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                             |
+| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                                                                                                  |
+| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                                      |
+| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                         |
 
 ## When it is done
 
-`npm run adoption` reports no legacy component imported, the legacy folders are gone, and the
-`/design-system` check page goes with them.
+`npm run adoption` reports no legacy component imported but the smart organisms
+[ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`
+so far), which hold app state and are made of design-system components; the other legacy folders
+are gone, and the `/design-system` check page goes with them.
+
+Neither check covers page markup, which no legacy component owns: the two page heroes went with
+ProductGrid and SearchResults, and `about/page.tsx` — its own cards, its own icons, its own brand
+colours — still needs a step of its own before the app is fully on the design system.

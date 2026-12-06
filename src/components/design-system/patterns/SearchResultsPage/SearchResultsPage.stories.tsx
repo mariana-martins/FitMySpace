@@ -50,7 +50,17 @@ const meta = preview.meta({
           '- **Any change goes back to page 1**, so a filter never leaves people on a page that no longer exists.\n' +
           '- **Headings give the outline:** the page `h1`, the results `h2`, one `h3` per product.\n\n' +
           '### In the App\n' +
-          '- Everything here is URL state (`?q=shelf&room=bedroom&sort=price-ascending&page=2`) read with `useSearchParams` and validated with Zod; the products come from TanStack Query, with the loading and error states from Results States.',
+          '- Everything here is URL state, read with `useSearchParams` and validated with Zod; the ' +
+          'products come from TanStack Query, with the loading and error states from Results States.\n' +
+          "- The app's parameters are `?query=shelf&room=bedroom&page=2`: the search word is " +
+          '`query`, and there is no sort order yet. `useSearch` writes them and drops `page` with ' +
+          'any change, so a filter never leaves people on a page that no longer exists; ' +
+          '`parseSearchFilters` validates them before anything reads them. Its empty state offers ' +
+          '"Clear search and filters" as one navigation back to the plain URL, or "Clear filters" ' +
+          'when only a room or a store is set.\n' +
+          '- There is one status line and one alert for the whole page, held by `SearchResultsRegion` ' +
+          'above the boundary that swaps the results, and a page change moves the focus to that ' +
+          'status line rather than to the heading: the line is what changed.',
       },
     },
   },

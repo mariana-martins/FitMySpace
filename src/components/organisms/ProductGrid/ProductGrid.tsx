@@ -4,6 +4,8 @@ import { ITEMS_PER_PAGE } from '@/lib/constants';
 import { type Product } from '@/types';
 import { cn } from '@/lib/utils';
 
+import type { ReactNode } from 'react';
+
 export interface ProductGridProps extends React.HTMLAttributes<HTMLElement> {
   products?: Product[];
   emptyTitle?: string;
@@ -12,6 +14,8 @@ export interface ProductGridProps extends React.HTMLAttributes<HTMLElement> {
   loading?: boolean;
   loadingCount?: number;
   announceLoading?: boolean;
+  /** The empty state's way out, shown under its text: a search with no matches needs one. */
+  emptyAction?: ReactNode;
 }
 
 const GRID_CLASSES = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
@@ -24,6 +28,7 @@ export function ProductGrid({
   loading = false,
   loadingCount = ITEMS_PER_PAGE,
   announceLoading = true,
+  emptyAction,
   className,
   ...props
 }: ProductGridProps) {
@@ -50,7 +55,9 @@ export function ProductGrid({
         icon={emptyIcon}
         headingLevel={3}
         {...props}
-      />
+      >
+        {emptyAction}
+      </EmptyState>
     );
   }
 

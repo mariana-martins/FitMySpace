@@ -37,10 +37,14 @@ rules below are its essentials.
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
-- **Migrating legacy components** (`organisms/ProductCard`,
-  `organisms/Navbar`...) follows `docs/migration-plan.md` only: its order, one legacy
+- **Migrating legacy components** (`organisms/Navbar`,
+  `organisms/Footer`...) follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
+  An organism that holds URL or query state is not deleted: once the design system owns its
+  look it stays in `organisms/` as a smart component (`ProductCard`, `ProductGrid`,
+  `SearchResults`). The migration is the composition, not the folder
+  (`docs/adr/0010-smart-organisms-stay.md`).
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
   designed.
 - **Folders**: components in `ui/`, Foundation pages in `foundations/`, the

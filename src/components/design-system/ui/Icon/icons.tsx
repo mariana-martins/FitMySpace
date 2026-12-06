@@ -123,7 +123,10 @@ export const DS_ICONS = {
     icon: <CircleCheck focusable="false" />,
     usedIn: 'The success variant of Alert and Toast',
   },
-  clock: { icon: <Clock focusable="false" />, usedIn: 'Alert and Badge stories (example)' },
+  clock: {
+    icon: <Clock focusable="false" />,
+    usedIn: "Alert and Badge stories (example), the app's Recent Arrivals page",
+  },
   'cooking-pot': {
     icon: <CookingPot focusable="false" />,
     usedIn: "Chip stories (room example), the app's room filter",

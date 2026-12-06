@@ -47,6 +47,14 @@ export function useSearch() {
     updateParams({ room, store });
   };
 
+  /**
+   * Clears the search and both filters in one navigation, so the whole catalogue comes back.
+   * The empty state's way out: the person does not have to find each control again.
+   */
+  const clearSearchAndFilters = () => {
+    updateParams({ query: null, room: null, store: null });
+  };
+
   const currentQuery = searchParams.get('query') || '';
   const parsedRoom = RoomSchema.safeParse(searchParams.get('room'));
   const currentRoom: Room | null = parsedRoom.success ? parsedRoom.data : null;
@@ -55,6 +63,7 @@ export function useSearch() {
   return {
     handleSearch,
     setFilters,
+    clearSearchAndFilters,
     currentQuery,
     currentRoom,
     currentStore,
