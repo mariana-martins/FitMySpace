@@ -12,11 +12,12 @@ import {
   PaginationPrevious,
 } from '@/components/design-system';
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
+import { parseSearchFilters, type ParsedSearchFilters } from '@/lib/parseSearchFilters';
 import { requestStatusFocus, useResultsStatus } from './SearchResultsRegion';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
-import { parseSearchFilters } from '@/lib/parseSearchFilters';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
+import { useSearch } from '@/hooks/useSearch';
 import { usePathname } from 'next/navigation';
 import { type MouseEvent } from 'react';
 import Link from 'next/link';
@@ -25,16 +26,29 @@ interface SearchResultsProps {
   searchParams: SearchParamsObject;
 }
 
-const EMPTY_STATE = {
-  withQuery: {
-    title: (query: string) => `No products found for "${query}"`,
-    description: "Try adjusting your search terms or filters to find what you're looking for.",
-  },
-  withoutQuery: {
+/** What the empty state says, and the name of its way out, for what the person has narrowed. */
+function describeEmptyState(filters: Pick<ParsedSearchFilters, 'query' | 'room' | 'store'>) {
+  if (filters.query) {
+    return {
+      title: `No products found for "${filters.query}"`,
+      description: "Try adjusting your search terms or filters to find what you're looking for.",
+      clearLabel: 'Clear search and filters',
+    };
+  }
+  if (filters.room || filters.store) {
+    return {
+      title: 'No products match these filters',
+      description: 'Try another room or store, or clear the filters to see every product.',
+      clearLabel: 'Clear filters',
+    };
+  }
+  // The whole catalogue is showing and still empty: there is nothing to clear.
+  return {
     title: 'No products found',
     description: 'Start by searching for products or browsing recent arrivals.',
-  },
-};
+    clearLabel: null,
+  };
+}
 
 export function SearchResults({ searchParams }: SearchResultsProps) {
   const filters = parseSearchFilters(searchParams, ITEMS_PER_PAGE);
@@ -49,11 +63,24 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
 
   const pathname = usePathname();
   const hrefFor = (page: number) => buildPageUrl(searchParams, pathname, page);
+  const { clearSearchAndFilters } = useSearch();
 
   // e.g. `?page=99` when the results only fill 2 pages
   const isPageOutOfRange = data.total > 0 && currentPage > totalPages;
 
   useResultsStatus(describeStatus(isPageOutOfRange, currentPage, filters.limit, data.total));
+
+  // Both actions disappear with the state they sit in, so the focus goes to the status line
+  // above the results, which says what took their place.
+  function goToLastPage() {
+    requestStatusFocus();
+    goToPage(totalPages);
+  }
+
+  function clearEverything() {
+    requestStatusFocus();
+    clearSearchAndFilters();
+  }
 
   if (isPageOutOfRange) {
     return (
@@ -62,21 +89,27 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
         description={`These results only go up to page ${totalPages}.`}
         headingLevel={3}
       >
-        <Button onClick={() => goToPage(totalPages)}>Go to page {totalPages}</Button>
+        <Button variant="secondary" appearance="outline" size="md" onClick={goToLastPage}>
+          Go to page {totalPages}
+        </Button>
       </EmptyState>
     );
   }
 
-  const emptyState = filters.query ? EMPTY_STATE.withQuery : EMPTY_STATE.withoutQuery;
-  const emptyTitle =
-    typeof emptyState.title === 'function' ? emptyState.title(filters.query) : emptyState.title;
+  const emptyState = describeEmptyState(filters);
+  const clearAction = emptyState.clearLabel && (
+    <Button variant="secondary" appearance="outline" size="md" onClick={clearEverything}>
+      {emptyState.clearLabel}
+    </Button>
+  );
 
   return (
     <div className="flex flex-col gap-8">
       <ProductGrid
         products={data.products}
-        emptyTitle={emptyTitle}
+        emptyTitle={emptyState.title}
         emptyDescription={emptyState.description}
+        emptyAction={clearAction}
       />
 
       {totalPages > 1 && (

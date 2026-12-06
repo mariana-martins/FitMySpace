@@ -1,0 +1,18 @@
+/* The page heroes of the home page and Recent Arrivals. */
+
+/* The line under the h1: quieter than the heading, as the legacy grey was. */
+.lead {
+  color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+/* The Recent Arrivals medallion: the brand tint, the design system's sage, not the old indigo. */
+.medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ds-semantic-size-thumbnail-sm);
+  block-size: var(--ds-semantic-size-thumbnail-sm);
+  border-radius: var(--ds-semantic-radii-surface-full);
+  background-color: var(--ds-semantic-colour-background-brand-soft);
+  color: var(--ds-semantic-colour-text-brand-base);
+}

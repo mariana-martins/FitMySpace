@@ -17,9 +17,12 @@ jest.mock('next/link', () => ({
 }));
 
 const mockPush = jest.fn();
+// `useSearch` reads the URL and writes the next one; the helper below keeps the two in step.
+let mockSearchParams = new URLSearchParams();
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
   usePathname: () => '/',
+  useSearchParams: () => mockSearchParams,
 }));
 
 let mockSearchResponse: ProductSearchResponse;
@@ -32,6 +35,16 @@ function mockSearchResults({ total, page }: { total: number; page: number }) {
   mockSearchResponse = { products: productsOnPage, total, page, limit: 12 };
 }
 
+function toUrlSearchParams(searchParams: SearchParamsObject): URLSearchParams {
+  const params = new URLSearchParams();
+  Object.entries(searchParams).forEach(([key, value]) => {
+    if (typeof value === 'string') {
+      params.set(key, value);
+    }
+  });
+  return params;
+}
+
 // The status line belongs to the region above the keyed boundary, as on the page.
 function SearchResultsInRegion({ searchParams }: { searchParams: SearchParamsObject }) {
   return (
@@ -41,6 +54,15 @@ function SearchResultsInRegion({ searchParams }: { searchParams: SearchParamsObj
   );
 }
 
+/**
+ * The element for these search params. `useSearch` reads the live URL, so the mock behind
+ * `useSearchParams` is set to the same params here, once, outside the render.
+ */
+function resultsAt(searchParams: SearchParamsObject) {
+  mockSearchParams = toUrlSearchParams(searchParams);
+  return <SearchResultsInRegion searchParams={searchParams} />;
+}
+
 describe('SearchResults', () => {
   beforeEach(() => {
     mockPush.mockClear();
@@ -48,7 +70,7 @@ describe('SearchResults', () => {
 
   it('renders the products and pagination for a valid page', () => {
     mockSearchResults({ total: 20, page: 1 });
-    render(<SearchResultsInRegion searchParams={{}} />);
+    render(resultsAt({}));
 
     expect(screen.getByRole('list', { name: 'Product grid' })).toBeInTheDocument();
 
@@ -69,7 +91,7 @@ describe('SearchResults', () => {
 
   it('says which products are on screen', () => {
     mockSearchResults({ total: 20, page: 2 });
-    render(<SearchResultsInRegion searchParams={{ page: '2' }} />);
+    render(resultsAt({ page: '2' }));
 
     expect(screen.getByText('Showing 13–20 of 20 products')).toBeInTheDocument();
   });
@@ -77,7 +99,7 @@ describe('SearchResults', () => {
   // The router swaps the page in the real app; here a rerender with the new page stands in.
   it('moves focus to the summary of the new page when a page link is followed', async () => {
     mockSearchResults({ total: 20, page: 1 });
-    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
+    const { rerender } = render(resultsAt({}));
 
     const user = userEvent.setup();
     await user.click(
@@ -86,14 +108,14 @@ describe('SearchResults', () => {
       }),
     );
     mockSearchResults({ total: 20, page: 2 });
-    rerender(<SearchResultsInRegion searchParams={{ page: '2' }} />);
+    rerender(resultsAt({ page: '2' }));
 
     expect(screen.getByText('Showing 13–20 of 20 products')).toHaveFocus();
   });
 
   it('leaves the focus alone after a click on the current page, even when a search follows', async () => {
     mockSearchResults({ total: 20, page: 1 });
-    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
+    const { rerender } = render(resultsAt({}));
 
     const user = userEvent.setup();
     await user.click(
@@ -102,14 +124,14 @@ describe('SearchResults', () => {
       }),
     );
     mockSearchResults({ total: 3, page: 1 });
-    rerender(<SearchResultsInRegion searchParams={{ query: 'box' }} />);
+    rerender(resultsAt({ query: 'box' }));
 
     expect(screen.getByText('Showing 1–3 of 3 products')).not.toHaveFocus();
   });
 
   it('leaves the focus alone when a page opens in a new tab', async () => {
     mockSearchResults({ total: 20, page: 1 });
-    const { rerender } = render(<SearchResultsInRegion searchParams={{}} />);
+    const { rerender } = render(resultsAt({}));
 
     const user = userEvent.setup();
     await user.keyboard('{Control>}');
@@ -120,14 +142,14 @@ describe('SearchResults', () => {
     );
     await user.keyboard('{/Control}');
     mockSearchResults({ total: 20, page: 2 });
-    rerender(<SearchResultsInRegion searchParams={{ page: '2' }} />);
+    rerender(resultsAt({ page: '2' }));
 
     expect(screen.getByText('Showing 13–20 of 20 products')).not.toHaveFocus();
   });
 
   it('shows the regular empty state when nothing matches', () => {
     mockSearchResults({ total: 0, page: 1 });
-    render(<SearchResultsInRegion searchParams={{ query: 'spaceship' }} />);
+    render(resultsAt({ query: 'spaceship' }));
 
     expect(
       screen.getByRole('heading', { level: 3, name: 'No products found for "spaceship"' }),
@@ -137,15 +159,54 @@ describe('SearchResults', () => {
 
   it('keeps the status line when nothing matches, saying there are no products', () => {
     mockSearchResults({ total: 0, page: 1 });
-    render(<SearchResultsInRegion searchParams={{ query: 'spaceship' }} />);
+    render(resultsAt({ query: 'spaceship' }));
 
     expect(screen.getByRole('status')).toHaveTextContent('No products');
+  });
+
+  it('offers one way out of the empty state that clears the search and the filters', async () => {
+    mockSearchResults({ total: 0, page: 1 });
+    const { rerender } = render(resultsAt({ query: 'spaceship', store: 'container-store' }));
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Clear search and filters' }));
+
+    // `useSearch` keeps the scroll position, so the filters and the summary stay in view.
+    expect(mockPush).toHaveBeenCalledWith('/', { scroll: false });
+
+    // The button went away with the empty state, so the focus goes to the line that changed.
+    mockSearchResults({ total: 20, page: 1 });
+    rerender(resultsAt({}));
+
+    expect(screen.getByText('Showing 1–12 of 20 products')).toHaveFocus();
+  });
+
+  it('speaks of the filters, and offers to clear them, when only filters are set', async () => {
+    mockSearchResults({ total: 0, page: 1 });
+    render(resultsAt({ room: 'garage', store: 'container-store' }));
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'No products match these filters' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/start by searching/i)).not.toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+
+    expect(mockPush).toHaveBeenCalledWith('/', { scroll: false });
+  });
+
+  it('offers no way out when the whole catalogue is already showing', () => {
+    mockSearchResults({ total: 0, page: 1 });
+    render(resultsAt({}));
+
+    expect(screen.queryByRole('button', { name: /^clear/i })).not.toBeInTheDocument();
   });
 
   describe('when the page is beyond the last page', () => {
     it('explains that the page does not exist', () => {
       mockSearchResults({ total: 20, page: 99 });
-      render(<SearchResultsInRegion searchParams={{ page: '99' }} />);
+      render(resultsAt({ page: '99' }));
 
       expect(
         screen.getByRole('heading', { level: 3, name: "Page 99 doesn't exist" }),
@@ -156,7 +217,7 @@ describe('SearchResults', () => {
 
     it('leaves the status line empty, so the empty-state heading carries the news', () => {
       mockSearchResults({ total: 20, page: 99 });
-      render(<SearchResultsInRegion searchParams={{ page: '99' }} />);
+      render(resultsAt({ page: '99' }));
 
       expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
@@ -164,11 +225,23 @@ describe('SearchResults', () => {
     it('navigates to the last page, keeping the other filters', async () => {
       mockSearchResults({ total: 20, page: 99 });
       const user = userEvent.setup();
-      render(<SearchResultsInRegion searchParams={{ query: 'box', page: '99' }} />);
+      render(resultsAt({ query: 'box', page: '99' }));
 
       await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
 
       expect(mockPush).toHaveBeenCalledWith('/?query=box&page=2');
+    });
+
+    it('moves focus to the summary once the page it offers arrives', async () => {
+      mockSearchResults({ total: 20, page: 99 });
+      const { rerender } = render(resultsAt({ page: '99' }));
+
+      const user = userEvent.setup();
+      await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
+      mockSearchResults({ total: 20, page: 2 });
+      rerender(resultsAt({ page: '2' }));
+
+      expect(screen.getByText('Showing 13–20 of 20 products')).toHaveFocus();
     });
   });
 });
