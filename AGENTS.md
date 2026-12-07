@@ -258,7 +258,8 @@ rules below are its essentials.
 
 Run what applies before saying a change is done, and report failures honestly:
 
-- `npx tsc --noEmit -p .` — types.
+- `npx tsc --noEmit -p .` — types. On a fresh checkout run `npx next typegen` first: it writes
+  `next-env.d.ts` and the route types, which git ignores (CI does the same).
 - `npm run lint` — ESLint.
 - `npm run lint:css` — Stylelint (design-system CSS).
 - `npm test` — Jest (app and design system).

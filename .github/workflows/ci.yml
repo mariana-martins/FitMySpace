@@ -30,6 +30,9 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run lint:css
+      # next-env.d.ts and the route types are written by `next dev` or `next build` and ignored by
+      # git, so a fresh checkout has neither: without them an image import (`*.svg`) has no type.
+      - run: npx next typegen
       - run: npx tsc --noEmit -p .
       - name: tokens.css matches the token JSON
         run: npm run tokens:check
