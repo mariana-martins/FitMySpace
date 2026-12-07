@@ -39,7 +39,7 @@ describe('SampleSiteHeader — layouts', () => {
  * FOOTER
  * =============================================================== */
 
-describe('SampleFooter — groups', () => {
+describe('SampleFooter — sitemap', () => {
   it('names each group of links by its heading', () => {
     render(<SampleFooter />);
 
@@ -47,8 +47,16 @@ describe('SampleFooter — groups', () => {
     expect(screen.getByRole('navigation', { name: 'Shop by room' })).toBeInTheDocument();
   });
 
-  it('has no axe violations', async () => {
-    const { container } = render(<SampleFooter />);
+  it('repeats the brand and lists every room', () => {
+    render(<SampleFooter />);
+
+    expect(screen.getByRole('link', { name: 'Fit My Space' })).toBeInTheDocument();
+    const rooms = screen.getByRole('navigation', { name: 'Shop by room' });
+    expect(within(rooms).getAllByRole('link')).toHaveLength(9);
+  });
+
+  it.each(['wide', 'narrow'] as const)('has no axe violations in the %s layout', async (layout) => {
+    const { container } = render(<SampleFooter layout={layout} />);
     expect(await axe(container)).toHaveNoViolations();
   });
 });

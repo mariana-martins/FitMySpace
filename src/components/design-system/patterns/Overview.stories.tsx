@@ -74,10 +74,10 @@ const PageSectionsGrid = () => (
       headingLevel={4}
       path="/docs/design-system-patterns-page-sections-footer--docs"
       title="Footer"
-      description="Named groups of links and the small print about where prices come from."
+      description="The brand again, a sitemap of named groups of links, and the small print about where prices come from."
       preview={
         <Text size="sm" as="span">
-          Shop by room · About us · Contact
+          Shop by room · Discover · About Us
         </Text>
       }
     />

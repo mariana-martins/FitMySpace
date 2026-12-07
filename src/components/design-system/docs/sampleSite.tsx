@@ -8,7 +8,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '../ui/Sheet';
-import { Caption, Heading } from '../ui/Typography';
+import { Caption, Heading, Text } from '../ui/Typography';
 import { List, ListItem } from '../ui/List';
 import type { MouseEvent } from 'react';
 import { Button } from '../ui/Button';
@@ -19,8 +19,9 @@ import { useState } from 'react';
  * Sample site (Storybook docs helper)
  *
  * The header and the footer of FitMySpace, as the Site Header and
- * Footer patterns build them, so the Page Layout pattern can show a
- * whole page without copying them. Links point at fragments and only
+ * Footer patterns build them and the app's Navbar and Footer draw
+ * them, so the Page Layout pattern can show a whole page without
+ * copying them. Links point at fragments and only
  * change which page is current. Not part of the public design system
  * API.
  * --------------------------------------------------------------- */
@@ -166,50 +167,101 @@ export function SampleSiteHeader({ layout }: SampleSiteHeaderProps) {
   );
 }
 
+const SAMPLE_ROOMS = [
+  'Kitchen',
+  'Pantry',
+  'Bathroom',
+  'Closet',
+  'Office',
+  'Living Room',
+  'Bedroom',
+  'Garage',
+  'Laundry',
+];
+
 const FOOTER_GROUPS = [
+  // Nine rooms would make one long column: two short ones read as a list of places.
+  { id: 'footer-rooms', title: 'Shop by room', links: SAMPLE_ROOMS, twoColumns: true },
   {
-    id: 'footer-rooms',
-    title: 'Shop by room',
-    links: ['Bathroom', 'Bedroom', 'Kitchen', 'Living room'],
-  },
-  {
-    id: 'footer-about',
-    title: 'FitMySpace',
-    links: ['About us', 'How we check prices', 'Contact'],
+    id: 'footer-discover',
+    title: 'Discover',
+    links: ['All products', 'Recent Arrivals', 'About Us'],
+    twoColumns: false,
   },
 ];
 
-/** The site footer: groups of links, then the small print. */
-export function SampleFooter() {
+const footerLinkListStyle = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--ds-semantic-spacing-gap-md)',
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+} as const;
+
+const roomLinkListStyle = {
+  ...footerLinkListStyle,
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  columnGap: 'var(--ds-semantic-spacing-gap-xl)',
+} as const;
+
+export interface SampleFooterProps {
+  /** `wide` puts the brand and the two groups in one row; `narrow` stacks them, as on a phone. */
+  layout?: 'wide' | 'narrow';
+}
+
+/** The site footer: the brand, a sitemap of named groups of links, then the small print. */
+export function SampleFooter({ layout = 'wide' }: SampleFooterProps) {
+  const wide = layout === 'wide';
+
   return (
     <footer
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '1.5rem',
         width: '100%',
         boxSizing: 'border-box',
-        paddingBlock: 'var(--ds-semantic-spacing-section-sm)',
+        paddingBlock: wide
+          ? 'var(--ds-semantic-spacing-section-lg) var(--ds-semantic-spacing-section-sm)'
+          : 'var(--ds-semantic-spacing-section-md) var(--ds-semantic-spacing-section-sm)',
         borderBlockStart:
           'var(--ds-semantic-border-width-default) solid var(--ds-semantic-colour-border-disabled)',
       }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: wide ? 'minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr)' : '1fr',
+          gap: wide
+            ? 'var(--ds-semantic-spacing-section-sm) var(--ds-semantic-spacing-section-md)'
+            : 'var(--ds-semantic-spacing-section-sm) var(--ds-semantic-spacing-gap-xl)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--ds-semantic-spacing-gap-lg)',
+          }}
+        >
+          <Brand />
+          <Text size="sm" style={{ color: 'var(--ds-semantic-colour-text-subtle-base)' }}>
+            Discover the perfect home organization products across multiple stores.
+          </Text>
+        </div>
         {FOOTER_GROUPS.map((group) => (
-          <nav key={group.id} aria-labelledby={group.id}>
-            <Heading id={group.id} level={2} size="sm" style={{ margin: '0 0 0.5rem' }}>
+          <nav
+            key={group.id}
+            aria-labelledby={group.id}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--ds-semantic-spacing-gap-lg)',
+            }}
+          >
+            <Heading id={group.id} level={2} size="xs">
               {group.title}
             </Heading>
-            <ul
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--ds-semantic-spacing-gap-md)',
-                margin: 0,
-                padding: 0,
-                listStyle: 'none',
-              }}
-            >
+            <ul style={group.twoColumns ? roomLinkListStyle : footerLinkListStyle}>
               {group.links.map((link) => (
                 <li key={link}>
                   <Link
@@ -225,9 +277,17 @@ export function SampleFooter() {
           </nav>
         ))}
       </div>
-      <Caption>
-        © 2026 FitMySpace. Prices and stock come from each store and can change; we check them every
-        day.
+      <Caption
+        as="p"
+        style={{
+          marginBlockStart: 'var(--ds-semantic-spacing-section-md)',
+          paddingBlockStart: 'var(--ds-semantic-spacing-section-sm)',
+          borderBlockStart:
+            'var(--ds-semantic-border-width-default) solid var(--ds-semantic-colour-border-disabled)',
+          color: 'var(--ds-semantic-colour-text-subtle-base)',
+        }}
+      >
+        © 2026 Fit My Space. Prices and stock come from each store and can change.
       </Caption>
     </footer>
   );
