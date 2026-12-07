@@ -1,0 +1,95 @@
+/* The footer band: the page canvas under a faint line, as the Footer pattern draws it and the
+   header mirrors it with the line under its bar. */
+.footer {
+  inline-size: 100%;
+  padding-block: var(--ds-semantic-spacing-section-md) var(--ds-semantic-spacing-section-sm);
+  background-color: var(--ds-semantic-colour-background-default-base);
+  border-block-start: var(--ds-semantic-border-width-default) solid
+    var(--ds-semantic-colour-border-disabled);
+}
+
+/* The sitemap. On a phone everything stacks; from 640px the two groups sit side by side under
+   the brand; from 1024px the brand leads the row, and the rooms, the longer group, get twice the
+   room of Discover. */
+.sitemap {
+  display: grid;
+  gap: var(--ds-semantic-spacing-section-sm) var(--ds-semantic-spacing-gap-xl);
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .sitemap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .footer {
+    padding-block-start: var(--ds-semantic-spacing-section-lg);
+  }
+
+  .sitemap {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: var(--ds-semantic-spacing-section-md);
+  }
+
+  .about {
+    grid-column: auto;
+  }
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-lg);
+}
+
+.brand {
+  font: var(--ds-semantic-typography-heading-sm-shorthand);
+  letter-spacing: var(--ds-semantic-typography-heading-sm-letter-spacing);
+}
+
+/* Tailwind's preflight makes every image a block; the mark sits in the line, beside the name. */
+.brand-mark {
+  display: inline-block;
+  inline-size: var(--ds-semantic-size-brand-mark);
+  block-size: var(--ds-semantic-size-brand-mark);
+  margin-inline-end: var(--ds-semantic-spacing-gap-md);
+  vertical-align: middle;
+}
+
+.tagline,
+.small-print {
+  color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-lg);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+/* Nine rooms would make one long column: two short ones read as a list of places. */
+.room-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-semantic-spacing-gap-md) var(--ds-semantic-spacing-gap-xl);
+}
+
+.small-print {
+  margin-block-start: var(--ds-semantic-spacing-section-md);
+  padding-block-start: var(--ds-semantic-spacing-section-sm);
+  border-block-start: var(--ds-semantic-border-width-default) solid
+    var(--ds-semantic-colour-border-disabled);
+}
