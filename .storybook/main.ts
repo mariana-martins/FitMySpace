@@ -21,9 +21,14 @@ export default defineMain({
     '@storybook/addon-designs',
     'storybook-addon-pseudo-states',
   ],
-  framework: '@storybook/nextjs-vite',
-  // Vite would copy the app's public/ folder (images, MSW worker) into the site. No story uses it.
-  viteFinal: (viteConfig) => ({ ...viteConfig, publicDir: false }),
+  framework: {
+    name: '@storybook/nextjs-vite',
+    // Keeps the app's public/ folder out of Storybook (see vite.config.mts beside this file).
+    options: { builder: { viteConfigPath: '.storybook/vite.config.mts' } },
+  },
+  // The app's mark is the Storybook tab icon too. Storybook links the icon by its file name, so this
+  // is a copy named favicon.svg, written from src/app/icon.svg by `npm run brand:icons`.
+  staticDirs: [{ from: './favicon.svg', to: '/favicon.svg' }],
   core: {
     disableWhatsNewNotifications: isStaticBuild,
     // project.json lists the project's dependencies for Storybook's own tooling; visitors don't need it.

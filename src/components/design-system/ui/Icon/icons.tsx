@@ -136,7 +136,10 @@ export const DS_ICONS = {
   eye: { icon: <Eye focusable="false" />, usedIn: 'Input stories (show a password)' },
   'eye-off': { icon: <EyeOff focusable="false" />, usedIn: 'Input stories (hide a password)' },
   filter: { icon: <Funnel focusable="false" />, usedIn: 'Tooltip stories (toolbar)' },
-  home: { icon: <House focusable="false" />, usedIn: 'Breadcrumb home step' },
+  home: {
+    icon: <House focusable="false" />,
+    usedIn: 'Breadcrumb home step, the Brand Mark row of the Size Foundation page',
+  },
   image: { icon: <ImageIcon focusable="false" />, usedIn: 'Foundation Size stories (example)' },
   info: {
     icon: <Info focusable="false" />,

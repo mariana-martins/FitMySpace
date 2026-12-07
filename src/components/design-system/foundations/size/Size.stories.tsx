@@ -27,6 +27,8 @@ const groupDescriptions: Record<string, string> = {
   control:
     'Minimum heights shared by every form control and button, on the 4px grid. A Button and an Input of the same size line up in a row, and the smallest step still clears the 24px minimum target size of WCAG 2.5.8.',
   icon: 'Icon sizes that sit next to text, on the 4px grid. They are set in rem, like the type scale, so icons grow with the reader’s browser font size.',
+  'brand-mark':
+    'The site’s mark beside its name in the header. Larger than an icon, because the brand leads the bar; the mark is the same drawing as the favicon.',
   'selection-control':
     'The box of a checkbox or radio, sized to sit on the first line of its label. Set in rem, like icons, so it grows with the text.',
   'selection-indicator':
@@ -84,6 +86,22 @@ const previewByGroup: Record<string, (token: DocumentedToken) => ReactNode> = {
     />
   ),
   icon: (token) => <Icon style={iconStyle(token)}>{DS_ICONS.search.icon}</Icon>,
+  'brand-mark': (token) => (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: `var(${token.name})`,
+        height: `var(${token.name})`,
+        borderRadius: 'var(--ds-radii-md)',
+        backgroundColor: 'var(--ds-semantic-colour-background-brand-base)',
+        color: 'var(--ds-semantic-colour-text-inverse)',
+      }}
+    >
+      <Icon style={thumbnailIconStyle}>{DS_ICONS.home.icon}</Icon>
+    </div>
+  ),
   tag: (token) => (
     <div
       style={{

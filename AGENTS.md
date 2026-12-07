@@ -27,6 +27,11 @@ tokens. See README.md and `docs/` for the architecture.
   React state.
 - Do not add a `loading.tsx` above `/products/[id]`: it makes unknown products
   return 200 instead of 404.
+- **Brand mark**: `src/app/icon.svg` is the one drawing of the mark (the SVG favicon, the header's
+  brand, the shared-link picture in `src/app/opengraph-image.tsx`, Storybook's tab icon and the
+  Site Header pattern). After changing it, run `npm run brand:icons`: it redraws
+  `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icons/*.png` and the copy in
+  `.storybook/favicon.svg`. Never edit those by hand.
 
 ## Design system (`src/components/design-system/`)
 
