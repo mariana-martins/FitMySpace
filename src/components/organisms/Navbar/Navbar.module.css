@@ -1,0 +1,23 @@
+/* The header band: the page canvas behind the bar and the line under it, as the Site
+   Header pattern draws it — a border, no shadow. */
+.band {
+  inline-size: 100%;
+  background-color: var(--ds-semantic-colour-background-default-base);
+  border-block-end: var(--ds-semantic-border-width-default) solid
+    var(--ds-semantic-colour-border-disabled);
+}
+
+.brand {
+  flex-shrink: 0;
+  font: var(--ds-semantic-typography-heading-sm-shorthand);
+  letter-spacing: var(--ds-semantic-typography-heading-sm-letter-spacing);
+}
+
+/* Tailwind's preflight makes every image a block; the mark sits in the line, beside the name. */
+.brand-mark {
+  display: inline-block;
+  inline-size: var(--ds-semantic-size-brand-mark);
+  block-size: var(--ds-semantic-size-brand-mark);
+  margin-inline-end: var(--ds-semantic-spacing-gap-md);
+  vertical-align: middle;
+}

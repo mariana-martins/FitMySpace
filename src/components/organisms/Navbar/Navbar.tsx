@@ -1,125 +1,126 @@
 'use client';
 
-import { Link } from '@/components/design-system';
-import * as Dialog from '@radix-ui/react-dialog';
+import {
+  Button,
+  Link,
+  List,
+  ListItem,
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/design-system';
+import { useCloseOnWideScreen } from '@/hooks/useCloseOnWideScreen';
+import Image, { type StaticImageData } from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import brandMarkImport from '@/app/icon.svg';
+import styles from './Navbar.module.css';
 import NextLink from 'next/link';
 import { useState } from 'react';
 
+// Next.js types an SVG import as `any`, for SVGR's sake; here it is the static image it really is.
+const brandMark = brandMarkImport as StaticImageData;
+
 const navigation = [
-  { name: 'Recent Arrivals', href: '/recent' },
-  { name: 'About Us', href: '/about' },
-];
+  { name: 'Recent Arrivals', href: '/recent', icon: 'sparkles' },
+  { name: 'About Us', href: '/about', icon: 'info' },
+] as const;
 
 const barStyles =
   'w-full h-16 sm:h-20 max-w-7xl mx-auto flex items-center justify-between px-6 sm:px-10 lg:px-20 xl:px-24 gap-4';
 
-const brandLinkStyles =
-  'text-xl sm:text-2xl font-semibold text-brand-primary transition-colors hover:text-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 rounded-sm shrink-0';
-
-const menuButtonStyles =
-  'md:hidden p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 transition-colors';
-
 export function Navbar() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Closing on link click also covers links to the current page, where no navigation happens
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  const closeMenu = () => setIsMenuOpen(false);
+  useCloseOnWideScreen(isMenuOpen, closeMenu);
 
   return (
-    <nav
-      aria-label="Main navigation"
-      className="w-full border-b border-slate-200 bg-white shadow-sm"
-    >
+    <div className={styles.band}>
       <div className={barStyles}>
-        <NextLink href="/" aria-label="Fit My Space Home" className={brandLinkStyles}>
-          Fit My Space
-        </NextLink>
+        {/* The brand leads the bar: the mark (the favicon's drawing) and the name in the heading
+            type, which the link takes from this wrapper. No sliding underline: it would run under
+            the mark too, so the hover underline sits under the name only. */}
+        <span className={styles.brand}>
+          <Link asChild appearance="standalone" animated={false}>
+            <NextLink href="/" aria-label="Fit My Space Home">
+              <Image src={brandMark} alt="" unoptimized className={styles['brand-mark']} />
+              Fit My Space
+            </NextLink>
+          </Link>
+        </span>
 
-        {/* Desktop Navigation Links */}
-        <ul className="hidden md:flex space-x-6 shrink-0 items-center">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <li key={item.name}>
-                <Link
-                  asChild
-                  appearance="standalone"
-                  size="lg"
-                  aria-current={isActive ? 'page' : undefined}
-                >
-                  <NextLink href={item.href}>{item.name}</NextLink>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Both layouts render on the server and a media query switches between them, as the
+            Site Header pattern asks: the row of links on wide screens, the menu behind a button
+            on a phone. */}
+        <nav aria-label="Main navigation" className="hidden md:flex">
+          <ul className="flex items-center gap-6">
+            {navigation.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <li key={item.name}>
+                  <Link
+                    asChild
+                    appearance="standalone"
+                    size="lg"
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <NextLink href={item.href}>{item.name}</NextLink>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-        {/* Mobile Menu: Radix Dialog handles the focus trap, Escape, click outside, scroll lock and focus return */}
-        <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-          <Dialog.Trigger asChild>
-            <button type="button" className={menuButtonStyles} aria-label="Open menu">
-              <Menu size={24} aria-hidden="true" />
-            </button>
-          </Dialog.Trigger>
-
-          <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-black/20 md:hidden" />
-
-            {/* The panel covers the navbar and repeats its top row, so the close button sits where the menu button was */}
-            <Dialog.Content
-              aria-describedby={undefined}
-              className="fixed inset-x-0 top-0 z-50 bg-white border-b border-slate-200 shadow-lg md:hidden"
-            >
-              <Dialog.Title className="sr-only">Mobile navigation menu</Dialog.Title>
-
-              <div className={barStyles}>
-                <NextLink
-                  href="/"
-                  aria-label="Fit My Space Home"
-                  className={brandLinkStyles}
-                  onClick={closeMobileMenu}
-                >
-                  Fit My Space
-                </NextLink>
-
-                <Dialog.Close asChild>
-                  <button type="button" className={menuButtonStyles} aria-label="Close menu">
-                    <X size={24} aria-hidden="true" />
-                  </button>
-                </Dialog.Close>
-              </div>
-
-              <ul className="flex flex-col p-4 space-y-2">
-                {navigation.map((item) => {
-                  const isActive = pathname === item.href;
-                  return (
-                    <li key={item.name}>
-                      <NextLink
-                        href={item.href}
-                        className={cn(
-                          'block px-4 py-3 rounded-lg text-lg font-medium transition-colors',
-                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600',
-                          isActive
-                            ? 'bg-indigo-50 text-indigo-600'
-                            : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
-                        )}
-                        aria-current={isActive ? 'page' : undefined}
-                        onClick={closeMobileMenu}
-                      >
-                        {item.name}
-                      </NextLink>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+        {/* The phone menu: the same navigation as rows of a list, in a sheet from the edge the
+            button sits on, as the Site Header pattern composes it. The sheet owns the focus trap, Escape, the
+            scroll lock and the focus return. */}
+        <div className="md:hidden">
+          <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="secondary"
+                appearance="ghost"
+                size="md"
+                icon="menu"
+                aria-label="Open the menu"
+              />
+            </SheetTrigger>
+            <SheetContent side="end" size="sm" initialFocus="title" closeLabel="Close the menu">
+              <SheetTitle>Menu</SheetTitle>
+              <SheetDescription>Where to go on Fit My Space.</SheetDescription>
+              <SheetBody>
+                <nav aria-label="Main navigation">
+                  <List size="sm">
+                    {navigation.map((item) => {
+                      const isActive = pathname === item.href;
+                      return (
+                        <ListItem key={item.name} icon={item.icon}>
+                          <Link
+                            asChild
+                            appearance="standalone"
+                            stretched
+                            aria-current={isActive ? 'page' : undefined}
+                          >
+                            <NextLink href={item.href} onClick={closeMenu}>
+                              {item.name}
+                            </NextLink>
+                          </Link>
+                        </ListItem>
+                      );
+                    })}
+                  </List>
+                </nav>
+              </SheetBody>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
-    </nav>
+    </div>
   );
 }

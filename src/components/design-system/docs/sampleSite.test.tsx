@@ -16,7 +16,7 @@ describe('SampleSiteHeader — layouts', () => {
     });
 
     expect(within(navigation).getAllByRole('link')).toHaveLength(SAMPLE_NAVIGATION.length);
-    expect(within(navigation).getByRole('link', { name: 'Recent arrivals' })).toHaveAttribute(
+    expect(within(navigation).getByRole('link', { name: 'Recent Arrivals' })).toHaveAttribute(
       'aria-current',
       'page',
     );

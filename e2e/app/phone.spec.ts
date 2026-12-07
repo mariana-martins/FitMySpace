@@ -53,11 +53,12 @@ test.describe('phone', () => {
   }) => {
     await openHomePage(page);
 
-    const mainNavigation = page.getByRole('navigation', { name: 'Main navigation' });
-    await expect(mainNavigation.getByRole('link', { name: 'About Us' })).toBeHidden();
+    // The desktop navigation is display:none on a phone, so the only "Main navigation"
+    // landmark is the one inside the sheet, which is not open yet.
+    await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Open menu' }).tap();
-    const menu = page.getByRole('dialog', { name: 'Mobile navigation menu' });
+    await page.getByRole('button', { name: 'Open the menu' }).tap();
+    const menu = page.getByRole('dialog', { name: 'Menu' });
     await expect(menu).toBeVisible();
 
     await menu.getByRole('link', { name: 'About Us' }).tap();

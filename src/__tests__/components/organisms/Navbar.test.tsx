@@ -1,14 +1,7 @@
-import { render, screen, within } from '@/__tests__/utils';
+import { act, render, screen, waitFor, within } from '@/__tests__/utils';
 import { Navbar } from '@/components/organisms/Navbar';
 import userEvent from '@testing-library/user-event';
-
-// Mock useSearch hook
-jest.mock('@/hooks/useSearch', () => ({
-  useSearch: () => ({
-    currentQuery: '',
-    handleSearch: jest.fn(),
-  }),
-}));
+import { growScreen } from '@/__tests__/screenSize';
 
 let mockPathname = '/';
 
@@ -81,12 +74,12 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
-    const menuButton = screen.getByRole('button', { name: 'Open menu' });
+    const menuButton = screen.getByRole('button', { name: 'Open the menu' });
     expect(menuButton).toHaveAttribute('aria-expanded', 'false');
 
     await user.click(menuButton);
 
-    const mobileMenu = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
+    const mobileMenu = screen.getByRole('dialog', { name: 'Menu' });
     expect(menuButton).toHaveAttribute('aria-expanded', 'true');
     expect(menuButton).toHaveAttribute('aria-controls', mobileMenu.id);
   });
@@ -95,11 +88,11 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
-    await user.click(screen.getByRole('button', { name: 'Open menu' }));
-    await user.click(screen.getByRole('button', { name: 'Close menu' }));
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    await user.click(screen.getByRole('button', { name: 'Close the menu' }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Open the menu' })).toHaveAttribute(
       'aria-expanded',
       'false',
     );
@@ -109,7 +102,7 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
-    const menuButton = screen.getByRole('button', { name: 'Open menu' });
+    const menuButton = screen.getByRole('button', { name: 'Open the menu' });
     await user.click(menuButton);
     await user.keyboard('{Escape}');
 
@@ -121,19 +114,77 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
-    await user.click(screen.getByRole('button', { name: 'Open menu' }));
-    const mobileMenu = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    const mobileMenu = screen.getByRole('dialog', { name: 'Menu' });
     await user.click(within(mobileMenu).getByRole('link', { name: 'About Us' }));
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  // The menu holds only links, which the sheet never focuses first: the title takes the focus.
+  it('puts the focus on the menu title when it opens', async () => {
+    const user = userEvent.setup();
+    render(<Navbar />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    const mobileMenu = screen.getByRole('dialog', { name: 'Menu' });
+
+    await waitFor(() =>
+      expect(within(mobileMenu).getByRole('heading', { name: 'Menu' })).toHaveFocus(),
+    );
+  });
+
+  it('returns the focus to the menu button when a link is picked', async () => {
+    const user = userEvent.setup();
+    render(<Navbar />);
+
+    const menuButton = screen.getByRole('button', { name: 'Open the menu' });
+    await user.click(menuButton);
+    await user.click(
+      within(screen.getByRole('dialog', { name: 'Menu' })).getByRole('link', { name: 'About Us' }),
+    );
+
+    await waitFor(() => expect(menuButton).toHaveFocus());
+  });
+
+  it('marks the current page in the menu too', async () => {
+    mockPathname = '/recent';
+    const user = userEvent.setup();
+    render(<Navbar />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    const mobileMenu = screen.getByRole('dialog', { name: 'Menu' });
+
+    expect(within(mobileMenu).getByRole('link', { name: 'Recent Arrivals' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(within(mobileMenu).getByRole('link', { name: 'About Us' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
+
+  // A tablet turned on its side: the menu button hides, so an open menu would stay over the
+  // wide layout with nowhere to return the focus to.
+  it('closes the menu when the screen grows into the wide layout', async () => {
+    const user = userEvent.setup();
+    render(<Navbar />);
+
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toBeInTheDocument();
+
+    act(growScreen);
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getAllByRole('navigation', { name: 'Main navigation' })).toHaveLength(1);
   });
 
   it('keeps keyboard focus inside the open mobile menu', async () => {
     const user = userEvent.setup();
     render(<Navbar />);
 
-    await user.click(screen.getByRole('button', { name: 'Open menu' }));
-    const mobileMenu = screen.getByRole('dialog', { name: 'Mobile navigation menu' });
+    await user.click(screen.getByRole('button', { name: 'Open the menu' }));
+    const mobileMenu = screen.getByRole('dialog', { name: 'Menu' });
 
     for (let tabPress = 0; tabPress < 6; tabPress++) {
       await user.tab();
