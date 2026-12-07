@@ -36,3 +36,12 @@ replacement instead.
 - A reviewer checks a migrated organism by its markup and styles, not by its folder.
 - The adoption report needs a way to tell a migrated smart organism from a legacy one; until it
   has one, the migration plan is the record.
+
+## Amendment (2026-12-07): the Footer
+
+The Footer holds no state, but it reads the app's data and routes: the rooms come from
+`ROOM_LABELS` and link to the search filtered by each, and the other links name the app's pages.
+The design system cannot hold either, and deleting the Footer would move them into `PageLayout`,
+which migrates last. So "app state" in the decision above includes the app's own data and routes:
+an organism that reads them stays in `organisms/` like the others, made of design-system components
+only. An organism that reads nothing of the app still follows ADR 0006.

@@ -59,7 +59,7 @@ The adoption report's "nothing imports" line is the check that it can go.
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
-   ProductGrid with SearchResults (done), Navbar (done), Footer, ProductDetail, and PageLayout last,
+   ProductGrid with SearchResults (done), Navbar (done), Footer (done), ProductDetail, and PageLayout last,
    because every page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
@@ -360,6 +360,40 @@ shows the same mark. `src/app/opengraph-image.tsx` draws the picture a shared li
 the name and the tagline in DM Sans, which it fetches from Google Fonts at build time, as
 `next/font` does), and the layout asks X for the large card.
 
+Done: Footer, the fifth of the organisms. The legacy footer was a `lucide-react` shopping bag in
+indigo, the name in bold and an italic tagline, right-aligned in Tailwind colours. It is now a
+sitemap, as a shop's footer is, made of design-system components only:
+
+- **The brand** again, as the header draws it: the mark (`src/app/icon.svg`) beside the name in the
+  `heading.sm` type, a standalone `Link` home with `animated={false}`, and the site's tagline in
+  `Text` under it. The footer's brand link is named by its text ("Fit My Space"); the header's keeps
+  "Fit My Space Home".
+- **Two named groups**, each a `<nav>` labelled by its level-2 `Heading`, of standalone `Link`s
+  (`size="sm"`): "Shop by room" lists the nine rooms of `ROOM_LABELS` in two columns, each to the
+  search filtered by it (`/?room=kitchen`, the URL the room chips write); "Discover" links to All
+  products (`/`), Recent Arrivals and About Us. No group is named after the site: the brand
+  already leads the footer. The titles take `size="xs"` (16px), added for them in #44: at `sm`
+  (20px) they matched the brand's name and outshouted the links.
+- **Only pages that exist.** The pattern showed "How we check prices" and "Contact", which the app
+  does not have, and said the prices are checked every day, which nothing promises. Both went: a
+  group for help, contact or the legal pages joins when those pages do. A "Shop by store" group
+  would need the stores from the API on every page, so it waits too.
+- **The small print** is a `Caption` under a second faint line: "© {year} Fit My Space. Prices and
+  stock come from each store and can change." The year is the build's.
+- **The look** is a CSS Module with tokens (`Footer.module.css`): the page canvas under the
+  `border.disabled` line the header draws under its bar, and a grid that puts the brand and the two
+  groups in one row from 1024px (`semantic.breakpoint.lg`), the groups side by side under the brand
+  from 640px (`semantic.breakpoint.sm`), and everything stacked on a phone. The shared side margins
+  stay as Tailwind layout classes, as in the `Navbar`.
+
+The Footer pattern now draws the same sitemap (`SampleFooter`, which Page Layout shows too), in a
+wide and a phone story, and its anatomy says when a group joins. The footer has no state, but it
+reads the app's rooms and routes, which the design system cannot hold, so it stays in `organisms/`
+([ADR 0010](adr/0010-smart-organisms-stay.md), amended for it). `lucide-react` leaves it and is now
+imported only by `ProductDetail` and `about/page.tsx`. `npm run adoption` does not move: `Link` and
+`Typography` were already counted, and the `Footer` stays on its legacy line, as the other smart
+organisms do.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -408,15 +442,15 @@ Storybook → Patterns that already composes the replacement.
 | `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line and the error alert sit above the keyed boundary, in `SearchResultsRegion`, so both stay mounted across searches and every change to their text is read. |
 | `organisms/SearchResults/SearchResultsErrorBoundary` | Results States (not Page Errors)                       | A failed list inside a working page is Results States: an `Alert` (`error`, `live="assertive"`) with a "Try again" `Button` under it. Page Errors is for a page that is gone or broke, as `not-found.tsx` and `error.tsx` do; the pattern says so itself.                    |
 | `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                             |
-| `organisms/Footer`                                   | Footer                                                 | Named groups of `Link`s and the small print                                                                                                                                                                                                                                  |
+| `organisms/Footer`                                   | Footer                                                 | The brand, a sitemap of named groups of `Link`s and the small print                                                                                                                                                                                                          |
 | `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                                      |
 | `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                         |
 
 ## When it is done
 
 `npm run adoption` reports no legacy component imported but the smart organisms
-[ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`
-and `Navbar` so far), which hold app state and are made of design-system components; the other
+[ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`,
+`Navbar` and `Footer` so far), which hold app state and are made of design-system components; the other
 legacy folders are gone, and the `/design-system` check page goes with them.
 
 Neither check covers page markup, which no legacy component owns: the two page heroes went with
