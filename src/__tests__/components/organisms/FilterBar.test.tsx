@@ -3,6 +3,7 @@ import { parseSearchFilters } from '@/lib/parseSearchFilters';
 import { FilterBar } from '@/components/organisms/FilterBar';
 import { type ProductSearchResponse, Room } from '@/types';
 import userEvent from '@testing-library/user-event';
+import { growScreen } from '@/__tests__/screenSize';
 import { productKeys } from '@/lib/query-keys';
 import { mockStores } from '@/mocks/data';
 
@@ -198,6 +199,21 @@ describe('FilterBar', () => {
     });
 
     await waitFor(() => expect(within(sheet).getByRole('status')).toHaveTextContent('No products'));
+  });
+
+  // A tablet turned on its side: the row of filters shows, so the sheet would be a second copy.
+  it('closes the sheet when the screen grows into the wide layout', async () => {
+    const user = userEvent.setup();
+    render(<FilterBar stores={mockStores} />);
+
+    await user.click(screen.getByRole('button', { name: 'Filters (2)' }));
+    expect(await screen.findByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+
+    act(growScreen);
+
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Filters' })).not.toBeInTheDocument(),
+    );
   });
 
   it('closes the sheet with "Show products" and gives the focus back to the trigger', async () => {

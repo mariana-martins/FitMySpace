@@ -28,7 +28,7 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 15 of 32 design-system
+  summary of "Format, lint, types, tokens and unit tests"). Today: 17 of 32 design-system
   components, 9 of 9 legacy components — an organism that holds URL or query state stays in
   `organisms/` as a smart component, so only the design-system side of the line moves.
 
@@ -59,7 +59,7 @@ The adoption report's "nothing imports" line is the check that it can go.
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
-   ProductGrid with SearchResults (done), Navbar, Footer, ProductDetail, and PageLayout last,
+   ProductGrid with SearchResults (done), Navbar (done), Footer, ProductDetail, and PageLayout last,
    because every page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
@@ -312,6 +312,54 @@ Tailwind's utilities layer, the same trap the price in the card and the search s
 `lucide-react` is now imported only by `Navbar`, `Footer`, `ProductDetail` and `about/page.tsx`,
 each of which moves with its own step.
 
+Done: Navbar, the fourth of the organisms. The desktop links were already standalone `Link`s from
+the CustomLink step. What was still legacy was everything around them: the brand and the phone
+menu's links were plain `NextLink`s with Tailwind classes, the phone menu was a hand-built Radix
+`Dialog` that repeated the header row with its own close button, and the two icons came from
+`lucide-react`. The `Navbar` now composes the Site Header and Main Navigation patterns.
+
+- **The phone menu** is a `Sheet` behind an icon-only `Button` ("Open the menu", `menu`, ghost). It
+  slides in from the end edge, the side the button sits on (`size="sm"`, `initialFocus="title"`,
+  `closeLabel="Close the menu"`); the Site Header pattern said "start" in its anatomy and "the side
+  of the menu button" in its accessibility notes, and now says the end edge in both. Its body is the
+  same navigation as a `List` of rows, each a stretched `Link` with a registry icon (`sparkles`,
+  `info`). The sheet's own title ("Menu"), description and Close replace the repeated brand row.
+- **A tablet turned on its side** used to keep the menu open over the wide layout, with two "Main
+  navigation" landmarks and a hidden button to return the focus to. `useCloseOnWideScreen`
+  (`src/hooks/`) closes it once the screen reaches 768px (`semantic.breakpoint.md`). The
+  `FilterBar`'s sheet had the same fault and takes the same hook. Jest's setup gives every test a
+  phone-sized `matchMedia` that a test can grow (`src/__tests__/screenSize.ts`).
+- **Both layouts render on the server** and a media query switches between them, as the pattern
+  asks. On a phone the desktop `<nav>` is `display: none`, so the only "Main navigation" landmark
+  there is the one in the open sheet.
+- **The brand** is the site's mark beside its name: a standalone `Link` with `animated={false}`, so
+  the hover underline sits under the name and not under the mark, in the `heading.sm` type it takes
+  from its wrapper. The mark is `src/app/icon.svg`, the favicon's drawing, sized by the new
+  `semantic.size.brand-mark` token (32px). The Site Header pattern draws the same brand, with the
+  mark Storybook serves as its favicon.
+- **The bar's look** moved to a CSS Module with tokens: the page canvas behind it and a
+  `border.disabled` line under it, as the pattern draws the header; the legacy `shadow-sm` went
+  with the Tailwind colours. Its layout classes (height and the shared side margins) stay.
+- **Names changed on purpose** to the pattern's: "Open menu" became "Open the menu" and the dialog
+  "Mobile navigation menu" became "Menu". The phone journey and the unit tests took the new names,
+  and the tests now also cover the focus on the title, the focus back on the button, the current
+  page in the sheet and the close on a wide screen.
+
+`lucide-react` leaves the `Navbar` and is now imported only by `Footer`, `ProductDetail` and
+`about/page.tsx`. The `Navbar` holds the menu's open state and reads the current page, so it stays
+in `organisms/` ([ADR 0010](adr/0010-smart-organisms-stay.md)). `npm run adoption` moves on the
+design-system side only, from 15 to 17 of 32: `List` comes with this step, and `Icon` came with the
+Recent Arrivals hero in the ProductGrid and SearchResults step, which did not count it.
+
+The same PR gives the app its icons, drawn from that one mark: `src/app/icon.svg` (the SVG favicon),
+and `npm run brand:icons` (`scripts/brand-icons.mjs`) redraws `src/app/favicon.ico`,
+`src/app/apple-icon.png`, the web manifest's icons in `public/icons/` and Storybook's
+`.storybook/favicon.svg` from it. The old `public/favicon.ico` was a text file holding the word
+"placeholder". `src/app/manifest.ts` names the site for a phone's home screen, and Storybook's tab
+shows the same mark. `src/app/opengraph-image.tsx` draws the picture a shared link shows (the mark,
+the name and the tagline in DM Sans, which it fetches from Google Fonts at build time, as
+`next/font` does), and the layout asks X for the large card.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -368,8 +416,8 @@ Storybook → Patterns that already composes the replacement.
 
 `npm run adoption` reports no legacy component imported but the smart organisms
 [ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`
-so far), which hold app state and are made of design-system components; the other legacy folders
-are gone, and the `/design-system` check page goes with them.
+and `Navbar` so far), which hold app state and are made of design-system components; the other
+legacy folders are gone, and the `/design-system` check page goes with them.
 
 Neither check covers page markup, which no legacy component owns: the two page heroes went with
 ProductGrid and SearchResults, and `about/page.tsx` — its own cards, its own icons, its own brand

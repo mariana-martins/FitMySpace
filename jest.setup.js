@@ -9,6 +9,12 @@ global.TextDecoder = TextDecoder;
 const { TransformStream } = require('stream/web');
 global.TransformStream = TransformStream;
 
+// jsdom has no matchMedia: a phone-sized one, which a test can grow (src/__tests__/screenSize.ts).
+if (typeof window !== 'undefined') {
+  const { installMatchMedia } = require('./src/__tests__/screenSize');
+  beforeEach(installMatchMedia);
+}
+
 // Mock Next.js router
 jest.mock('next/navigation', () => ({
   useRouter() {

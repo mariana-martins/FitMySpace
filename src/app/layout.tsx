@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     description: 'Discover the perfect home organization products across multiple stores.',
     type: 'website',
   },
+  // X reads the Open Graph picture (src/app/opengraph-image.tsx); this asks it to show it large.
+  twitter: {
+    card: 'summary_large_image',
+  },
   robots: {
     index: true,
     follow: true,

@@ -136,16 +136,22 @@ export const DS_ICONS = {
   eye: { icon: <Eye focusable="false" />, usedIn: 'Input stories (show a password)' },
   'eye-off': { icon: <EyeOff focusable="false" />, usedIn: 'Input stories (hide a password)' },
   filter: { icon: <Funnel focusable="false" />, usedIn: 'Tooltip stories (toolbar)' },
-  home: { icon: <House focusable="false" />, usedIn: 'Breadcrumb home step' },
+  home: {
+    icon: <House focusable="false" />,
+    usedIn: 'Breadcrumb home step, the Brand Mark row of the Size Foundation page',
+  },
   image: { icon: <ImageIcon focusable="false" />, usedIn: 'Foundation Size stories (example)' },
   info: {
     icon: <Info focusable="false" />,
-    usedIn: 'The information variant of Alert and Toast',
+    usedIn: "The information variant of Alert and Toast, the app's phone menu (About Us)",
   },
   'lamp-desk': { icon: <LampDesk focusable="false" />, usedIn: "The app's room filter (office)" },
   mail: { icon: <Mail focusable="false" />, usedIn: 'Input and TextField stories (example)' },
   'map-pin': { icon: <MapPin focusable="false" />, usedIn: 'Alert stories (example)' },
-  menu: { icon: <Menu focusable="false" />, usedIn: 'Site Header pattern (the phone menu button)' },
+  menu: {
+    icon: <Menu focusable="false" />,
+    usedIn: "The Site Header pattern and the app's phone menu button",
+  },
   minus: { icon: <Minus focusable="false" />, usedIn: 'Checkbox, in its indeterminate state' },
   'package-check': { icon: <PackageCheck focusable="false" />, usedIn: 'Badge stories (example)' },
   'package-open': {
@@ -169,7 +175,10 @@ export const DS_ICONS = {
     icon: <Sofa focusable="false" />,
     usedIn: "Chip stories (room example), the app's room filter",
   },
-  sparkles: { icon: <Sparkles focusable="false" />, usedIn: 'Badge stories (example)' },
+  sparkles: {
+    icon: <Sparkles focusable="false" />,
+    usedIn: "Badge stories (example), the app's phone menu (Recent Arrivals)",
+  },
   star: { icon: <Star focusable="false" />, usedIn: 'Button stories (example)' },
   store: { icon: <Store focusable="false" />, usedIn: 'Select and SelectField stories (example)' },
   'trash-2': { icon: <Trash focusable="false" />, usedIn: 'Button stories (destructive example)' },

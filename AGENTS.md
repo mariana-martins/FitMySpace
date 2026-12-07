@@ -27,6 +27,11 @@ tokens. See README.md and `docs/` for the architecture.
   React state.
 - Do not add a `loading.tsx` above `/products/[id]`: it makes unknown products
   return 200 instead of 404.
+- **Brand mark**: `src/app/icon.svg` is the one drawing of the mark (the SVG favicon, the header's
+  brand, the shared-link picture in `src/app/opengraph-image.tsx`, Storybook's tab icon and the
+  Site Header pattern). After changing it, run `npm run brand:icons`: it redraws
+  `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icons/*.png` and the copy in
+  `.storybook/favicon.svg`. Never edit those by hand.
 
 ## Design system (`src/components/design-system/`)
 
@@ -37,13 +42,13 @@ rules below are its essentials.
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
-- **Migrating legacy components** (`organisms/Navbar`,
-  `organisms/Footer`...) follows `docs/migration-plan.md` only: its order, one legacy
+- **Migrating legacy components** (`organisms/Footer`,
+  `organisms/ProductDetail`...) follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
   An organism that holds URL or query state is not deleted: once the design system owns its
   look it stays in `organisms/` as a smart component (`ProductCard`, `ProductGrid`,
-  `SearchResults`). The migration is the composition, not the folder
+  `SearchResults`, `Navbar`). The migration is the composition, not the folder
   (`docs/adr/0010-smart-organisms-stay.md`).
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
   designed.
@@ -253,7 +258,8 @@ rules below are its essentials.
 
 Run what applies before saying a change is done, and report failures honestly:
 
-- `npx tsc --noEmit -p .` — types.
+- `npx tsc --noEmit -p .` — types. On a fresh checkout run `npx next typegen` first: it writes
+  `next-env.d.ts` and the route types, which git ignores (CI does the same).
 - `npm run lint` — ESLint.
 - `npm run lint:css` — Stylelint (design-system CSS).
 - `npm test` — Jest (app and design system).

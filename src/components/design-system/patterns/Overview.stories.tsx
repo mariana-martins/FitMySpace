@@ -44,11 +44,11 @@ const PageSectionsGrid = () => (
       headingLevel={4}
       path="/docs/design-system-patterns-page-sections-site-header--docs"
       title="Site Header"
-      description="The brand, the main sections and the saved list, folding into a menu sheet on a phone."
+      description="The brand and the main sections, folding into a menu sheet on a phone."
       preview={
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <Text size="sm" as="span">
-            <strong>FitMySpace</strong>
+            <strong>Fit My Space</strong>
           </Text>
           <Button variant="secondary" appearance="ghost" size="xs" icon="menu" aria-label="Menu" />
         </div>

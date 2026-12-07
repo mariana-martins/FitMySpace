@@ -29,6 +29,10 @@
           "value": "{font.size.24}"
         }
       },
+      "brand-mark": {
+        "value": "{spacing.8}",
+        "comment": "The site's mark beside its name in the header: larger than an icon, as the brand leads the bar."
+      },
       "selection-control": {
         "sm": {
           "value": "{font.size.16}",

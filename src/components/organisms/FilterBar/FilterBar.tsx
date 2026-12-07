@@ -17,11 +17,12 @@ import {
   Text,
   type IconName,
 } from '@/components/design-system';
+import { useCloseOnWideScreen } from '@/hooks/useCloseOnWideScreen';
+import { startTransition, useOptimistic, useState } from 'react';
 import { type SearchParamsObject } from '@/hooks/usePagination';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
 import { ITEMS_PER_PAGE, ROOM_LABELS } from '@/lib/constants';
 import { useCachedSearchState } from '@/hooks/useProducts';
-import { startTransition, useOptimistic } from 'react';
 import { useSearch } from '@/hooks/useSearch';
 import { Room, type Store } from '@/types';
 
@@ -191,6 +192,9 @@ export function FilterBar({ stores }: FilterBarProps) {
   const { chosen, chooseRoom, chooseStore } = useChosenFilters();
   const activeFilterCount = Number(Boolean(chosen.room)) + Number(Boolean(chosen.store));
   const controls = { stores, chosen, onRoomChange: chooseRoom, onStoreChange: chooseStore };
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  // Wider than a phone the row of filters shows, so the sheet would be a second copy of it.
+  useCloseOnWideScreen(isSheetOpen, () => setIsSheetOpen(false));
 
   return (
     <>
@@ -204,7 +208,7 @@ export function FilterBar({ stores }: FilterBarProps) {
       </div>
 
       <div className="md:hidden">
-        <Sheet>
+        <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild>
             <Button variant="secondary" appearance="outline" size="sm" icon="sliders-horizontal">
               {activeFilterCount ? `Filters (${activeFilterCount})` : 'Filters'}

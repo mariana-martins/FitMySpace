@@ -282,6 +282,7 @@
   {"name":"--ds-semantic-size-icon-sm","path":["semantic","size","icon","sm"],"value":"1rem","comment":null},
   {"name":"--ds-semantic-size-icon-md","path":["semantic","size","icon","md"],"value":"1.25rem","comment":null},
   {"name":"--ds-semantic-size-icon-lg","path":["semantic","size","icon","lg"],"value":"1.5rem","comment":null},
+  {"name":"--ds-semantic-size-brand-mark","path":["semantic","size","brand-mark"],"value":"32px","comment":"The site's mark beside its name in the header: larger than an icon, as the brand leads the bar."},
   {"name":"--ds-semantic-size-selection-control-sm","path":["semantic","size","selection-control","sm"],"value":"1rem","comment":"The box of a checkbox or radio. In rem, so it grows with the label next to it."},
   {"name":"--ds-semantic-size-selection-control-md","path":["semantic","size","selection-control","md"],"value":"1.25rem","comment":"The box of a checkbox or radio. In rem, so it grows with the label next to it."},
   {"name":"--ds-semantic-size-selection-control-lg","path":["semantic","size","selection-control","lg"],"value":"1.5rem","comment":"The box of a checkbox or radio. In rem, so it grows with the label next to it."},
