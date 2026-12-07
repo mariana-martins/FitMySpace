@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
  * --------------------------------------------------------------- */
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type HeadingSize = 'sm' | 'md' | 'lg';
+export type HeadingSize = 'xs' | 'sm' | 'md' | 'lg';
 export type DisplaySize = 'md' | 'lg';
 
 export interface HeadingProps extends Omit<ComponentPropsWithoutRef<'h1'>, 'color'> {

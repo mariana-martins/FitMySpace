@@ -38,6 +38,16 @@
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
+        },
+        "xs": {
+          "fontSize": {
+            "value": "{font.size.16}",
+            "comment": "The title of a small group of links, such as a footer column: one step above the links it names, so it leads without outshouting them."
+          },
+          "fontWeight": { "value": "{font.weight.600}" },
+          "lineHeight": { "value": "{font.lineHeight.125}" },
+          "fontFamily": { "value": "{font.family.sans}" },
+          "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         }
       },
       "body": {
