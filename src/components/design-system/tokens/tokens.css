@@ -368,6 +368,11 @@
   --ds-semantic-typography-heading-sm-line-height: var(--ds-font-line-height-125);
   --ds-semantic-typography-heading-sm-font-family: var(--ds-font-family-sans);
   --ds-semantic-typography-heading-sm-letter-spacing: var(--ds-font-letter-spacing-normal);
+  --ds-semantic-typography-heading-xs-font-size: var(--ds-font-size-16);
+  --ds-semantic-typography-heading-xs-font-weight: var(--ds-font-weight-600);
+  --ds-semantic-typography-heading-xs-line-height: var(--ds-font-line-height-125);
+  --ds-semantic-typography-heading-xs-font-family: var(--ds-font-family-sans);
+  --ds-semantic-typography-heading-xs-letter-spacing: var(--ds-font-letter-spacing-normal);
   --ds-semantic-typography-body-lg-font-size: var(--ds-font-size-18);
   --ds-semantic-typography-body-lg-font-weight: var(--ds-font-weight-400);
   --ds-semantic-typography-body-lg-line-height: var(--ds-font-line-height-162);
@@ -418,6 +423,7 @@
   --ds-semantic-typography-heading-lg-shorthand: var(--ds-semantic-typography-heading-lg-font-weight) var(--ds-semantic-typography-heading-lg-font-size)/var(--ds-semantic-typography-heading-lg-line-height) var(--ds-semantic-typography-heading-lg-font-family);
   --ds-semantic-typography-heading-md-shorthand: var(--ds-semantic-typography-heading-md-font-weight) var(--ds-semantic-typography-heading-md-font-size)/var(--ds-semantic-typography-heading-md-line-height) var(--ds-semantic-typography-heading-md-font-family);
   --ds-semantic-typography-heading-sm-shorthand: var(--ds-semantic-typography-heading-sm-font-weight) var(--ds-semantic-typography-heading-sm-font-size)/var(--ds-semantic-typography-heading-sm-line-height) var(--ds-semantic-typography-heading-sm-font-family);
+  --ds-semantic-typography-heading-xs-shorthand: var(--ds-semantic-typography-heading-xs-font-weight) var(--ds-semantic-typography-heading-xs-font-size)/var(--ds-semantic-typography-heading-xs-line-height) var(--ds-semantic-typography-heading-xs-font-family);
   --ds-semantic-typography-body-lg-shorthand: var(--ds-semantic-typography-body-lg-font-weight) var(--ds-semantic-typography-body-lg-font-size)/var(--ds-semantic-typography-body-lg-line-height) var(--ds-semantic-typography-body-lg-font-family);
   --ds-semantic-typography-body-md-shorthand: var(--ds-semantic-typography-body-md-font-weight) var(--ds-semantic-typography-body-md-font-size)/var(--ds-semantic-typography-body-md-line-height) var(--ds-semantic-typography-body-md-font-family);
   --ds-semantic-typography-body-sm-shorthand: var(--ds-semantic-typography-body-sm-font-weight) var(--ds-semantic-typography-body-sm-font-size)/var(--ds-semantic-typography-body-sm-line-height) var(--ds-semantic-typography-body-sm-font-family);

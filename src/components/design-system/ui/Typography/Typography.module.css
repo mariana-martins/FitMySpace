@@ -65,6 +65,15 @@
   text-wrap: balance;
 }
 
+.heading-xs {
+  font-size: var(--ds-semantic-typography-heading-xs-font-size);
+  font-weight: var(--ds-semantic-typography-heading-xs-font-weight);
+  line-height: var(--ds-semantic-typography-heading-xs-line-height);
+  font-family: var(--ds-semantic-typography-heading-xs-font-family);
+  letter-spacing: var(--ds-semantic-typography-heading-xs-letter-spacing);
+  text-wrap: balance;
+}
+
 /* Body scale ----------------------------------------------------- */
 
 .body-lg {

@@ -27,6 +27,11 @@ describe('Heading', () => {
     expect(container.firstChild).toHaveClass('heading-sm');
   });
 
+  it('applies the extra small size class, for the title of a small group of links', () => {
+    const { container } = render(<Heading size="xs">Discover</Heading>);
+    expect(container.firstChild).toHaveClass('heading-xs');
+  });
+
   it('applies the displaySize class when set (overrides size)', () => {
     const { container } = render(
       <Heading size="sm" displaySize="lg">

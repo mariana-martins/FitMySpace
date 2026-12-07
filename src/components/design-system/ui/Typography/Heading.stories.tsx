@@ -12,6 +12,7 @@ const meta = preview.meta({
         component:
           'The `Heading` component is the foundation for titles across the application. It is designed with a crucial principle in mind: **decoupling visual sizing from semantic HTML structure (Accessibility & SEO)**.\n\n' +
           'Use the `level` prop to choose the correct HTML tag (`h1` through `h6`) based on your page document outline. Then, use the `size` prop to dictate how large the text should visually appear. This allows you to render an `<h3>` that visually looks like an `<h2>`, keeping your accessibility tree perfect without compromising the design.\n\n' +
+          '`xs` is for the title of a small group of links, such as a footer column: at 16px it sits one step above `sm` links, where `sm` (20px) would outshout them.\n\n' +
           'The values behind each size (font size, weight, line height, letter spacing) are on the [Foundation / Typography](?path=/story/design-system-foundation-typography--type-scale) page.',
       },
     },
@@ -32,7 +33,7 @@ export const Default = meta.story({
     },
     size: {
       control: { type: 'select' },
-      options: ['sm', 'md', 'lg'],
+      options: ['xs', 'sm', 'md', 'lg'],
       description: 'Typography scale variant. Independent of `level`.',
     },
     displaySize: {
@@ -60,12 +61,15 @@ export const AllSizes = meta.story({
       <Heading level={4} size="sm">
         Heading Small
       </Heading>
+      <Heading level={5} size="xs">
+        Heading Extra Small
+      </Heading>
     </div>
   ),
   parameters: {
     docs: {
       source: {
-        code: `<Heading level={2} size="lg">Heading Large</Heading>\n<Heading level={3} size="md">Heading Medium</Heading>\n<Heading level={4} size="sm">Heading Small</Heading>`,
+        code: `<Heading level={2} size="lg">Heading Large</Heading>\n<Heading level={3} size="md">Heading Medium</Heading>\n<Heading level={4} size="sm">Heading Small</Heading>\n<Heading level={5} size="xs">Heading Extra Small</Heading>`,
       },
     },
   },
@@ -73,6 +77,7 @@ export const AllSizes = meta.story({
     await expect(canvas.getByRole('heading', { level: 2 })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 3 })).toBeInTheDocument();
     await expect(canvas.getByRole('heading', { level: 4 })).toBeInTheDocument();
+    await expect(canvas.getByRole('heading', { level: 5 })).toBeInTheDocument();
   },
 });
 
