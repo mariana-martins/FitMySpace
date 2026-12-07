@@ -1,33 +1,66 @@
+import { render, screen, within } from '@/__tests__/utils';
 import { Footer } from '@/components/organisms/Footer';
-import { render, screen } from '@/__tests__/utils';
+import { ROOM_LABELS } from '@/lib/constants';
+
+function getGroup(name: string) {
+  return within(screen.getByRole('contentinfo')).getByRole('navigation', { name });
+}
 
 describe('Footer', () => {
-  it('renders footer element', () => {
+  it('renders the content information landmark', () => {
     render(<Footer />);
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('renders brand name', () => {
+  it('repeats the brand as a link home, with the tagline', () => {
     render(<Footer />);
-    expect(screen.getByText('Fit My Space')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Fit My Space' })).toHaveAttribute('href', '/');
+    expect(screen.getByText(/home organization products across multiple stores/i)).toBeVisible();
   });
 
-  it('renders tagline', () => {
-    render(<Footer />);
-    expect(screen.getByText(/find your perfect/i)).toBeInTheDocument();
-    expect(screen.getByText(/home organization products/i)).toBeInTheDocument();
-  });
-
-  it('renders shopping bag icon', () => {
+  it('names each group of the sitemap by its heading', () => {
     render(<Footer />);
     const footer = screen.getByRole('contentinfo');
-    const icon = footer.querySelector('svg');
-    expect(icon).toBeInTheDocument();
+
+    expect(within(footer).getAllByRole('navigation')).toHaveLength(2);
+    expect(within(footer).getAllByRole('heading', { level: 2 })).toHaveLength(2);
   });
 
-  it('has border styling', () => {
+  it('links every room to the search filtered by it', () => {
     render(<Footer />);
-    const footer = screen.getByRole('contentinfo');
-    expect(footer).toHaveClass('border-t');
+    const rooms = getGroup('Shop by room');
+
+    expect(within(rooms).getAllByRole('link')).toHaveLength(Object.keys(ROOM_LABELS).length);
+    expect(within(rooms).getByRole('link', { name: 'Living Room' })).toHaveAttribute(
+      'href',
+      '/?room=living-room',
+    );
+  });
+
+  it('links to the pages the app has', () => {
+    render(<Footer />);
+    const discover = getGroup('Discover');
+
+    expect(within(discover).getByRole('link', { name: 'All products' })).toHaveAttribute(
+      'href',
+      '/',
+    );
+    expect(within(discover).getByRole('link', { name: 'Recent Arrivals' })).toHaveAttribute(
+      'href',
+      '/recent',
+    );
+    expect(within(discover).getByRole('link', { name: 'About Us' })).toHaveAttribute(
+      'href',
+      '/about',
+    );
+  });
+
+  it('ends with the small print for this year', () => {
+    render(<Footer />);
+    expect(
+      screen.getByText(
+        `© ${new Date().getFullYear()} Fit My Space. Prices and stock come from each store and can change.`,
+      ),
+    ).toBeInTheDocument();
   });
 });
