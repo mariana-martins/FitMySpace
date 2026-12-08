@@ -25,6 +25,7 @@ const meta = preview.meta({
           '### Key Features\n' +
           '- **2 appearances** — `inline` keeps a resting underline so it never depends on colour alone (WCAG 1.4.1); `standalone` is dark at rest and, on hover, turns sage while an underline in the same colour slides in from the left and leaves to the right, in a calm 400ms.\n' +
           "- **3 sizes** for standalone links (`sm`, `md`, `lg`), on the `Label` styles, or the parent's font when `size` is left out.\n" +
+          '- **`icon`** — a standalone link can lead with one of the design system\'s icons, by name, sized to its text, such as the chevron of "Back to results".\n' +
           '- **`asChild`** — Radix `Slot` merges the styles and props onto Next.js `<Link>` or any router link.\n' +
           '- **`stretched`** — makes a whole `Card` the click area of its title link, with the focus ring around the card.\n' +
           '- **`animated={false}`** — for a standalone link that can wrap, such as a card title: the underline shows at once under every line, where the sliding one would cross only the last.\n' +
@@ -76,6 +77,12 @@ export const Default = meta.story({
       control: 'boolean',
       description:
         'Standalone only. Set it to false for a link that can wrap, such as a card title: the underline then shows at once under every line instead of sliding in under the last one.',
+    },
+    icon: {
+      control: { type: 'select' },
+      options: [undefined, 'chevron-left', 'arrow-right', 'home'],
+      description:
+        "Standalone only. One of the design system's icons, by name, drawn before the text and sized to it. Decorative: the text names the link.",
     },
     opensInNewTab: {
       control: 'boolean',
@@ -223,6 +230,47 @@ export const AllSizes = meta.story({
         code: `<Link href="/recent" appearance="standalone" size="lg">Recent arrivals</Link>`,
       },
     },
+  },
+});
+
+/* ---------------------------------------------------------------
+ * With an icon
+ * --------------------------------------------------------------- */
+
+export const WithStartIcon = meta.story({
+  name: 'With an Icon',
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem' }}>
+      <Link href="#results-large" appearance="standalone" size="lg" icon="chevron-left">
+        Back to results
+      </Link>
+      <Link href="#results-medium" appearance="standalone" size="md" icon="chevron-left">
+        Back to results
+      </Link>
+      <Link href="#results-small" appearance="standalone" size="sm" icon="chevron-left">
+        Back to results
+      </Link>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`icon` draws one of the design system's icons before the text of a standalone link. It is sized in `em`, so it follows the link at every size, and it centres on the lower-case letters instead of resting on the baseline. The underline runs under the icon too, since both are the link. The icon is hidden from screen readers: the text names the link. Use it only where the icon adds a direction or a place, such as a way back.",
+      },
+      source: {
+        code: `<Link asChild appearance="standalone" size="md" icon="chevron-left">
+  <NextLink href="/">Back to results</NextLink>
+</Link>`,
+      },
+    },
+  },
+  play: async ({ canvas }) => {
+    const links = canvas.getAllByRole('link', { name: 'Back to results' });
+    await expect(links).toHaveLength(3);
+    for (const link of links) {
+      await expect(link.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+    }
   },
 });
 

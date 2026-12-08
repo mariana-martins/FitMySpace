@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { IconName } from '../Icon';
 
 /* ---------------------------------------------------------------
  * Types
@@ -40,6 +41,7 @@ type LinkInlineProps = LinkBaseProps & {
   appearance?: 'inline';
   size?: never;
   animated?: never;
+  icon?: never;
 } & LinkNativeProps;
 
 type LinkStandaloneProps = LinkBaseProps & {
@@ -50,6 +52,12 @@ type LinkStandaloneProps = LinkBaseProps & {
    * two lines, such as a card title: the sliding underline is drawn once, under the last line.
    */
   animated?: boolean;
+  /**
+   * One of the icons the design system ships, asked for by name, drawn before the text and sized
+   * to it, e.g. `chevron-left` on a "Back to results" link. It is decorative: the text names the
+   * link.
+   */
+  icon?: IconName;
 } & LinkNativeProps;
 
 export type LinkProps = LinkInlineProps | LinkStandaloneProps;
