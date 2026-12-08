@@ -15,7 +15,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 const SOURCE_ROOT = resolve('src');
 const DESIGN_SYSTEM_ROOT = join(SOURCE_ROOT, 'components', 'design-system');
 const DESIGN_SYSTEM_ENTRY = '@/components/design-system';
-const LEGACY_TIERS = ['atoms', 'molecules', 'organisms', 'templates'];
+const LEGACY_TIERS = ['atoms', 'molecules', 'organisms'];
 const SOURCE_EXTENSIONS = ['.ts', '.tsx'];
 const IGNORED_DIRECTORIES = [
   DESIGN_SYSTEM_ROOT,

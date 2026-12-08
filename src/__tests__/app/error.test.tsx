@@ -38,12 +38,6 @@ describe('Error Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('keeps the site navigation so the user can leave the error page', () => {
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
-    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-  });
-
   it('displays error message', () => {
     const mockError = createMockError('Custom error message');
     render(<ErrorPage error={mockError} retry={mockRetry} />);

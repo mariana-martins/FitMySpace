@@ -31,7 +31,7 @@ const meta = preview.meta({
           '- **Headings at level 2,** like the sections of the page, so the footer groups appear in the outline after the content.\n' +
           '- **Links say where they go** on their own ("Recent Arrivals", "Kitchen"), because a footer is often read as a list of links. The brand link is named by its text alone: the mark is decoration (`alt=""`).\n\n' +
           '### In the App\n' +
-          '- `organisms/Footer` composes it, in `PageLayout` after `<main>`; Next.js `<Link>` goes inside each `Link` with `asChild`.\n' +
+          '- `organisms/Footer` composes it; the root layout (`src/app/layout.tsx`) renders it after `<main>`, as the Page Layout pattern composes the frame; Next.js `<Link>` goes inside each `Link` with `asChild`.\n' +
           '- The rooms come from `ROOM_LABELS` and link to the search filtered by each (`/?room=kitchen`), the same URL the room chips write.',
       },
     },

@@ -1,0 +1,21 @@
+/* The page frame, as the Page Layout pattern composes it: a column at least as tall as the
+   window, so a short page still puts the footer at the bottom. `dvh` follows a phone's browser
+   bars as they show and hide, where `vh` would leave the footer under them. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--ds-semantic-colour-background-default-base);
+}
+
+/* The header stays at the top of the window as the page scrolls, above the page's own positioned
+   content and under a dialog's scrim. */
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--ds-semantic-layer-sticky);
+}
+
+.main {
+  flex: 1;
+}
