@@ -34,11 +34,12 @@
             "comment": "The bar under the selected tab. With the darker text it marks the selection twice, so colour is never the only cue."
           },
           "hover": {
-            "value": "{semantic.colour.border.default.hover}",
-            "comment": "A neutral bar slides in under a hovered tab: a hint of where it would go, not a selection."
+            "value": "{semantic.colour.border.default.base}",
+            "comment": "A faint bar under a hovered tab, the colour of the line the tabs sit on: a hint of where it would go, never mistaken for the sage bar of the selection."
           },
           "active": {
-            "value": "{semantic.colour.border.default.active}"
+            "value": "{semantic.colour.border.default.hover}",
+            "comment": "One step darker than the hover bar while the tab is pressed."
           }
         },
         "width": {
@@ -67,11 +68,12 @@
       },
       "motion": {
         "duration": {
-          "value": "{semantic.motion.duration.relaxed}"
+          "value": "{semantic.motion.duration.fast}",
+          "comment": "Short, so the bar and the text colour arrive with the panel, which changes at once."
         },
         "easing": {
-          "value": "{semantic.motion.easing.move}",
-          "comment": "The slide of the standalone Link underline."
+          "value": "{semantic.motion.easing.standard}",
+          "comment": "A fade in place, not a slide: the bar never travels."
         }
       },
       "size": {

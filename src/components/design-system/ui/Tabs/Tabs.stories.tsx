@@ -27,7 +27,7 @@ const meta = preview.meta({
           '- **Disable a tab only for a moment;** a tab that never has anything to show should not be there.\n\n' +
           '### Key Features\n' +
           '- **Two sizes** — `sm` 40px and `md` 48px, the heights of the `Button` and the `Input`.\n' +
-          '- **No box, just words and a line** — a tab has no background of its own. A neutral bar slides in under a hovered tab, the way a standalone `Link` underlines; the selected tab keeps the darker text and a sage bar, so the selection never rests on colour alone. `forced-colors` paints it in the highlight colour.\n' +
+          '- **No box, just words and a line** — a tab has no background of its own. A hovered tab darkens and takes a faint bar, the colour of the line; the selected tab keeps the darker text and a sage bar, so the selection never rests on colour alone. The bars fade in place in 160ms instead of sliding, so they arrive with the panel. `forced-colors` paints it in the highlight colour.\n' +
           '- **`icon`** — one of the design-system icons, by name, before the words; a tab is never an icon alone.\n' +
           '- **Vertical** — `orientation="vertical"` stands the tabs on the side, with the arrow keys turned to Up and Down.\n' +
           '- **Narrow screens** — the row scrolls sideways instead of wrapping, so the tabs keep their order.\n' +
@@ -427,7 +427,7 @@ export const PseudoStates = meta.story({
           'Demonstrates the states with the `storybook-addon-pseudo-states` plugin, from left to right:\n\n' +
           '- **Selected** — the darker text and the sage bar on the line.\n' +
           '- **Default** — the quieter text and nothing else.\n' +
-          '- **Hover** — the text darkens and a neutral bar slides in from the start, as under a standalone `Link`.\n' +
+          '- **Hover** — the text darkens and a faint bar, the colour of the line, fades in.\n' +
           '- **Pressed** — the bar darkens one step.\n' +
           '- **Focus** — the shared sage focus ring, drawn inside the tab because the row can scroll.\n' +
           '- **Disabled** — the disabled colour, skipped by the arrow keys.',
