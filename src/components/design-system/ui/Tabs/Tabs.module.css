@@ -7,7 +7,7 @@
  *   .root    — the wrapper Radix renders around the list and panels
  *   .list    — role="tablist": the row of tabs on its quiet line
  *   .trigger — role="tab", with no box of its own; ::after is the bar
- *              that slides in on hover and stays on the selected tab
+ *              that fades in, faint on hover and sage on the selected tab
  *   .icon    — the optional icon before the words
  *   .content — role="tabpanel"
  *
@@ -70,8 +70,9 @@
   transition: color var(--ds-component-tabs-motion-duration) var(--ds-component-tabs-motion-easing);
 }
 
-/* The bar is a border, not a fill, so it survives forced colours; at rest it is
-   scaled to nothing and slides in from the start edge. */
+/* The bar is a border, not a fill, so it survives forced colours. At rest it is
+   transparent, and it fades in where it is instead of sliding: a slide moved two bars at
+   once on every change, and the panel had already changed before the bar arrived. */
 .trigger::after {
   content: '';
   position: absolute;
@@ -79,9 +80,8 @@
   inset-block-end: 0;
   border-block-end: var(--ds-component-tabs-indicator-width) solid
     var(--ds-component-tabs-indicator-colour-hover);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition-property: transform, border-color;
+  opacity: 0;
+  transition-property: opacity, border-color;
   transition-duration: var(--ds-component-tabs-motion-duration);
   transition-timing-function: var(--ds-component-tabs-motion-easing);
 }
@@ -96,8 +96,6 @@
   border-block-end: 0;
   border-inline-end: var(--ds-component-tabs-indicator-width) solid
     var(--ds-component-tabs-indicator-colour-hover);
-  transform: scaleY(0);
-  transform-origin: top;
 }
 
 @media (hover: hover) {
@@ -106,7 +104,7 @@
   }
 
   .trigger:not([data-disabled], [data-state='active']):hover::after {
-    transform: none;
+    opacity: 1;
   }
 }
 
@@ -116,7 +114,7 @@
 
 .trigger:not([data-disabled], [data-state='active']):active::after {
   border-color: var(--ds-component-tabs-indicator-colour-active);
-  transform: none;
+  opacity: 1;
 }
 
 /* The list scrolls, which clips anything drawn outside a tab, so the ring
@@ -133,7 +131,7 @@
 
 .trigger[data-state='active']::after {
   border-color: var(--ds-component-tabs-indicator-colour-selected);
-  transform: none;
+  opacity: 1;
 }
 
 .trigger[data-disabled] {
