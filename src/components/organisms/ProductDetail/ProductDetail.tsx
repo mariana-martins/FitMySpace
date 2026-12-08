@@ -1,163 +1,166 @@
-'use client';
-
 import {
   Badge,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   Button,
+  CardMedia,
+  Heading,
+  Label,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Text,
 } from '@/components/design-system';
-import { canGoBackWithinSite, isPlainLeftClick } from '@/lib/navigation';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { ArrowLeft, Ruler, Store, Tag } from 'lucide-react';
-import { formatPrice, formatDimensions } from '@/lib/utils';
+import styles from './ProductDetail.module.css';
 import { ROOM_LABELS } from '@/lib/constants';
-import { useRouter } from 'next/navigation';
+import { formatPrice } from '@/lib/utils';
 import { type Product } from '@/types';
+import NextLink from 'next/link';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export interface ProductDetailProps {
   product: Product;
 }
 
+type Measurement = { label: string; value: string };
+
+/*
+ * One column on a phone; from 640px (semantic.breakpoint.sm) the picture takes two fifths of the
+ * row, and from 1024px (semantic.breakpoint.lg) half of it, inside the page's 1280px container.
+ */
+const PICTURE_SIZES = '(min-width: 1024px) 544px, (min-width: 640px) 40vw, 100vw';
+
+/** The measurements a product carries: length, width and height, each only when present. */
+function getMeasurements(product: Product): Measurement[] {
+  const { dimensions } = product;
+  if (!dimensions) return [];
+
+  const { length, width, height, unit } = dimensions;
+  const measurements: Measurement[] = [];
+  if (length != null) measurements.push({ label: 'Length', value: `${length}${unit}` });
+  if (width != null) measurements.push({ label: 'Width', value: `${width}${unit}` });
+  if (height != null) measurements.push({ label: 'Height', value: `${height}${unit}` });
+  return measurements;
+}
+
+function MeasurementList({ measurements }: { measurements: Measurement[] }) {
+  return (
+    <dl className={styles.measurements}>
+      {measurements.map((measurement) => (
+        <div key={measurement.label} className={styles.measurement}>
+          <dt>
+            <Label size="sm">{measurement.label}</Label>
+          </dt>
+          <dd>
+            <Text as="span" size="sm">
+              {measurement.value}
+            </Text>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/*
+ * The product page, as the Product Details and Product Page Header patterns compose it:
+ * the breadcrumb and the one heading, the picture in a CardMedia, the room and the store
+ * as Badges, the price, the two actions, and the description and the measurements in two
+ * tabs. "Continue Shopping" is the app's own — the pattern shows a Save toggle the app does not
+ * have yet.
+ */
 export function ProductDetail({ product }: ProductDetailProps) {
-  const router = useRouter();
+  const measurements = getMeasurements(product);
 
-  /**
-   * Returns to the previous page (keeping the search filters) when the user came from this site.
-   * Otherwise the link opens the home page, so a visitor from an external link never leaves the site.
-   */
-  function handleBackClick(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (!isPlainLeftClick(event) || !canGoBackWithinSite()) return;
-
-    event.preventDefault();
-    router.back();
-  }
+  const description = (
+    <Text as="p" size="md">
+      {product.description}
+    </Text>
+  );
 
   return (
-    <div className="space-y-8">
-      {/* Breadcrumb Navigation */}
-      <Breadcrumb>
-        <BreadcrumbItem>
-          <BreadcrumbLink asChild home>
-            <Link href="/">Home</Link>
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbItem>
-          <BreadcrumbLink asChild aria-current="page">
-            <Link href={`/products/${product.id}`}>{product.name}</Link>
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-      </Breadcrumb>
+    <div className={styles.page}>
+      {/* Product Page Header: the trail back, then the one heading that names the product */}
+      <div className={styles.header}>
+        <Breadcrumb>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild home>
+              <NextLink href="/">Home</NextLink>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild aria-current="page">
+              <NextLink href={`/products/${product.id}`}>{product.name}</NextLink>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </Breadcrumb>
+        <Heading level={1} size="lg">
+          {product.name}
+        </Heading>
+      </div>
 
-      {/* Back Link */}
-      <Link
-        href="/"
-        onClick={handleBackClick}
-        className="inline-flex items-center gap-2 text-slate-600 hover:text-indigo-600 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 rounded-sm"
-      >
-        <ArrowLeft
-          className="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          aria-hidden="true"
-        />
-        <span>Back to results</span>
-      </Link>
-
-      {/* Main Content Grid */}
-      <div className="grid gap-10 lg:grid-cols-2">
-        {/* Product Image */}
-        <div className="relative aspect-square w-full max-w-sm lg:max-w-md overflow-hidden rounded-2xl bg-slate-100 shadow-lg">
+      <div className={styles.content}>
+        <CardMedia aspectRatio="square">
           <Image
             src={product.image}
-            alt={product.name}
+            alt=""
             fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 1024px) 384px, 448px"
+            fetchPriority="high"
+            sizes={PICTURE_SIZES}
             unoptimized={product.image.startsWith('data:')}
           />
-        </div>
+        </CardMedia>
 
-        {/* Product Info */}
-        <div className="flex flex-col">
-          <Badge variant="primary" size="md">
-            {ROOM_LABELS[product.room]}
-          </Badge>
-
-          {/* Title */}
-          <h1 className="mt-4 text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
-            {product.name}
-          </h1>
-
-          {/* Description */}
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{product.description}</p>
-
-          {/* Price */}
-          <div className="mt-6 flex items-baseline gap-2">
-            <span className="text-3xl font-bold text-slate-900">
-              {formatPrice(product.price, product.currency)}
-            </span>
+        <div className={styles.facts}>
+          <div className={styles.badges}>
+            <Badge variant="primary" appearance="soft" size="md">
+              {ROOM_LABELS[product.room]}
+            </Badge>
+            <Badge variant="secondary" appearance="soft" size="md" shape="rounded">
+              {product.store.name}
+            </Badge>
           </div>
 
-          {/* Details Card */}
-          <div className="mt-8 bg-slate-50 rounded-xl p-6 border border-slate-200">
-            <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wide mb-4">
-              Product Details
-            </h2>
-            <dl className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200">
-                  <Store className="w-5 h-5 text-slate-600" aria-hidden="true" />
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-slate-500 uppercase">Available at</dt>
-                  <dd className="text-sm font-medium text-slate-900">{product.store.name}</dd>
-                </div>
-              </div>
+          <p className={styles.price}>{formatPrice(product.price, product.currency)}</p>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200">
-                  <Tag className="w-5 h-5 text-slate-600" aria-hidden="true" />
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-slate-500 uppercase">Room</dt>
-                  <dd className="text-sm font-medium text-slate-900">
-                    {ROOM_LABELS[product.room]}
-                  </dd>
-                </div>
-              </div>
-
-              {product.dimensions && (
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200">
-                    <Ruler className="w-5 h-5 text-slate-600" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500 uppercase">Dimensions</dt>
-                    <dd className="text-sm font-medium text-slate-900">
-                      {formatDimensions(product.dimensions)}
-                    </dd>
-                  </div>
-                </div>
-              )}
-            </dl>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+          <div className={styles.actions}>
             {product.store.url && (
-              <Button asChild size="md" icon="arrow-up-right" iconPosition="end" className="flex-1">
+              <Button
+                asChild
+                variant="primary"
+                appearance="fill"
+                size="md"
+                icon="arrow-up-right"
+                iconPosition="end"
+              >
                 <a href={product.store.url} target="_blank" rel="noopener noreferrer">
                   Buy at {product.store.name}
                   <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
                 </a>
               </Button>
             )}
-            <Button asChild variant="secondary" appearance="outline" size="md" className="flex-1">
-              <Link href="/">Continue Shopping</Link>
+            <Button asChild variant="secondary" appearance="outline" size="md">
+              <NextLink href="/">Continue Shopping</NextLink>
             </Button>
           </div>
+
+          {measurements.length > 0 ? (
+            <Tabs defaultValue="details">
+              <TabsList aria-label="Product information" size="sm">
+                <TabsTrigger value="details">Details</TabsTrigger>
+                <TabsTrigger value="measurements">Measurements</TabsTrigger>
+              </TabsList>
+              <TabsContent value="details">{description}</TabsContent>
+              <TabsContent value="measurements">
+                <MeasurementList measurements={measurements} />
+              </TabsContent>
+            </Tabs>
+          ) : (
+            description
+          )}
         </div>
       </div>
     </div>

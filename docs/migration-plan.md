@@ -28,7 +28,7 @@ These are already in place:
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
   linked from nowhere and marked `noindex`. Delete it with the last legacy component.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
-  summary of "Format, lint, types, tokens and unit tests"). Today: 17 of 32 design-system
+  summary of "Format, lint, types, tokens and unit tests"). Today: 18 of 32 design-system
   components, 9 of 9 legacy components — an organism that holds URL or query state stays in
   `organisms/` as a smart component, so only the design-system side of the line moves.
 
@@ -59,8 +59,8 @@ The adoption report's "nothing imports" line is the check that it can go.
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
-   ProductGrid with SearchResults (done), Navbar (done), Footer (done), ProductDetail, and PageLayout last,
-   because every page uses it.
+   ProductGrid with SearchResults (done), Navbar (done), Footer (done), ProductDetail (done), and
+   PageLayout last, because every page uses it.
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
 start of the window above the sticky header.
@@ -394,6 +394,55 @@ imported only by `ProductDetail` and `about/page.tsx`. `npm run adoption` does n
 `Typography` were already counted, and the `Footer` stays on its legacy line, as the other smart
 organisms do.
 
+Done: ProductDetail, the sixth of the organisms. The legacy product page — a hand-built two-column
+grid with a Tailwind image, an `h1`, a description, a price, a "Product Details" card of icon rows
+and two buttons — becomes the Product Details and Product Page Header patterns:
+
+- **The header** is the Product Page Header: the `Breadcrumb` and the `h1`. The name moved out of the
+  info column to sit under the breadcrumb, the one heading on the page. The trail stays Home and the
+  product, as the journeys read it.
+- **The picture** is a `CardMedia` in a square frame, with no `Card` around it: the outline's dark
+  border boxed the photo in, and the media's own soft background already sets a white product photo
+  off the page. The pattern dropped the frame with it. Its `alt` is now
+  empty: the heading names the product, so the picture is decoration, as the pattern asks. On a
+  phone it stacks above the facts; from 640px it takes two fifths of the row, so on a tablet it no
+  longer fills the screen and pushes the price below the fold; from 1024px, half. Its `sizes`
+  follows those columns, and the deprecated `priority` became `fetchPriority="high"`.
+- **The room and the store** are two `Badge`s, the store as the pattern's secondary rounded one. The
+  "Available at" and "Room" rows of the old details card go with it — the room was already a badge
+  and the store is one now.
+- **The price** is a `<p>` in the page's CSS Module, the `heading-md` shorthand with tabular figures,
+  as the pattern's price is.
+- **The details and the measurements** are two `Tabs`, as the pattern composes them: **Details**, the
+  description, and **Measurements**, a description list of the length, the width and the height. The
+  old "Product Details" card and its three lucide icons (`Store`, `Tag`, `Ruler`) go away with it.
+  `Table` is not in the design system — it waits for a page that needs columns — so the measurements
+  are a `<dl>`, as the pattern shows. A product without dimensions shows its description alone: a
+  tab list of one would be noise. The tabs' own motion — a 400ms slide and a hover bar as heavy as
+  the selection's — read as slow and ambiguous, so it changed first, in a design-system PR of its
+  own (#47): the bars fade in place in 160ms, and the hover bar is faint.
+- **The layout** — the gaps, the two columns and the actions' row — is in the page's CSS Module in
+  spacing tokens, as the Footer's is; only the route's container stays in Tailwind.
+- **The actions** were already design-system `Button`s and keep their names and the phone journey's
+  stacked layout: "Buy at the store" and "Continue Shopping". They moved under the price, above the
+  tabs, so they never move when a panel of another height opens; the pattern moved them with it. Its
+  second action is a Save toggle the app does not have yet.
+- **The pattern's "In the App"** now says how the page reads the product — on the server, by id,
+  through `getProduct` in React `cache` — and what `ProductDetail` adds to the recipe, in place of a
+  TanStack Query the product page never used.
+
+The legacy "Back to results" link goes away: Home in the breadcrumb and "Continue Shopping" lead
+back to the search. Without it `ProductDetail` no longer reads the router, so it drops
+`'use client'` and renders on the server; only `Tabs` hydrates. `src/lib/navigation.ts`, which only
+that link used, goes with it.
+
+`lucide-react` leaves `ProductDetail` and is now imported only by `about/page.tsx`. `ProductDetail`
+formats the price and the dimensions, so it stays in `organisms/` as a smart
+component ([ADR 0010](adr/0010-smart-organisms-stay.md)). `npm run adoption` moves on the
+design-system side only, from 17 to 18 of 32: `Tabs` comes with this step. The journeys find the
+heading by role and name and the two actions by role and name, and none of those changed, so no
+selector moved; the phone journey's check that the actions stack on a phone still holds.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -450,7 +499,8 @@ Storybook → Patterns that already composes the replacement.
 
 `npm run adoption` reports no legacy component imported but the smart organisms
 [ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`,
-`Navbar` and `Footer` so far), which hold app state and are made of design-system components; the other
+`Navbar`, `Footer` and `ProductDetail` so far), which hold app state and are made of design-system
+components; the other
 legacy folders are gone, and the `/design-system` check page goes with them.
 
 Neither check covers page markup, which no legacy component owns: the two page heroes went with

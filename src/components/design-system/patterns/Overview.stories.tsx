@@ -105,7 +105,7 @@ const PageSectionsGrid = () => (
       headingLevel={4}
       path="/docs/design-system-patterns-page-sections-product-details--docs"
       title="Product Details"
-      description="The top of a product page: name, labels, price, details and measurements in tabs, the store link and Save."
+      description="The top of a product page: name, labels, price, the store link and Save, then details and measurements in tabs."
       preview={
         <div style={{ display: 'flex', gap: '8px' }}>
           <Button
