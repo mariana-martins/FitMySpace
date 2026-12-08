@@ -18,8 +18,10 @@ tokens. See README.md and `docs/` for the architecture.
 
 ## Architecture
 
-- **App (`src/app/`, `src/components/{organisms,templates}`)**:
-  atomic design. Smart components (data, state, business rules) live here.
+- **App (`src/app/`, `src/components/organisms`)**:
+  atomic design. Smart components (data, state, business rules) live here. The page frame
+  (SkipLink, header, `main#main-content`, Footer) is composed in `src/app/layout.tsx`, as the
+  Page Layout pattern says, and pages render only their content.
   App tests live in `src/__tests__/`, mirroring the source folders.
 - **Data**: TanStack Query hooks in `src/hooks/`, API helpers and Zod schemas in
   `src/lib/`. Validate external data and search params with Zod.
@@ -42,10 +44,11 @@ rules below are its essentials.
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
   through callbacks.
-- **Migrating legacy components** (`organisms/ProductDetail`,
-  `templates/PageLayout`...) follows `docs/migration-plan.md` only: its order, one legacy
+- **Migrating legacy components** follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
-  legacy-to-design-system map. Never swap one in passing in an unrelated change.
+  legacy-to-design-system map. Never swap one in passing in an unrelated change. The order is
+  complete — `PageLayout` was the last, and the `templates/` folder is gone — and what is left
+  (the `about/page.tsx` markup step) is the plan's too.
   An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
   once the design system owns its look it stays in `organisms/` as a smart component
   (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
@@ -269,7 +272,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run tokens:check` — `tokens.css` and `tokens.docs.json` match the token JSON (run
   `npm run tokens:build` if it does not).
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
-  pagination, the product 404 and the keyboard path, the last also in WebKit, plus
+  pagination, the product 404, a new page opening at its top, and the keyboard path, the last
+  also in WebKit, plus
   the phone layout on a Pixel 7 viewport),
   against a production build. Find things by role and accessible name only, so a
   journey survives the swap from a legacy component to a design-system one.
