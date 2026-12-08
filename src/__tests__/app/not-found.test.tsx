@@ -1,11 +1,6 @@
 import { render, screen } from '@/__tests__/utils';
 import NotFound from '@/app/not-found';
 
-// Mock PageLayout to isolate NotFound testing
-jest.mock('@/components/templates/PageLayout', () => ({
-  PageLayout: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-}));
-
 describe('NotFound Page', () => {
   it('renders 404 heading', () => {
     render(<NotFound />);

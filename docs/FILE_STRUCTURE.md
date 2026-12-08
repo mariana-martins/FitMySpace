@@ -35,21 +35,24 @@ FitMySpace/
 │
 ├── src/
 │   ├── app/                          # Next.js 16 App Router
-│   │   ├── layout.tsx                # Loads tokens.css before globals.css
+│   │   ├── layout.tsx                # Loads tokens.css before globals.css; composes the page
+│   │   │                             #   frame (skip link, header, main#main-content, footer)
 │   │   ├── page.tsx                  # Home: search, filters and results
 │   │   ├── providers.tsx             # TanStack Query
 │   │   ├── fonts.ts                  # DM Sans through next/font
 │   │   ├── globals.css               # Tailwind CSS 4 and the legacy theme
 │   │   ├── error.tsx, not-found.tsx
+│   │   ├── global-error.tsx          # When the root layout itself fails: its own document
 │   │   ├── about/                    # Static
 │   │   ├── recent/                   # Recent arrivals (ISR), with loading.tsx
 │   │   ├── products/[id]/            # Product page; no loading.tsx, so unknown ids return 404
 │   │   ├── api/products/             # Route handlers: search, [id], recent
-│   │   └── design-system/            # noindex check page; goes with the last legacy component
+│   │   └── design-system/            # noindex check page; goes with the about/page.tsx step
 │   │
 │   ├── components/
-│   │   ├── organisms/, templates/,   # Legacy app components (Atomic Design), being migrated;
-│   │   │   (molecules/ is gone)      #   no atoms are left
+│   │   ├── organisms/,               # Smart organisms (Atomic Design) made of design-system
+│   │   │                             #   components; the migration order is complete and
+│   │   │                             #   atoms/, molecules/ and templates/ are gone
 │   │   └── design-system/            # See its README.md
 │   │       ├── ui/                   # One folder per component (Name.tsx, .types.ts, .module.css,
 │   │       │                         #   .test.tsx, .stories.tsx, index.tsx)

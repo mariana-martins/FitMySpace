@@ -5,7 +5,9 @@ import type { Metadata } from 'next';
 /*
  * A check, not a page for visitors: the first place the app renders design-system components,
  * so the E2E suite can confirm they get the tokens and the DM Sans font the app now loads
- * (docs/migration-plan.md). It is linked from nowhere and kept out of search results.
+ * (docs/migration-plan.md). It is linked from nowhere and kept out of search results. The root
+ * layout owns the frame (skip link, header, `main#main-content`, footer), so this page renders
+ * only its content — its own `main` would nest inside the layout's.
  */
 export const metadata: Metadata = {
   title: 'Design system check - FitMySpace',
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function DesignSystemCheckPage() {
   return (
-    <main id="main-content" className={styles.page}>
+    <div className={styles.page}>
       <Heading level={1}>Design system check</Heading>
       <Text>
         These components come from the design system and render with its tokens and font inside the
@@ -31,6 +33,6 @@ export default function DesignSystemCheckPage() {
       <Alert variant="success" title="Room saved" live="off">
         The name shows up in your list of rooms.
       </Alert>
-    </main>
+    </div>
   );
 }

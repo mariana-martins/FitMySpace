@@ -25,9 +25,9 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 
 ### Phase 3: UI Foundation (Atomic Design)
 
-- ✅ Legacy app components in `organisms/` and `templates/` (the `atoms/` and `molecules/` are all
-  migrated). They are being replaced by the design system one per PR (Phase 9); `npm run adoption` lists the ones the
-  app still imports
+- ✅ Legacy app components in `organisms/` (the `atoms/`, `molecules/` and `templates/` are all
+  migrated and gone). The design system replaced them one per PR (Phase 9); `npm run adoption` lists the ones the
+  app still imports — the smart organisms the migration keeps ([migration-plan.md](migration-plan.md))
 - ✅ Error boundaries implemented (react-error-boundary & Next.js error.tsx)
 - ✅ Loading states implemented
 
@@ -81,8 +81,11 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 
 - ✅ The app loads `tokens.css` and DM Sans, and the page's text colour comes from the tokens
 - ✅ `npm run adoption` measures progress in CI on every PR
-- 🚧 One legacy component per PR, in the order of [migration-plan.md](migration-plan.md), which
-  records each step that is done
+- ✅ One legacy component per PR, in the order of [migration-plan.md](migration-plan.md), which
+  records each step that is done: the order is complete (PageLayout was the last; its frame is
+  composed in `src/app/layout.tsx` and the `templates/` folder is gone)
+- 🚧 The page markup step: `about/page.tsx` (its own cards, icons and brand colours), which also
+  deletes the `/design-system` check page
 
 ## 🚀 Running the Application
 

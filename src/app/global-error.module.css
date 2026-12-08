@@ -1,0 +1,30 @@
+/* A calm page in the middle of the window: the frame failed, so there is no header or footer. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-semantic-spacing-section-sm);
+  min-block-size: 100dvh;
+  padding: var(--ds-semantic-spacing-inset-lg);
+  text-align: center;
+  background-color: var(--ds-semantic-colour-background-default-base);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+.detail {
+  color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-semantic-spacing-gap-md);
+}

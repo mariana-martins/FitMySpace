@@ -26,11 +26,17 @@ These are already in place:
   `font-sans` reads the token, so legacy and design-system text share one font.
 - `/design-system` renders design-system components inside the app, and
   `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
-  linked from nowhere and marked `noindex`. Delete it with the last legacy component.
+  linked from nowhere and marked `noindex`. It used to be slated for deletion "with the last
+  legacy component"; the last one (PageLayout) is done and the page stays on purpose (decision
+  2026-12-08): the `about/page.tsx` step is still ahead, and these journeys — including
+  `fonts.check`, "loaded, not only named" — are what catch a broken `tokens.css` or font until
+  then. It no longer renders its own `<main id="main-content">`: the root layout owns the frame,
+  and a nested main with a duplicate id is invalid. Delete it with the about/page.tsx step.
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
   summary of "Format, lint, types, tokens and unit tests"). Today: 18 of 32 design-system
-  components, 9 of 9 legacy components — an organism that holds URL or query state stays in
-  `organisms/` as a smart component, so only the design-system side of the line moves.
+  components, 8 of 8 legacy components — the eight left are the smart organisms
+  [ADR 0010](adr/0010-smart-organisms-stay.md) keeps, so the legacy side of the line is done
+  moving.
 
 ## Step 0: the page's text colour
 
@@ -59,8 +65,9 @@ The adoption report's "nothing imports" line is the check that it can go.
    ProductGridSkeleton) and Badge. All done.
 2. **Forms and actions:** Button, Input, Select, SearchInput with SearchBar, CustomLink. All done.
 3. **Organisms the patterns mirror:** RoomFilter with FilterBar (done), ProductCard (done),
-   ProductGrid with SearchResults (done), Navbar (done), Footer (done), ProductDetail (done), and
-   PageLayout last, because every page uses it.
+   ProductGrid with SearchResults (done), Navbar (done), Footer (done), ProductDetail (done) and
+   PageLayout (done). The order is complete: what is left is page markup, which no legacy
+   component owns (see "When it is done").
 
 Done: SkipLink. It no longer has the legacy arrow icon and its bounce, and it slides in at the top
 start of the window above the sticky header.
@@ -443,6 +450,56 @@ design-system side only, from 17 to 18 of 32: `Tabs` comes with this step. The j
 heading by role and name and the two actions by role and name, and none of those changed, so no
 selector moved; the phone journey's check that the actions stack on a phone still holds.
 
+Done: PageLayout, the last of the order. The template was a pure composition — the `SkipLink`, a
+sticky header around the `Navbar`, `main#main-content` and the `Footer` — with no app state of its
+own, so it is deleted (ADR 0006; ADR 0010 keeps only the organisms that hold state) and the frame
+moves to `src/app/layout.tsx`, exactly as the Page Layout pattern's "In the App" says.
+
+- **The frame** keeps the template's order: the `SkipLink` first, the sticky header around the
+  `Navbar`, one `<main id="main-content" tabIndex={-1}>` and the `Footer`. Its look moves from
+  Tailwind to `src/app/layout.module.css`, in tokens: the canvas colour in place of `bg-white`
+  (written twice before), a column at least `100dvh` tall, and the sticky header on
+  `semantic.layer.sticky` in place of `z-50`, a bare number the Layers rule forbids. That layer
+  came first, in a design-system PR of its own (#49): 50, under a dialog's scrim. The `className`
+  and props the template spread onto `main` go with it — no page ever passed them.
+- **The pages** — home, About, Recent Arrivals, the product, the not-found and the error page —
+  drop the wrapper and keep their own containers; page markup is no step of the order's concern.
+- **The not-found and error pages** get the frame from the root layout like every page, so the
+  navigation stays visible on an error. The error page's unit test that asserted the navigation
+  went with the template: the new `src/__tests__/app/layout.test.tsx` covers the frame instead —
+  the skip link pointing at `main#main-content`, which is focusable, and the order: skip link,
+  header with the navigation, main, footer. How it looks stays out of jsdom; the keyboard and phone
+  journeys walk it in a browser.
+- **A failing layout** gets `src/app/global-error.tsx`. With the `Navbar`, the `Footer` and the
+  providers in the root layout, an error they throw is beyond `app/error.tsx`, which never wraps
+  the layout above it; before, each page's own `PageLayout` sat inside it. The global error page
+  brings its own document, tokens and font, says what happened in an alert under the one heading,
+  and offers "Try again" and a full load of the home page. It does not show the error message.
+- **Scrolling to a new page's top** broke with the move, and is fixed in it. Next.js scrolls to the
+  first element of the new page when it is out of view; that was the template's frame, at the top
+  of the document, and is now the content under the sticky header. With `scroll-behavior: smooth`
+  in `globals.css` and no `data-scroll-behavior="smooth"` on `<html>`, Next.js left the glide on,
+  measured before it moved, and scrolled the content to the top of the window — under the header,
+  81px down. The attribute, on the root layout's `<html>` and the global error page's, makes the
+  move between pages instant; in-page jumps still glide. `e2e/app/navigation.spec.ts` follows a
+  link from the bottom of About to the home page and checks it opens at 0.
+- **The loading states** fall inside the frame for free: `recent/loading.tsx` rendered its
+  skeleton grid without a header or footer before, because the Suspense fallback sat outside every
+  page's wrapper; the root layout wraps it now.
+- **The `/design-system` check page** drops its own `<main id="main-content">` — the root layout
+  provides it, and a nested main with a duplicate id is invalid — and becomes a plain `div`. It
+  stays for now, by decision (see "Before the first PR"), to be deleted with the about/page.tsx
+  step.
+- **The patterns** now say how the app composes them: the Page Layout "In the App" describes the
+  frame in `src/app/layout.tsx` (the `Navbar` and `Footer` organisms, the loading states inside
+  the frame), and the Footer's says the root layout renders it after `<main>`.
+
+`npm run adoption` moves on the legacy side only, from 9 to 8 of 8: the design-system count stays
+at 18 of 32, because `SkipLink` moves from the template to the root layout. The journeys find
+things by role and name and none of those changed, so no selector moved; the keyboard journeys
+(Chromium and WebKit) still walk the skip link into `main-content`, and the phone journeys still
+find the menu button in the sticky header.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -497,12 +554,14 @@ Storybook → Patterns that already composes the replacement.
 
 ## When it is done
 
-`npm run adoption` reports no legacy component imported but the smart organisms
-[ADR 0010](adr/0010-smart-organisms-stay.md) keeps (`ProductCard`, `ProductGrid`, `SearchResults`,
-`Navbar`, `Footer` and `ProductDetail` so far), which hold app state and are made of design-system
-components; the other
-legacy folders are gone, and the `/design-system` check page goes with them.
+The order is complete: `npm run adoption` reports no legacy component imported but the smart
+organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps — `ProductCard`, `ProductGrid`,
+`SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar` and `FilterBar` — which hold
+app state and are made of design-system components. `atoms/`, `molecules/`
+and `templates/` are gone. The `/design-system` check page no longer goes with them: it stays
+until the step below lands (decision 2026-12-08, "Before the first PR").
 
 Neither check covers page markup, which no legacy component owns: the two page heroes went with
 ProductGrid and SearchResults, and `about/page.tsx` — its own cards, its own icons, its own brand
-colours — still needs a step of its own before the app is fully on the design system.
+colours — still needs a step of its own before the app is fully on the design system. That step is
+the last one: it deletes the check page and its e2e tests with it.

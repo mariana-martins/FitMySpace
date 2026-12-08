@@ -36,7 +36,10 @@ const meta = preview.meta({
           '- **A skip link first:** `SkipLink` is the first focusable element and lands on `<main id="main-content" tabIndex={-1}>`, so one key press passes the header. Click the page and press Tab to see it.\n' +
           '- **Readable lines:** the column cap keeps text from running across a wide screen.\n\n' +
           '### In the App\n' +
-          '- The header, the skip link and the footer belong in `src/app/layout.tsx`; each page renders only its `<main>` content. Keep `loading.tsx` out of `/products/[id]` so a missing product still answers 404.',
+          '- The app composes this frame in `src/app/layout.tsx`: the `SkipLink`, a sticky header around the `Navbar` organism, `<main id="main-content" tabIndex={-1}>` and the `Footer` organism. Every page — including the not-found and error pages — renders only its content, and the loading states fall inside the frame.\n' +
+          "- The sticky header sits on `semantic.layer.sticky`, under a dialog's scrim.\n" +
+          '- If the root layout itself fails, `src/app/global-error.tsx` takes its place, with its own document and no frame.\n' +
+          '- Keep `loading.tsx` out of `/products/[id]` so a missing product still answers 404.',
       },
     },
   },

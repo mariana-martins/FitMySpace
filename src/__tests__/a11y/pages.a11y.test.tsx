@@ -10,13 +10,6 @@ expect.extend(toHaveNoViolations);
 import NotFound from '@/app/not-found';
 import ErrorPage from '@/app/error';
 
-// Mock PageLayout to simplify testing
-jest.mock('@/components/templates/PageLayout', () => ({
-  PageLayout: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="page-layout">{children}</div>
-  ),
-}));
-
 describe('App Pages Accessibility', () => {
   describe('NotFound Page', () => {
     it('should have no accessibility violations', async () => {
