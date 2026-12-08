@@ -198,10 +198,12 @@ rules below are its essentials.
 - **Breakpoints**: `semantic.breakpoint.*` (sm 640, md 768, lg 1024, xl 1280). A media query
   cannot read `var()`, so write the value out in range syntax, `@media (width < 640px)`, with
   the token name in a comment. `tokens/tokens.breakpoints.test.ts` fails on any other width.
-- **Layers**: `z-index` only through `semantic.layer.overlay` (dialog and its scrim),
+- **Layers**: `z-index` only through `semantic.layer.sticky` (a band that sticks to the top
+  of the window, such as the site header), `semantic.layer.overlay` (dialog and its scrim),
   `semantic.layer.floating` (Select list, Tooltip) and `semantic.layer.toast` — never a
   bare number. Put them only on the root of what Radix renders in a portal (a direct child
-  of `<body>`); anywhere inside the page an ancestor with `transform`, `opacity` or
+  of `<body>`), or, for `sticky`, on the sticky band in the page frame; anywhere else inside
+  the page an ancestor with `transform`, `opacity` or
   `filter` traps the layer. A component with stacking of its own inside sets
   `isolation: isolate`, so its inner layers cannot leak out. The multiple-of-4 rule does
   not apply to `z-index`.

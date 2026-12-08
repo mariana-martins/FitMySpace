@@ -74,6 +74,7 @@
   --ds-colour-white: #ffffff;
   --ds-colour-black: #000000;
   --ds-colour-transparent: transparent;
+  --ds-z-index-sticky: 50;
   --ds-z-index-overlay: 100;
   --ds-z-index-floating: 200;
   --ds-z-index-toast: 300;
@@ -246,6 +247,7 @@
   --ds-semantic-focus-ring-width: var(--ds-border-width-thick);
   --ds-semantic-focus-ring-offset: var(--ds-border-width-thick);
   --ds-semantic-focus-ring-offset-inset: calc(-1 * var(--ds-border-width-thick));
+  --ds-semantic-layer-sticky: var(--ds-z-index-sticky);
   --ds-semantic-layer-overlay: var(--ds-z-index-overlay);
   --ds-semantic-layer-floating: var(--ds-z-index-floating);
   --ds-semantic-layer-toast: var(--ds-z-index-toast);

@@ -1,6 +1,10 @@
 {
   "semantic": {
     "layer": {
+      "sticky": {
+        "value": "{z-index.sticky}",
+        "comment": "A band that sticks to the top of the window as the page scrolls, such as the site header: above the page's own positioned content, below a dialog's scrim. It goes on the sticky band itself, a direct child of the page frame."
+      },
       "overlay": {
         "value": "{z-index.overlay}",
         "comment": "A modal dialog and its scrim: above the page, below anything that floats over the dialog."
