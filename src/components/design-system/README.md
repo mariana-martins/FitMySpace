@@ -18,7 +18,7 @@ design-system/
 │   │   ├── border-width.json  # Raw stroke widths (0/1/2/4px)
 │   │   ├── radii.json         # Raw border-radius pixel values
 │   │   ├── motion.json        # Durations on 80ms steps and easing curves
-│   │   ├── layer.json         # Raw z-index values (100 / 200 / 300)
+│   │   ├── layer.json         # Raw z-index values (50 / 100 / 200 / 300)
 │   │   └── shadow.json        # Layered box-shadows tinted with charcoal.900
 │   ├── tier-2-definitions/    # Intent-based semantic aliases (use these in components)
 │   │   ├── breakpoint.json    # Viewport widths for media queries (sm 640 / md 768 / lg 1024 / xl 1280)
@@ -31,7 +31,7 @@ design-system/
 │   │   ├── radii.json         # Interactive, container, and surface border radiuses
 │   │   ├── focus.json         # Focus ring colour, width, offset and inset offset
 │   │   ├── motion.json        # Duration (instant → deliberate) and easing (standard, enter, exit, move, linear) roles
-│   │   ├── layer.json         # Stacking layers (overlay, floating, toast)
+│   │   ├── layer.json         # Stacking layers (sticky, overlay, floating, toast)
 │   │   └── shadow.json        # Elevation roles (raised, floating, overlay, sunken)
 │   ├── tier-3-definitions/    # Component-level token mappings
 │   │   ├── alert-dialog.json  # AlertDialog surface, edge, shadow, header text, footer divider, spacing and motion

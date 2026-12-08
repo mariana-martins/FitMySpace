@@ -57,8 +57,8 @@ const sceneSheetStyle: CSSProperties = {
 };
 
 /**
- * The four heights of the interface, drawn in a box with its own stacking context:
- * the page, a dialog on its scrim, a tooltip over the dialog, a toast over everything.
+ * The heights of the interface, drawn in a box with its own stacking context: the page under
+ * its sticky header, a dialog on its scrim, a tooltip over the dialog, a toast over everything.
  */
 const LayeredScene = () => (
   <div
@@ -84,6 +84,21 @@ const LayeredScene = () => (
       }}
     >
       page
+    </div>
+    <div
+      style={{
+        ...sceneSheetStyle,
+        insetInline: '0',
+        insetBlockStart: '0',
+        zIndex: 'var(--ds-semantic-layer-sticky)',
+        borderRadius: '0',
+        borderBlockEnd:
+          'var(--ds-semantic-border-width-default) solid var(--ds-semantic-colour-border-subtle-base)',
+        backgroundColor: 'var(--ds-semantic-colour-background-default-base)',
+        color: 'var(--ds-semantic-colour-text-subtle-base)',
+      }}
+    >
+      sticky header
     </div>
     <div
       style={{
@@ -149,13 +164,15 @@ export const SemanticLayers = meta.story({
         title="Layer"
         introduction={
           <>
-            Three heights, from the page upwards, because a design system with no stacking rule ends
+            Four heights, from the page upwards, because a design system with no stacking rule ends
             up with <InlineCode>z-index: 9999</InlineCode> scattered across the app. Write{' '}
             <InlineCode>z-index: var(--ds-semantic-layer-overlay)</InlineCode> and nothing else: a
-            layer goes only on the root of what Radix renders in a portal, since an ancestor with{' '}
-            <InlineCode>transform</InlineCode>, <InlineCode>opacity</InlineCode> or{' '}
-            <InlineCode>filter</InlineCode> would trap it. A component with stacking of its own
-            inside sets <InlineCode>isolation: isolate</InlineCode> so its inner layers stay inside.
+            layer goes only on the root of what Radix renders in a portal, or, for{' '}
+            <InlineCode>sticky</InlineCode>, on a band that sticks to the top of the window in the
+            page frame, since an ancestor with <InlineCode>transform</InlineCode>,{' '}
+            <InlineCode>opacity</InlineCode> or <InlineCode>filter</InlineCode> would trap it. A
+            component with stacking of its own inside sets{' '}
+            <InlineCode>isolation: isolate</InlineCode> so its inner layers stay inside.
           </>
         }
       >
@@ -174,7 +191,7 @@ export const SemanticLayers = meta.story({
         </TokenGroup>
         <TokenGroup
           title="In context"
-          description="A page, a dialog on its scrim, a tooltip over the dialog and a toast over everything. The tooltip sits above the dialog on purpose, so a select or a hint still shows inside one."
+          description="A page under its sticky header, a dialog on its scrim, a tooltip over the dialog and a toast over everything. The scrim covers the header, so an open dialog dims the whole page. The tooltip sits above the dialog on purpose, so a select or a hint still shows inside one."
         >
           <LayeredScene />
         </TokenGroup>
