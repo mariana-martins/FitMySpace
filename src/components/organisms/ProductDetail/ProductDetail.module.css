@@ -1,0 +1,84 @@
+/* The product page, in design tokens, as the Product Details pattern lays it out. The page's
+   container and its side padding stay in the route, as on every page. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-section-sm);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+/* The picture beside the facts. On a phone they stack; from 640px the picture takes two fifths
+   of the row, so on a tablet it no longer fills the screen and pushes the price below the fold;
+   from 1024px each takes half. PICTURE_SIZES in ProductDetail.tsx follows these columns. */
+.content {
+  display: grid;
+  gap: var(--ds-semantic-spacing-section-sm);
+  align-items: start;
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .content {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--ds-semantic-spacing-section-md);
+  }
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-xl);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-semantic-spacing-gap-sm);
+}
+
+/* The price is the figure people decide on, so it takes the heading-md type role
+   through its generated shorthand, with tabular figures so the digits line up. */
+.price {
+  font: var(--ds-semantic-typography-heading-md-shorthand);
+  letter-spacing: var(--ds-semantic-typography-heading-md-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ds-semantic-spacing-gap-sm) var(--ds-semantic-spacing-gap-xl);
+}
+
+/* Each term and its value sit in the two columns of the list's grid. */
+.measurement {
+  display: contents;
+}
+
+/* Stacked on a phone, as the phone journey asks; from 640px a row that wraps when the
+   column is too narrow for a long store name. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
