@@ -3,8 +3,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/Tabs';
 import { formatPrice, priceStyle, SHELF_IMAGE } from '../../docs';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { Heading, Label, Text } from '../../ui/Typography';
-import { Card, CardMedia } from '../../ui/Card';
 import preview from '#.storybook/preview';
+import { CardMedia } from '../../ui/Card';
 import { Button } from '../../ui/Button';
 import { expect } from 'storybook/test';
 import { Badge } from '../../ui/Badge';
@@ -30,19 +30,21 @@ const meta = preview.meta({
           '- **Not for:** the product grid (see Product Card), or comparing several products side by side.\n\n' +
           '### Anatomy\n' +
           '- The Product Page Header — `Breadcrumb` and the `h1` with the product name.\n' +
-          '- The picture — `CardMedia` in an outline `Card`.\n' +
+          '- The picture — a `CardMedia` on its own, with no frame: its soft background sets a white product photo off the page.\n' +
           '- `Badge`s for the room and the store, and the price. The price is a paragraph in the `heading-md` type role (larger and bold, through its generated shorthand), not a heading.\n' +
-          '- `Tabs` (`size="sm"`) with two panels: **Details**, the short description, and **Measurements**, a description list (`<dl>`) of width, depth, height and weight.\n' +
-          '- The actions — a `Button` rendered as a link to the store (`asChild`), and a "Save" `Button` that toggles.\n\n' +
+          '- The actions — a `Button` rendered as a link to the store (`asChild`), and a "Save" `Button` that toggles. They sit under the price, above the tabs, so they never move when a panel of another height opens.\n' +
+          '- `Tabs` (`size="sm"`) with two panels: **Details**, the short description, and **Measurements**, a description list (`<dl>`) of width, depth, height and weight.\n\n' +
           '### Accessibility\n' +
-          '- **One `h1`, then the facts in reading order:** name, labels, price, the tabs, actions.\n' +
+          '- **One `h1`, then the facts in reading order:** name, labels, price, actions, the tabs.\n' +
           '- **The tabs are named** ("Product information"), the arrow keys move between them, and the next Tab goes into the open panel, so the measurements are one key away from the description.\n' +
           '- **The store link says it opens a new tab** with screen-reader-only text and the arrow icon, before anyone follows it.\n' +
           '- **A long store name wraps** inside the button ("View at The Container Store") instead of pushing the page sideways on a phone.\n' +
           '- **"Save" is a toggle:** `aria-pressed` says whether it is saved, and its words stay the same, because a label that changes ("Save" → "Saved") would make the pressed state say the opposite.\n' +
           '- **The image is decorative** (`alt=""`): the heading names the product. Describe it only when the picture shows something the text does not.\n\n' +
           '### In the App\n' +
-          '- The product comes from TanStack Query by id; the saved state is a mutation, optimistic, rolled back with an `Alert` if it fails.',
+          '- The product page is a server component: it reads the product by id (`getProduct`, wrapped in React `cache` so the metadata and the page share one lookup) and answers 404 for an unknown id.\n' +
+          '- `organisms/ProductDetail`, a server component, composes this pattern. Beside the store link it adds a "Continue Shopping" action back to the search. A product without measurements shows its description alone, with no tabs.\n' +
+          '- There is no Save yet. When it comes, the saved state is a mutation, optimistic, rolled back with an `Alert` if it fails.',
       },
     },
   },
@@ -106,11 +108,9 @@ function ProductDetailsRecipe() {
           alignItems: 'start',
         }}
       >
-        <Card appearance="outline" padding="sm">
-          <CardMedia aspectRatio="square">
-            <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="24rem" />
-          </CardMedia>
-        </Card>
+        <CardMedia aspectRatio="square">
+          <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="24rem" />
+        </CardMedia>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -123,6 +123,36 @@ function ProductDetailsRecipe() {
           </div>
 
           <p style={priceStyle}>{formatPrice(PRODUCT.priceInCents)}</p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <Button
+              asChild
+              variant="primary"
+              appearance="fill"
+              size="md"
+              icon="arrow-up-right"
+              iconPosition="end"
+            >
+              <a
+                href="#the-container-store-bamboo-shower-caddy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View at {PRODUCT.store}
+                <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
+              </a>
+            </Button>
+            <Button
+              variant="secondary"
+              appearance={saved ? 'fill' : 'outline'}
+              size="md"
+              icon="star"
+              aria-pressed={saved}
+              onClick={() => setSaved((isSaved) => !isSaved)}
+            >
+              Save
+            </Button>
+          </div>
 
           <Tabs defaultValue="details">
             <TabsList aria-label="Product information" size="sm">
@@ -160,36 +190,6 @@ function ProductDetailsRecipe() {
               </dl>
             </TabsContent>
           </Tabs>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <Button
-              asChild
-              variant="primary"
-              appearance="fill"
-              size="md"
-              icon="arrow-up-right"
-              iconPosition="end"
-            >
-              <a
-                href="#the-container-store-bamboo-shower-caddy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View at {PRODUCT.store}
-                <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
-              </a>
-            </Button>
-            <Button
-              variant="secondary"
-              appearance={saved ? 'fill' : 'outline'}
-              size="md"
-              icon="star"
-              aria-pressed={saved}
-              onClick={() => setSaved((isSaved) => !isSaved)}
-            >
-              Save
-            </Button>
-          </div>
         </div>
       </div>
     </div>
@@ -213,31 +213,12 @@ export const ProductDetails = meta.story({
         code: `<Breadcrumb>…</Breadcrumb>
 <Heading level={1} size="lg">{product.name}</Heading>
 
-<Card appearance="outline" padding="sm">
-  <CardMedia aspectRatio="square">
-    <Image src={product.image} alt="" fill sizes="…" />
-  </CardMedia>
-</Card>
+<CardMedia aspectRatio="square">
+  <Image src={product.image} alt="" fill sizes="…" />
+</CardMedia>
 
 <Badge variant="primary" appearance="soft" size="md">{product.room}</Badge>
 <p style={priceStyle}>{formatPrice(product.price)}</p>
-
-<Tabs defaultValue="details">
-  <TabsList aria-label="Product information" size="sm">
-    <TabsTrigger value="details">Details</TabsTrigger>
-    <TabsTrigger value="measurements">Measurements</TabsTrigger>
-  </TabsList>
-  <TabsContent value="details">
-    <Text as="p" size="md">{product.description}</Text>
-  </TabsContent>
-  <TabsContent value="measurements">
-    <dl>
-      <dt><Label size="sm">Width</Label></dt>
-      <dd><Text as="span" size="sm">48 cm</Text></dd>
-      {/* … */}
-    </dl>
-  </TabsContent>
-</Tabs>
 
 <Button asChild variant="primary" appearance="fill" size="md" icon="arrow-up-right" iconPosition="end">
   <a href={product.storeUrl} target="_blank" rel="noopener noreferrer">
@@ -254,7 +235,24 @@ export const ProductDetails = meta.story({
   onClick={toggleSaved}
 >
   Save
-</Button>`,
+</Button>
+
+<Tabs defaultValue="details">
+  <TabsList aria-label="Product information" size="sm">
+    <TabsTrigger value="details">Details</TabsTrigger>
+    <TabsTrigger value="measurements">Measurements</TabsTrigger>
+  </TabsList>
+  <TabsContent value="details">
+    <Text as="p" size="md">{product.description}</Text>
+  </TabsContent>
+  <TabsContent value="measurements">
+    <dl>
+      <dt><Label size="sm">Width</Label></dt>
+      <dd><Text as="span" size="sm">48 cm</Text></dd>
+      {/* … */}
+    </dl>
+  </TabsContent>
+</Tabs>`,
       },
     },
   },
