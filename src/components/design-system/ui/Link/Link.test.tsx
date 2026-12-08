@@ -6,6 +6,15 @@ import { Link } from './';
 
 expect.extend(toHaveNoViolations);
 
+/** Stands in for a router's link component, such as Next.js `<Link>`, under `asChild`. */
+function RouterLink({ href, children, ...props }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} data-router-link="" {...props}>
+      {children}
+    </a>
+  );
+}
+
 /* ===============================================================
  * RENDERING
  * =============================================================== */
@@ -29,13 +38,6 @@ describe('Link — rendering', () => {
   });
 
   it('renders the child element with asChild', () => {
-    function RouterLink({ href, children, ...props }: { href: string; children: ReactNode }) {
-      return (
-        <a href={href} data-router-link="" {...props}>
-          {children}
-        </a>
-      );
-    }
     render(
       <Link appearance="standalone" asChild>
         <RouterLink href="/about">About us</RouterLink>
@@ -115,6 +117,39 @@ describe('Link — appearance', () => {
       </Link>,
     );
     expect(screen.getByRole('link')).not.toHaveClass('static-underline');
+  });
+
+  it('draws an icon before the text of a standalone link, hidden from screen readers', () => {
+    const { container } = render(
+      <Link href="/" appearance="standalone" icon="chevron-left">
+        Back to results
+      </Link>,
+    );
+    const link = screen.getByRole('link', { name: 'Back to results' });
+    const icon = container.querySelector('.start-icon');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(link.firstElementChild).toBe(icon);
+  });
+
+  it('draws the icon inside the child element with asChild', () => {
+    render(
+      <Link asChild appearance="standalone" icon="chevron-left">
+        <RouterLink href="/">Back to results</RouterLink>
+      </Link>,
+    );
+    const link = screen.getByRole('link', { name: 'Back to results' });
+    expect(link).toHaveAttribute('data-router-link');
+    expect(link.firstElementChild).toHaveClass('start-icon');
+  });
+
+  it('does not accept an icon on an inline link', () => {
+    render(
+      // @ts-expect-error -- an icon would interrupt the sentence an inline link sits in
+      <Link href="/returns" icon="chevron-left">
+        returns policy
+      </Link>,
+    );
+    expect(screen.getByRole('link')).toBeInTheDocument();
   });
 
   it('passes aria-current through for the current page', () => {

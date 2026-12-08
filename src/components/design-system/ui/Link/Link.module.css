@@ -11,6 +11,8 @@
  * standalone link takes the font of its parent (e.g. a card title).
  * Modifiers: .stretched (click area over the nearest positioned ancestor),
  * .static-underline (standalone, an underline under each line, no slide)
+ * Icons: .start-icon (standalone `icon`, before the text),
+ * .new-tab-icon (after the text, with `opensInNewTab`)
  * --------------------------------------------------------------- */
 
 .link {
@@ -103,12 +105,26 @@
   text-underline-offset: var(--ds-component-link-underline-offset);
 }
 
-/* New tab icon ---------------------------------------------------- */
+/* Icons ----------------------------------------------------------- */
 
+/*
+ * Both icons sit in the line like a letter, in em, so they follow the
+ * link's font at every size. Lowered by a sixteenth of the font, the
+ * box centres on the lower-case letters instead of resting on the
+ * baseline above them.
+ */
+.start-icon,
 .new-tab-icon {
   --icon-size: 0.875em;
-  margin-inline-start: 0.125em;
   vertical-align: -0.0625em;
+}
+
+.start-icon {
+  margin-inline-end: 0.25em;
+}
+
+.new-tab-icon {
+  margin-inline-start: 0.125em;
 }
 
 /* Stretched ------------------------------------------------------- */

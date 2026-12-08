@@ -27,6 +27,7 @@ export function Link({ ref, ...props }: LinkProps & { ref?: Ref<HTMLAnchorElemen
     appearance = 'inline',
     size,
     animated = true,
+    icon,
     opensInNewTab = false,
     stretched = false,
     asChild = false,
@@ -54,6 +55,7 @@ export function Link({ ref, ...props }: LinkProps & { ref?: Ref<HTMLAnchorElemen
       rel={opensInNewTab ? clsx('noopener noreferrer', rel) : rel}
       {...rest}
     >
+      {icon && <Icon className={styles['start-icon']}>{DS_ICONS[icon].icon}</Icon>}
       <Slottable>{children}</Slottable>
       {opensInNewTab && (
         <>

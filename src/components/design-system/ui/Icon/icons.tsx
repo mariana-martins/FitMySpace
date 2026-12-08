@@ -108,7 +108,10 @@ export const DS_ICONS = {
     icon: <ChevronDown focusable="false" />,
     usedIn: 'Select trigger, Select list scroll down',
   },
-  'chevron-left': { icon: <ChevronLeft focusable="false" />, usedIn: 'Pagination previous step' },
+  'chevron-left': {
+    icon: <ChevronLeft focusable="false" />,
+    usedIn: 'Pagination previous step, a "Back to results" Link',
+  },
   'chevron-right': {
     icon: <ChevronRight focusable="false" />,
     usedIn: 'Breadcrumb separator, Pagination next step',
