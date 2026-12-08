@@ -48,7 +48,7 @@ rules below are its essentials.
   legacy-to-design-system map. Never swap one in passing in an unrelated change.
   An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
   once the design system owns its look it stays in `organisms/` as a smart component
-  (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`). The migration is the composition, not the folder
+  (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
   (`docs/adr/0010-smart-organisms-stay.md`).
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
   designed.
