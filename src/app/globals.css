@@ -2,35 +2,6 @@
 
 @theme {
   --font-sans: var(--ds-semantic-typography-body-md-font-family);
-
-  /* --- Brand Identity --- */
-  --color-brand-primary: var(--color-slate-900);
-  --color-brand-secondary: var(--color-indigo-600);
-
-  /* --- Custom Animations (e.g. for Select Dropdown) --- */
-  --animate-scale-in: scale-in 0.2s ease-out;
-  --animate-scale-out: scale-out 0.2s ease-in;
-
-  @keyframes scale-in {
-    0% {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  @keyframes scale-out {
-    0% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-  }
 }
 
 html {
@@ -38,11 +9,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The body text style is the design system's, from its tokens, like the text inside components. */
 body {
-  font-family: var(--font-sans);
+  font: var(--ds-semantic-typography-body-md-shorthand);
+  letter-spacing: var(--ds-semantic-typography-body-md-letter-spacing);
   color: var(--ds-semantic-colour-text-default-base);
-  background-color: var(--color-app-bg);
-  line-height: 1.6;
+  background-color: var(--ds-semantic-colour-background-default-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

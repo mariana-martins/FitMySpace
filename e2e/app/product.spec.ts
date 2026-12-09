@@ -24,9 +24,9 @@ test.describe('product page', () => {
     const response = await page.goto('/products/there-is-no-product-with-this-id');
 
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole('heading', { name: /couldn.t find that page/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'We could not find that page' })).toBeVisible();
 
-    await page.getByRole('link', { name: 'Go back home' }).click();
+    await page.getByRole('link', { name: 'Search for storage' }).click();
 
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('searchbox', { name: 'Search products' })).toBeVisible();

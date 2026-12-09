@@ -8,7 +8,4 @@ export const productKeys = {
   all: ['products'] as const,
   lists: () => ['products', 'list'] as const,
   list: (filters: SearchParams) => ['products', 'list', filters] as const,
-  details: () => ['products', 'detail'] as const,
-  detail: (id: string) => ['products', 'detail', id] as const,
-  recent: (limit: number) => ['products', 'recent', limit] as const,
 };

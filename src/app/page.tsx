@@ -5,7 +5,7 @@ import {
 } from '@/components/organisms/SearchResults';
 import { type ParsedSearchFilters, parseSearchFilters } from '@/lib/parseSearchFilters';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { SearchPendingProvider } from '@/hooks/useSearchPending';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { SearchBar } from '@/components/organisms/SearchBar';
 import { FilterBar } from '@/components/organisms/FilterBar';
 import { Heading, Text } from '@/components/design-system';
@@ -38,37 +38,34 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 sm:px-10 lg:px-20 xl:px-24">
-      {/* One shared transition for every search on the page, so the results can mark themselves busy from the click. */}
-      <SearchPendingProvider>
-        <section className="mb-16 text-center max-w-2xl mx-auto flex flex-col items-center">
-          <div className="mb-14 flex flex-col items-center gap-4">
-            <Heading level={1} displaySize="md">
-              Everything in its place.
-            </Heading>
-            <Text size="lg" className={heroStyles.lead}>
-              Find the perfect organizing solutions for your home.
-            </Text>
-          </div>
-          <SearchBar className="w-full max-w-xl" />
-        </section>
+      <section className="mb-16 text-center max-w-2xl mx-auto flex flex-col items-center">
+        <div className="mb-14 flex flex-col items-center gap-4">
+          <Heading level={1} displaySize="md">
+            Everything in its place.
+          </Heading>
+          <Text size="lg" className={heroStyles.lead}>
+            Find the perfect organizing solutions for your home.
+          </Text>
+        </div>
+        <SearchBar className="w-full max-w-xl" />
+      </section>
 
-        <section className="mb-6">
-          <FilterBar stores={stores} />
-        </section>
+      <section className="mb-6">
+        <FilterBar stores={stores} />
+      </section>
 
-        <section aria-labelledby="search-results-heading">
-          <h2 id="search-results-heading" className="sr-only">
-            Search results
-          </h2>
-          <SearchResultsErrorBoundary resetKeys={[getSearchKey(filters)]}>
-            <HydrationBoundary state={dehydrate(queryClient)}>
-              <Suspense fallback={<SearchResultsLoading />}>
-                <SearchResults searchParams={resolvedSearchParams} />
-              </Suspense>
-            </HydrationBoundary>
-          </SearchResultsErrorBoundary>
-        </section>
-      </SearchPendingProvider>
+      <section aria-labelledby="search-results-heading">
+        <VisuallyHidden asChild>
+          <h2 id="search-results-heading">Search results</h2>
+        </VisuallyHidden>
+        <SearchResultsErrorBoundary resetKeys={[getSearchKey(filters)]}>
+          <HydrationBoundary state={dehydrate(queryClient)}>
+            <Suspense fallback={<SearchResultsLoading />}>
+              <SearchResults searchParams={resolvedSearchParams} />
+            </Suspense>
+          </HydrationBoundary>
+        </SearchResultsErrorBoundary>
+      </section>
     </div>
   );
 }

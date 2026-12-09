@@ -29,24 +29,6 @@ describe('productKeys', () => {
       expect(productKeys.list(filters1)).not.toEqual(productKeys.list(filters2));
     });
   });
-
-  describe('details', () => {
-    it('returns detail base key', () => {
-      expect(productKeys.details()).toEqual(['products', 'detail']);
-    });
-  });
-
-  describe('detail', () => {
-    it('includes product ID in key', () => {
-      expect(productKeys.detail('123')).toEqual(['products', 'detail', '123']);
-    });
-  });
-
-  describe('recent', () => {
-    it('includes limit in key', () => {
-      expect(productKeys.recent(8)).toEqual(['products', 'recent', 8]);
-    });
-  });
 });
 
 describe('useCachedSearchState', () => {

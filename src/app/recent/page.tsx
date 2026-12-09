@@ -8,6 +8,7 @@ import {
   Text,
 } from '@/components/design-system';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
 import { getRecentProducts } from '@/lib/products';
 import heroStyles from '@/app/hero.module.css';
@@ -52,9 +53,9 @@ export default async function RecentPage() {
 
       {/* Products Grid */}
       <section aria-labelledby="recent-products-heading">
-        <h2 id="recent-products-heading" className="sr-only">
-          Recent products
-        </h2>
+        <VisuallyHidden asChild>
+          <h2 id="recent-products-heading">Recent products</h2>
+        </VisuallyHidden>
         <ProductGrid
           products={products}
           emptyTitle="No recent products"

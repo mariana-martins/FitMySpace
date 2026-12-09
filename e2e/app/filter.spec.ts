@@ -136,4 +136,31 @@ test.describe('filters', () => {
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
     await expect(results.locator('[aria-busy="true"]')).toHaveCount(0);
   });
+
+  // The header's brand link opens the search page too: from a filtered search it runs in the same
+  // transition as the filters, so the old products are marked busy instead of sitting there unmarked.
+  test('the brand link from a filtered search marks the old products busy until the rest arrive', async ({
+    page,
+  }) => {
+    const everything = await searchThroughApi(page);
+    const kitchenMatches = await searchThroughApi(page, { room: 'kitchen' });
+    test.skip(kitchenMatches.total >= everything.total, 'the filter would not narrow the results');
+
+    await page.goto('/?room=kitchen');
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
+
+    const results = page.getByRole('region', { name: 'Search results' });
+    const release = await holdNavigations(page);
+    await page.getByRole('banner').getByRole('link', { name: 'Fit My Space Home' }).click();
+
+    await expect(results.getByRole('status')).toHaveText('Updating results…');
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
+    await expect(results.locator('[aria-busy="true"]')).toHaveCount(1);
+
+    release();
+
+    await expect(page).not.toHaveURL(/room=/);
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));
+    await expect(results.locator('[aria-busy="true"]')).toHaveCount(0);
+  });
 });

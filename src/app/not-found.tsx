@@ -1,19 +1,24 @@
-import { Button } from '@/components/design-system';
-import Link from 'next/link';
+import { Button, EmptyState, Link } from '@/components/design-system';
+import NextLink from 'next/link';
 
+/**
+ * The Page Errors pattern's Not Found, inside the frame: an old link or a product that has gone.
+ * The way on is a search, because people came for a kind of product, not that exact page.
+ */
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4">
-      <h1 className="text-4xl font-bold text-gray-900 mb-4">
-        Oops! We couldn&apos;t find that page.
-      </h1>
-      <p className="text-lg text-gray-600 mb-8">
-        We&apos;re sorry, but the page you are looking for might have been removed, had its name
-        changed, or is temporarily unavailable.
-      </p>
-      <Button asChild>
-        <Link href="/">Go back home</Link>
+    <EmptyState
+      title="We could not find that page"
+      headingLevel={1}
+      icon="search-x"
+      description="The link may be old, or the product is no longer sold. Search for something like it."
+    >
+      <Button asChild variant="primary" appearance="fill" size="md" icon="search">
+        <NextLink href="/">Search for storage</NextLink>
       </Button>
-    </div>
+      <Link asChild appearance="standalone" size="md">
+        <NextLink href="/">Go to the home page</NextLink>
+      </Link>
+    </EmptyState>
   );
 }

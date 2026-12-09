@@ -1,5 +1,6 @@
 import { Card, CardMedia, EmptyState, Skeleton, type IconName } from '@/components/design-system';
 import { PRODUCT_IMAGE_RATIO, ProductCard } from '@/components/organisms/ProductCard';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
 import { type Product } from '@/types';
 import { cn } from '@/lib/utils';
@@ -42,7 +43,7 @@ export function ProductGrid({
         className={className}
         {...props}
       >
-        {announceLoading && <span className="sr-only">Loading products…</span>}
+        {announceLoading && <VisuallyHidden>Loading products…</VisuallyHidden>}
         <ul className={GRID_CLASSES} aria-hidden="true">
           {Array.from({ length: loadingCount }, (_, cardIndex) => (
             <LoadingCard key={cardIndex} />

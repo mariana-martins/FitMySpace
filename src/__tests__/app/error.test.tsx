@@ -24,36 +24,38 @@ describe('Error Page', () => {
     jest.restoreAllMocks();
   });
 
-  it('renders error alert with correct role', () => {
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-  });
-
-  it('displays the error as the page heading', () => {
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
+  it('says what happened in the one heading', () => {
+    render(<ErrorPage error={createMockError('Test error')} retry={mockRetry} />);
     expect(
-      screen.getByRole('heading', { level: 1, name: /something went wrong/i }),
+      screen.getByRole('heading', { level: 1, name: 'Something went wrong on our side' }),
     ).toBeInTheDocument();
   });
 
-  it('displays error message', () => {
-    const mockError = createMockError('Custom error message');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
-    expect(screen.getByText('Custom error message')).toBeInTheDocument();
+  it('does not show the error message, which may hold internal details', () => {
+    render(<ErrorPage error={createMockError('Custom error message')} retry={mockRetry} />);
+    expect(screen.queryByText('Custom error message')).not.toBeInTheDocument();
   });
 
-  it('renders try again button', () => {
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
-    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
+  it("shows a server error's digest as the reference for support", () => {
+    const error = Object.assign(createMockError('Test error'), { digest: '7F3K-21' });
+    render(<ErrorPage error={error} retry={mockRetry} />);
+    expect(screen.getByText('Reference for support: 7F3K-21')).toBeInTheDocument();
+  });
+
+  it('shows no reference when the error has no digest', () => {
+    render(<ErrorPage error={createMockError('Test error')} retry={mockRetry} />);
+    expect(screen.queryByText(/reference for support/i)).not.toBeInTheDocument();
+  });
+
+  it('offers to try again, or to go to the home page', () => {
+    render(<ErrorPage error={createMockError('Test error')} retry={mockRetry} />);
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
   });
 
   it('calls retry when try again is clicked', async () => {
     const user = userEvent.setup();
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
+    render(<ErrorPage error={createMockError('Test error')} retry={mockRetry} />);
 
     await user.click(screen.getByRole('button', { name: /try again/i }));
     expect(mockRetry).toHaveBeenCalledTimes(1);
@@ -65,15 +67,6 @@ describe('Error Page', () => {
     render(<ErrorPage error={mockError} retry={mockRetry} />);
 
     expect(consoleSpy).toHaveBeenCalledWith(mockError);
-  });
-
-  it('has centered layout', () => {
-    const mockError = createMockError('Test error');
-    render(<ErrorPage error={mockError} retry={mockRetry} />);
-    const container = screen.getByRole('alert');
-    expect(container).toHaveClass('flex');
-    expect(container).toHaveClass('items-center');
-    expect(container).toHaveClass('justify-center');
   });
 
   describe('recovering from a failed suspense query', () => {
@@ -112,7 +105,7 @@ describe('Error Page', () => {
       const user = userEvent.setup();
       render(<SimulatedSegment />);
 
-      expect(await screen.findByText('Request failed')).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
 
       shouldRequestFail = false;
       await user.click(screen.getByRole('button', { name: /try again/i }));

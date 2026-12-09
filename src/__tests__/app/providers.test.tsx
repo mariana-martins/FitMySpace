@@ -1,8 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { Providers } from '@/app/providers';
 import { Suspense } from 'react';
+
+expect.extend(toHaveNoViolations);
 
 describe('Providers', () => {
   it('renders children correctly', () => {
@@ -26,16 +29,21 @@ describe('Providers', () => {
 });
 
 describe('ErrorFallback (via Providers)', () => {
-  // Test the ErrorFallback component by triggering an error
-  const ThrowError = ({ shouldThrow }: { shouldThrow: boolean }) => {
-    if (shouldThrow) {
-      throw new Error('Test error');
-    }
-    return <div>No error</div>;
+  // Stands in for a failing Navbar or Footer: the providers' boundary sits above the whole frame.
+  const ThrowError = (): never => {
+    throw new Error('Test error');
   };
 
+  function renderFailure() {
+    return render(
+      <Providers>
+        <ThrowError />
+      </Providers>,
+    );
+  }
+
   beforeEach(() => {
-    // Suppress error boundary console output
+    // Quiet React's log of the error the boundary catches
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
 
@@ -43,56 +51,32 @@ describe('ErrorFallback (via Providers)', () => {
     jest.restoreAllMocks();
   });
 
-  it('renders error fallback when child throws', () => {
-    render(
-      <Providers>
-        <ThrowError shouldThrow={true} />
-      </Providers>,
-    );
+  it('shows the frame-failed page, its message in an alert with the one heading', () => {
+    renderFailure();
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.getByText(/something went wrong/i)).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toContainElement(
+      screen.getByRole('heading', { level: 1, name: 'Something went wrong' }),
+    );
   });
 
-  it('displays error message in fallback', () => {
-    render(
-      <Providers>
-        <ThrowError shouldThrow={true} />
-      </Providers>,
-    );
+  it('does not show the error message, which may hold internal details', () => {
+    renderFailure();
 
-    expect(screen.getByText('Test error')).toBeInTheDocument();
+    expect(screen.queryByText('Test error')).not.toBeInTheDocument();
   });
 
-  it('renders try again button in fallback', () => {
-    render(
-      <Providers>
-        <ThrowError shouldThrow={true} />
-      </Providers>,
-    );
+  it('offers to try again, or to start over from the home page', () => {
+    renderFailure();
 
-    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
   });
 
-  it('fallback has alert role for accessibility', () => {
-    render(
-      <Providers>
-        <ThrowError shouldThrow={true} />
-      </Providers>,
-    );
+  it('has no accessibility violations', async () => {
+    const { container } = renderFailure();
 
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-  });
-
-  it('try again button has focus styles', () => {
-    render(
-      <Providers>
-        <ThrowError shouldThrow={true} />
-      </Providers>,
-    );
-
-    const button = screen.getByRole('button', { name: /try again/i });
-    expect(button).toHaveClass('focus:ring-2');
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 
@@ -132,7 +116,9 @@ describe('ErrorFallback recovery (via Providers)', () => {
       </Providers>,
     );
 
-    expect(await screen.findByText('Request failed')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Something went wrong' }),
+    ).toBeInTheDocument();
 
     shouldRequestFail = false;
     await user.click(screen.getByRole('button', { name: /try again/i }));
