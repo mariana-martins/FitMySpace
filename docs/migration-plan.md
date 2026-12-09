@@ -668,8 +668,8 @@ page (decision 2026-12-09).
 
 ## Next phase: off Tailwind
 
-Not started (planned 2026-12-09). With every component on the design system, Tailwind CSS is left
-doing two jobs, and both can move to the design system's own tools:
+Done (2026-12-09): see **Done** at the end of this section. With every component on the design
+system, Tailwind CSS was left doing two jobs, and both moved to the design system's own tools:
 
 - **The app's layout**: about 80 class strings in 12 files — the four pages (`page.tsx`,
   `about/`, `recent/`, `products/[id]/`) and the organisms `FilterBar`, `Footer`, `Navbar`,
@@ -740,3 +740,27 @@ README and FILE_STRUCTURE.
 `tailwindcss` is not in `package.json`, no `className` in the app holds a utility class, and every
 size in the app's CSS is a token. `npm run lint:css` covers the app's CSS Modules as it covers the
 design system's.
+
+### Done
+
+Four PRs, each stacked on the one before, plus this record (`docs/adr/0011-css-modules-only.md`):
+
+- **#55, `PageHero`**: the hero the home, About and Recent Arrivals each drew (an optional
+  medallion, the `h1`, a quiet line) became a design-system component, with its own tokens. The
+  Search Results Page pattern opens with it.
+- **#56, the pages**: `src/app/container.module.css` holds the page column (`.container`) and the
+  page with its block padding (`.page`); each page keeps its margins and grids in its own module.
+  `hero.module.css` went. Recent Arrivals' loading state now sits in the column too.
+- **#57, the organisms**: `Navbar`, `Footer`, `FilterBar`, `ProductCard`, `ProductGrid` and
+  `SearchResults` in their modules; two tier-2 roles, `semantic.size.header.sm`/`md` (64/80px)
+  and `semantic.size.field.sm` (240px); `cn()` and its tests went.
+- **Tailwind out**: `design-system/reset.css` in `@layer reset`, loaded first by `globals.css`;
+  `tailwindcss`, `@tailwindcss/postcss`, `tailwind-merge`, `postcss` and `postcss.config.mjs`
+  removed; Stylelint's token rules cover all of `src`'s CSS. The app's pages were identical pixel
+  for pixel before and after, at 390, 800, 1100 and 1440px.
+
+Rounded to tokens (her decision, 2026-12-09): the 96px gutter from 1280px became 80px
+(`section.xl`), the 48px page padding 40px (`section.md`), the hero's 672px column and 576px search
+both `semantic.size.prose` (640px), the space under the heroes `section.lg` (64px), between the
+breadcrumb and the hero `section.sm` (24px), over the pagination `section.md` (was 32px), the chips'
+cap `container.sm` (was 544px) and the store filter `field.sm` (was 180px).

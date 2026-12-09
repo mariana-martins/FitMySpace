@@ -20,7 +20,7 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 
 - **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
-- **Styling:** TailwindCSS 4
+- **Styling:** CSS Modules on the design system's Style Dictionary tokens (no Tailwind)
 - **Components:** Radix UI Primitives & Lucide Icons
 - **Data Fetching:** TanStack Query (React Query)
 - **Validation:** Zod (runtime API validation)

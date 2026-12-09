@@ -1,9 +1,9 @@
 # FitMySpace conventions
 
 FitMySpace is a search engine for home organisation products across stores:
-Next.js 16 (App Router), React 19, TypeScript, TanStack Query, Zod and Tailwind
-CSS 4, with an in-repo design system built on CSS Modules and Style Dictionary
-tokens. See README.md and `docs/` for the architecture.
+Next.js 16 (App Router), React 19, TypeScript, TanStack Query and Zod, styled
+with CSS Modules on the Style Dictionary tokens of an in-repo design system (no
+Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for the architecture.
 
 ## Working with Mariana
 
@@ -190,10 +190,12 @@ rules below are its essentials.
 - **CSS Modules**: kebab-case class names (`.icon-only`, `.error-icon`), read
   with bracket access (`styles['error-icon']`). Stylelint (`stylelint.config.mjs`,
   `npm run lint:css`) enforces it and fails on any unknown `--ds-*` token or any
-  tier-1 token in design-system CSS; `tokens/tokens.usage.test.ts` checks the
+  tier-1 token in any CSS under `src/`, the app's included; `tokens/tokens.usage.test.ts` checks the
   `--ds-*` names used in `.ts`, `.tsx` and `.mdx` files.
 - **No inline styles** outside stories: put styling in a CSS Module with design
-  tokens, in the app as well as in the design system. ESLint rejects the `style`
+  tokens, in the app as well as in the design system. The app's layout is CSS Modules
+  too: the page column is `src/app/container.module.css` (`.container`, `.page`), and
+  a page or organism keeps its margins, gaps and grids in its own module, each a token. ESLint rejects the `style`
   prop everywhere else; the only exceptions are the Storybook-only helpers in
   `docs/` and a value known only at run time (`Skeleton`'s width and height).
 - **Focus**: new components draw the ring with `semantic.focus.ring.colour`,
@@ -211,6 +213,10 @@ rules below are its essentials.
   `filter` traps the layer. A component with stacking of its own inside sets
   `isolation: isolate`, so its inner layers cannot leak out. The multiple-of-4 rule does
   not apply to `z-index`.
+- **Reset**: `reset.css` (in `@layer reset`, loaded first by `globals.css` in the app and
+  Storybook) is what every component is drawn on: border-box, no default margins, padding or
+  bullets, borders that start `0 solid` (a width and a colour are enough), form controls in the
+  page's type. Keep it to that; a component that wants a browser default back sets it itself.
 - **Typography outside components**: use the generated shorthand,
   `font: var(--ds-semantic-typography-<role>-<size>-shorthand)`, plus its
   `letter-spacing` token. Never rebuild a style from separate font tokens.
