@@ -1,0 +1,29 @@
+/* The About page, in design tokens: the mission block's brand tint and the quiet lines. The
+   route's container and its side padding stay in Tailwind, as on every page. */
+
+/* The mission block: a tinted surface rests on the pale brand tint, as the Chip does at rest. */
+.mission {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-semantic-spacing-gap-lg);
+  padding: var(--ds-semantic-spacing-inset-xl);
+  border-radius: var(--ds-semantic-radii-container-lg);
+  background-color: var(--ds-semantic-colour-background-brand-soft);
+  text-align: center;
+}
+
+/* The brand text over the brand tint, as the Chip's label rests. */
+.mission-title {
+  color: var(--ds-semantic-colour-text-brand-base);
+}
+
+/* The feature descriptions and the tech categories: the quiet text, as the product card's is. */
+.subtle {
+  color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+/* The tech tiles are short facts under a centred heading, so their two lines centre too. */
+.tech-tile {
+  text-align: center;
+}

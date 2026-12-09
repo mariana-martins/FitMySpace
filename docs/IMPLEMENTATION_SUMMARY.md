@@ -77,15 +77,16 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ Versions and `CHANGELOG.md` from `npm run release`
 - ✅ Decisions recorded as ADRs in `docs/adr/`
 
-### Phase 9: Migration (in progress)
+### Phase 9: Migration (done)
 
 - ✅ The app loads `tokens.css` and DM Sans, and the page's text colour comes from the tokens
 - ✅ `npm run adoption` measures progress in CI on every PR
 - ✅ One legacy component per PR, in the order of [migration-plan.md](migration-plan.md), which
   records each step that is done: the order is complete (PageLayout was the last; its frame is
   composed in `src/app/layout.tsx` and the `templates/` folder is gone)
-- 🚧 The page markup step: `about/page.tsx` (its own cards, icons and brand colours), which also
-  deletes the `/design-system` check page
+- ✅ The page markup step: `about/page.tsx` composes the design system (Cards, registry icons,
+  brand tints), and the `/design-system` check page is deleted — its token and font guard lives
+  on the About page
 
 ## 🚀 Running the Application
 

@@ -10,7 +10,7 @@ import { defineConfig, devices } from '@playwright/test';
  * answers a request: the dev-only worker is skipped in a production build, and the route handlers
  * and server components read the data layer in `src/lib/products.ts` directly.
  */
-const PORT = 3100;
+const PORT = 3300;
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 
 export default defineConfig({

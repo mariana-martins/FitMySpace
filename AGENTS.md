@@ -46,9 +46,10 @@ rules below are its essentials.
   through callbacks.
 - **Migrating legacy components** follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
-  legacy-to-design-system map. Never swap one in passing in an unrelated change. The order is
-  complete — `PageLayout` was the last, and the `templates/` folder is gone — and what is left
-  (the `about/page.tsx` markup step) is the plan's too.
+  legacy-to-design-system map. Never swap one in passing in an unrelated change. The migration is
+  complete: `PageLayout` was the last legacy component (the `templates/` folder is gone) and the
+  `about/page.tsx` markup step — the last one — landed with the deletion of the `/design-system`
+  check page, whose token and font guard lives on the About page.
   An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
   once the design system owns its look it stays in `organisms/` as a smart component
   (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
@@ -274,7 +275,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
   pagination, the product 404, a new page opening at its top, and the keyboard path, the last
   also in WebKit, plus
-  the phone layout on a Pixel 7 viewport),
+  the phone layout on a Pixel 7 viewport and the design system's tokens and font checked on the
+  About page),
   against a production build. Find things by role and accessible name only, so a
   journey survives the swap from a legacy component to a design-system one.
 - `npm run test:visual` — Playwright screenshots of the stories of the components
@@ -286,7 +288,7 @@ Run what applies before saying a change is done, and report failures honestly:
   production code imports. A measurement, never a failure; CI writes it to the
   job summary.
 - For visual changes, look at the result in Storybook (`npm run storybook`) or
-  the app (`npm run dev`); jsdom never sees colour or layout.
+  the app (`npm run dev`, on http://localhost:3200); jsdom never sees colour or layout.
 
 When a change is meant to alter the look, the CI visual job fails and writes the
 new baseline. Run `npm run visual:baseline` (it waits for CI and downloads it),
@@ -309,7 +311,7 @@ to `main`.
   of at most 100 characters (`header-max-length`, `body-max-line-length`).
 - The pre-commit hook runs lint-staged, the token check and the full test suite.
   The pre-push hook runs the app journeys (`npm run test:e2e`) on a fresh build;
-  it fails if something already listens on port 3100, so it never tests an old build.
+  it fails if something already listens on port 3300, so it never tests an old build.
 - Versions, tags and `CHANGELOG.md` come only from `npm run release`. Never
   bump versions or edit the changelog by hand.
 - `main` is protected: every change goes through a pull request, and the required CI

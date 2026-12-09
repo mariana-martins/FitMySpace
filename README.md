@@ -42,7 +42,8 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3200](http://localhost:3200) with your browser to see the result. The app
+runs on port 3200, not Next.js's default 3000, so it can run beside other local projects.
 
 ## 🧪 Running Tests
 
