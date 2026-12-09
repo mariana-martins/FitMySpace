@@ -1,8 +1,5 @@
-@import 'tailwindcss';
-
-@theme {
-  --font-sans: var(--ds-semantic-typography-body-md-font-family);
-}
+/* The design system's reset comes first: every component is drawn on top of it. */
+@import '../components/design-system/reset.css';
 
 html {
   box-sizing: border-box;

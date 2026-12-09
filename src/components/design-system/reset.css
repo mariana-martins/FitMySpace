@@ -1,0 +1,148 @@
+/* ---------------------------------------------------------------
+ * Reset — the design system's own, in place of Tailwind's Preflight
+ *
+ * The components were drawn on top of Preflight and lean on it: a
+ * border written as a width and a colour is solid because every
+ * border here starts `0 solid`; headings, paragraphs and lists start
+ * with no margin, padding or bullets; form controls take their font
+ * from the page. This keeps those starting points and nothing else.
+ *
+ * It sits in a cascade layer, as Preflight did, so any rule outside
+ * a layer (every CSS Module, globals.css) beats it whatever its
+ * specificity. The app loads it first, from globals.css, and so does
+ * Storybook. Adapted from Tailwind CSS's Preflight (MIT licence).
+ * --------------------------------------------------------------- */
+
+@layer reset {
+  /* Padding and borders count in an element's width; no element brings margins or padding of
+     its own; a border needs only a width and a colour to show. */
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  html,
+  :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  hr {
+    block-size: 0;
+    color: inherit;
+    border-block-start-width: 1px;
+  }
+
+  /* Headings take their size and weight from the Typography component, not the browser. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  /* Links take the look of the component that draws them. */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  b,
+  strong {
+    font-weight: bolder;
+  }
+
+  small {
+    font-size: 80%;
+  }
+
+  /* Code in the docs pages: the system's monospace at the size of the text around it, not the
+     smaller size browsers give a bare `monospace`. */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+      monospace;
+    font-size: 1em;
+  }
+
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  /* Lists draw no bullets: a list that is a list for its meaning only (cards, links) needs
+     `role="list"` for Safari to keep announcing it. */
+  ol,
+  ul,
+  menu {
+    list-style: none;
+  }
+
+  /* Pictures are blocks that never overflow their box and keep their ratio. */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Form controls speak the page's type and colour; each component draws its own box. */
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+
+  ::placeholder {
+    opacity: 1;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+
+  /* `hidden` hides, whatever display a class gives the element. */
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}

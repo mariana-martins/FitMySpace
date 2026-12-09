@@ -3,7 +3,7 @@
     "breakpoint": {
       "sm": {
         "value": "{size.640}",
-        "comment": "Below this width the layout is narrow (phones): dialogs and toasts span the screen. The same steps as Tailwind's, which the app uses."
+        "comment": "Below this width the layout is narrow (phones): dialogs and toasts span the screen. The app's layout switches at these steps too."
       },
       "md": {
         "value": "{size.768}"
