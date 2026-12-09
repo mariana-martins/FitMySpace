@@ -104,6 +104,12 @@ describe('ProductGrid', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Loading products…');
   });
 
+  // Inside a busy subtree a screen reader may hold the status back, so the announcing grid is not busy.
+  it('keeps its own loading status out of a busy subtree', () => {
+    render(<ProductGrid loading />);
+    expect(screen.getByRole('status').closest('[aria-busy="true"]')).toBeNull();
+  });
+
   it('renders placeholder cards hidden from assistive technology', () => {
     const { container } = render(<ProductGrid loading />);
     const grid = container.querySelector('ul');
@@ -115,6 +121,8 @@ describe('ProductGrid', () => {
     const { container } = render(<ProductGrid loading announceLoading={false} />);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(container.querySelector('ul')).toHaveAttribute('aria-hidden', 'true');
+    // The search page's fallback is still a loading state: it is marked busy without announcing.
+    expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
   });
 
   it('renders as many placeholder cards as loadingCount asks for', () => {

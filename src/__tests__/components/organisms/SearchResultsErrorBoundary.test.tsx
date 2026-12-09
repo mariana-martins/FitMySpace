@@ -1,7 +1,4 @@
-import {
-  SearchResultsErrorBoundary,
-  SearchResultsRegion,
-} from '@/components/organisms/SearchResults';
+import { SearchResultsErrorBoundary } from '@/components/organisms/SearchResults';
 import { render, screen, waitFor, within } from '@/__tests__/utils';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
@@ -14,23 +11,21 @@ describe('SearchResultsErrorBoundary', () => {
     return 'Loaded products';
   });
 
-  function ProductsConsumer() {
-    const { data } = useSuspenseQuery({ queryKey: ['search-flaky'], queryFn: fetchProducts });
+  function ProductsConsumer({ queryKey }: { queryKey: string[] }) {
+    const { data } = useSuspenseQuery({ queryKey, queryFn: fetchProducts });
     return <p>{data}</p>;
   }
 
-  // The boundary writes its message to the alert the region keeps mounted, as on the page.
-  function renderSearchArea() {
+  // The boundary carries the alert itself, as on the page: it is above the results the fallback replaces.
+  function renderSearchArea(resetKeys: unknown[] = ['first search']) {
     return render(
       <>
         <input aria-label="Search" />
-        <SearchResultsRegion>
-          <SearchResultsErrorBoundary>
-            <Suspense fallback={<p>Loading</p>}>
-              <ProductsConsumer />
-            </Suspense>
-          </SearchResultsErrorBoundary>
-        </SearchResultsRegion>
+        <SearchResultsErrorBoundary resetKeys={resetKeys}>
+          <Suspense fallback={<p>Loading</p>}>
+            <ProductsConsumer queryKey={['search-flaky']} />
+          </Suspense>
+        </SearchResultsErrorBoundary>
       </>,
     );
   }
@@ -54,6 +49,14 @@ describe('SearchResultsErrorBoundary', () => {
     shouldRequestFail = false;
     renderSearchArea();
     expect(await screen.findByText('Loaded products')).toBeInTheDocument();
+  });
+
+  // A live region inserted already filled is often not read, so the alert waits here empty.
+  it('keeps the alert on the page with nothing to say, ready for a failure', () => {
+    shouldRequestFail = false;
+    renderSearchArea();
+
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
   });
 
   it('shows the error inside the results area and keeps the rest of the page', async () => {
@@ -111,5 +114,28 @@ describe('SearchResultsErrorBoundary', () => {
 
     expect(within(screen.getByRole('alert')).queryByRole('button')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
+  });
+
+  // The reset key is the search: a new search under a failure resets the boundary, the way the
+  // old `key` remount did, so the failed search does not hold the new one's results back.
+  it('resets when the search changes under a failure', async () => {
+    shouldRequestFail = true;
+    const { rerender } = renderSearchArea(['first search']);
+    await waitForFailure();
+
+    shouldRequestFail = false;
+    rerender(
+      <>
+        <input aria-label="Search" />
+        <SearchResultsErrorBoundary resetKeys={['second search']}>
+          <Suspense fallback={<p>Loading</p>}>
+            <ProductsConsumer queryKey={['search-flaky']} />
+          </Suspense>
+        </SearchResultsErrorBoundary>
+      </>,
+    );
+
+    expect(await screen.findByText('Loaded products')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
   });
 });

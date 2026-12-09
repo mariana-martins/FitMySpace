@@ -1,4 +1,4 @@
-import { SearchResults, SearchResultsRegion } from '@/components/organisms/SearchResults';
+import { SearchResults, SearchResultsLoading } from '@/components/organisms/SearchResults';
 import { type SearchParamsObject } from '@/hooks/usePagination';
 import { render, screen, within } from '@/__tests__/utils';
 import { type ProductSearchResponse } from '@/types';
@@ -45,22 +45,13 @@ function toUrlSearchParams(searchParams: SearchParamsObject): URLSearchParams {
   return params;
 }
 
-// The status line belongs to the region above the keyed boundary, as on the page.
-function SearchResultsInRegion({ searchParams }: { searchParams: SearchParamsObject }) {
-  return (
-    <SearchResultsRegion>
-      <SearchResults searchParams={searchParams} />
-    </SearchResultsRegion>
-  );
-}
-
 /**
  * The element for these search params. `useSearch` reads the live URL, so the mock behind
  * `useSearchParams` is set to the same params here, once, outside the render.
  */
 function resultsAt(searchParams: SearchParamsObject) {
   mockSearchParams = toUrlSearchParams(searchParams);
-  return <SearchResultsInRegion searchParams={searchParams} />;
+  return <SearchResults searchParams={searchParams} />;
 }
 
 describe('SearchResults', () => {
@@ -96,6 +87,20 @@ describe('SearchResults', () => {
     expect(screen.getByText('Showing 13–20 of 20 products')).toBeInTheDocument();
   });
 
+  // The status line is rendered with the results it describes, so the server HTML carries it:
+  // the summary the results are in, not "Loading products…" above products already on screen.
+  it('keeps the same status line across searches, saying what the results are', () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(resultsAt({}));
+    const statusLine = screen.getByRole('status');
+
+    mockSearchResults({ total: 3, page: 1 });
+    rerender(resultsAt({ query: 'box' }));
+
+    expect(screen.getByRole('status')).toBe(statusLine);
+    expect(statusLine).toHaveTextContent('Showing 1–3 of 3 products');
+  });
+
   // The router swaps the page in the real app; here a rerender with the new page stands in.
   it('moves focus to the summary of the new page when a page link is followed', async () => {
     mockSearchResults({ total: 20, page: 1 });
@@ -107,6 +112,9 @@ describe('SearchResults', () => {
         name: 'Page 2',
       }),
     );
+    // The link navigates in the shared transition instead of letting Next.js navigate natively.
+    expect(mockPush).toHaveBeenCalledWith('/?page=2');
+
     mockSearchResults({ total: 20, page: 2 });
     rerender(resultsAt({ page: '2' }));
 
@@ -203,6 +211,19 @@ describe('SearchResults', () => {
     expect(screen.queryByRole('button', { name: /^clear/i })).not.toBeInTheDocument();
   });
 
+  // While a search is pending the results are busy and the status line says they are updating — the
+  // transition's own state, which jsdom cannot run; the filter journey walks it in a browser. Here
+  // the idle contract.
+  it('marks the results area as not busy while the results are on screen', () => {
+    mockSearchResults({ total: 20, page: 1 });
+    render(resultsAt({}));
+
+    const grid = screen.getByRole('list', { name: 'Product grid' });
+    expect(grid.closest('[aria-busy]')).toHaveAttribute('aria-busy', 'false');
+    // The status line stays out of the busy subtree, so it is still read while loading.
+    expect(screen.getByRole('status').closest('[aria-busy]')).toBeNull();
+  });
+
   describe('when the page is beyond the last page', () => {
     it('explains that the page does not exist', () => {
       mockSearchResults({ total: 20, page: 99 });
@@ -243,5 +264,17 @@ describe('SearchResults', () => {
 
       expect(screen.getByText('Showing 13–20 of 20 products')).toHaveFocus();
     });
+  });
+});
+
+describe('SearchResultsLoading', () => {
+  // The first load's fallback holds the line the results will fill, so nothing moves when they arrive.
+  it('says the products are loading on the same status line, outside the busy grid', () => {
+    const { container } = render(<SearchResultsLoading />);
+
+    const statusLine = screen.getByRole('status');
+    expect(statusLine).toHaveTextContent('Loading products…');
+    expect(statusLine.closest('[aria-busy]')).toBeNull();
+    expect(container.querySelector('[aria-busy="true"] ul')).toHaveAttribute('aria-hidden', 'true');
   });
 });

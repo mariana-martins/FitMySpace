@@ -103,4 +103,37 @@ test.describe('filters', () => {
     await expect(pantry).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('combobox', { name: 'Filter by store' })).toHaveText('IKEA');
   });
+
+  // The migration plan's "Known gap": the old products stay on screen until the new ones arrive,
+  // marked busy — `aria-busy` is the ARIA state a screen reader reads, not an implementation detail —
+  // and the status line says they are updating.
+  test('a filter change keeps the old products on screen until the new ones arrive', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+
+    const everything = await searchThroughApi(page);
+    const kitchenMatches = await searchThroughApi(page, { room: 'kitchen' });
+    test.skip(kitchenMatches.total >= everything.total, 'the filter would not narrow the results');
+
+    const results = page.getByRole('region', { name: 'Search results' });
+    const release = await holdNavigations(page);
+    await page.getByRole('button', { name: 'Kitchen' }).click();
+
+    // The server has not answered: the old products are still on screen, busy, instead of dropping
+    // back to the loading cards for the length of the request.
+    await expect(page).not.toHaveURL(/room=/);
+    await expect(results.getByRole('status')).toHaveText('Updating results…');
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));
+    await expect(results.locator('[aria-busy="true"]')).toHaveCount(1);
+
+    release();
+
+    await expect(page).toHaveURL(/room=kitchen/);
+    await expect(results.getByRole('status')).toHaveText(
+      new RegExp(`^Showing 1(–\\d+)? of ${kitchenMatches.total} product`),
+    );
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
+    await expect(results.locator('[aria-busy="true"]')).toHaveCount(0);
+  });
 });
