@@ -2,48 +2,39 @@ import { expect, test } from '@playwright/test';
 
 /*
  * The app renders design-system components with the design system's tokens and font
- * (docs/migration-plan.md). If tokens.css stops loading, the button loses its brand colour; if the
- * font stops loading, the text falls back to another face. Either fails here before a migration
- * PR puts the component in front of anyone.
+ * (docs/migration-plan.md). If tokens.css stops loading, the text loses its colour and the
+ * brand tint loses its sage; if the font stops loading, the text falls back to another face.
+ * Either fails here before anyone else notices. The guard lives on the About page: it renders
+ * design-system components (Heading, Text, Card, Icon) on a real route, since the dedicated
+ * check page went with the last migration step.
  */
 
-/** Sage 700, which `component.button.primary.fill.background.default` resolves to. */
-const BRAND_BACKGROUND = 'rgb(51, 95, 63)';
+/** Sage 700, which `semantic.colour.text.brand.base` resolves to. */
+const BRAND_TEXT = 'rgb(51, 95, 63)';
 /** Charcoal 900, which `semantic.colour.text.default.base` resolves to. */
 const DEFAULT_TEXT = 'rgb(28, 25, 23)';
 
 test.describe('design system in the app', () => {
-  test('a design-system button has the brand colour and DM Sans', async ({ page }) => {
-    await page.goto('/design-system');
+  test('the About page renders the design system tokens and DM Sans', async ({ page }) => {
+    await page.goto('/about');
 
-    const heading = page.getByRole('heading', { level: 1, name: 'Design system check' });
-    await expect(heading).toBeVisible();
     // Typography inherits its colour, so this also checks the page sets the design system's.
+    const heading = page.getByRole('heading', { level: 1, name: 'About FitMySpace' });
+    await expect(heading).toBeVisible();
     await expect(heading).toHaveCSS('color', DEFAULT_TEXT);
 
-    const button = page.getByRole('button', { name: 'Save room' });
-    await expect(button).toHaveCSS('background-color', BRAND_BACKGROUND);
-    await expect(button).toHaveCSS('font-family', /^"DM Sans"/);
+    // The mission heading rests in the brand text colour over the brand tint.
+    const missionTitle = page.getByRole('heading', { level: 2, name: 'Our Mission' });
+    await expect(missionTitle).toHaveCSS('color', BRAND_TEXT);
+
+    // The Heading sets its own font-family from its typography token, so this checks the font
+    // reaches a design-system component, not only the body Tailwind styles.
+    await expect(heading).toHaveCSS('font-family', /^"DM Sans"/);
 
     const fontLoaded = await page.evaluate(async () => {
       await document.fonts.ready;
       return document.fonts.check('500 16px "DM Sans"');
     });
     expect(fontLoaded, 'DM Sans is loaded, not only named').toBe(true);
-  });
-
-  test("the rest of the app uses DM Sans and the design system's text colour", async ({ page }) => {
-    await page.goto('/about');
-
-    const body = page.locator('body');
-    await expect(body).toHaveCSS('font-family', /^"DM Sans"/);
-    // Step 0 of docs/migration-plan.md: design-system text inherits this colour.
-    await expect(body).toHaveCSS('color', DEFAULT_TEXT);
-  });
-
-  test('the check page stays out of search results', async ({ page }) => {
-    await page.goto('/design-system');
-
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 });

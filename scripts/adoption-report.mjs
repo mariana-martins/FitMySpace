@@ -21,8 +21,6 @@ const IGNORED_DIRECTORIES = [
   DESIGN_SYSTEM_ROOT,
   join(SOURCE_ROOT, '__tests__'),
   join(SOURCE_ROOT, 'mocks'),
-  // The check page renders design-system components on purpose; it is not adoption.
-  join(SOURCE_ROOT, 'app', 'design-system'),
 ];
 const IGNORED_FILE_PATTERN = /\.(test|spec|stories)\.tsx?$/;
 

@@ -1,5 +1,17 @@
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
-import { Home, Search, Sparkles, Zap, Heart, ShoppingBag } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  Caption,
+  Card,
+  DS_ICONS,
+  Heading,
+  Icon,
+  Text,
+  type IconName,
+} from '@/components/design-system';
+import heroStyles from '@/app/hero.module.css';
+import aboutStyles from './about.module.css';
 import Link from 'next/link';
 
 export const metadata = {
@@ -8,34 +20,34 @@ export const metadata = {
     'Learn about FitMySpace, a modern search engine for finding home organization products.',
 };
 
-const features = [
+const features: { icon: IconName; title: string; description: string }[] = [
   {
-    icon: Search,
+    icon: 'search',
     title: 'Smart Search',
     description: 'Find organizers across multiple stores in one unified search experience.',
   },
   {
-    icon: Home,
+    icon: 'home',
     title: 'Room-Based Filtering',
     description: 'Tailored results for Kitchen, Pantry, Bathroom, Closet, and more.',
   },
   {
-    icon: Heart,
+    icon: 'heart',
     title: 'Accessible by Design',
     description: 'Built with Radix UI Primitives to meet WCAG accessibility standards.',
   },
   {
-    icon: Sparkles,
+    icon: 'sparkles',
     title: 'Beautiful Aesthetic',
     description: 'A clean, clutter-free UI with a modern, premium feel.',
   },
   {
-    icon: Zap,
+    icon: 'zap',
     title: 'Fast & Reliable',
-    description: 'Powered by Next.js and React Query for a seamless browsing experience.',
+    description: 'Powered by Next.js and TanStack Query for a seamless browsing experience.',
   },
   {
-    icon: ShoppingBag,
+    icon: 'store',
     title: 'Multi-Store Support',
     description: 'Compare products from your favorite home organization stores.',
   },
@@ -44,7 +56,7 @@ const features = [
 const techStack = [
   { name: 'Next.js 16', category: 'Framework' },
   { name: 'TypeScript', category: 'Language' },
-  { name: 'TailwindCSS 4', category: 'Styling' },
+  { name: 'CSS Modules', category: 'Styling' },
   { name: 'Radix UI', category: 'Components' },
   { name: 'TanStack Query', category: 'Data Fetching' },
   { name: 'Jest & MSW', category: 'Testing' },
@@ -68,63 +80,87 @@ export default function AboutPage() {
       </Breadcrumb>
 
       {/* Hero Section */}
-      <section className="text-center max-w-3xl mx-auto mb-16">
-        <h1 className="text-5xl font-semibold text-slate-900 mb-4 tracking-tight">
+      <section className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4">
+        <Heading level={1} displaySize="md">
           About FitMySpace
-        </h1>
-        <p className="text-xl text-slate-600 leading-relaxed">
+        </Heading>
+        <Text size="lg" className={heroStyles.lead}>
           A modern, high-performance search engine designed to help you discover the perfect home
           organization products across multiple stores.
-        </p>
+        </Text>
       </section>
 
       {/* Mission Section */}
-      <section className="max-w-3xl mx-auto mb-16 text-center">
-        <div className="bg-gradient-to-br from-indigo-50 to-slate-50 rounded-2xl p-8 sm:p-12 border border-slate-200">
-          <h2 className="text-2xl font-semibold text-slate-900 mb-4">Our Mission</h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+      <section className="max-w-3xl mx-auto mb-16">
+        <div className={aboutStyles.mission}>
+          <Heading level={2} size="md" className={aboutStyles['mission-title']}>
+            Our Mission
+          </Heading>
+          <Text size="lg" className={aboutStyles.subtle}>
             We believe that an organized home leads to an organized mind. FitMySpace makes it
             effortless to find the right storage solutions, combining a minimalist design with
             powerful filtering capabilities so you can organize your home room by room with ease.
-          </p>
+          </Text>
         </div>
       </section>
 
       {/* Features Grid */}
-      <section className="max-w-5xl mx-auto mb-16">
-        <h2 className="text-3xl font-semibold text-slate-900 text-center mb-10">Key Features</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="max-w-5xl mx-auto mb-16 flex flex-col gap-10">
+        <Heading level={2} id="key-features" className="text-center">
+          Key Features
+        </Heading>
+        {/* `role="list"` is written out on purpose: with `list-style: none`, Safari stops
+            announcing a list and how long it is. */}
+        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+        <ul
+          role="list"
+          aria-labelledby="key-features"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="group bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all duration-200"
-            >
-              <div className="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center mb-4 group-hover:bg-indigo-200 transition-colors">
-                <feature.icon className="w-6 h-6 text-indigo-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">{feature.title}</h3>
-              <p className="text-slate-600">{feature.description}</p>
-            </div>
+            <Card key={feature.title} asChild>
+              <li>
+                <div className={heroStyles.medallion}>
+                  <Icon size="lg">{DS_ICONS[feature.icon].icon}</Icon>
+                </div>
+                <Heading level={3} size="sm">
+                  {feature.title}
+                </Heading>
+                <Text size="sm" className={aboutStyles.subtle}>
+                  {feature.description}
+                </Text>
+              </li>
+            </Card>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Tech Stack Section */}
-      <section className="max-w-3xl mx-auto">
-        <h2 className="text-3xl font-semibold text-slate-900 text-center mb-10">
+      <section className="max-w-3xl mx-auto flex flex-col gap-10">
+        <Heading level={2} id="technology-stack" className="text-center">
           Technology Stack
-        </h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        </Heading>
+        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- see the list above */}
+        <ul
+          role="list"
+          aria-labelledby="technology-stack"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3"
+        >
           {techStack.map((tech) => (
-            <div
+            <Card
               key={tech.name}
-              className="bg-slate-50 rounded-lg p-4 text-center border border-slate-200"
+              asChild
+              appearance="outline"
+              padding="sm"
+              className={aboutStyles['tech-tile']}
             >
-              <p className="font-medium text-slate-900">{tech.name}</p>
-              <p className="text-sm text-slate-500">{tech.category}</p>
-            </div>
+              <li>
+                <Text>{tech.name}</Text>
+                <Caption className={aboutStyles.subtle}>{tech.category}</Caption>
+              </li>
+            </Card>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   );

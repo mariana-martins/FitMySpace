@@ -1,11 +1,12 @@
-/* The page heroes of the home page and Recent Arrivals. */
+/* The page heroes of the home page, Recent Arrivals and About, and the medallion they share. */
 
 /* The line under the h1: quieter than the heading, as the legacy grey was. */
 .lead {
   color: var(--ds-semantic-colour-text-subtle-base);
 }
 
-/* The Recent Arrivals medallion: the brand tint, the design system's sage, not the old indigo. */
+/* The brand-tinted circle a decorative icon sits in: Recent Arrivals' hero and About's feature
+   cards. The design system's sage, not the old indigo. */
 .medallion {
   display: inline-flex;
   align-items: center;
