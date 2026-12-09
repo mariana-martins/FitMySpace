@@ -58,9 +58,10 @@ const meta = preview.meta({
           '`parseSearchFilters` validates them before anything reads them. Its empty state offers ' +
           '"Clear search and filters" as one navigation back to the plain URL, or "Clear filters" ' +
           'when only a room or a store is set.\n' +
-          '- There is one status line and one alert for the whole page, held by `SearchResultsRegion` ' +
-          'above the boundary that swaps the results, and a page change moves the focus to that ' +
-          'status line rather than to the heading: the line is what changed.',
+          '- There is one status line and one alert for the whole page: the line is rendered inside ' +
+          'the results, with the data it describes, and the alert is kept mounted above the boundary ' +
+          'that swaps them; a page change moves the focus to that status line rather than to the ' +
+          'heading: the line is what changed.',
       },
     },
   },

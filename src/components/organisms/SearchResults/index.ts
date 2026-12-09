@@ -1,3 +1,2 @@
-export { SearchResults } from './SearchResults';
+export { SearchResults, SearchResultsLoading } from './SearchResults';
 export { SearchResultsErrorBoundary } from './SearchResultsErrorBoundary';
-export { SearchResultsRegion } from './SearchResultsRegion';

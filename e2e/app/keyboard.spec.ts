@@ -34,8 +34,9 @@ async function searchByKeyboard(page: Page): Promise<void> {
 
   await expect(page).toHaveURL(/query=basket/);
   /*
-   * The URL changes before the results stream in. Tabbing on while they load walks past the loading
-   * cards, which hold no links, and can run out of presses: wait for the new summary and cards.
+   * The results change when the new page arrives: until then the old ones are on screen, busy, and
+   * tabbing on would walk the old page and can run out of presses. Wait for the new summary and
+   * cards.
    */
   await expect(page.getByRole('region', { name: 'Search results' }).getByRole('status')).toHaveText(
     new RegExp(`^Showing 1(–\\d+)? of ${matches.total} product`),

@@ -45,7 +45,7 @@ const meta = preview.meta({
           '- **No layout jump:** the skeleton cards take the size of the real ones, so the page does not move when the products arrive.\n\n' +
           '### In the App\n' +
           '- Map TanStack Query to the states: `isPending` is loading, `isError` is failed (with `refetch` behind "Try again"), and an empty `data` is no products. Show the loading state only for a first load; when filters change, keep the old products until the new ones arrive.\n' +
-          '- The search page keeps both live regions in `SearchResultsRegion`, above the boundary that swaps the results: the status line and the `Alert`. `SearchResults` reports its summary with `useResultsStatus` and the failed search reports its message with `useResultsError`, so the fallback under the boundary is only the "Try again" button. Both reports come from effects, so the server HTML says "Loading products…" until the page hydrates.',
+          '- The search page renders the status line inside `SearchResults`, with the data it describes, so the server HTML carries the summary; the `Alert` stays mounted above the boundary that swaps the results, carried by the error boundary the failed search reports to, so its fallback is only the "Try again" button. Every search runs inside one shared transition (`SearchPendingProvider`): React keeps the old results on screen until the new ones arrive, marked `aria-busy` from the click while the status line says "Updating results…". On the first load the fallback shows the same line saying "Loading products…", so nothing moves when the products arrive.',
       },
     },
   },

@@ -1,10 +1,5 @@
-/* No `gap`: the alert below is a live region that stays mounted with nothing to say, and a gap
-   would charge for it in every state. Each message carries its own space instead. */
-.results {
-  display: flex;
-  flex-direction: column;
-}
-
+/* The status line and the results stack as plain blocks: each message carries its own space, so
+   no state pays for a message it does not have. */
 .status {
   margin-block-end: var(--ds-semantic-spacing-gap-lg);
 }

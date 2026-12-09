@@ -35,7 +35,13 @@ export function ProductGrid({
   if (loading) {
     // One status region announces the loading state; the placeholder cards are hidden from assistive tech.
     return (
-      <div role={announceLoading ? 'status' : undefined} className={className} {...props}>
+      <div
+        role={announceLoading ? 'status' : undefined}
+        // Busy only when quiet: inside a busy subtree a screen reader may hold its own status back.
+        aria-busy={announceLoading ? undefined : true}
+        className={className}
+        {...props}
+      >
         {announceLoading && <span className="sr-only">Loading products…</span>}
         <ul className={GRID_CLASSES} aria-hidden="true">
           {Array.from({ length: loadingCount }, (_, cardIndex) => (

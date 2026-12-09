@@ -18,11 +18,12 @@ import {
   type IconName,
 } from '@/components/design-system';
 import { useCloseOnWideScreen } from '@/hooks/useCloseOnWideScreen';
-import { startTransition, useOptimistic, useState } from 'react';
 import { type SearchParamsObject } from '@/hooks/usePagination';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
 import { ITEMS_PER_PAGE, ROOM_LABELS } from '@/lib/constants';
+import { useSearchPending } from '@/hooks/useSearchPending';
 import { useCachedSearchState } from '@/hooks/useProducts';
+import { useOptimistic, useState } from 'react';
 import { useSearch } from '@/hooks/useSearch';
 import { Room, type Store } from '@/types';
 
@@ -56,6 +57,7 @@ interface ChosenFilters {
  */
 function useChosenFilters() {
   const { currentRoom, currentStore, setFilters } = useSearch();
+  const { startSearch } = useSearchPending();
   const [chosen, setChosen] = useOptimistic<ChosenFilters, Partial<ChosenFilters>>(
     { room: currentRoom, store: currentStore },
     (current, change) => ({ ...current, ...change }),
@@ -64,7 +66,8 @@ function useChosenFilters() {
   function choose(change: Partial<ChosenFilters>) {
     // From the last choice, not the URL: a store picked before the room reached the URL keeps the room.
     const next = { ...chosen, ...change };
-    startTransition(() => {
+    // The shared transition: the chips show the choice at once, and the results are busy from the click.
+    startSearch(() => {
       setChosen(change);
       setFilters(next);
     });

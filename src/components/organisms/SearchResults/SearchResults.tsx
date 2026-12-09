@@ -10,17 +10,23 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
+  Text,
 } from '@/components/design-system';
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
 import { parseSearchFilters, type ParsedSearchFilters } from '@/lib/parseSearchFilters';
-import { requestStatusFocus, useResultsStatus } from './SearchResultsRegion';
+import { requestStatusFocus, takeStatusFocusRequest } from './statusFocus';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
+import { useSearchPending } from '@/hooks/useSearchPending';
+import { type MouseEvent, useEffect, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
+import styles from './SearchResults.module.css';
 import { useSearch } from '@/hooks/useSearch';
-import { usePathname } from 'next/navigation';
-import { type MouseEvent } from 'react';
 import Link from 'next/link';
+
+const LOADING_STATUS = 'Loading products…';
+const UPDATING_STATUS = 'Updating results…';
 
 interface SearchResultsProps {
   searchParams: SearchParamsObject;
@@ -62,38 +68,52 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   });
 
   const pathname = usePathname();
+  const router = useRouter();
   const hrefFor = (page: number) => buildPageUrl(searchParams, pathname, page);
   const { clearSearchAndFilters } = useSearch();
+  const { isPending, startSearch } = useSearchPending();
+  const statusRef = useRef<HTMLElement>(null);
 
   // e.g. `?page=99` when the results only fill 2 pages
   const isPageOutOfRange = data.total > 0 && currentPage > totalPages;
+  const summary = describeStatus(isPageOutOfRange, currentPage, filters.limit, data.total);
 
-  useResultsStatus(describeStatus(isPageOutOfRange, currentPage, filters.limit, data.total));
+  useEffect(() => {
+    // An empty line says nothing: a request that would only move the focus to it is left alone.
+    if (summary !== '' && takeStatusFocusRequest()) {
+      statusRef.current?.focus();
+    }
+  }, [summary]);
 
   // Both actions disappear with the state they sit in, so the focus goes to the status line
   // above the results, which says what took their place.
   function goToLastPage() {
     requestStatusFocus();
-    goToPage(totalPages);
+    startSearch(() => goToPage(totalPages));
   }
 
   function clearEverything() {
     requestStatusFocus();
-    clearSearchAndFilters();
+    startSearch(() => clearSearchAndFilters());
   }
 
-  if (isPageOutOfRange) {
-    return (
-      <EmptyState
-        title={`Page ${currentPage} doesn't exist`}
-        description={`These results only go up to page ${totalPages}.`}
-        headingLevel={3}
-      >
-        <Button variant="secondary" appearance="outline" size="md" onClick={goToLastPage}>
-          Go to page {totalPages}
-        </Button>
-      </EmptyState>
-    );
+  /**
+   * The new results replace the ones the reader is looking at, so the focus goes to the summary
+   * above them: the screen reader reads the new range, and the keyboard starts at the top of the
+   * new page. The navigation runs in the shared transition, so the results are busy from the click.
+   */
+  function handlePageLink(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    // A modified click opens the page in another tab or window: these results stay on screen.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    // The current page's link changes nothing, so it navigates natively and nothing is pending.
+    if (event.currentTarget.getAttribute('aria-current') === 'page') {
+      return;
+    }
+    event.preventDefault();
+    requestStatusFocus();
+    startSearch(() => router.push(href));
   }
 
   const emptyState = describeEmptyState(filters);
@@ -104,23 +124,47 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   );
 
   return (
-    <div className="flex flex-col gap-8">
-      <ProductGrid
-        products={data.products}
-        emptyTitle={emptyState.title}
-        emptyDescription={emptyState.description}
-        emptyAction={clearAction}
-      />
+    <>
+      <div className={styles.status}>
+        {/* React keeps the old results on screen until the new ones arrive; the line says why. */}
+        <Text ref={statusRef} tabIndex={-1} role="status" className={styles.summary}>
+          {isPending ? UPDATING_STATUS : summary}
+        </Text>
+      </div>
 
-      {totalPages > 1 && (
-        <ResultsPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          hrefFor={hrefFor}
-          onNavigate={requestSummaryFocus}
-        />
-      )}
-    </div>
+      {/* Busy wraps the results only: inside a busy subtree a screen reader may hold the status back. */}
+      <div aria-busy={isPending}>
+        {isPageOutOfRange ? (
+          <EmptyState
+            title={`Page ${currentPage} doesn't exist`}
+            description={`These results only go up to page ${totalPages}.`}
+            headingLevel={3}
+          >
+            <Button variant="secondary" appearance="outline" size="md" onClick={goToLastPage}>
+              Go to page {totalPages}
+            </Button>
+          </EmptyState>
+        ) : (
+          <div className="flex flex-col gap-8">
+            <ProductGrid
+              products={data.products}
+              emptyTitle={emptyState.title}
+              emptyDescription={emptyState.description}
+              emptyAction={clearAction}
+            />
+
+            {totalPages > 1 && (
+              <ResultsPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                hrefFor={hrefFor}
+                onNavigate={handlePageLink}
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -129,6 +173,23 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
  * opened in a new tab, reloaded and shared; the ends stay on screen as
  * disabled links, so the row keeps its shape on the first and last page.
  */
+/**
+ * The search page's Suspense fallback, for the first load: the same status line as the results,
+ * so nothing moves when they arrive, saying they are loading, above the busy placeholder grid.
+ */
+export function SearchResultsLoading() {
+  return (
+    <>
+      <div className={styles.status}>
+        <Text role="status" className={styles.summary}>
+          {LOADING_STATUS}
+        </Text>
+      </div>
+      <ProductGrid loading announceLoading={false} />
+    </>
+  );
+}
+
 function ResultsPagination({
   currentPage,
   totalPages,
@@ -138,12 +199,16 @@ function ResultsPagination({
   currentPage: number;
   totalPages: number;
   hrefFor: (page: number) => string;
-  onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void;
+  onNavigate: (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   return (
     <Pagination>
       <PaginationItem>
-        <PaginationPrevious asChild disabled={currentPage === 1} onClick={onNavigate}>
+        <PaginationPrevious
+          asChild
+          disabled={currentPage === 1}
+          onClick={(event) => onNavigate(event, hrefFor(currentPage - 1))}
+        >
           <Link href={hrefFor(currentPage - 1)} />
         </PaginationPrevious>
       </PaginationItem>
@@ -157,7 +222,7 @@ function ResultsPagination({
                 asChild
                 page={rangeItem}
                 aria-current={rangeItem === currentPage ? 'page' : undefined}
-                onClick={onNavigate}
+                onClick={(event) => onNavigate(event, hrefFor(rangeItem))}
               >
                 <Link href={hrefFor(rangeItem)} />
               </PaginationLink>
@@ -169,7 +234,11 @@ function ResultsPagination({
       )}
 
       <PaginationItem>
-        <PaginationNext asChild disabled={currentPage === totalPages} onClick={onNavigate}>
+        <PaginationNext
+          asChild
+          disabled={currentPage === totalPages}
+          onClick={(event) => onNavigate(event, hrefFor(currentPage + 1))}
+        >
           <Link href={hrefFor(currentPage + 1)} />
         </PaginationNext>
       </PaginationItem>
@@ -196,21 +265,4 @@ function describeShownRange(page: number, limit: number, total: number): string 
   const last = Math.min(page * limit, total);
   const range = first === last ? `${first}` : `${first}–${last}`;
   return `Showing ${range} of ${total} ${total === 1 ? 'product' : 'products'}`;
-}
-
-/**
- * The new results replace the ones the reader is looking at, so the focus goes
- * to the summary above them: the screen reader reads the new range, and the
- * keyboard starts at the top of the new page.
- */
-function requestSummaryFocus(event: MouseEvent<HTMLAnchorElement>) {
-  // A modified click opens the page in another tab or window: these results stay on screen.
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-    return;
-  }
-  // The current page's link changes nothing, so a request would wait and take the focus on the next search.
-  if (event.currentTarget.getAttribute('aria-current') === 'page') {
-    return;
-  }
-  requestStatusFocus();
 }
