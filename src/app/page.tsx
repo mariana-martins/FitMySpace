@@ -5,6 +5,7 @@ import {
 } from '@/components/organisms/SearchResults';
 import { type ParsedSearchFilters, parseSearchFilters } from '@/lib/parseSearchFilters';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { SearchBar } from '@/components/organisms/SearchBar';
 import { FilterBar } from '@/components/organisms/FilterBar';
 import { Heading, Text } from '@/components/design-system';
@@ -54,9 +55,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       </section>
 
       <section aria-labelledby="search-results-heading">
-        <h2 id="search-results-heading" className="sr-only">
-          Search results
-        </h2>
+        <VisuallyHidden asChild>
+          <h2 id="search-results-heading">Search results</h2>
+        </VisuallyHidden>
         <SearchResultsErrorBoundary resetKeys={[getSearchKey(filters)]}>
           <HydrationBoundary state={dehydrate(queryClient)}>
             <Suspense fallback={<SearchResultsLoading />}>
