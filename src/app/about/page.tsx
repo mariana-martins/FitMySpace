@@ -7,10 +7,11 @@ import {
   DS_ICONS,
   Heading,
   Icon,
+  PageHero,
   Text,
   type IconName,
 } from '@/components/design-system';
-import heroStyles from '@/app/hero.module.css';
+import container from '@/app/container.module.css';
 import aboutStyles from './about.module.css';
 import Link from 'next/link';
 
@@ -64,9 +65,9 @@ const techStack = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-20 xl:px-24">
+    <div className={container.page}>
       {/* Breadcrumb Navigation */}
-      <Breadcrumb className="max-w-3xl mx-auto mb-8">
+      <Breadcrumb className={aboutStyles.breadcrumb}>
         <BreadcrumbItem>
           <BreadcrumbLink asChild home>
             <Link href="/">Home</Link>
@@ -79,19 +80,14 @@ export default function AboutPage() {
         </BreadcrumbItem>
       </Breadcrumb>
 
-      {/* Hero Section */}
-      <section className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4">
-        <Heading level={1} displaySize="md">
-          About FitMySpace
-        </Heading>
-        <Text size="lg" className={heroStyles.lead}>
-          A modern, high-performance search engine designed to help you discover the perfect home
-          organization products across multiple stores.
-        </Text>
-      </section>
+      <PageHero
+        title="About FitMySpace"
+        description="A modern, high-performance search engine designed to help you discover the perfect home organization products across multiple stores."
+        className={aboutStyles.hero}
+      />
 
       {/* Mission Section */}
-      <section className="max-w-3xl mx-auto mb-16">
+      <section className={aboutStyles.section}>
         <div className={aboutStyles.mission}>
           <Heading level={2} size="md" className={aboutStyles['mission-title']}>
             Our Mission
@@ -105,22 +101,18 @@ export default function AboutPage() {
       </section>
 
       {/* Features Grid */}
-      <section className="max-w-5xl mx-auto mb-16 flex flex-col gap-10">
-        <Heading level={2} id="key-features" className="text-center">
+      <section className={aboutStyles.features}>
+        <Heading level={2} id="key-features" className={aboutStyles['section-title']}>
           Key Features
         </Heading>
         {/* `role="list"` is written out on purpose: with `list-style: none`, Safari stops
             announcing a list and how long it is. */}
         {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
-        <ul
-          role="list"
-          aria-labelledby="key-features"
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul role="list" aria-labelledby="key-features" className={aboutStyles['feature-grid']}>
           {features.map((feature) => (
             <Card key={feature.title} asChild>
               <li>
-                <div className={heroStyles.medallion}>
+                <div className={aboutStyles.medallion}>
                   <Icon size="lg">{DS_ICONS[feature.icon].icon}</Icon>
                 </div>
                 <Heading level={3} size="sm">
@@ -136,16 +128,12 @@ export default function AboutPage() {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="max-w-3xl mx-auto flex flex-col gap-10">
-        <Heading level={2} id="technology-stack" className="text-center">
+      <section className={aboutStyles.tech}>
+        <Heading level={2} id="technology-stack" className={aboutStyles['section-title']}>
           Technology Stack
         </Heading>
         {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- see the list above */}
-        <ul
-          role="list"
-          aria-labelledby="technology-stack"
-          className="grid grid-cols-2 gap-4 sm:grid-cols-3"
-        >
+        <ul role="list" aria-labelledby="technology-stack" className={aboutStyles['tech-grid']}>
           {techStack.map((tech) => (
             <Card
               key={tech.name}

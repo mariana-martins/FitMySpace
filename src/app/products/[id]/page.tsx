@@ -1,4 +1,5 @@
 import { ProductDetail } from '@/components/organisms/ProductDetail';
+import container from '@/app/container.module.css';
 import { getProduct } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -35,7 +36,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-20 xl:px-24">
+    <div className={container.page}>
       <ProductDetail product={product} />
     </div>
   );

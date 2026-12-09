@@ -1,18 +1,10 @@
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  DS_ICONS,
-  Heading,
-  Icon,
-  Text,
-} from '@/components/design-system';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, PageHero } from '@/components/design-system';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
+import container from '@/app/container.module.css';
 import { getRecentProducts } from '@/lib/products';
-import heroStyles from '@/app/hero.module.css';
-import { cn } from '@/lib/utils';
+import styles from './recent.module.css';
 import Link from 'next/link';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
@@ -21,9 +13,9 @@ export default async function RecentPage() {
   const products = await getRecentProducts(RECENT_PRODUCTS_COUNT);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-20 xl:px-24">
+    <div className={container.page}>
       {/* Breadcrumb Navigation */}
-      <Breadcrumb className="mb-8">
+      <Breadcrumb className={styles.breadcrumb}>
         <BreadcrumbItem>
           <BreadcrumbLink asChild home>
             <Link href="/">Home</Link>
@@ -36,20 +28,12 @@ export default async function RecentPage() {
         </BreadcrumbItem>
       </Breadcrumb>
 
-      {/* Hero Section */}
-      <section className="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center">
-        <div className={cn(heroStyles.medallion, 'mb-6')}>
-          <Icon size="lg">{DS_ICONS.clock.icon}</Icon>
-        </div>
-        <div className="flex flex-col items-center gap-4">
-          <Heading level={1} displaySize="md">
-            Recent Arrivals
-          </Heading>
-          <Text size="lg" className={heroStyles.lead}>
-            Discover the latest home organization products we&apos;ve curated just for you.
-          </Text>
-        </div>
-      </section>
+      <PageHero
+        title="Recent Arrivals"
+        icon="clock"
+        description="Discover the latest home organization products we've curated just for you."
+        className={styles.hero}
+      />
 
       {/* Products Grid */}
       <section aria-labelledby="recent-products-heading">
