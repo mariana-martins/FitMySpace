@@ -133,7 +133,7 @@ export const DS_ICONS = {
   },
   clock: {
     icon: <Clock focusable="false" />,
-    usedIn: "Alert and Badge stories (example), the app's Recent Arrivals page",
+    usedIn: "Alert, Badge and PageHero stories (example), the app's Recent Arrivals page",
   },
   'cooking-pot': {
     icon: <CookingPot focusable="false" />,
@@ -173,7 +173,10 @@ export const DS_ICONS = {
     icon: <RotateCcw focusable="false" />,
     usedIn: 'Tooltip stories (clear filters)',
   },
-  ruler: { icon: <Ruler focusable="false" />, usedIn: 'Input stories (a measured size)' },
+  ruler: {
+    icon: <Ruler focusable="false" />,
+    usedIn: 'Input and PageHero stories (a measured size)',
+  },
   search: {
     icon: <Search focusable="false" />,
     usedIn:

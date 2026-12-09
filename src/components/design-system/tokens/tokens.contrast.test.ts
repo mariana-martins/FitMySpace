@@ -490,6 +490,25 @@ describe('EmptyState tokens — contrast', () => {
 });
 
 /* ===============================================================
+ * PAGE HERO
+ * =============================================================== */
+
+describe('PageHero tokens — contrast', () => {
+  it.each([
+    ['title', 'component.page-hero.title.text'],
+    ['description', 'component.page-hero.description.text'],
+  ])('%s is readable on the page', (_description, textToken) => {
+    expect(contrastRatio(textToken, PAGE_BACKGROUND)).toBeGreaterThanOrEqual(TEXT_MINIMUM);
+  });
+
+  it('icon stands out from its circle', () => {
+    expect(
+      contrastRatio('component.page-hero.icon.colour', 'component.page-hero.icon.background'),
+    ).toBeGreaterThanOrEqual(NON_TEXT_MINIMUM);
+  });
+});
+
+/* ===============================================================
  * LIST
  * =============================================================== */
 

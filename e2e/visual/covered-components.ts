@@ -18,6 +18,7 @@ export const VISUAL_COMPONENT_NAMES = [
   'Popover',
   'Sheet',
   'Combobox',
+  'PageHero',
 ];
 
 /*

@@ -1,0 +1,74 @@
+/* ---------------------------------------------------------------
+ * PageHero — CSS Module
+ * Maps component-level page-hero tokens to scoped class names.
+ * Token variables live in tokens.css (loaded globally).
+ *
+ * Structure (a centred column, as wide as a readable line):
+ *   .root        — the wrapper
+ *   .icon        — the optional decorative icon in a soft circle
+ *   .text        — the title and the line under it
+ *   .title       — the Heading, level 1
+ *   .description — the Text
+ *   .actions     — optional children, centred in a row that spans
+ *                  the column
+ *
+ * The title and description are Typography components; their
+ * selectors use two classes so they win whatever order the CSS
+ * Modules load in.
+ * --------------------------------------------------------------- */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Full width up to the cap: with auto margins alone, a flex parent would shrink it to its
+     content, and a search field inside would never reach the column's width. */
+  inline-size: 100%;
+  max-inline-size: var(--ds-component-page-hero-max-width);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-component-page-hero-icon-box-size);
+  block-size: var(--ds-component-page-hero-icon-box-size);
+  margin-block-end: var(--ds-component-page-hero-icon-gap);
+  color: var(--ds-component-page-hero-icon-colour);
+  background-color: var(--ds-component-page-hero-icon-background);
+  border-radius: var(--ds-semantic-radii-surface-full);
+}
+
+/* The glyph inside the circle: the circle is this component's, the box is `Icon`'s. */
+.icon-glyph {
+  --icon-size: var(--ds-component-page-hero-icon-size);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-component-page-hero-gap);
+}
+
+.root .title {
+  margin: 0;
+  color: var(--ds-component-page-hero-title-text);
+}
+
+.root .description {
+  margin: 0;
+  color: var(--ds-component-page-hero-description-text);
+}
+
+/* The row spans the column, so a child at `inline-size: 100%` (a search field) is as wide as the
+   text above it, and buttons, which keep their own width, centre in it. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  justify-content: center;
+  gap: var(--ds-component-page-hero-actions-item-gap);
+  margin-block-start: var(--ds-component-page-hero-actions-gap);
+}

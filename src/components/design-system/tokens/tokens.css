@@ -1103,6 +1103,17 @@
   --ds-component-list-size-md-padding-y: var(--ds-semantic-spacing-inset-md);
   --ds-component-list-size-md-leading-size: var(--ds-semantic-size-control-md);
   --ds-component-list-size-md-icon-size: var(--ds-semantic-size-icon-md);
+  --ds-component-page-hero-max-width: var(--ds-semantic-size-prose);
+  --ds-component-page-hero-icon-background: var(--ds-semantic-colour-background-brand-soft);
+  --ds-component-page-hero-icon-colour: var(--ds-semantic-colour-text-brand-base);
+  --ds-component-page-hero-icon-box-size: var(--ds-semantic-size-thumbnail-sm);
+  --ds-component-page-hero-icon-size: var(--ds-semantic-size-icon-lg);
+  --ds-component-page-hero-icon-gap: var(--ds-semantic-spacing-gap-xl);
+  --ds-component-page-hero-title-text: var(--ds-semantic-colour-text-default-base);
+  --ds-component-page-hero-description-text: var(--ds-semantic-colour-text-subtle-base);
+  --ds-component-page-hero-gap: var(--ds-semantic-spacing-gap-lg);
+  --ds-component-page-hero-actions-gap: var(--ds-semantic-spacing-section-md);
+  --ds-component-page-hero-actions-item-gap: var(--ds-semantic-spacing-gap-sm);
   --ds-component-pagination-text-default: var(--ds-semantic-colour-text-default-base);
   --ds-component-pagination-text-current: var(--ds-semantic-colour-text-inverse);
   --ds-component-pagination-text-ellipsis: var(--ds-semantic-colour-text-subtle-base);

@@ -29,6 +29,7 @@ const meta = preview.meta({
           '- `SkipLink`, then the Site Header, then `<main id="main-content">`, then the Footer.\n' +
           '- A content column capped at `semantic.size.container.lg` (1024px), centred, with `semantic.spacing.inset.lg` at the sides.\n' +
           '- Inside `<main>`: the `Breadcrumb` (on pages below the top level), one `Heading` level 1, an introduction, then `<section>`s, each named by a `Heading` level 2.\n' +
+          "- A page that opens on its title, as the app's home, About and Recent Arrivals do, puts the `h1` and its introduction in a `PageHero`; a page of a kind, such as this room, keeps a plain `Heading`.\n" +
           '- Sections are `semantic.spacing.section.md` apart.\n\n' +
           '### Accessibility\n' +
           '- **Landmarks in order:** banner (`<header>`), navigation, main, content information (`<footer>`); screen readers list them and jump between them.\n' +

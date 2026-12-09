@@ -13,6 +13,7 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { Select, SelectItem } from '../../ui/Select';
 import { SearchField } from '../../ui/SearchField';
 import { EmptyState } from '../../ui/EmptyState';
+import { PageHero } from '../../ui/PageHero';
 import type { SampleRoom } from '../../docs';
 import preview from '#.storybook/preview';
 import { Button } from '../../ui/Button';
@@ -39,7 +40,7 @@ const meta = preview.meta({
           '- **The results page of the app**, and any page that lists products people narrow down.\n' +
           '- **Build it from the parts:** see Product Search, Filter Bar, Results States and Paginated Results for each piece and its reasons.\n\n' +
           '### Anatomy\n' +
-          '- `Heading` level 1, then `SearchField`.\n' +
+          '- `PageHero`: the page `h1`, a line under it, and the `SearchField` as its child, spanning its column.\n' +
           '- The filters — the Filter Bar chips and sort order.\n' +
           '- A results `<section>` named by its `Heading` level 2, with one status line under it.\n' +
           '- The products (Product Card grid), or an `EmptyState` that clears the search and the filters.\n' +
@@ -184,18 +185,7 @@ function SearchResultsPageRecipe() {
         maxWidth: '100%',
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1rem',
-          width: '36rem',
-          maxWidth: '100%',
-        }}
-      >
-        <Heading level={1} size="lg" style={{ margin: 0 }}>
-          Find storage that fits
-        </Heading>
+      <PageHero title="Find storage that fits" description="Search shelves, baskets and drawers.">
         <SearchField
           ref={searchInputRef}
           label="Search products"
@@ -203,9 +193,10 @@ function SearchResultsPageRecipe() {
           onValueChange={setInputValue}
           onSearch={search}
           onClear={() => search('')}
+          style={{ inlineSize: '100%' }}
           {...(queryError ? { invalid: true, error: queryError } : { invalid: false })}
         />
-      </div>
+      </PageHero>
 
       {/* Labels on one grid row, controls centred on the next: see the Filter Bar pattern. */}
       <div style={filterRowStyle}>
@@ -349,8 +340,14 @@ export const SearchResultsPage = meta.story({
           'Search "shelf", then pick "Bedroom": the line under "Results" follows every step. Clear the search to get 16 products over two pages, and use the page links: the focus moves to "Results". Search "sofa" to reach the empty state.',
       },
       source: {
-        code: `<Heading level={1} size="lg">Find storage that fits</Heading>
-<SearchField label="Search products" defaultValue={params.q} onSearch={setQuery} />
+        code: `<PageHero title="Find storage that fits" description="Search shelves, baskets and drawers.">
+  <SearchField
+    className={styles.search} /* inline-size: 100% */
+    label="Search products"
+    defaultValue={params.q}
+    onSearch={setQuery}
+  />
+</PageHero>
 
 <FilterBar rooms={params.rooms} sort={params.sort} onChange={updateParams} />
 
