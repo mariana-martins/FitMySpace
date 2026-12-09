@@ -288,7 +288,7 @@ Run what applies before saying a change is done, and report failures honestly:
   production code imports. A measurement, never a failure; CI writes it to the
   job summary.
 - For visual changes, look at the result in Storybook (`npm run storybook`) or
-  the app (`npm run dev`); jsdom never sees colour or layout.
+  the app (`npm run dev`, on http://localhost:3200); jsdom never sees colour or layout.
 
 When a change is meant to alter the look, the CI visual job fails and writes the
 new baseline. Run `npm run visual:baseline` (it waits for CI and downloads it),
@@ -311,7 +311,7 @@ to `main`.
   of at most 100 characters (`header-max-length`, `body-max-line-length`).
 - The pre-commit hook runs lint-staged, the token check and the full test suite.
   The pre-push hook runs the app journeys (`npm run test:e2e`) on a fresh build;
-  it fails if something already listens on port 3100, so it never tests an old build.
+  it fails if something already listens on port 3300, so it never tests an old build.
 - Versions, tags and `CHANGELOG.md` come only from `npm run release`. Never
   bump versions or edit the changelog by hand.
 - `main` is protected: every change goes through a pull request, and the required CI
