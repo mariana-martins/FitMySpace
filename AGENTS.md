@@ -46,9 +46,10 @@ rules below are its essentials.
   through callbacks.
 - **Migrating legacy components** follows `docs/migration-plan.md` only: its order, one legacy
   component per PR across the whole app, deleted in that PR, and the
-  legacy-to-design-system map. Never swap one in passing in an unrelated change. The order is
-  complete — `PageLayout` was the last, and the `templates/` folder is gone — and what is left
-  (the `about/page.tsx` markup step) is the plan's too.
+  legacy-to-design-system map. Never swap one in passing in an unrelated change. The migration is
+  complete: `PageLayout` was the last legacy component (the `templates/` folder is gone) and the
+  `about/page.tsx` markup step — the last one — landed with the deletion of the `/design-system`
+  check page, whose token and font guard lives on the About page.
   An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
   once the design system owns its look it stays in `organisms/` as a smart component
   (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
@@ -274,7 +275,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
   pagination, the product 404, a new page opening at its top, and the keyboard path, the last
   also in WebKit, plus
-  the phone layout on a Pixel 7 viewport),
+  the phone layout on a Pixel 7 viewport and the design system's tokens and font checked on the
+  About page),
   against a production build. Find things by role and accessible name only, so a
   journey survives the swap from a legacy component to a design-system one.
 - `npm run test:visual` — Playwright screenshots of the stories of the components

@@ -24,14 +24,13 @@ These are already in place:
 - DM Sans comes from `next/font` (`src/app/fonts.ts`), in the app and in Storybook. The
   `font.family.sans` token reads the `--font-dm-sans` variable it defines, and Tailwind's
   `font-sans` reads the token, so legacy and design-system text share one font.
-- `/design-system` renders design-system components inside the app, and
-  `e2e/app/design-system.spec.ts` checks their brand colour, text colour and font. The page is
-  linked from nowhere and marked `noindex`. It used to be slated for deletion "with the last
-  legacy component"; the last one (PageLayout) is done and the page stays on purpose (decision
-  2026-12-08): the `about/page.tsx` step is still ahead, and these journeys — including
-  `fonts.check`, "loaded, not only named" — are what catch a broken `tokens.css` or font until
-  then. It no longer renders its own `<main id="main-content">`: the root layout owns the frame,
-  and a nested main with a duplicate id is invalid. Delete it with the about/page.tsx step.
+- `/design-system` rendered design-system components inside the app, and
+  `e2e/app/design-system.spec.ts` checked their brand colour, text colour and font. The page was
+  linked from nowhere and marked `noindex`, kept on purpose (decision 2026-12-08) until the
+  `about/page.tsx` step, because those journeys — including `fonts.check`, "loaded, not only
+  named" — are what catch a broken `tokens.css` or font. That step has landed and deleted the
+  page; the guard lives on: the spec now checks the About page, which renders design-system
+  components on a real route (the about/page.tsx entry below).
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
   summary of "Format, lint, types, tokens and unit tests"). Today: 18 of 32 design-system
   components, 8 of 8 legacy components — the eight left are the smart organisms
@@ -500,6 +499,61 @@ things by role and name and none of those changed, so no selector moved; the key
 (Chromium and WebKit) still walk the skip link into `main-content`, and the phone journeys still
 find the menu button in the sticky header.
 
+Done: about/page.tsx, the last step — the app is fully on the design system. The page drew its
+own cards, its own icons and its own brand colours (indigo and slate in Tailwind); it now
+composes the design system, and the `/design-system` check page is deleted with it.
+
+- **The hero** is the one the other two pages draw: the `h1` a `Heading` with `displaySize="md"`
+  and the line under it a `Text size="lg"` in the subtle colour (`heroStyles.lead`), centred like
+  the home page's.
+- **The mission** is a tinted block, `about.module.css` in tokens: the pale brand tint
+  (`background.brand.soft`) a tinted surface rests on, as the Chip does, with the heading in the
+  brand text colour over it and the paragraph in the subtle text. The indigo gradient went with
+  the legacy colours.
+- **The feature cards** are a list: a `<ul>` named by its heading (`aria-labelledby`, and
+  `role="list"` written out, as `ProductGrid` does, so Safari still announces it), each item a
+  `Card asChild` around an `<li>` (the default `raised`, `padding="md"`), with the medallion from
+  `hero.module.css` — the brand-tinted circle a decorative icon sits in, as Recent Arrivals' hero
+  draws it — around a registry icon, the title a `Heading level={3} size="sm"` and the description
+  a subtle `Text size="sm"`, as the product card's is. The icons are names now: `search`, `home`,
+  `heart`, `sparkles`, `zap` and `store` — `store` in place of the legacy shopping bag, which fits
+  "Multi-Store Support" better. `heart` and `zap` are new to `DS_ICONS`, and the four that already
+  existed took the About page on their `usedIn` lines. The registry's other `usedIn` lines caught up
+  too: `arrow-up-right` names the product page's store button, `x` the `Sheet`'s Close, and
+  `arrow-right` and `chevron-left` the Link's "With an Icon" story.
+- **The tech tiles** are a list the same way, `Card`s in the quiet `outline` appearance with
+  `padding="sm"`, the name a `Text` and the category a subtle `Caption`, centred under the
+  centred section heading.
+- **The copy** caught up with the app: "Fast & Reliable" names TanStack Query, not React Query,
+  and the styling tile reads CSS Modules, not TailwindCSS 4 — the design system's CSS Modules and
+  tokens style the components, and Tailwind is left with the pages' layout.
+- **Tests**: `src/__tests__/app/about.test.tsx` checks the heading outline (one `h1`, the three
+  section `h2`s, an `h3` per feature), the two named lists, the hidden icons and the breadcrumb's
+  current step, and `pages.a11y.test.tsx` runs axe on the page, which no test covered before.
+- **The section headings** are `Heading`s at level 2 — the default `lg` (30px) the features and
+  the tech stack carried, the mission's `md` (24px) — and the space under them lives in the
+  section's flex `gap`, never an `mb-*` on the typography: the margin reset is unlayered and beats
+  Tailwind's utilities layer, the trap the heroes and the card price fell into.
+- **The route's container** and its side margins stay in Tailwind, as on every page; the mission
+  block, the quiet text and the centred tiles are in `about.module.css`, in tokens.
+
+`lucide-react` leaves the app with this step: `ui/Icon/icons.tsx`, the registry, is its only
+importer left. The journeys that visit About (the phone menu's and the scroll-to-top one) find
+nothing inside it by selector, so none moved. `npm run adoption` does not move: 18 of 32
+design-system components — `Card`, `Icon`, `Heading`, `Text`, `Caption` and `Breadcrumb` were
+already counted — and 8 of 8 legacy, `lucide-react` not being a tracked tier.
+
+The `/design-system` check page is deleted, with its `noindex` journey and the adoption report's
+ignore entry for it. Its guard stays, on the About page (decision 2026-12-09):
+`e2e/app/design-system.spec.ts` checks the `h1` in the design system's text colour and in DM Sans,
+set by the `Heading`'s own typography token, so the font is checked on a design-system component
+and not only on the body; the mission heading in the brand colour (sage 700); and `fonts.check`,
+"loaded, not only named" — so a broken `tokens.css` or font still fails a journey. About was
+chosen over keeping the check page, which the plan always meant to delete and which would leave a
+route nobody visits in production, and over the home page, whose content waits on the products
+API. About is static, renders `Heading`, `Text`, `Card` and `Icon` on a real route, and needs no
+data. The cost: a redesign of About moves the guard with it.
+
 ## Every migration PR
 
 - `npm run test:e2e` passes. The journeys find things by role and accessible name. When a
@@ -554,14 +608,14 @@ Storybook → Patterns that already composes the replacement.
 
 ## When it is done
 
-The order is complete: `npm run adoption` reports no legacy component imported but the smart
-organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps — `ProductCard`, `ProductGrid`,
-`SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar` and `FilterBar` — which hold
-app state and are made of design-system components. `atoms/`, `molecules/`
-and `templates/` are gone. The `/design-system` check page no longer goes with them: it stays
-until the step below lands (decision 2026-12-08, "Before the first PR").
+The component set is finished and the app is fully on it: `npm run adoption` reports no legacy
+component imported but the smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps —
+`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar`
+and `FilterBar` — which hold app state and are made of design-system components. `atoms/`,
+`molecules/` and `templates/` are gone, the `/design-system` check page went with the last step,
+and `lucide-react` is imported only by the design system's icon registry.
 
-Neither check covers page markup, which no legacy component owns: the two page heroes went with
-ProductGrid and SearchResults, and `about/page.tsx` — its own cards, its own icons, its own brand
-colours — still needs a step of its own before the app is fully on the design system. That step is
-the last one: it deletes the check page and its e2e tests with it.
+Page markup was never a legacy component's concern, and every page now composes design-system
+components: the two page heroes went with ProductGrid and SearchResults, and `about/page.tsx` —
+the last one — landed with the check page's deletion, its token and font guard moving to the About
+page (decision 2026-12-09).

@@ -46,8 +46,7 @@ FitMySpace/
 │   │   ├── about/                    # Static
 │   │   ├── recent/                   # Recent arrivals (ISR), with loading.tsx
 │   │   ├── products/[id]/            # Product page; no loading.tsx, so unknown ids return 404
-│   │   ├── api/products/             # Route handlers: search, [id], recent
-│   │   └── design-system/            # noindex check page; goes with the about/page.tsx step
+│   │   └── api/products/             # Route handlers: search, [id], recent
 │   │
 │   ├── components/
 │   │   ├── organisms/,               # Smart organisms (Atomic Design) made of design-system
