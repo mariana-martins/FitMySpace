@@ -1,6 +1,7 @@
 import { Caption, Heading, Link, Text } from '@/components/design-system';
 import { SearchLink } from '@/components/organisms/SearchLink';
 import Image, { type StaticImageData } from 'next/image';
+import container from '@/app/container.module.css';
 import { ROOM_LABELS } from '@/lib/constants';
 import brandMarkImport from '@/app/icon.svg';
 import styles from './Footer.module.css';
@@ -82,7 +83,7 @@ function FooterGroupNav({
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 xl:px-24">
+      <div className={container.container}>
         <div className={styles.sitemap}>
           <div className={styles.about}>
             {/* The brand as the header draws it: the mark and the name in the heading type, the

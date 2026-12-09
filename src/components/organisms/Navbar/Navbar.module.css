@@ -7,17 +7,59 @@
     var(--ds-semantic-colour-border-disabled);
 }
 
+/* The bar inside the band: the page's column, the brand at the start and the links at the end. */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-semantic-spacing-gap-lg);
+  block-size: var(--ds-semantic-size-header-sm);
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .bar {
+    block-size: var(--ds-semantic-size-header-md);
+  }
+}
+
 .brand {
   flex-shrink: 0;
   font: var(--ds-semantic-typography-heading-sm-shorthand);
   letter-spacing: var(--ds-semantic-typography-heading-sm-letter-spacing);
 }
 
-/* Tailwind's preflight makes every image a block; the mark sits in the line, beside the name. */
+/* The mark sits in the line, beside the name, not as a block of its own. */
 .brand-mark {
   display: inline-block;
   inline-size: var(--ds-semantic-size-brand-mark);
   block-size: var(--ds-semantic-size-brand-mark);
   margin-inline-end: var(--ds-semantic-spacing-gap-md);
   vertical-align: middle;
+}
+
+/* Both layouts render on the server; the window's width picks one. The row of links from 768px,
+   the menu button below it. */
+.wide {
+  display: none;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-semantic-spacing-gap-xl);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* semantic.breakpoint.md */
+@media (width >= 768px) {
+  .wide {
+    display: flex;
+  }
+
+  .phone {
+    display: none;
+  }
 }

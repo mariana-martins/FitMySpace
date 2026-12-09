@@ -2,8 +2,9 @@ import { Card, CardMedia, EmptyState, Skeleton, type IconName } from '@/componen
 import { PRODUCT_IMAGE_RATIO, ProductCard } from '@/components/organisms/ProductCard';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
+import styles from './ProductGrid.module.css';
 import { type Product } from '@/types';
-import { cn } from '@/lib/utils';
+import clsx from 'clsx';
 
 import type { ReactNode } from 'react';
 
@@ -18,8 +19,6 @@ export interface ProductGridProps extends React.HTMLAttributes<HTMLElement> {
   /** The empty state's way out, shown under its text: a search with no matches needs one. */
   emptyAction?: ReactNode;
 }
-
-const GRID_CLASSES = 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 
 export function ProductGrid({
   products,
@@ -44,7 +43,7 @@ export function ProductGrid({
         {...props}
       >
         {announceLoading && <VisuallyHidden>Loading products…</VisuallyHidden>}
-        <ul className={GRID_CLASSES} aria-hidden="true">
+        <ul className={styles.grid} aria-hidden="true">
           {Array.from({ length: loadingCount }, (_, cardIndex) => (
             <LoadingCard key={cardIndex} />
           ))}
@@ -72,7 +71,7 @@ export function ProductGrid({
     // `role="list"` is written out on purpose: with `list-style: none`, Safari stops
     // announcing the grid as a list and how long it is.
     // eslint-disable-next-line jsx-a11y/no-redundant-roles
-    <ul className={cn(GRID_CLASSES, className)} role="list" aria-label="Product grid" {...props}>
+    <ul className={clsx(styles.grid, className)} role="list" aria-label="Product grid" {...props}>
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
@@ -92,7 +91,7 @@ function LoadingCard() {
         <CardMedia aspectRatio={PRODUCT_IMAGE_RATIO}>
           <Skeleton shape="rectangle" height="100%" />
         </CardMedia>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={styles.badges}>
           <Skeleton size="sm" width="25%" />
           <Skeleton size="sm" width="35%" />
         </div>

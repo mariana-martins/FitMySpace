@@ -1,32 +1,4 @@
-import { cn, formatPrice, formatDimensions } from '@/lib/utils';
-
-describe('cn (className merger)', () => {
-  it('merges class names', () => {
-    expect(cn('class1', 'class2')).toBe('class1 class2');
-  });
-
-  it('handles conditional classes', () => {
-    const isTrue = true;
-    const isFalse = false;
-    expect(cn('base', isTrue && 'active', isFalse && 'hidden')).toBe('base active');
-  });
-
-  it('handles undefined and null', () => {
-    expect(cn('base', undefined, null, 'end')).toBe('base end');
-  });
-
-  it('merges tailwind classes correctly', () => {
-    expect(cn('px-4', 'px-6')).toBe('px-6');
-  });
-
-  it('handles array of classes', () => {
-    expect(cn(['class1', 'class2'])).toBe('class1 class2');
-  });
-
-  it('handles empty input', () => {
-    expect(cn()).toBe('');
-  });
-});
+import { formatPrice, formatDimensions } from '@/lib/utils';
 
 describe('formatPrice', () => {
   it('formats price with default AUD currency', () => {
