@@ -165,6 +165,11 @@ Done: the results' known gap is closed.
   marks the quiet placeholder grid `aria-busy`, but not one that announces itself: inside a busy
   subtree a screen reader may hold its status back.
 
+- **The links to the search page** in the header and the footer (the brand, "All products", the
+  rooms) are `SearchLink`s: Next.js's `onNavigate` hands their navigation to the same transition, so
+  followed from a search they mark the old results busy too. The provider sits in
+  `src/app/providers.tsx`, above the header and the footer.
+
 `npm run adoption` does not move: no design-system component joins or leaves. The journeys find the
 status line by role and name as before, and the filter journey holds the navigation and checks the
 old products stay on screen, busy, under "Updating results…", until the new ones arrive.

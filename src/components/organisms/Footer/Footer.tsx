@@ -1,4 +1,5 @@
 import { Caption, Heading, Link, Text } from '@/components/design-system';
+import { SearchLink } from '@/components/organisms/SearchLink';
 import Image, { type StaticImageData } from 'next/image';
 import { ROOM_LABELS } from '@/lib/constants';
 import brandMarkImport from '@/app/icon.svg';
@@ -42,6 +43,11 @@ const DISCOVER_GROUP: FooterGroup = {
   ],
 };
 
+// "All products" and the rooms open the search page, so they navigate the way a search does.
+function isSearchPage(href: string): boolean {
+  return href === '/' || href.startsWith('/?');
+}
+
 /** A named group of links. `twoColumns` splits a long one (the rooms) into two short columns. */
 function FooterGroupNav({
   group,
@@ -59,7 +65,11 @@ function FooterGroupNav({
         {group.links.map((link) => (
           <li key={link.href}>
             <Link asChild appearance="standalone" size="sm">
-              <NextLink href={link.href}>{link.name}</NextLink>
+              {isSearchPage(link.href) ? (
+                <SearchLink href={link.href}>{link.name}</SearchLink>
+              ) : (
+                <NextLink href={link.href}>{link.name}</NextLink>
+              )}
             </Link>
           </li>
         ))}
@@ -79,10 +89,10 @@ export function Footer() {
                 hover underline under the name only. */}
             <span className={styles.brand}>
               <Link asChild appearance="standalone" animated={false}>
-                <NextLink href="/">
+                <SearchLink href="/">
                   <Image src={brandMark} alt="" unoptimized className={styles['brand-mark']} />
                   Fit My Space
-                </NextLink>
+                </SearchLink>
               </Link>
             </span>
             <Text size="sm" className={styles.tagline}>

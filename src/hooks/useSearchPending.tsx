@@ -17,8 +17,9 @@ const SearchPendingContext = createContext<SearchPendingValue>({
 });
 
 /**
- * The search page's shared "a search is loading" state. Every trigger — the search field, the
- * filters, the page links and "Go to page N" — runs its navigation inside the same transition, so
+ * The app's shared "a search is loading" state, provided in `src/app/providers.tsx`. Every trigger
+ * — the search field, the filters, the page links, "Go to page N" and the links to the search page
+ * in the header and footer (`SearchLink`) — runs its navigation inside the same transition, so
  * the results area can mark itself busy and say it is updating from the click on, while React
  * holds the old products on screen until the new ones arrive.
  */

@@ -1,6 +1,7 @@
 'use client';
 
 import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+import { SearchPendingProvider } from '@/hooks/useSearchPending';
 import { ErrorBoundary } from 'react-error-boundary';
 import { getQueryClient } from '@/lib/react-query';
 import { useEffect } from 'react';
@@ -71,7 +72,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <QueryErrorResetBoundary>
         {({ reset: resetFailedQueries }) => (
           <ErrorBoundary FallbackComponent={ErrorFallback} onReset={resetFailedQueries}>
-            <MSWProvider>{children}</MSWProvider>
+            <MSWProvider>
+              {/* Above the header and the footer: their links to the search page share it too. */}
+              <SearchPendingProvider>{children}</SearchPendingProvider>
+            </MSWProvider>
           </ErrorBoundary>
         )}
       </QueryErrorResetBoundary>

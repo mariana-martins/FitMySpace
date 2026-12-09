@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/design-system';
 import { useCloseOnWideScreen } from '@/hooks/useCloseOnWideScreen';
+import { SearchLink } from '@/components/organisms/SearchLink';
 import Image, { type StaticImageData } from 'next/image';
 import { usePathname } from 'next/navigation';
 import brandMarkImport from '@/app/icon.svg';
@@ -47,10 +48,10 @@ export function Navbar() {
             the mark too, so the hover underline sits under the name only. */}
         <span className={styles.brand}>
           <Link asChild appearance="standalone" animated={false}>
-            <NextLink href="/" aria-label="Fit My Space Home">
+            <SearchLink href="/" aria-label="Fit My Space Home">
               <Image src={brandMark} alt="" unoptimized className={styles['brand-mark']} />
               Fit My Space
-            </NextLink>
+            </SearchLink>
           </Link>
         </span>
 
