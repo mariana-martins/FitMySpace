@@ -125,7 +125,7 @@ export const DS_ICONS = {
   'circle-alert': {
     icon: <CircleAlert focusable="false" />,
     usedIn:
-      'The error variant of Alert and Toast, every field error, the docs copy button when it fails',
+      "The error variant of Alert and Toast, every field error, the docs copy button when it fails, the app's error page",
   },
   'circle-check': {
     icon: <CircleCheck focusable="false" />,
@@ -176,9 +176,13 @@ export const DS_ICONS = {
   ruler: { icon: <Ruler focusable="false" />, usedIn: 'Input stories (a measured size)' },
   search: {
     icon: <Search focusable="false" />,
-    usedIn: "SearchField, the search recipes, the app's About page (feature cards)",
+    usedIn:
+      "SearchField, the search recipes, the app's About page (feature cards) and not-found page (its search button)",
   },
-  'search-x': { icon: <SearchX focusable="false" />, usedIn: 'EmptyState, its default icon' },
+  'search-x': {
+    icon: <SearchX focusable="false" />,
+    usedIn: "EmptyState, its default icon, the app's not-found page",
+  },
   shirt: { icon: <Shirt focusable="false" />, usedIn: "The app's room filter (closet)" },
   'sliders-horizontal': {
     icon: <SlidersHorizontal focusable="false" />,

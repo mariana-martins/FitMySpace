@@ -40,7 +40,7 @@ FitMySpace/
 │   │   ├── page.tsx                  # Home: search, filters and results
 │   │   ├── providers.tsx             # TanStack Query, the search transition, the frame's error boundary
 │   │   ├── fonts.ts                  # DM Sans through next/font
-│   │   ├── globals.css               # Tailwind CSS 4 and the legacy theme
+│   │   ├── globals.css               # Tailwind CSS 4 and the body's style, from the tokens
 │   │   ├── error.tsx, not-found.tsx
 │   │   ├── global-error.tsx          # When the root layout itself fails: its own document
 │   │   ├── frame-error.tsx           # The frame-failed page, for global-error and the providers

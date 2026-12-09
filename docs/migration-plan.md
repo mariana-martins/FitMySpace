@@ -506,6 +506,13 @@ moves to `src/app/layout.tsx`, exactly as the Page Layout pattern's "In the App"
   The providers' own error boundary sits above the frame and catches a `Navbar` or `Footer` failure
   first; its fallback was a hand-drawn Tailwind box that showed the message, and is now the same
   page, drawn once in `src/app/frame-error.tsx` for both.
+- **The last hand-drawn pieces** went with it (2026-12-09). `not-found.tsx` and `error.tsx` kept
+  their Tailwind grey headings after the Button step, and `error.tsx` showed `error.message`: both
+  are now the Page Errors pattern's `EmptyState` with an `h1`, and the error page shows a server
+  error's `digest` as the reference instead. `globals.css` lost the unused slate and indigo theme
+  and Select keyframes, and the body reads the body-md typography and the page background tokens
+  (it read an undefined `--color-app-bg`). The product placeholder images, drawn in Tailwind's cool
+  greys, take the token values written out, as the shared-link picture does.
 - **Scrolling to a new page's top** broke with the move, and is fixed in it. Next.js scrolls to the
   first element of the new page when it is out of view; that was the template's frame, at the top
   of the document, and is now the content under the sticky header. With `scroll-behavior: smooth`
