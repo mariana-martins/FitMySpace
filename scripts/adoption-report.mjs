@@ -5,7 +5,8 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
  * Design-system adoption in the app (docs/migration-plan.md): which design-system components the
  * app's production code imports, and which legacy components it still does. It counts files, not
  * renders, and leaves out tests, stories and the design system itself, so the numbers move only
- * when the app changes.
+ * when the app changes. `organisms/` is not a legacy tier: the components there are the app's smart
+ * components, made of design-system ones (docs/adr/0010-smart-organisms-stay.md).
  *
  *   npm run adoption            Markdown, also appended to the GitHub job summary in CI
  *   npm run adoption -- --json  the same numbers as JSON
@@ -15,7 +16,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 const SOURCE_ROOT = resolve('src');
 const DESIGN_SYSTEM_ROOT = join(SOURCE_ROOT, 'components', 'design-system');
 const DESIGN_SYSTEM_ENTRY = '@/components/design-system';
-const LEGACY_TIERS = ['atoms', 'molecules', 'organisms'];
+const LEGACY_TIERS = ['atoms', 'molecules', 'templates'];
 const SOURCE_EXTENSIONS = ['.ts', '.tsx'];
 const IGNORED_DIRECTORIES = [
   DESIGN_SYSTEM_ROOT,
@@ -174,14 +175,21 @@ function toMarkdown(summary) {
     '## Design-system adoption',
     '',
     `- Design-system components the app imports: **${designSystem.componentsInUse} of ${designSystem.componentsAvailable}**, in ${plural(designSystem.importingFiles, 'file')}`,
-    `- Legacy components still imported: **${legacy.componentsInUse} of ${legacy.componentsTotal}**`,
-    '',
-    '| Legacy component | Files importing it |',
-    '| --- | --: |',
-    ...Object.entries(legacy.byComponent)
-      .sort(([, first], [, second]) => second - first)
-      .map(([name, count]) => `| ${name} | ${count} |`),
   ];
+
+  if (legacy.componentsTotal === 0) {
+    lines.push('- Legacy components: **none left**');
+  } else {
+    lines.push(
+      `- Legacy components still imported: **${legacy.componentsInUse} of ${legacy.componentsTotal}**`,
+      '',
+      '| Legacy component | Files importing it |',
+      '| --- | --: |',
+      ...Object.entries(legacy.byComponent)
+        .sort(([, first], [, second]) => second - first)
+        .map(([name, count]) => `| ${name} | ${count} |`),
+    );
+  }
 
   if (legacy.unused.length > 0) {
     lines.push('', `Legacy components nothing imports (delete them): ${legacy.unused.join(', ')}`);
