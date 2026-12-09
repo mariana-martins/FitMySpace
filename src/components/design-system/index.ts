@@ -22,6 +22,7 @@ export * from './ui/Icon';
 export * from './ui/Input';
 export * from './ui/Link';
 export * from './ui/List';
+export * from './ui/PageHero';
 export * from './ui/Pagination';
 export * from './ui/Popover';
 export * from './ui/RadioGroup';

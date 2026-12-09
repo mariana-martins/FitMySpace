@@ -1001,6 +1001,25 @@ const ComponentGrid = () => (
       />
       <LinkCard
         headingLevel={4}
+        path="/docs/design-system-components-display-pagehero--docs"
+        title="PageHero"
+        description="The top of a page: its one level 1 heading, a line on what the page is for, and the first thing to do there."
+        preview={
+          // A sketch, not the component: its title is always an h1, one too many on this page.
+          <div
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}
+          >
+            <Heading level={5} size="sm" style={{ margin: 0 }}>
+              Recent Arrivals
+            </Heading>
+            <Text size="sm" style={{ margin: 0 }}>
+              The latest finds, every week.
+            </Text>
+          </div>
+        }
+      />
+      <LinkCard
+        headingLevel={4}
         path="/docs/design-system-components-display-icon--docs"
         title="Icon"
         description="The box every icon is drawn in: centred, never squeezed, and quiet unless the icon is the only thing that says it."

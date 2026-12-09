@@ -1,0 +1,50 @@
+{
+  "component": {
+    "page-hero": {
+      "maxWidth": {
+        "value": "{semantic.size.prose}",
+        "comment": "The hero's column: the title and the line under it stay a comfortable length, and a search field under them is as wide."
+      },
+      "icon": {
+        "background": {
+          "value": "{semantic.colour.background.brand.soft}"
+        },
+        "colour": {
+          "value": "{semantic.colour.text.brand.base}"
+        },
+        "boxSize": {
+          "value": "{semantic.size.thumbnail.sm}"
+        },
+        "size": {
+          "value": "{semantic.size.icon.lg}"
+        },
+        "gap": {
+          "value": "{semantic.spacing.gap.xl}",
+          "comment": "Between the icon and the title: more air than between the title and its line, so the icon reads as a mark above them."
+        }
+      },
+      "title": {
+        "text": {
+          "value": "{semantic.colour.text.default.base}"
+        }
+      },
+      "description": {
+        "text": {
+          "value": "{semantic.colour.text.subtle.base}"
+        }
+      },
+      "gap": {
+        "value": "{semantic.spacing.gap.lg}"
+      },
+      "actions": {
+        "gap": {
+          "value": "{semantic.spacing.section.md}",
+          "comment": "Between the text and what follows it (a search field, buttons): a step apart, as the next thing to do."
+        },
+        "item-gap": {
+          "value": "{semantic.spacing.gap.sm}"
+        }
+      }
+    }
+  }
+}
