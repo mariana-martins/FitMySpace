@@ -42,5 +42,3 @@ export const ProductSearchResponseSchema = z.object({
   page: z.number(),
   limit: z.number(),
 });
-
-export const ProductArraySchema = z.array(ProductSchema);
