@@ -8,12 +8,13 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { SearchBar } from '@/components/organisms/SearchBar';
 import { FilterBar } from '@/components/organisms/FilterBar';
-import { Heading, Text } from '@/components/design-system';
 import { getStores, searchProducts } from '@/lib/products';
+import { PageHero } from '@/components/design-system';
+import container from '@/app/container.module.css';
 import { getQueryClient } from '@/lib/react-query';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
-import heroStyles from '@/app/hero.module.css';
 import { productKeys } from '@/lib/query-keys';
+import styles from './home.module.css';
 import { Suspense } from 'react';
 
 type SearchParams = { [key: string]: string | string[] | undefined };
@@ -37,20 +38,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const stores = await getStores();
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-8 sm:py-12 sm:px-10 lg:px-20 xl:px-24">
-      <section className="mb-16 text-center max-w-2xl mx-auto flex flex-col items-center">
-        <div className="mb-14 flex flex-col items-center gap-4">
-          <Heading level={1} displaySize="md">
-            Everything in its place.
-          </Heading>
-          <Text size="lg" className={heroStyles.lead}>
-            Find the perfect organizing solutions for your home.
-          </Text>
-        </div>
-        <SearchBar className="w-full max-w-xl" />
-      </section>
+    <div className={container.page}>
+      <PageHero
+        title="Everything in its place."
+        description="Find the perfect organizing solutions for your home."
+        className={styles.hero}
+      >
+        <SearchBar className={styles.search} />
+      </PageHero>
 
-      <section className="mb-6">
+      <section className={styles.filters}>
         <FilterBar stores={stores} />
       </section>
 

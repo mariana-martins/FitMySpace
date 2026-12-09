@@ -1,0 +1,14 @@
+/* The home page: the hero and its search, the filters, then the results. */
+
+.hero {
+  margin-block-end: var(--ds-semantic-spacing-section-lg);
+}
+
+/* The search spans the hero's column, as wide as the text above it. */
+.search {
+  inline-size: 100%;
+}
+
+.filters {
+  margin-block-end: var(--ds-semantic-spacing-section-sm);
+}

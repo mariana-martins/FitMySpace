@@ -1,0 +1,9 @@
+/* Recent Arrivals: the breadcrumb, the hero, then the products. */
+
+.breadcrumb {
+  margin-block-end: var(--ds-semantic-spacing-section-sm);
+}
+
+.hero {
+  margin-block-end: var(--ds-semantic-spacing-section-lg);
+}

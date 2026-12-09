@@ -1,5 +1,97 @@
-/* The About page, in design tokens: the mission block's brand tint and the quiet lines. The
-   route's container and its side padding stay in Tailwind, as on every page. */
+/* The About page, in design tokens: the column of sections, the mission block's brand tint, the
+   two grids and the quiet lines. */
+
+/* The breadcrumb lines up with the mission block, the narrowest column under it. */
+.breadcrumb {
+  max-inline-size: var(--ds-semantic-size-container-md);
+  margin-inline: auto;
+  margin-block-end: var(--ds-semantic-spacing-section-sm);
+}
+
+.hero {
+  margin-block-end: var(--ds-semantic-spacing-section-lg);
+}
+
+.section {
+  max-inline-size: var(--ds-semantic-size-container-md);
+  margin-inline: auto;
+  margin-block-end: var(--ds-semantic-spacing-section-lg);
+}
+
+.section-title {
+  text-align: center;
+}
+
+/* The features take a wider column than the text, for three cards in a row. */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-section-md);
+  max-inline-size: var(--ds-semantic-size-container-lg);
+  margin-inline: auto;
+  margin-block-end: var(--ds-semantic-spacing-section-lg);
+}
+
+/* One card a row on a phone, two from 640px, three from 1024px. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-semantic-spacing-gap-xl);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The brand-tinted circle a feature's decorative icon sits in, as the page hero draws its own. */
+.medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ds-semantic-size-thumbnail-sm);
+  block-size: var(--ds-semantic-size-thumbnail-sm);
+  border-radius: var(--ds-semantic-radii-surface-full);
+  background-color: var(--ds-semantic-colour-background-brand-soft);
+  color: var(--ds-semantic-colour-text-brand-base);
+}
+
+.tech {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-section-md);
+  max-inline-size: var(--ds-semantic-size-container-md);
+  margin-inline: auto;
+}
+
+/* Two tiles a row on a phone, three from 640px. */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-semantic-spacing-gap-lg);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 /* The mission block: a tinted surface rests on the pale brand tint, as the Chip does at rest. */
 .mission {

@@ -1,0 +1,36 @@
+/* The page's column, shared by the pages, the header's bar and the footer: as wide as
+   `semantic.size.container.xl`, centred, with a gutter that grows with the window. The gutter
+   counts in the width, so the content is the container less both gutters. `.page` is the same
+   column inside `main`, with room above and below it. */
+.container,
+.page {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--ds-semantic-size-container-xl);
+  margin-inline: auto;
+  padding-inline: var(--ds-semantic-spacing-inset-lg);
+}
+
+.page {
+  padding-block: var(--ds-semantic-spacing-inset-xl);
+}
+
+/* semantic.breakpoint.sm */
+@media (width >= 640px) {
+  .container,
+  .page {
+    padding-inline: var(--ds-semantic-spacing-section-md);
+  }
+
+  .page {
+    padding-block: var(--ds-semantic-spacing-section-md);
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .container,
+  .page {
+    padding-inline: var(--ds-semantic-spacing-section-xl);
+  }
+}
