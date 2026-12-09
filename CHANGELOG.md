@@ -1,5 +1,43 @@
 # Changelog
 
+# [0.8.0](https://github.com/mariana-martins/FitMySpace/compare/v0.7.0...v0.8.0) (2026-12-09)
+
+### Bug Fixes
+
+* **badge:** keep the width of the text and wrap text that does not fit ([1cd6484](https://github.com/mariana-martins/FitMySpace/commit/1cd64847170fa9bde3923fc9270457e6c1fba542))
+* **select:** take the width from the parent, like a native select ([bca7b3e](https://github.com/mariana-martins/FitMySpace/commit/bca7b3e6fb6529c4ed06f450c553ea2b68c5b939))
+* **tabs:** fade the indicator in place and make the hover bar faint ([5de489c](https://github.com/mariana-martins/FitMySpace/commit/5de489c3f00348aa358eba166dea4e7f4ca9cb8b))
+
+### Documentation
+
+* **design-system:** list the overlay, tabs and combobox parts in the README ([5f91a72](https://github.com/mariana-martins/FitMySpace/commit/5f91a72e396b957c186c7b6642b6a1e7c3bb6a08))
+* document the app journeys and the visual regression checks ([71b68e9](https://github.com/mariana-martins/FitMySpace/commit/71b68e9195bf8b758be8e653883ad76201ce5604))
+* make every design-system value a token, and list iconSizeStyle in the README ([61986fe](https://github.com/mariana-martins/FitMySpace/commit/61986fe3c00ad320e77b2fcf63ffa531ae0ccb8c))
+* **patterns:** describe the app's real search wiring in Product Search ([a189dca](https://github.com/mariana-martins/FitMySpace/commit/a189dcafa4ee0031ae8b4b293ceaa25f55c21b1c))
+* **patterns:** draw Product Details as the app composes it ([ea23f4b](https://github.com/mariana-martins/FitMySpace/commit/ea23f4b2ca678032cf91afa57701c52c9a429371))
+* **patterns:** draw the Footer pattern as the app's sitemap ([c39ac79](https://github.com/mariana-martins/FitMySpace/commit/c39ac7940bde86b5b59b7eaa661c3fd6e18ce632))
+* record the About page step, the last of the migration ([c789e19](https://github.com/mariana-martins/FitMySpace/commit/c789e197768161621d928feca1ce334d8e2ef223))
+* record the ProductGrid and SearchResults migration in the plan and the results patterns ([ccf5cc0](https://github.com/mariana-martins/FitMySpace/commit/ccf5cc02bccb9c4cd458ff7152184c17adc65248))
+* **stories:** write the CSF 4 story rules and record them in ADR 0009 ([78a3649](https://github.com/mariana-martins/FitMySpace/commit/78a36490e82474e0bad75c487946e483ff1b4353))
+
+### Features
+
+* **app:** compose ProductGrid and SearchResults from the design system ([6e709a4](https://github.com/mariana-martins/FitMySpace/commit/6e709a4371fe028ddc19ffa1d083a0c57aa50404))
+* **app:** compose the Navbar from the design system ([69c85e4](https://github.com/mariana-martins/FitMySpace/commit/69c85e459e7e4bc8c9a7b74e733c6fe6b51106d3))
+* **app:** load the design-system tokens and DM Sans from next/font ([53a032f](https://github.com/mariana-martins/FitMySpace/commit/53a032f2ad477d625f3c5768e9be30928976915f))
+* **brand:** draw the site's icons from one mark ([f679490](https://github.com/mariana-martins/FitMySpace/commit/f679490e730b6a5971f695b963287ff58ab048b9))
+* **card:** let CardMedia change its aspect ratio with the screen width ([7506ecf](https://github.com/mariana-martins/FitMySpace/commit/7506ecf27fccc98f70361b6a65a495881fb5eb6e))
+* **chip:** rest on the brand tint and animate the selection ([27f3d84](https://github.com/mariana-martins/FitMySpace/commit/27f3d846cf2cc07275a16a53c0ae273f6cf46d00))
+* **icon:** add heart and zap, and bring the usedIn lines up to date ([56b33bb](https://github.com/mariana-martins/FitMySpace/commit/56b33bb1de360234a3a59cfa152128fff753ec76))
+* **icon:** add the room icons the app's room filter draws ([64e140d](https://github.com/mariana-martins/FitMySpace/commit/64e140dfa14ebabdb803488701fa05df7b3448df))
+* **layout:** compose the page frame in the root layout and delete PageLayout ([cdbcad3](https://github.com/mariana-martins/FitMySpace/commit/cdbcad365a65639f3b6e2eed8ea3813f976f8b90))
+* **link:** lead a standalone link with an icon from the registry ([9e9fc63](https://github.com/mariana-martins/FitMySpace/commit/9e9fc63d244bf0a2bc5fb66840abf3f649797802))
+* **link:** let a standalone link show its underline without the slide ([eb1aff4](https://github.com/mariana-martins/FitMySpace/commit/eb1aff42f50e2502c6b9f85f40021841cd16a13b))
+* **pagination:** centre the row and show only the chevrons below 640px ([ca97445](https://github.com/mariana-martins/FitMySpace/commit/ca97445a2df52a5e58f356f46fbbfd3616035199))
+* **tokens:** add a sticky layer for a band that sticks to the top of the window ([74d10b4](https://github.com/mariana-martins/FitMySpace/commit/74d10b479a67a46be9b8b1b2b0140e1a436c3c0c))
+* **tokens:** add aspect-ratio tokens in the three tiers, with a Foundation page ([80129cb](https://github.com/mariana-martins/FitMySpace/commit/80129cb9da914ee83703edcaad7db425d7121d05))
+* **typography:** add an extra small heading size ([92a70fc](https://github.com/mariana-martins/FitMySpace/commit/92a70fcf0690576a22e20ca7269b012e1aeec1e3))
+
 # [0.7.0](https://github.com/mariana-martins/FitMySpace/compare/v0.6.0...v0.7.0) (2026-11-18)
 
 ### Bug Fixes
