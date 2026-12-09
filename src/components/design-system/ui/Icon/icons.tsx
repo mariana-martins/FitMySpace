@@ -18,6 +18,7 @@ import {
   Eye,
   EyeOff,
   Funnel,
+  Heart,
   House,
   ImageIcon,
   Info,
@@ -45,6 +46,7 @@ import {
   WashingMachine,
   Wheat,
   X,
+  Zap,
 } from 'lucide-react';
 
 import type { ReactElement } from 'react';
@@ -86,11 +88,14 @@ type RegisteredIcon = {
 };
 
 export const DS_ICONS = {
-  'arrow-right': { icon: <ArrowRight focusable="false" />, usedIn: 'Button stories (example)' },
+  'arrow-right': {
+    icon: <ArrowRight focusable="false" />,
+    usedIn: 'Button and Link stories (example)',
+  },
   'arrow-up-down': { icon: <ArrowUpDown focusable="false" />, usedIn: 'Select stories (example)' },
   'arrow-up-right': {
     icon: <ArrowUpRight focusable="false" />,
-    usedIn: 'Link, when the link opens a new tab',
+    usedIn: "Link, when the link opens a new tab, the app's product page (the store button)",
   },
   bath: {
     icon: <Bath focusable="false" />,
@@ -108,7 +113,10 @@ export const DS_ICONS = {
     icon: <ChevronDown focusable="false" />,
     usedIn: 'Select trigger, Select list scroll down',
   },
-  'chevron-left': { icon: <ChevronLeft focusable="false" />, usedIn: 'Pagination previous step' },
+  'chevron-left': {
+    icon: <ChevronLeft focusable="false" />,
+    usedIn: 'Pagination previous step, Link stories (example)',
+  },
   'chevron-right': {
     icon: <ChevronRight focusable="false" />,
     usedIn: 'Breadcrumb separator, Pagination next step',
@@ -136,9 +144,11 @@ export const DS_ICONS = {
   eye: { icon: <Eye focusable="false" />, usedIn: 'Input stories (show a password)' },
   'eye-off': { icon: <EyeOff focusable="false" />, usedIn: 'Input stories (hide a password)' },
   filter: { icon: <Funnel focusable="false" />, usedIn: 'Tooltip stories (toolbar)' },
+  heart: { icon: <Heart focusable="false" />, usedIn: "The app's About page (feature cards)" },
   home: {
     icon: <House focusable="false" />,
-    usedIn: 'Breadcrumb home step, the Brand Mark row of the Size Foundation page',
+    usedIn:
+      "Breadcrumb home step, the Brand Mark row of the Size Foundation page, the app's About page (feature cards)",
   },
   image: { icon: <ImageIcon focusable="false" />, usedIn: 'Foundation Size stories (example)' },
   info: {
@@ -164,7 +174,10 @@ export const DS_ICONS = {
     usedIn: 'Tooltip stories (clear filters)',
   },
   ruler: { icon: <Ruler focusable="false" />, usedIn: 'Input stories (a measured size)' },
-  search: { icon: <Search focusable="false" />, usedIn: 'SearchField, and the search recipes' },
+  search: {
+    icon: <Search focusable="false" />,
+    usedIn: "SearchField, the search recipes, the app's About page (feature cards)",
+  },
   'search-x': { icon: <SearchX focusable="false" />, usedIn: 'EmptyState, its default icon' },
   shirt: { icon: <Shirt focusable="false" />, usedIn: "The app's room filter (closet)" },
   'sliders-horizontal': {
@@ -177,10 +190,14 @@ export const DS_ICONS = {
   },
   sparkles: {
     icon: <Sparkles focusable="false" />,
-    usedIn: "Badge stories (example), the app's phone menu (Recent Arrivals)",
+    usedIn:
+      "Badge stories (example), the app's phone menu (Recent Arrivals) and About page (feature cards)",
   },
   star: { icon: <Star focusable="false" />, usedIn: 'Button stories (example)' },
-  store: { icon: <Store focusable="false" />, usedIn: 'Select and SelectField stories (example)' },
+  store: {
+    icon: <Store focusable="false" />,
+    usedIn: "Select and SelectField stories (example), the app's About page (feature cards)",
+  },
   'trash-2': { icon: <Trash focusable="false" />, usedIn: 'Button stories (destructive example)' },
   'triangle-alert': {
     icon: <TriangleAlert focusable="false" />,
@@ -194,8 +211,9 @@ export const DS_ICONS = {
   wheat: { icon: <Wheat focusable="false" />, usedIn: "The app's room filter (pantry)" },
   x: {
     icon: <X focusable="false" />,
-    usedIn: 'The Close of Dialog and Toast, the Clear of SearchField',
+    usedIn: 'The Close of Dialog, Sheet and Toast, the Clear of SearchField',
   },
+  zap: { icon: <Zap focusable="false" />, usedIn: "The app's About page (feature cards)" },
 } satisfies Record<string, RegisteredIcon>;
 
 /** The name a component takes when it draws one of these icons. */
