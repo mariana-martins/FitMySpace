@@ -1,31 +1,15 @@
 'use client';
 
 import { QueryClientProvider, QueryErrorResetBoundary } from '@tanstack/react-query';
+import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 import { SearchPendingProvider } from '@/hooks/useSearchPending';
-import { ErrorBoundary } from 'react-error-boundary';
 import { getQueryClient } from '@/lib/react-query';
+import { FrameError } from './frame-error';
 import { useEffect } from 'react';
 
-function ErrorFallback({
-  error,
-  resetErrorBoundary,
-}: {
-  error: unknown;
-  resetErrorBoundary: () => void;
-}) {
-  const errorMessage = error instanceof Error ? error.message : String(error);
-  return (
-    <div role="alert" className="p-4 border border-red-300 rounded-lg bg-red-50">
-      <h2 className="text-lg font-semibold text-red-800 mb-2">Something went wrong</h2>
-      <pre className="text-sm text-red-600 mb-4">{errorMessage}</pre>
-      <button
-        onClick={resetErrorBoundary}
-        className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
-      >
-        Try again
-      </button>
-    </div>
-  );
+// It replaces the whole frame (the Navbar and the Footer fail here), so it is the frame-failed page.
+function ErrorFallback({ resetErrorBoundary }: FallbackProps) {
+  return <FrameError onRetry={resetErrorBoundary} />;
 }
 
 function MSWProvider({ children }: { children: React.ReactNode }) {

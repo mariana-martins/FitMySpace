@@ -503,6 +503,9 @@ moves to `src/app/layout.tsx`, exactly as the Page Layout pattern's "In the App"
   the layout above it; before, each page's own `PageLayout` sat inside it. The global error page
   brings its own document, tokens and font, says what happened in an alert under the one heading,
   and offers "Try again" and a full load of the home page. It does not show the error message.
+  The providers' own error boundary sits above the frame and catches a `Navbar` or `Footer` failure
+  first; its fallback was a hand-drawn Tailwind box that showed the message, and is now the same
+  page, drawn once in `src/app/frame-error.tsx` for both.
 - **Scrolling to a new page's top** broke with the move, and is fixed in it. Next.js scrolls to the
   first element of the new page when it is out of view; that was the template's frame, at the top
   of the document, and is now the content under the sticky header. With `scroll-behavior: smooth`

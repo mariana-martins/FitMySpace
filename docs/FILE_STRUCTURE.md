@@ -38,11 +38,12 @@ FitMySpace/
 │   │   ├── layout.tsx                # Loads tokens.css before globals.css; composes the page
 │   │   │                             #   frame (skip link, header, main#main-content, footer)
 │   │   ├── page.tsx                  # Home: search, filters and results
-│   │   ├── providers.tsx             # TanStack Query
+│   │   ├── providers.tsx             # TanStack Query, the search transition, the frame's error boundary
 │   │   ├── fonts.ts                  # DM Sans through next/font
 │   │   ├── globals.css               # Tailwind CSS 4 and the legacy theme
 │   │   ├── error.tsx, not-found.tsx
 │   │   ├── global-error.tsx          # When the root layout itself fails: its own document
+│   │   ├── frame-error.tsx           # The frame-failed page, for global-error and the providers
 │   │   ├── about/                    # Static
 │   │   ├── recent/                   # Recent arrivals (ISR), with loading.tsx
 │   │   ├── products/[id]/            # Product page; no loading.tsx, so unknown ids return 404
