@@ -134,16 +134,40 @@ effect, which only runs in the browser. Without JavaScript the line stays that w
 the server HTML carried the summary ("Showing 1–12 of 20 products"), because the line was inside
 `SearchResults`.
 
-The fix is the one the Results States pattern describes, and still open: when the filters change,
-keep the old products until the new ones arrive. Dropping the `key` alone is not enough. With
-`resetKeys` on the error boundary instead, the status line can go back inside `SearchResults` and
-stays mounted, so the server HTML is right again. But every search is a router transition, and React
-keeps the old page until the new data arrives: with the 1 second of latency of `npm run dev`,
-nothing changed for that second, not the URL, not the grid, not `aria-busy`. So it also needs a
-shared "search pending" state, with `useTransition` around the navigation in SearchBar, FilterBar,
-the page links and "Go to page N", to set `aria-busy` and dim the old grid while the new results
-load. That PR follows SearchBar and FilterBar, which change that navigation anyway, and it removes
-`SearchResultsRegion`.
+The fix is the one the Results States pattern describes: when the filters change, keep the old
+products until the new ones arrive. It landed after the order was complete, and `SearchResultsRegion`
+is gone with it.
+
+Done: the results' known gap is closed.
+
+- **The `key` on the error boundary became `resetKeys`** (the search key): a new search resets a
+  failure the way the remount did, without dropping the results that are on screen.
+- **The status line went back inside `SearchResults`**, rendered with the data it describes, so the
+  server HTML carries the summary again and the line stays mounted across searches: every change to
+  it is read, and it never says "Loading products…" above products that are already on screen. The
+  focus flags ("Go to page N", "Try again", the way out of the empty state) moved to `statusFocus.ts`
+  beside it, and the alert the fallback writes to is carried by the boundary itself, above the
+  results the fallback replaces.
+- **The shared "search pending" state** is `SearchPendingProvider` (`src/hooks/`): SearchBar,
+  FilterBar, the page links and "Go to page N" run their navigation inside one `useTransition`, and
+  while it runs the results are `aria-busy` and the status line says "Updating results…". The old
+  results are not dimmed: there is no opacity token, and faded text that can still be clicked would
+  fall under the 4.5:1 contrast minimum. `useSuspenseQuery` takes no `placeholderData` — its type leaves it out on
+  purpose — and does not need it: React holds the old results on screen until the transition's new
+  ones arrive, so with the 1 second of latency of `npm run dev` the wait is the old page, marked,
+  instead of a flash of loading cards or a second of nothing.
+- **The page links take the click themselves** (a modified click still opens a new tab natively):
+  the navigation runs in the shared transition like the others, and the focus still moves to the
+  status line once the new summary is on it.
+- **The first load's fallback** is `SearchResultsLoading`: the same status line, saying "Loading
+  products…", above the placeholder grid. The server does not wait for the products, so this is the
+  first HTML; without the line the grid would move down when the summary arrives. `ProductGrid`
+  marks the quiet placeholder grid `aria-busy`, but not one that announces itself: inside a busy
+  subtree a screen reader may hold its status back.
+
+`npm run adoption` does not move: no design-system component joins or leaves. The journeys find the
+status line by role and name as before, and the filter journey holds the navigation and checks the
+old products stay on screen, busy, under "Updating results…", until the new ones arrive.
 
 Done: Button, the first of the forms. The not-found and error pages, the search form's submit, the
 results' "Try again" (the error boundary and the out-of-range page) and the product page's actions
@@ -595,16 +619,16 @@ Storybook → Patterns that already composes the replacement.
 
 ### Organisms (each one is a pattern)
 
-| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                                                                                                   |
-| ---------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                                                                                                |
-| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                                                                                           |
-| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line and the error alert sit above the keyed boundary, in `SearchResultsRegion`, so both stay mounted across searches and every change to their text is read. |
-| `organisms/SearchResults/SearchResultsErrorBoundary` | Results States (not Page Errors)                       | A failed list inside a working page is Results States: an `Alert` (`error`, `live="assertive"`) with a "Try again" `Button` under it. Page Errors is for a page that is gone or broke, as `not-found.tsx` and `error.tsx` do; the pattern says so itself.                    |
-| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                             |
-| `organisms/Footer`                                   | Footer                                                 | The brand, a sitemap of named groups of `Link`s and the small print                                                                                                                                                                                                          |
-| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                                      |
-| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                         |
+| Legacy                                               | Pattern                                                | Built from                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `molecules/RoomFilter`, `organisms/FilterBar`        | Filter Bar                                             | `Chip` per room (`selected`, `onSelectedChange`), `Select` for the store and the sort order, and the same controls in a `Sheet` on a phone, with `Checkbox`es                                                                                                                                   |
+| `organisms/ProductCard`                              | Product Card                                           | `Card`, `CardMedia`, `Badge`, and a stretched `Link` so the whole card is one link                                                                                                                                                                                                              |
+| `organisms/ProductGrid`, `organisms/SearchResults`   | Search Results Page, Results States, Paginated Results | The grid, its loading, empty and error states (`Skeleton`, `EmptyState`, `Alert`) and `Pagination`. The status line renders inside `SearchResults` with the data it describes and stays mounted across searches; the error alert is carried by `SearchResultsErrorBoundary`, above the results. |
+| `organisms/SearchResults/SearchResultsErrorBoundary` | Results States (not Page Errors)                       | A failed list inside a working page is Results States: an `Alert` (`error`, `live="assertive"`) with a "Try again" `Button` under it. Page Errors is for a page that is gone or broke, as `not-found.tsx` and `error.tsx` do; the pattern says so itself.                                       |
+| `organisms/Navbar`                                   | Site Header, Main Navigation                           | `Link` with `aria-current`, and the menu in a `Sheet` on a phone                                                                                                                                                                                                                                |
+| `organisms/Footer`                                   | Footer                                                 | The brand, a sitemap of named groups of `Link`s and the small print                                                                                                                                                                                                                             |
+| `organisms/ProductDetail`                            | Product Details, Product Page Header                   | `Breadcrumb`, `Heading`, `Badge`, `Card`, `Tabs` for details and measurements, `Button`                                                                                                                                                                                                         |
+| `templates/PageLayout`                               | Page Layout                                            | `SkipLink`, Site Header, `main#main-content`, Footer                                                                                                                                                                                                                                            |
 
 ## When it is done
 
