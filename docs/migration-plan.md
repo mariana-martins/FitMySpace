@@ -33,9 +33,10 @@ These are already in place:
   components on a real route (the about/page.tsx entry below).
 - `npm run adoption` counts what the app imports from each side, in CI on every PR (in the job
   summary of "Format, lint, types, tokens and unit tests"). Today: 18 of 32 design-system
-  components, 8 of 8 legacy components — the eight left are the smart organisms
-  [ADR 0010](adr/0010-smart-organisms-stay.md) keeps, so the legacy side of the line is done
-  moving.
+  components, and no legacy component left. Until 2026-12-09 it counted `organisms/` as a legacy
+  tier, so the smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps showed as "8 of
+  8 legacy" (the entries below quote that count); it now counts only `atoms/`, `molecules/` and
+  `templates/`, which are gone.
 
 ## Step 0: the page's text colour
 
@@ -513,6 +514,11 @@ moves to `src/app/layout.tsx`, exactly as the Page Layout pattern's "In the App"
   and Select keyframes, and the body reads the body-md typography and the page background tokens
   (it read an undefined `--color-app-bg`). The product placeholder images, drawn in Tailwind's cool
   greys, take the token values written out, as the shared-link picture does.
+- **A sweep after the order** (2026-12-09) found what nothing used any more and deleted it: the
+  client hooks `useSearchProducts`, `useRecentProducts` and `useProduct` (the Recent Arrivals and
+  product pages load on the server), with their fetchers, query keys and `ProductArraySchema`. The
+  three `sr-only` classes (the two hidden section headings and the loading grid's status) became
+  `VisuallyHidden`, as AGENTS.md asks. `npm run adoption` stopped counting `organisms/` as legacy.
 - **Scrolling to a new page's top** broke with the move, and is fixed in it. Next.js scrolls to the
   first element of the new page when it is out of view; that was the template's frame, at the top
   of the document, and is now the content under the sticky header. With `scroll-behavior: smooth`
@@ -648,9 +654,10 @@ Storybook → Patterns that already composes the replacement.
 ## When it is done
 
 The component set is finished and the app is fully on it: `npm run adoption` reports no legacy
-component imported but the smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps —
-`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar`
-and `FilterBar` — which hold app state and are made of design-system components. `atoms/`,
+component left. The smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps are not
+legacy —
+`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar`,
+`FilterBar` and `SearchLink` — they hold app state and are made of design-system components. `atoms/`,
 `molecules/` and `templates/` are gone, the `/design-system` check page went with the last step,
 and `lucide-react` is imported only by the design system's icon registry.
 
@@ -658,3 +665,78 @@ Page markup was never a legacy component's concern, and every page now composes 
 components: the two page heroes went with ProductGrid and SearchResults, and `about/page.tsx` —
 the last one — landed with the check page's deletion, its token and font guard moving to the About
 page (decision 2026-12-09).
+
+## Next phase: off Tailwind
+
+Not started (planned 2026-12-09). With every component on the design system, Tailwind CSS is left
+doing two jobs, and both can move to the design system's own tools:
+
+- **The app's layout**: about 80 class strings in 12 files — the four pages (`page.tsx`,
+  `about/`, `recent/`, `products/[id]/`) and the organisms `FilterBar`, `Footer`, `Navbar`,
+  `ProductCard`, `ProductGrid`, `ProductDetail`, `SearchBar` and `SearchResults`: the page
+  container, grids, flex rows and columns, margins and gaps, and the switches between the wide and
+  the phone layout (`hidden md:flex`).
+- **The CSS reset**: `@import 'tailwindcss'` in `globals.css` brings Preflight, which `globals.css`
+  also loads into Storybook. The design system leans on it without saying so: 22 rules set a
+  `border-width` with no `border-style` (Preflight makes every border `solid`), and the margins,
+  lists, buttons and images it zeroes.
+
+Why: the app's layout is the last place where a size is not a token (`px-6`, `gap-10`, `mb-14` are
+Tailwind's scale, not `semantic.spacing.*`), and Tailwind's utilities sit in a cascade layer that
+loses to the design system's unlayered CSS Modules — the trap that made a class do nothing four
+times in this migration (the card's price, the search submit, the page heroes, the store `Select`).
+One way of styling the app is also one way for an agent to get it right.
+
+### Step 1: the layout into CSS Modules
+
+One PR per area, the way the migration went (pages, then the organisms), each class string moved
+into the file's CSS Module, in tokens:
+
+- **Spacing** reads `semantic.spacing.*`. Most of the scale in use has a token: `px-6` and `gap-6`
+  are `inset.lg` and `gap.xl` (24px), `gap-4` is `gap.lg` (16px), `gap-2` and `gap-3` are `gap.sm`
+  and `gap.md`, `py-8` is `inset.xl` (32px), `sm:px-10` and `gap-10` are `section.md` (40px),
+  `mb-16` is `section.lg` (64px) and `lg:px-20` is `section.xl` (80px).
+- **Widths** read `semantic.size.container.*`: `max-w-7xl` is `container.xl` (1280px), `max-w-5xl`
+  is `container.lg`, `max-w-3xl` is `container.md`.
+- **Values with no token** need a decision first, each a design-system PR of its own (ADR 0006: the
+  design system is not bent to fit a call site): `xl:px-24` (96px) and `py-12` (48px) of the page
+  container, `mb-14` (56px) under the hero, `gap-8` (32px) between the grid and the pagination,
+  `max-w-2xl` (672px) and `max-w-xl` (576px) of the hero and the search field, the header's
+  `h-16 sm:h-20` (64px and 80px), the store filter's `w-[180px]` and the chips' `md:max-w-[34rem]`.
+  Round to the nearest token where the look allows it, or add a tier-2 role (a page gutter, the
+  header height) with its three tiers.
+- **The page container** (`mx-auto max-w-7xl px-6 sm:px-10 lg:px-20 xl:px-24`) repeats in the
+  pages, the `Navbar` and the `Footer`: one class in one shared module, or a role in the Page Layout
+  pattern, not five copies.
+- **Wide and phone layouts** become media queries in range syntax with the breakpoint in a comment,
+  as the rules ask (`@media (width >= 768px) /* semantic.breakpoint.md */`).
+- **`cn()`** in `src/lib/utils.ts` drops `tailwind-merge` and becomes `clsx`, or goes: with no
+  utilities left there is nothing to merge.
+
+The journeys find things by role and name, so they hold through it; `npm run test:visual` does not
+change (it screenshots the design system, not the app). Check each page at the four breakpoints in
+the browser before and after: jsdom never sees layout.
+
+### Step 2: Tailwind out
+
+- **A reset of the design system's own** in place of Preflight, kept to what it relies on:
+  `box-sizing: border-box`, the zeroed margins, and `border-style: solid` with `border-width: 0`
+  (or each of those 22 rules given its `border-style`, which is clearer). It loads in the app and in
+  Storybook, before `tokens.css` is read.
+- Remove `tailwindcss`, `@tailwindcss/postcss`, `tailwind-merge`, `postcss.config.mjs` and the
+  `@theme` block in `globals.css` (the `font-sans` bridge goes with the last `font-sans`).
+- This is the risky PR: the reset reaches every component in Storybook, so expect the visual job
+  to fail and redraw baselines. Look at every PNG it changes: a border that vanished or a margin
+  that came back is a bug in the reset, not a new baseline.
+
+### Step 3: the rules
+
+An ADR (styling is CSS Modules in tokens, in the app as in the design system; Tailwind is gone),
+AGENTS.md (the stack line, "No inline styles", the trap notes that name Tailwind's layer), the
+README and FILE_STRUCTURE.
+
+### When it is done
+
+`tailwindcss` is not in `package.json`, no `className` in the app holds a utility class, and every
+size in the app's CSS is a token. `npm run lint:css` covers the app's CSS Modules as it covers the
+design system's.
