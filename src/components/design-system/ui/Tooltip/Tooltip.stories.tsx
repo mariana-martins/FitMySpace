@@ -16,32 +16,6 @@ const meta = preview.meta({
     side: 'top',
     align: 'center',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A `Tooltip` is one short thought about a control, shown while that control is hovered or focused. It is built on Radix Tooltip, which owns the delay, the `role="tooltip"` bubble, the `aria-describedby` it puts on the trigger, Escape and the flip when the bubble would leave the screen. Wrap the tooltips of a subtree in one `TooltipProvider` so they share a delay and a timer.\n\n' +
-          'A tooltip is optional reading. It is hidden until it is asked for, and a touchscreen never asks for it, so anything the reader has to know belongs on the page.\n\n' +
-          '### Best Practices\n' +
-          '- **Never for essential information:** a limit, a consequence or a password rule goes next to the thing it describes, where it stays. A tooltip is for the nice-to-know — what an icon means, what a button will do.\n' +
-          '- **The control keeps its own name:** an icon-only `Button` still needs `aria-label`. The tooltip describes the control, it does not name it, and a screen reader reads the two in one breath.\n' +
-          '- **Do not repeat the label:** a tooltip that says "Clear" on a button named "Clear" is read twice and tells nobody anything. Say what happens instead: "Clears every filter in this search".\n' +
-          '- **Text only:** the bubble goes away the moment the pointer leaves the control, so a link or a button inside it could never be reached.\n' +
-          '- **Never on a disabled control:** a disabled control fires no pointer events, so its tooltip would never open and the reason would stay hidden. Put the reason on the page, next to it.\n' +
-          '- **Keep it to a sentence:** the bubble wraps at 240px. Two sentences is the most it should hold.\n\n' +
-          '### Key Features\n' +
-          '- **Reversed surface** — `background.inverse` with `text.inverse` and `shadow.floating`, so it never reads as part of the page it describes.\n' +
-          '- **Above everything** — `semantic.layer.floating`, so it still shows over an open dialog, next to a select list.\n' +
-          '- **Points at the control** — a filled arrow, with `side`, `align` and `sideOffset` from Radix.\n' +
-          '- **One shared delay** — `TooltipProvider` sets `delayDuration` (700ms by default) and `skipDelayDuration`, so the first tooltip waits and the ones after it appear at once.\n' +
-          '- **`body-sm` at 240px** — the small text role and a width that keeps the lines short.\n' +
-          '- **Moving along a toolbar** — entering the next trigger closes the open tooltip at once, so the next one is never held back while the pointer crosses towards the first bubble.\n' +
-          "- **Reduced motion and `forced-colors`** — the bubble stops moving when it is asked to, and takes the reader's system colours with a drawn edge.\n\n" +
-          '### Patterns\n' +
-          '- [Icon Toolbar](?path=/docs/design-system-patterns-page-sections-icon-toolbar--docs) — icon buttons with tooltips, one Tab stop and arrow keys along the row.',
-      },
-    },
-  },
 });
 
 /** The bubble is portalled to the end of <body>, outside the story's own node. */

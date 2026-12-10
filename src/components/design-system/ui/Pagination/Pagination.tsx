@@ -22,6 +22,33 @@ import type { Ref } from 'react';
  * No client hooks, so it renders on the server.
  * --------------------------------------------------------------- */
 
+/**
+ * The `Pagination` component splits a long list, such as search results, into pages and links to each one. It renders a `<nav aria-label="Pagination">` with an ordered list of links: each page has its own URL, so people can open a page in a new tab, share it or go back to it.
+ *
+ * ### Best Practices
+ * - **Links, not buttons:** Give every page a real `href` (`?page=3`) that keeps the current filters. With Next.js, pass `<Link>` through `asChild`.
+ * - **Build the list with `getPaginationRange`:** It always shows the first and last pages, the pages next to the current one, and an ellipsis for the rest, with the same number of entries on every page so the controls never jump.
+ * - **Mark the current page:** Set `aria-current="page"` on its `PaginationLink`.
+ * - **Hide it when there is one page:** Render `Pagination` only when there is more than one page.
+ * - **Move focus to the results:** After a page change, move focus to the top of the results (e.g. their heading), so keyboard and screen reader users start at the new content.
+ *
+ * ### Key Features
+ * - **Clear names** — page links read "Page 3"; Previous and Next read "Previous page" and "Next page"; an ellipsis reads "More pages".
+ * - **Ends of the list** — on the first or last page, Previous or Next stays in place in grey and is not a link, so the row keeps its width and the page numbers stay put.
+ * - **Centred** — the row sits in the centre of its container, and each line stays centred when it wraps on narrow screens.
+ * - **Narrow screens** — below 640px Previous and Next show only their chevron; they still read "Previous page" and "Next page".
+ * - **2 sizes** — `sm` (32px) and `md` (40px, default), the Chip heights, with tabular numbers so the entries keep their width.
+ * - **Server-rendered** — no client hooks; `asChild` uses Radix `Slot`.
+ * - **High contrast** — the current page keeps an outline in Windows High Contrast, where its fill disappears.
+ * - **Pass-through** — every other `<nav>` prop (`aria-label`, `id`…) goes to the `<nav>`; `ref` points to it.
+ *
+ * ### Patterns
+ * - [Paginated Results](?path=/docs/design-system-patterns-page-sections-paginated-results--docs) — the summary line, the products and the page links, with the focus moved to the new range.
+ * - [Search Results Page](?path=/docs/design-system-patterns-pages-search-results-page--docs) — the whole page: search, filters, one summary line, the products and the pages.
+ *
+ * @summary Page links for a long list, each page with its own URL.
+ * @import import { Pagination, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, getPaginationRange } from '@/components/design-system';
+ */
 export function Pagination({ ref, ...props }: PaginationProps & { ref?: Ref<HTMLElement> }) {
   const { size = 'md', className, children, 'aria-label': ariaLabel, ...rest } = props;
   const accessibleLabel = ariaLabel ?? (rest['aria-labelledby'] ? undefined : 'Pagination');

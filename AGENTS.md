@@ -140,8 +140,12 @@ rules below are its essentials.
   - `import preview from '#.storybook/preview'`, then `const meta = preview.meta({...})` and
     `export const Name = meta.story({...})`; no `Meta`, `StoryObj` or `satisfies`;
   - title `Design System/Components/Name`, `tags: ['autodocs']`;
-  - meta `docs.description.component` with `### Best Practices` and
-    `### Key Features`;
+  - the component's description lives in its JSDoc, above the function the meta's `component`
+    names, not in the meta: an intro, `### Best Practices`, `### Key Features` (ending with a
+    **Pass-through** line: where the other props and `ref` go) and `### Patterns`, then a
+    `@summary` of at most 90 characters and an `@import` line from `@/components/design-system`
+    (the whole barrel of a compound component). The Docs page and the Storybook MCP both read it;
+    the MCP ignores `parameters.docs`;
   - `Default` with explicit `args`, an `argTypes` `description` for every
     control, and "Use the controls below to experiment...";
   - then `AllSizes`, `WithIcon` (named 'With Icons'), `Disabled`, and
@@ -231,11 +235,11 @@ rules below are its essentials.
   add its text/background and border/focus pairs there.
 - **Storybook MCP**: `.mcp.json` registers `@storybook/addon-mcp` as `storybook`
   (`http://localhost:6006/mcp`), live only while `npm run storybook` runs. Its
-  `docs-show` returns the stories and the props table (server docgen, on by default
-  since Storybook 11). Its examples import from
-  `'fitmyspace'`, the package name, because Storybook rewrites every import of a
-  project file to it; that is not an importable path: import from
-  `@/components/design-system` instead. Without a dev server,
+  `docs-show` returns the component's JSDoc, the props table (server docgen, on by default
+  since Storybook 11) and the code of the first three stories, printed with the `@import` line;
+  it never shows `parameters.docs` (story descriptions, `source.code`). The table merges a
+  discriminated union into loose optional props (`invalid?: boolean`) and leaves out inherited
+  native props, so the JSDoc says both. Without a dev server,
   `npx storybook tools docs show --id <id>` prints the same props and examples (ids from
   `npx storybook tools docs list`), and `npx storybook tools test run --changed` runs only the
   stories your uncommitted changes affect, before the full `npm run test:storybook`.

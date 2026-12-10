@@ -27,6 +27,31 @@ function sizeClass(size: SelectProps['size']) {
   return styles[`size-${size ?? 'md'}` as keyof typeof styles];
 }
 
+/**
+ * The `Select` component is the bare single-choice field, built on Radix Select: a trigger drawn as the field box, with a chevron and an optional start icon, and a styled list of `SelectItem` options. It has no label of its own; for form fields use `SelectField`. Every example below gives it one, because a form control always needs a visible label.
+ *
+ * ### Best Practices
+ * - **Visible label:** Use `SelectField` for form fields. Use the bare `Select` only for layouts it does not cover, such as an inline "Sort by", and still tie it to visible text: a `<Label as="label" htmlFor>` or `aria-labelledby` pointing at a visible heading. Never rely on `aria-label` or the placeholder alone: the placeholder disappears once an option is chosen.
+ * - **When to use:** One choice from about 5 to 15 options. For 2 to 4 options, radio buttons show every choice at once; for very long lists, a searchable field works better.
+ * - **Placeholder:** Use `placeholder` for the prompt ("Choose a store"). It is not an option and cannot be picked again, so a filter that can mean "everything" needs an explicit "All stores" item.
+ * - **Short options:** Keep option text short and sorted in a predictable order (alphabetical, or by size).
+ * - **No multiple:** For several choices, use Checkboxes or Chips; `multiple` is not supported.
+ *
+ * ### Key Features
+ * - **Radix Select** — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native `<select>` submits the value inside a `<form>`.
+ * - **Styled list** — the list opens below the trigger, as wide as it, with a check mark on the chosen option and a pale brand highlight.
+ * - **Same box as Input** — border, focus halo, sizes (40/48/56px) and colours match `Input`, so the two line up in a form.
+ * - **Width from its parent** — like a native `<select>`, it has no width of its own: a field column or a grid cell that stretches its children makes it fill the space, and anywhere else it is as wide as its value. Give it a width (a class, or the column it sits in) when its options differ in length, so it does not change size on each choice (see Width in a Layout).
+ * - **Placeholder** — shown in the placeholder colour until a value is chosen.
+ * - **Decorative icons** — the chevron and `iconStart` are hidden from screen readers.
+ * - **Pass-through** — state props (`value`, `onValueChange`, `name`, `required`…) go to the Radix root and the rest (`id`, `aria-*`…) to the trigger; `ref` points to the trigger `<button>`.
+ *
+ * ### Patterns
+ * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — room filters, a sort order and a count, inline or in a dialog on a phone.
+ *
+ * @summary Bare single-choice dropdown with no label of its own; in forms use SelectField.
+ * @import import { Select, SelectGroup, SelectItem } from '@/components/design-system';
+ */
 export function Select({ ref, ...props }: SelectProps & { ref?: Ref<HTMLButtonElement> }) {
   const {
     size = 'md',

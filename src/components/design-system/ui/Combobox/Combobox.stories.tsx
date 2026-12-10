@@ -15,29 +15,6 @@ const meta = preview.meta({
     size: 'md',
     options: [],
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A `Combobox` is a text field that suggests while you type: rooms, stores, past searches. It is written by hand from the ARIA Authoring Practices "editable combobox with list autocomplete", because Radix has no combobox. The field is a `TextField` — the same label, hint, error and sizes — whose input takes `role="combobox"`; the suggestions are a `role="listbox"` below it.\n\n' +
-          'The input keeps the focus the whole time. The arrow keys move a highlight through the suggestions, and `aria-activedescendant` tells a screen reader which one it is on; Enter picks it, Escape closes the list (and empties the field when the list is already closed), and a `role="status"` line says how many suggestions there are.\n\n' +
-          '### Best Practices\n' +
-          '- **The app owns the suggestions:** pass the ones to show in `options`, already filtered — locally, or by a request — and listen to `onInputValueChange`. The component never filters or fetches.\n' +
-          '- **Suggest, do not force:** what people type stays theirs. Picking a suggestion writes its label into the field and calls `onOptionSelect`; Enter with nothing highlighted still submits the form.\n' +
-          '- **Keep the list short:** eight or so suggestions, the best first. The list scrolls past 384px, but nobody reads that far.\n' +
-          '- **Give an `emptyMessage`** ("No rooms match") when an empty list would leave people wondering whether anything happened.\n' +
-          '- **Pick from a fixed, short list with `Select`** instead: a combobox is for when typing is faster than scrolling.\n\n' +
-          '### Key Features\n' +
-          '- **Three sizes** — `sm`, `md` and `lg`, the heights of `Input` and `Button`; the list follows the field.\n' +
-          '- **Options with more** — an `icon` by name, a quieter `description` line, and `disabled`.\n' +
-          '- **Keyboard** — ArrowDown and ArrowUp move and wrap, skipping disabled options; Alt+ArrowDown opens without moving; Enter picks; Escape closes, then clears.\n' +
-          '- **Announced** — the number of suggestions, or the empty message, through a `role="status"` line (`formatResultCount` for other words).\n' +
-          '- **Positioned by Radix Popover** — in a portal on the floating layer, as wide as the field, kept on screen; a click outside closes it.\n\n' +
-          '### Patterns\n' +
-          '- [Product Search](?path=/docs/design-system-patterns-tasks-product-search--docs) — suggestions while typing in the search box.',
-      },
-    },
-  },
 });
 
 const ROOMS: ComboboxOption[] = [

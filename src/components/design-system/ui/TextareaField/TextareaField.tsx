@@ -26,6 +26,30 @@ import type { Ref } from 'react';
  * The ref points to the <textarea>.
  * --------------------------------------------------------------- */
 
+/**
+ * The `TextareaField` component is a `Textarea` with its label, hint and error message wired together for assistive technology: the label is a real `<label for>`, `aria-describedby` points at the hint and then the error, and `aria-invalid` is set when the value is wrong.
+ *
+ * ### Best Practices
+ * - **Always use it for a labelled multi-line field:** `Textarea` on its own has no label. If the label, hint and error are not linked, the field fails WCAG 1.3.1 and 3.3.1.
+ * - **One line, one field:** use `TextField` for anything that fits on a line. A multi-line box asks for an answer in sentences: delivery instructions, assembly notes, a room description.
+ * - **Say what good looks like:** the `hint` is where the limit, the audience or the format belongs ("Up to 280 characters", "Shown to the assembly team").
+ * - **Errors:** whenever `invalid` is `true`, pass an `error` message that names the field and says how to fix it. Validate on submit and move focus to the field.
+ * - **Required fields:** pass `required` and say once above the form that an asterisk (*) marks a required field.
+ *
+ * ### Key Features
+ * - **Composed, not configured** — `Label` + `Textarea` + hint + error, using the same box, sizes and states as `TextField`.
+ * - **Sizes** — `sm`, `md`, `lg` drive the field and the label together, so they never drift apart.
+ * - **Descriptions** — `aria-describedby` points to the hint, then the error, so a screen reader reads them in that order.
+ * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. The message gets an icon, a screen-reader-only "Error:" prefix, and `aria-invalid` on the field.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Pass-through** — every other prop (`name`, `rows`, `maxLength`, `required`, `defaultValue`…) goes to the native `<textarea>`; `ref` points to it.
+ *
+ * ### Patterns
+ * - [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.
+ *
+ * @summary Multi-line form field: label, Textarea, hint and error, all linked.
+ * @import import { TextareaField } from '@/components/design-system';
+ */
 export function TextareaField({
   ref,
   ...props

@@ -32,6 +32,32 @@ import type { Ref } from 'react';
 /** The items size their label from the group, so the size is set once. */
 const RadioGroupSizeContext = createContext<RadioGroupSize>('md');
 
+/**
+ * The `RadioGroup` component asks one question with a few mutually exclusive answers. It is built on Radix RadioGroup: a visible group `label`, one `RadioGroupItem` per option, an optional `hint` and an `error` message required whenever `invalid` is `true`, all linked for assistive technology.
+ *
+ * ### Best Practices
+ * - **When to use:** Exactly one choice from 2 to about 5 options, all visible at once. For more options use a `Select`; for independent choices use Checkboxes; for an on/off setting use a single Checkbox.
+ * - **Ask a question:** The group `label` names what is chosen ("Delivery"), and each option label answers it ("Express").
+ * - **Order and default:** Order options logically (cheapest first, smallest first). Preselect a sensible default with `defaultValue` unless the choice must be deliberate; then add `required` and validate on submit.
+ * - **Layout:** Keep options stacked (`vertical`). Use `horizontal` only for 2 or 3 short options, such as "Yes" and "No".
+ * - **Errors:** Whenever `invalid` is `true`, pass an `error` that says how to fix it ("Choose how to receive the order"). Move focus to the group on submit.
+ *
+ * ### Key Features
+ * - **Radix RadioGroup** — `role="radiogroup"` with one `<button role="radio">` per option. Tab enters on the checked option, the arrow keys move and check (skipping disabled options), and Space checks. Inside a `<form>`, hidden native radios submit `name` and the value and follow form reset.
+ * - **State** — the Radix API, as in `Select`: `value` / `defaultValue` and `onValueChange`.
+ * - **Labels** — the group is named by its visible label (`aria-labelledby`); each option has a real `<label for>`, and an optional `hint` per option is linked with `aria-describedby`.
+ * - **Required and errors** — `aria-required` and `aria-invalid` sit on the group, as MDN asks. TypeScript enforces the `error` message, prefixed with a screen-reader-only "Error:".
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Variants and sizes** — `primary` (brand) and `secondary` (neutral) checked colours, and 3 sizes, both shared with `Checkbox`.
+ * - **Pass-through** — every other prop of Radix `RadioGroup.Root` (`name`, `required`, `disabled`, `defaultValue`…) goes to Radix; `ref` points to the group `<div>`.
+ *
+ * ### Patterns
+ * - [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.
+ * - [Preferences](?path=/docs/design-system-patterns-tasks-preferences--docs) — settings that apply the moment they change, with a status line for each save.
+ *
+ * @summary One question with a few mutually exclusive answers, with label, hint, error.
+ * @import import { RadioGroup, RadioGroupItem } from '@/components/design-system';
+ */
 export function RadioGroup({ ref, ...props }: RadioGroupProps & { ref?: Ref<HTMLDivElement> }) {
   const {
     label,

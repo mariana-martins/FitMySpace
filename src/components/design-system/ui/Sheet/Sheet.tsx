@@ -49,6 +49,31 @@ export const SheetClose = RadixDialog.Close;
  * sheet cannot be assembled without one of the three.
  * --------------------------------------------------------------- */
 
+/**
+ * A `Sheet` is a modal dialog that slides in from an edge of the screen instead of floating in the middle: the menu on a phone, the filters on a phone, the details of one item beside a list. It is built on Radix Dialog, so it behaves exactly like `Dialog` — scrim, focus trap, Escape, a click on the scrim, scroll lock, focus back to the trigger — and it is composed from the same parts: `SheetTrigger`, then `SheetContent` with `SheetTitle`, the optional `SheetDescription`, `SheetBody` and `SheetFooter`.
+ *
+ * ### Best Practices
+ * - **Reach for it when the content is a place, not a question:** a menu, a set of filters, a long list. A short question wants a `Dialog`; one that must be answered wants an `AlertDialog`; a few controls that leave the page usable want a `Popover`.
+ * - **Pick the side by what it holds:** `start` for the menu (where the menu button sits), `end` for filters and details, `bottom` for a few actions on a phone, within reach of the thumb.
+ * - **Always give it a title** — it names the sheet — and keep the actions in the footer, which stays at the bottom while the body scrolls.
+ * - **A sheet always leaves a strip of the page in sight,** so it reads as something on top of the page, not a new page. Never open one from another.
+ *
+ * ### Key Features
+ * - **Three sides** — `start` and `end` (logical: they swap in a right-to-left page) take the full height; `bottom` takes the full width and only the height it needs.
+ * - **Two widths** for side sheets — `sm` 384px and `md` 560px, always leaving a 32px strip of scrim.
+ * - **`initialFocus`** — `first` (the first control, the default) or `title` (for a menu of links).
+ * - **A Close button** in the corner, named by `closeLabel`, so a sheet cannot be built without a way out.
+ * - **Modal, always** — `aria-modal` is ours to add, as in `Dialog`; there is no `modal` prop.
+ * - **Reduced motion and `forced-colors`** — the sheet stops sliding when asked, and draws a solid edge when the system drops shadows.
+ * - **Pass-through** — every other prop of Radix `Dialog.Content` (`onOpenAutoFocus`, `onEscapeKeyDown`, `onInteractOutside`…) goes to Radix; `ref` points to the panel `<div>`.
+ *
+ * ### Patterns
+ * - [Site Header](?path=/docs/design-system-patterns-page-sections-site-header--docs) — the phone menu, from the start edge.
+ * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — the phone filters, from the end edge, applied with one button.
+ *
+ * @summary Modal dialog that slides in from an edge: phone menu, filters, side details.
+ * @import import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from '@/components/design-system';
+ */
 export function SheetContent({ ref, ...props }: SheetContentProps & { ref?: Ref<HTMLDivElement> }) {
   const {
     side = 'end',

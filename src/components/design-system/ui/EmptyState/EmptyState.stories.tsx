@@ -12,28 +12,6 @@ const meta = preview.meta({
     description: 'Try fewer filters or a broader search, such as basket or shelf.',
     headingLevel: 2,
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `EmptyState` component fills a list or page that has nothing to show, such as a search with no results or an empty saved list. It says what happened and what to do next.\n\n' +
-          '### Best Practices\n' +
-          '- **Say what happened, then what to do:** The `title` states the situation ("No products found"); the `description` offers a way forward ("Try fewer filters").\n' +
-          '- **Offer one clear action:** Pass a `Button` or `Link` as children, such as "Clear filters". Keep it to one or two.\n' +
-          '- **Fit the page outline:** Set `headingLevel` so the title follows the headings above it.\n' +
-          '- **Announce it elsewhere:** `EmptyState` is not a live region. Announce "0 products" in a results summary that is already on the page.\n\n' +
-          '### Key Features\n' +
-          '- **Calm by default** — a search icon with a cross in a pale sage circle; pass `icon` with another name from the `DS_ICONS` registry. The icon is decorative and hidden from screen readers.\n' +
-          '- **Readable** — the description keeps to a comfortable line length and the column centres in any container.\n' +
-          '- **Server-rendered** — no client hooks.\n\n' +
-          '### Patterns\n' +
-          '- [Results States](?path=/docs/design-system-patterns-tasks-results-states--docs) — loading, products, no products and a failed request in the same place.\n' +
-          '- [Search Results Page](?path=/docs/design-system-patterns-pages-search-results-page--docs) — the whole page: search, filters, one summary line, the products and the pages.\n' +
-          '- [Page Errors](?path=/docs/design-system-patterns-pages-page-errors--docs) — a page that does not exist and a page that broke, each with a way on.\n' +
-          '- [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

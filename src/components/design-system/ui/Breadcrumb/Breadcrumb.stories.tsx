@@ -32,29 +32,6 @@ const meta = preview.meta({
     separator: 'chevron',
     children: DEFAULT_TRAIL,
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Breadcrumb` component shows where the user sits in the site hierarchy and links back to every ancestor page. It wraps an ordered list (`<ol>`) inside a `<nav>` landmark.\n\n' +
-          '### Best Practices\n' +
-          '- **Use for hierarchies only:** Breadcrumbs show parent pages (`Home › Rooms › Bathroom › Product`). Do not use them for view switching (`Tabs`) or site-wide top menus (`Link`).\n' +
-          '- **Keep the current page as a link:** Put `aria-current="page"` on the final `BreadcrumbLink` so the trail structure stays consistent and screen readers announce "current page".\n' +
-          '- **Keep labels concise:** Match each step to its destination page title so people recognise where each link leads.\n' +
-          '- **One landmark name:** `Breadcrumb` sets `aria-label="Breadcrumb"` automatically so screen readers distinguish it from the main `<nav>`.\n\n' +
-          '### Key Features\n' +
-          '- **Semantic HTML** — renders `<nav aria-label="Breadcrumb">` and an `<ol>` with decorative `aria-hidden` dividers inside each `<li>`.\n' +
-          '- **2 sizes** (`sm` 12px, `md` 14px) with heavier weight and darker text on `[aria-current="page"]`.\n' +
-          '- **2 separators** — `chevron` (the `chevron-right` icon, default) or `slash` (`/`).\n' +
-          '- **Home and custom icons** — pass `home` on the root `BreadcrumbLink` to render the `home` icon, or `icon` with any registry name for another leading icon.\n' +
-          '- **`asChild` support** — Radix `Slot` on `BreadcrumbLink` forwards styles and `aria-current` onto Next.js `<Link>` or any router link.\n' +
-          '- **Reflow and contrast** — items wrap cleanly on narrow screens, meet 24px target height (WCAG 2.5.8), and restore an underline on the current page in Windows High Contrast.\n\n' +
-          '### Patterns\n' +
-          '- [Product Page Header](?path=/docs/design-system-patterns-page-sections-product-page-header--docs) — the trail above the page heading, wrapping in a narrow column.\n' +
-          '- [Product Details](?path=/docs/design-system-patterns-page-sections-product-details--docs) — the top of a product page: name, labels, price, actions and measurements.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

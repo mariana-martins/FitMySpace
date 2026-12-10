@@ -12,31 +12,6 @@ const meta = preview.meta({
   args: {
     size: 'md',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          '`Tabs` split one subject into a few views of the same weight and show one at a time: the details, the measurements and the stores of one product. It is built on Radix Tabs, which owns the ARIA tabs pattern — the roles, `aria-selected` and the link between each tab and its panel — and the keyboard: Tab enters the list on the selected tab, the arrow keys move along it, Home and End jump to either end, and the next Tab goes into the panel.\n\n' +
-          'You compose it from four parts: `Tabs` holds the state, `TabsList` the row of tabs, each `TabsTrigger` is one tab, and each `TabsContent` is the panel of the tab with the same `value`.\n\n' +
-          '### Best Practices\n' +
-          '- **Reach for it when the views are siblings** and people need only one at a time. If people need to compare them, put them on the page one after another; if each view is a step, use a sequence of pages, not tabs.\n' +
-          '- **Two to six short tabs,** a word or two each. A list that scrolls sideways on a phone is allowed, but nobody sees the tabs past the edge.\n' +
-          '- **Name the list** with `aria-label` ("Product information"), or with `aria-labelledby` pointing at the heading above it.\n' +
-          '- **Tabs are not navigation:** each tab changes what this page shows, not the URL of another page. Links to other pages are a `nav` with links. When a tab should survive a reload or be shared, keep its `value` in the URL and pass it in as `value`.\n' +
-          '- **Use `activationMode="manual"`** when a panel is slow to show (it loads something), so the arrow keys move without loading every panel they pass.\n' +
-          '- **Disable a tab only for a moment;** a tab that never has anything to show should not be there.\n\n' +
-          '### Key Features\n' +
-          '- **Two sizes** — `sm` 40px and `md` 48px, the heights of the `Button` and the `Input`.\n' +
-          '- **No box, just words and a line** — a tab has no background of its own. A hovered tab darkens and takes a faint bar, the colour of the line; the selected tab keeps the darker text and a sage bar, so the selection never rests on colour alone. The bars fade in place in 160ms instead of sliding, so they arrive with the panel. `forced-colors` paints it in the highlight colour.\n' +
-          '- **`icon`** — one of the design-system icons, by name, before the words; a tab is never an icon alone.\n' +
-          '- **Vertical** — `orientation="vertical"` stands the tabs on the side, with the arrow keys turned to Up and Down.\n' +
-          '- **Narrow screens** — the row scrolls sideways instead of wrapping, so the tabs keep their order.\n' +
-          '- **Controlled or not** — `defaultValue`, or `value` with `onValueChange` when the app owns it.\n\n' +
-          '### Patterns\n' +
-          '- [Product Details](?path=/docs/design-system-patterns-page-sections-product-details--docs) — the description and the measurements of one product, one tab each.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

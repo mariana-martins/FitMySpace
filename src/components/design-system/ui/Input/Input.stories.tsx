@@ -14,26 +14,6 @@ const meta = preview.meta({
     placeholder: 'e.g. Living room',
     size: 'md',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Input` component is the bare text field: the box, its states and its adornments. It has **no visible label** of its own and is driven by the tier-3 `input` component tokens. Every example below gives it one, because a form control always needs a visible label.\n\n' +
-          '### Best Practices\n' +
-          '- **Form fields:** Use `TextField` instead. It adds the visible label, hint and error message and wires them for assistive technology.\n' +
-          '- **Standalone use:** Use `Input` directly only for layouts `TextField` does not cover, and still tie it to visible text: a `<Label as="label" htmlFor>` or `aria-labelledby` pointing at a visible heading. Never rely on `aria-label` or the placeholder alone: the placeholder disappears once people type.\n' +
-          '- **Errors:** Always pair `invalid` with a visible message linked through `aria-describedby`. Colour alone never conveys the error.\n' +
-          '- **Input type:** Pick the right `type`, `inputMode` and `autoComplete` so mobile keyboards and autofill help the user.\n' +
-          '- **Numbers:** For measurements and other numbers, keep the default text type and set `inputMode="decimal"` (or `"numeric"`). Avoid `type="number"`: it accepts letters such as "e", changes the value on mouse scroll and returns an empty value when the input is invalid.\n\n' +
-          '### Key Features\n' +
-          '- **3 sizes** (`sm` 40px, `md` 48px, `lg` 56px) with token-driven height, padding, font and icon sizing.\n' +
-          '- **Focus** — the border turns sage, thickens and gains a soft halo, so the change is visible without relying on colour alone.\n' +
-          '- **States** — `invalid`, `disabled` and `readOnly`, all mapped to native attributes.\n' +
-          '- **Adornments** — decorative `iconStart` / `iconEnd`, a `unit` suffix (e.g. `cm`) that is also announced to screen readers, and an interactive `endAction` slot.\n' +
-          '- **Native first** — the real `<input>` keeps autofill, mobile keyboards and spellcheck; `ref` points to it.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
