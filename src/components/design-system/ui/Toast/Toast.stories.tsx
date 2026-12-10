@@ -76,6 +76,11 @@ function SaveRoomToast({ variant }: Pick<ToastProps, 'variant'>) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Press "Save room"
+ * to raise a card: it slides in at the bottom-right and stays until it is dismissed. Nothing is
+ * focused, so the reader keeps typing where they were.
+ */
 export const Default = meta.story({
   args: {
     variant: 'success',
@@ -104,10 +109,6 @@ export const Default = meta.story({
   render: SaveRoomToast,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Press "Save room" to raise a card: it slides in at the bottom-right and stays until it is dismissed. Nothing is focused, so the reader keeps typing where they were.',
-      },
       source: {
         code: `<ToastProvider>
   <Button variant="primary" appearance="fill" size="md" onClick={() => setSaved(true)}>Save room</Button>
@@ -160,6 +161,11 @@ const VARIANTS: { variant: ToastVariant; trigger: string; title: string; detail:
   },
 ];
 
+/**
+ * The four utility messages, in the same colours as the `Alert` of the same variant. An error or a
+ * warning is announced over whatever the reader was hearing; an information or a confirmation
+ * waits for their next pause.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <ToastProvider>
@@ -180,10 +186,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The four utility messages, in the same colours as the `Alert` of the same variant. An error or a warning is announced over whatever the reader was hearing; an information or a confirmation waits for their next pause.',
-      },
       source: {
         code: `<Toast variant="error">
   <ToastTitle>Could not save the room</ToastTitle>
@@ -240,6 +242,12 @@ function VariantTrigger({
  * With an action
  * --------------------------------------------------------------- */
 
+/**
+ * One thing the reader can do about the message, and pressing it closes the card. `altText` says
+ * in a full phrase what the button does: the reader hears the announcement seconds before they can
+ * reach the button, and "Undo" on its own says nothing about undoing what. The visible word stays
+ * short because the card is small.
+ */
 export const WithAction = meta.story({
   name: 'With an Action',
   render: () => (
@@ -249,10 +257,6 @@ export const WithAction = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'One thing the reader can do about the message, and pressing it closes the card. `altText` says in a full phrase what the button does: the reader hears the announcement seconds before they can reach the button, and "Undo" on its own says nothing about undoing what. The visible word stays short because the card is small.',
-      },
       source: {
         code: `<Toast variant="warning">
   <ToastTitle>Removed 3 items</ToastTitle>
@@ -293,6 +297,15 @@ function ActionToast() {
  * Closing on its own
  * --------------------------------------------------------------- */
 
+/**
+ * The only card allowed to leave on its own is a low-importance confirmation, and then 6 to 8
+ * seconds: enough to read twice. The timer pauses while the pointer is over the card or focus is
+ * inside it, so nothing is lost mid-sentence. Anything the reader might act on — an action, an
+ * error, a warning — has no timer at all.
+ *
+ * This demo closes after 3 seconds so you can watch it slide out without waiting; the code below
+ * shows the 7 seconds to use in the app.
+ */
 export const AutoDismiss = meta.story({
   name: 'Closing on Its Own (Rare)',
   render: () => (
@@ -302,11 +315,6 @@ export const AutoDismiss = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The only card allowed to leave on its own is a low-importance confirmation, and then 6 to 8 seconds: enough to read twice. The timer pauses while the pointer is over the card or focus is inside it, so nothing is lost mid-sentence. Anything the reader might act on — an action, an error, a warning — has no timer at all.\n\n' +
-          'This demo closes after 3 seconds so you can watch it slide out without waiting; the code below shows the 7 seconds to use in the app.',
-      },
       source: {
         code: `<Toast open={copied} onOpenChange={setCopied} variant="success" duration={7000}>
   <ToastTitle>Link copied</ToastTitle>
@@ -359,6 +367,13 @@ const QUEUE: { variant: ToastVariant; title: string; detail: string }[] = [
   },
 ];
 
+/**
+ * Cards stack from the bottom edge upwards, newest nearest it. How many are on screen, and what
+ * happens to the older ones, is the app's queue — in `src/hooks/`, next to the queries that raise
+ * them. The viewport itself only stops a long stack from running past the top of the screen: it
+ * then scrolls inside itself, and the region's hotkey (F8) moves focus into it so the cards can be
+ * read one at a time.
+ */
 export const SeveralAtOnce = meta.story({
   name: 'Several at Once',
   render: () => (
@@ -377,10 +392,6 @@ export const SeveralAtOnce = meta.story({
   parameters: {
     docs: {
       story: { height: '520px' },
-      description: {
-        story:
-          "Cards stack from the bottom edge upwards, newest nearest it. How many are on screen, and what happens to the older ones, is the app's queue — in `src/hooks/`, next to the queries that raise them. The viewport itself only stops a long stack from running past the top of the screen: it then scrolls inside itself, and the region's hotkey (F8) moves focus into it so the cards can be read one at a time.",
-      },
       source: {
         code: `{queue.map((message) => (
   <Toast key={message.id} open onOpenChange={close(message.id)} variant={message.variant}>

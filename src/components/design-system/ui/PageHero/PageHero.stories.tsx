@@ -18,6 +18,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     title: 'Recent Arrivals',
@@ -48,13 +51,6 @@ export const Default = meta.story({
       <PageHero {...args} />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Recent Arrivals' })).toBeVisible();
   },
@@ -64,6 +60,10 @@ export const Default = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * With an icon when it adds a cue (a clock for what is new), without one when the title says it
+ * all. The icon is decorative; the title carries the meaning.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -81,10 +81,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'With an icon when it adds a cue (a clock for what is new), without one when the title says it all. The icon is decorative; the title carries the meaning.',
-      },
       source: {
         code: `<PageHero title="Recent Arrivals" icon="clock" description="…" />
 <PageHero title="About FitMySpace" description="…" />`,
@@ -100,6 +96,10 @@ export const WithIcon = meta.story({
  * With a search field
  * --------------------------------------------------------------- */
 
+/**
+ * A search page's hero leads to the search. Give the field `inline-size: 100%` and it spans the
+ * column, as wide as the text above it.
+ */
 export const WithSearch = meta.story({
   name: 'With a Search Field',
   render: () => (
@@ -120,10 +120,6 @@ export const WithSearch = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          "A search page's hero leads to the search. Give the field `inline-size: 100%` and it spans the column, as wide as the text above it.",
-      },
       source: {
         code: `<PageHero title="Everything in its place." description="…">
   <SearchField className={styles.search} label="Search products" name="query" />
@@ -142,6 +138,9 @@ export const WithSearch = meta.story({
  * With actions
  * --------------------------------------------------------------- */
 
+/**
+ * Buttons keep their own width and centre in a row under the text, the main action first.
+ */
 export const WithActions = meta.story({
   render: () => (
     <div style={{ width: '100%' }}>
@@ -159,14 +158,6 @@ export const WithActions = meta.story({
       </PageHero>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Buttons keep their own width and centre in a row under the text, the main action first.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Add a space' })).toBeVisible();
   },
@@ -176,6 +167,10 @@ export const WithActions = meta.story({
  * Long text
  * --------------------------------------------------------------- */
 
+/**
+ * A long title and description wrap inside the readable column, centred, instead of running across
+ * the page.
+ */
 export const LongText = meta.story({
   render: () => (
     <div style={{ width: '100%' }}>
@@ -185,12 +180,4 @@ export const LongText = meta.story({
       />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A long title and description wrap inside the readable column, centred, instead of running across the page.',
-      },
-    },
-  },
 });

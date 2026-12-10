@@ -47,6 +47,9 @@ function ChipPlayground({ selected, onSelectedChange, ...chipProps }: ComponentP
   return <Chip {...chipProps} selected={isSelected} onSelectedChange={handleSelectedChange} />;
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     children: 'Bathroom',
@@ -83,13 +86,6 @@ export const Default = meta.story({
   },
   // Keyed by the control, so changing `selected` in the panel starts the chip in that state.
   render: (args) => <ChipPlayground key={String(args.selected)} {...args} />,
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const chip = canvas.getByRole('button', { name: 'Bathroom' });
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
@@ -116,6 +112,11 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * Two sizes with the Button heights: `md` (40px) and `sm` (32px). Each is shown off and on: a chip
+ * rests on a pale brand tint, and the selected one adds a check mark, a full brand fill and a
+ * thicker edge.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -139,10 +140,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Two sizes with the Button heights: `md` (40px) and `sm` (32px). Each is shown off and on: a chip rests on a pale brand tint, and the selected one adds a check mark, a full brand fill and a thicker edge.',
-      },
       source: {
         code: `<Chip size="md" selected={false}>Medium</Chip>\n<Chip size="md" selected>Medium selected</Chip>\n<Chip size="sm" selected={false}>Small</Chip>`,
       },
@@ -165,6 +162,10 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * An icon helps people scan a long row of filters. It is decorative and hidden from screen
+ * readers, and the check mark takes its place while the chip is selected (Kitchen).
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -179,10 +180,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'An icon helps people scan a long row of filters. It is decorative and hidden from screen readers, and the check mark takes its place while the chip is selected (Kitchen).',
-      },
       source: {
         code: `<Chip size="md" selected={false} icon="bath">Bathroom</Chip>`,
       },
@@ -194,6 +191,10 @@ export const WithIcon = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` chip cannot be focused or toggled. Prefer hiding a filter that matches nothing;
+ * when you keep it, explain nearby why it is unavailable.
+ */
 export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -205,14 +206,6 @@ export const Disabled = meta.story({
       </Chip>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` chip cannot be focused or toggled. Prefer hiding a filter that matches nothing; when you keep it, explain nearby why it is unavailable.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Garage' })).toBeDisabled();
   },
@@ -222,6 +215,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states, off (top) and on (bottom), using the
+ * `storybook-addon-pseudo-states` plugin. You can also use the toolbar above the canvas to toggle
+ * these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -245,12 +243,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states, off (top) and on (bottom), using the `storybook-addon-pseudo-states` plugin. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       active: ['.pseudo-active'],
@@ -335,15 +327,16 @@ function RoomFilter() {
   );
 }
 
+/**
+ * A recipe for a filter bar. `role="group"` with `aria-labelledby` names the chips "Filter by
+ * room", any number can be on, and a `role="status"` line announces the new product count after
+ * each change. In the app, keep the selected rooms in the URL and pass them in as `selected`.
+ */
 export const RoomFilterExample = meta.story({
   name: 'Room Filter (A11y)',
   render: RoomFilter,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a filter bar. `role="group"` with `aria-labelledby` names the chips "Filter by room", any number can be on, and a `role="status"` line announces the new product count after each change. In the app, keep the selected rooms in the URL and pass them in as `selected`.',
-      },
       source: {
         code: `<Label id="room-filter-label" size="md">Filter by room</Label>\n<div role="group" aria-labelledby="room-filter-label">\n  {ROOMS.map((room) => (\n    <Chip\n      key={room.name}\n      size="md"\n      icon={room.icon}\n      selected={selectedRooms.includes(room.name)}\n      onSelectedChange={toggleRoom(room.name)}\n    >\n      {room.name}\n    </Chip>\n  ))}\n</div>\n<Text as="p" size="sm" role="status">{matchingProducts} products</Text>`,
       },

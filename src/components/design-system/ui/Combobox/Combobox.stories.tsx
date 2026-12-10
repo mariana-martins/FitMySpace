@@ -58,6 +58,11 @@ function FilteredCombobox({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Type in the field:
+ * the rooms that match appear below it. ArrowDown and ArrowUp move through them, Enter picks one,
+ * Escape closes the list.
+ */
 export const Default = meta.story({
   args: {
     label: 'Room',
@@ -90,10 +95,6 @@ export const Default = meta.story({
   render: ({ options: _options, ...args }) => <FilteredCombobox {...args} />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Type in the field: the rooms that match appear below it. ArrowDown and ArrowUp move through them, Enter picks one, Escape closes the list.',
-      },
       source: {
         code: `const [query, setQuery] = useState('');
 const options = rooms.filter((room) => room.label.toLowerCase().includes(query.toLowerCase()));
@@ -154,6 +155,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `sm` 40px, `md` 48px and `lg` 56px, the heights of `Input` and `Button`. The options in the list
+ * take the size of their field, so a small field never opens a list of big rows.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -169,10 +174,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`sm` 40px, `md` 48px and `lg` 56px, the heights of `Input` and `Button`. The options in the list take the size of their field, so a small field never opens a list of big rows.',
-      },
       source: {
         code: `<Combobox label="Room" size="sm" … />
 <Combobox label="Room" size="md" … />
@@ -202,6 +203,11 @@ const STORES: ComboboxOption[] = [
   },
 ];
 
+/**
+ * `iconStart` puts a decorative icon in the field, and each option can take an `icon` and a
+ * quieter `description`. A disabled option stays in the list, in the disabled colour, says why in
+ * its description, and is skipped by the arrow keys.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -215,10 +221,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`iconStart` puts a decorative icon in the field, and each option can take an `icon` and a quieter `description`. A disabled option stays in the list, in the disabled colour, says why in its description, and is skipped by the arrow keys.',
-      },
       source: {
         code: `<Combobox
   label="Store"
@@ -242,16 +244,12 @@ export const WithIcon = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A disabled combobox looks and behaves like a disabled `TextField`: it takes no focus and its
+ * list never opens.
+ */
 export const Disabled = meta.story({
   render: () => <FilteredCombobox label="Room" defaultInputValue="Kitchen" disabled />,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A disabled combobox looks and behaves like a disabled `TextField`: it takes no focus and its list never opens.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Room' })).toBeDisabled();
   },
@@ -261,6 +259,10 @@ export const Disabled = meta.story({
  * With an error
  * --------------------------------------------------------------- */
 
+/**
+ * `invalid` requires an `error`, exactly as in `TextField`: the message names the problem and the
+ * way out, is tied to the input with `aria-describedby`, and starts with a hidden "Error: ".
+ */
 export const WithError = meta.story({
   name: 'With an Error',
   render: () => (
@@ -276,10 +278,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`invalid` requires an `error`, exactly as in `TextField`: the message names the problem and the way out, is tied to the input with `aria-describedby`, and starts with a hidden "Error: ".',
-      },
       source: {
         code: `<Combobox
   label="Room"
@@ -302,6 +300,11 @@ export const WithError = meta.story({
  * Interactive pseudo states
  * --------------------------------------------------------------- */
 
+/**
+ * The field takes the states of `TextField` through `inputClassName`, shown with the
+ * `storybook-addon-pseudo-states` plugin. The highlighted option in the open list uses the soft
+ * sage of a highlighted `Select` option.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -330,12 +333,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'The field takes the states of `TextField` through `inputClassName`, shown with the `storybook-addon-pseudo-states` plugin. The highlighted option in the open list uses the soft sage of a highlighted `Select` option.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusWithin: ['.pseudo-focus-within'],
@@ -378,15 +375,17 @@ function RoomSearchRecipe() {
   );
 }
 
+/**
+ * Type "be": a screen reader hears "1 suggestion" from the status line. ArrowDown highlights
+ * **Bedroom** without moving the focus out of the field — the input says which option through
+ * `aria-activedescendant` — and Enter picks it, writes it into the field and tells the app, which
+ * shows what it did on the page. Type "garage" to hear "No rooms match".
+ */
 export const RoomSearch = meta.story({
   name: 'Room Search (A11y)',
   render: RoomSearchRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Type "be": a screen reader hears "1 suggestion" from the status line. ArrowDown highlights **Bedroom** without moving the focus out of the field — the input says which option through `aria-activedescendant` — and Enter picks it, writes it into the field and tells the app, which shows what it did on the page. Type "garage" to hear "No rooms match".',
-      },
       source: {
         code: `<Combobox
   label="Go to a room"

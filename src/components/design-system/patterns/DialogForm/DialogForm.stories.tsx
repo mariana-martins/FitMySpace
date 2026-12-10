@@ -173,15 +173,16 @@ function AddRoomDialog() {
  * Dialog form
  * --------------------------------------------------------------- */
 
+/**
+ * Press "Add room" and save with the field empty to see the error inside the dialog. Then name the
+ * room and save: the dialog closes, the focus returns to "Add room", the room joins the list, and
+ * the toast slides in.
+ */
 export const DialogForm = meta.story({
   name: 'Dialog Form (A11y)',
   render: AddRoomDialog,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Press "Add room" and save with the field empty to see the error inside the dialog. Then name the room and save: the dialog closes, the focus returns to "Add room", the room joins the list, and the toast slides in.',
-      },
       source: {
         code: `const justSaved = useRef(false);
 

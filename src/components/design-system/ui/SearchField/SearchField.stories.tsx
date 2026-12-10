@@ -17,6 +17,10 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Type to see the
+ * Clear button appear.
+ */
 export const Default = meta.story({
   args: {
     label: 'Search products',
@@ -63,14 +67,6 @@ export const Default = meta.story({
       <SearchField {...args} />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Type to see the Clear button appear.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('search', { name: 'Search products' })).toBeInTheDocument();
   },
@@ -94,6 +90,11 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `lg` (56px) for a hero search on the home page, `md` (48px, default) for a results page, and
+ * `sm` (40px) for a search inside a panel or filter bar. The Search button always matches the
+ * field height.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -112,10 +113,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`lg` (56px) for a hero search on the home page, `md` (48px, default) for a results page, and `sm` (40px) for a search inside a panel or filter bar. The Search button always matches the field height.',
-      },
       source: {
         code: `<SearchField size="lg" label="Search products" />`,
       },
@@ -127,6 +124,12 @@ export const AllSizes = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * Use the error only for a query people can fix, such as one that is too short. When `invalid` is
+ * `true`, TypeScript requires an `error` message. The field takes the error border and halo, and
+ * screen readers read the hint first, then the error. Nothing found or a failed request is not a
+ * field error: show it in the results area.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -142,10 +145,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the error only for a query people can fix, such as one that is too short. When `invalid` is `true`, TypeScript requires an `error` message. The field takes the error border and halo, and screen readers read the hint first, then the error. Nothing found or a failed request is not a field error: show it in the results area.',
-      },
       source: {
         code: `<SearchField\n  label="Search products"\n  invalid\n  error="Enter at least 2 characters to search."\n/>`,
       },
@@ -164,6 +163,14 @@ export const WithError = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the states with the `storybook-addon-pseudo-states` plugin:
+ *
+ * - **Empty** — no Clear button.
+ * - **With text** — the Clear button appears at the end of the field.
+ * - **Focus** — the field takes the `Input` focus style: a 2px sage edge and a pale halo.
+ * - **Disabled** — the field and both buttons are dimmed, and the Clear button is hidden.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -183,16 +190,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the states with the `storybook-addon-pseudo-states` plugin:\n\n' +
-          '- **Empty** — no Clear button.\n' +
-          '- **With text** — the Clear button appears at the end of the field.\n' +
-          '- **Focus** — the field takes the `Input` focus style: a 2px sage edge and a pale halo.\n' +
-          '- **Disabled** — the field and both buttons are dimmed, and the Clear button is hidden.',
-      },
-    },
     pseudo: {
       focusWithin: ['.pseudo-focus-within [role="presentation"]'],
     },

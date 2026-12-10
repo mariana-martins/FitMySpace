@@ -88,6 +88,11 @@ function FilterSheet({
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The sheet starts
+ * closed: press **Filters** to open it. Escape, the Close button, a click on the scrim or **Show
+ * 16 products** closes it, and the focus goes back to **Filters**.
+ */
 export const Default = meta.story({
   args: {
     side: 'end',
@@ -124,10 +129,6 @@ export const Default = meta.story({
   render: FilterSheet,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The sheet starts closed: press **Filters** to open it. Escape, the Close button, a click on the scrim or **Show 16 products** closes it, and the focus goes back to **Filters**.',
-      },
       source: {
         code: `<Sheet>
   <SheetTrigger asChild>
@@ -190,6 +191,12 @@ const SIDES = [
   { side: 'bottom', label: 'From the bottom' },
 ] as const;
 
+/**
+ * `start` and `end` run the full height, with the corners that face the page rounded; `bottom`
+ * runs the full width and grows only as tall as its content, up to the screen minus a 32px strip.
+ * `start` and `end` are logical, so in a right-to-left page they swap sides, and so does the
+ * slide.
+ */
 export const AllSides = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -221,10 +228,6 @@ export const AllSides = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`start` and `end` run the full height, with the corners that face the page rounded; `bottom` runs the full width and grows only as tall as its content, up to the screen minus a 32px strip. `start` and `end` are logical, so in a right-to-left page they swap sides, and so does the slide.',
-      },
       source: {
         code: `<SheetContent side="start">…</SheetContent>
 <SheetContent side="end">…</SheetContent>
@@ -242,6 +245,10 @@ export const AllSides = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `sm` for a menu or filters, `md` for the details of one item. On a phone both stop 32px short of
+ * the far edge, so the page stays in sight.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -268,10 +275,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`sm` for a menu or filters, `md` for the details of one item. On a phone both stop 32px short of the far edge, so the page stays in sight.',
-      },
       source: {
         code: `<SheetContent size="sm">…</SheetContent>
 <SheetContent size="md">…</SheetContent>`,
@@ -319,17 +322,14 @@ function FilterSheetWithStores() {
   );
 }
 
+/**
+ * When the body holds more than fits, only the body scrolls: the title stays at the top, the Close
+ * button in its corner, and the actions at the bottom, so **Show products** is always one press
+ * away.
+ */
 export const LongBody = meta.story({
   name: 'Long Body (Only the Body Scrolls)',
   render: FilterSheetWithStores,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'When the body holds more than fits, only the body scrolls: the title stays at the top, the Close button in its corner, and the actions at the bottom, so **Show products** is always one press away.',
-      },
-    },
-  },
   play: async () => {
     await expect(page().getByRole('button', { name: 'Stores' })).toBeEnabled();
   },

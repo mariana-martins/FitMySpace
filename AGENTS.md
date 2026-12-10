@@ -165,9 +165,10 @@ rules below are its essentials.
     `render: RoomDimensionsForm`, never wrapped as `render: () => <RoomDimensionsForm />`: the
     Storybook MCP prints the code of the function it is given, so the arrow shows an agent one
     line and the reference shows the whole recipe. Patterns follow the same rule;
-  - every story has a `/* --- Name --- */` header comment,
-    `parameters.docs.description.story`, a `play` test where it adds value, and
-    `docs.source.code` when the render is complex;
+  - every story has a `/* --- Name --- */` header comment, a JSDoc description right above its
+    export (`/** … */` then `export const Name = meta.story`), a `play` test where it adds value,
+    and `docs.source.code` when the render is complex. The Docs page and the Storybook MCP both
+    read the JSDoc; `parameters.docs.description.story` reaches the Docs page only, so never use it;
   - `play` takes `canvas` and `userEvent` from its context (`play: async ({ canvas, userEvent })`),
     never `within(canvasElement)` or the `userEvent` import; a helper that clicks receives that
     `userEvent` as an argument. `canvas` sees only the story, so what Radix renders in a portal
@@ -247,10 +248,10 @@ rules below are its essentials.
   (`http://localhost:6006/mcp`), live only while `npm run storybook` runs. Its
   `docs-show` returns the component's JSDoc, the props table (server docgen, on by default
   since Storybook 11), a section per entry of the meta's `subcomponents` and the code of the
-  first three stories, printed with the `@import` lines;
-  it never shows `parameters.docs` (story descriptions, `source.code`). The table merges a
-  discriminated union into loose optional props (`invalid?: boolean`) and leaves out inherited
-  native props, so the JSDoc says both. Without a dev server,
+  first three stories, printed with the `@import` lines and each story's JSDoc; it never shows
+  `parameters.docs` (`description`, `source.code`). The table merges a discriminated union into
+  loose optional props (`invalid?: boolean`) and leaves out inherited native props, so the JSDoc
+  says both. Without a dev server,
   `npx storybook tools docs show --id <id>` prints the same props and examples (ids from
   `npx storybook tools docs list`), and `npx storybook tools test run --changed` runs only the
   stories your uncommitted changes affect, before the full `npm run test:storybook`.

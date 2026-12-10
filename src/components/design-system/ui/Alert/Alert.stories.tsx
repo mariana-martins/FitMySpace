@@ -44,6 +44,9 @@ const EXAMPLES: Record<AlertVariant, { title: string; message: string }> = {
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     variant: 'information',
@@ -89,13 +92,6 @@ export const Default = meta.story({
       description: 'The message. Text only.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toBeVisible();
     await expect(
@@ -108,6 +104,11 @@ export const Default = meta.story({
  * All variants
  * --------------------------------------------------------------- */
 
+/**
+ * The four utility colours, each with its own icon and its own spoken prefix. Pick the colour that
+ * matches what happened, never the one that matches the mood: `warning` is for something that may
+ * go wrong, `error` for something that did.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <div
@@ -128,10 +129,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The four utility colours, each with its own icon and its own spoken prefix. Pick the colour that matches what happened, never the one that matches the mood: `warning` is for something that may go wrong, `error` for something that did.',
-      },
       source: {
         code: `<Alert variant="warning" title="Two people needed">
   This shelf is too tall to carry up the stairs alone.
@@ -145,6 +142,11 @@ export const AllVariants = meta.story({
  * Soft and fill
  * --------------------------------------------------------------- */
 
+/**
+ * `soft` is a tinted block with a coloured border, for a message beside other content. `fill` is
+ * solid, for a message that is the main thing on the screen, such as a failed payment. Warning is
+ * the exception in both: its text stays dark, because white on yellow never reaches 4.5:1.
+ */
 export const SoftAndFill = meta.story({
   name: 'Soft and Fill',
   render: () => (
@@ -168,20 +170,16 @@ export const SoftAndFill = meta.story({
       ))}
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`soft` is a tinted block with a coloured border, for a message beside other content. `fill` is solid, for a message that is the main thing on the screen, such as a failed payment. Warning is the exception in both: its text stays dark, because white on yellow never reaches 4.5:1.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * Without a title
  * --------------------------------------------------------------- */
 
+/**
+ * A one-line message needs no title. Pass the message as children and the region reads "Success:
+ * Added to your list.", with no heading added to the outline.
+ */
 export const WithoutTitle = meta.story({
   name: 'Without a Title',
   render: () => (
@@ -200,14 +198,6 @@ export const WithoutTitle = meta.story({
       </Alert>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A one-line message needs no title. Pass the message as children and the region reads "Success: Added to your list.", with no heading added to the outline.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent(
       'Error: The bank did not accept this card.',
@@ -220,6 +210,11 @@ export const WithoutTitle = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * Pass the name of another registry icon (`icon="map-pin"`) when the message is about something
+ * the default icon does not show: a place, a deadline. It stays decorative — the title and the
+ * spoken prefix carry the meaning.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -242,10 +237,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Pass the name of another registry icon (`icon="map-pin"`) when the message is about something the default icon does not show: a place, a deadline. It stays decorative — the title and the spoken prefix carry the meaning.',
-      },
       source: {
         code: `<Alert variant="warning" icon="map-pin" title="Pickup only">
   This wardrobe is too wide for the lift in your building.
@@ -302,15 +293,17 @@ function SaveRoomStatus() {
   );
 }
 
+/**
+ * The region is on the page **before** its text changes, which is what makes a screen reader
+ * announce the change. Before the first save it has no message, so it draws nothing but is already
+ * in the accessibility tree; then the same region moves from "Saving…" to "Room saved." The button
+ * stays outside it: an alert holds text only, so a control inside it would not be read.
+ */
 export const LiveUpdate = meta.story({
   name: 'Live Update (A11y)',
   render: SaveRoomStatus,
   parameters: {
     docs: {
-      description: {
-        story:
-          'The region is on the page **before** its text changes, which is what makes a screen reader announce the change. Before the first save it has no message, so it draws nothing but is already in the accessibility tree; then the same region moves from "Saving…" to "Room saved." The button stays outside it: an alert holds text only, so a control inside it would not be read.',
-      },
       source: {
         code: `const [saveState, setSaveState] = useState<SaveState>('idle');
 

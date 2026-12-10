@@ -42,6 +42,10 @@ const meta = preview.meta({
  * Wide Screen
  * --------------------------------------------------------------- */
 
+/**
+ * The brand, then the two groups of the sitemap in one row, and the small print under a faint
+ * line.
+ */
 export const WideScreen = meta.story({
   name: 'Wide Screen (A11y)',
   render: () => (
@@ -51,10 +55,6 @@ export const WideScreen = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The brand, then the two groups of the sitemap in one row, and the small print under a faint line.',
-      },
       source: {
         code: `<footer>
   <div className={styles.sitemap}>
@@ -95,6 +95,10 @@ export const WideScreen = meta.story({
  * On a Phone
  * --------------------------------------------------------------- */
 
+/**
+ * The same footer stacked: the brand, the rooms in their two columns, then Discover. Nothing hides
+ * behind a button: a footer is short enough to read whole.
+ */
 export const OnAPhone = meta.story({
   name: 'On a Phone (A11y)',
   render: () => (
@@ -102,14 +106,6 @@ export const OnAPhone = meta.story({
       <SampleFooter layout="narrow" />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The same footer stacked: the brand, the rooms in their two columns, then Discover. Nothing hides behind a button: a footer is short enough to read whole.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('navigation')).toHaveLength(2);
     await expect(canvas.getByRole('link', { name: 'About Us' })).toBeVisible();

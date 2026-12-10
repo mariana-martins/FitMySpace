@@ -122,17 +122,15 @@ function WrongValue() {
   );
 }
 
+/**
+ * Press "Save the space". **Use a field error:** the message appears under the width, says how to
+ * fix it, and is read when the field is reached. **Not a toast:** it would slide away from the
+ * bottom corner before the reader found the field. **Not an alert at the top:** it would send them
+ * searching for which field it meant.
+ */
 export const FieldError = meta.story({
   name: 'A Value Is Wrong: Field Error',
   render: WrongValue,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Press "Save the space". **Use a field error:** the message appears under the width, says how to fix it, and is read when the field is reached. **Not a toast:** it would slide away from the bottom corner before the reader found the field. **Not an alert at the top:** it would send them searching for which field it meant.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Width' })).not.toHaveAttribute(
       'aria-invalid',
@@ -157,6 +155,12 @@ export const FieldErrorInteraction = FieldError.extend({
  * Something to know here: alert
  * --------------------------------------------------------------- */
 
+/**
+ * **Use an alert, in place:** it sits next to the thing it is about and stays as long as it is
+ * true. **Not a toast:** the warning matters at the moment of buying, not for a few seconds after
+ * the page opens. **Not a dialog:** nothing has to be decided yet, so nothing should stop the
+ * reader.
+ */
 export const InlineAlert = meta.story({
   name: 'Something to Know Here: Alert',
   render: () => (
@@ -176,14 +180,6 @@ export const InlineAlert = meta.story({
       </div>
     </Situation>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '**Use an alert, in place:** it sits next to the thing it is about and stays as long as it is true. **Not a toast:** the warning matters at the moment of buying, not for a few seconds after the page opens. **Not a dialog:** nothing has to be decided yet, so nothing should stop the reader.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('status')).toHaveTextContent('Pickup only');
   },
@@ -234,15 +230,17 @@ function FinishedAction() {
   );
 }
 
+/**
+ * Press "Save the room". **Use a toast:** the row already says "Saved", so the toast only
+ * confirms, out of the way, and is announced politely. **Not an alert:** it would stay on the page
+ * long after the news is old. **Not a dialog:** an "OK" to press for something that went right is
+ * a step for nothing.
+ */
 export const FinishedToast = meta.story({
   name: 'An Action Finished: Toast',
   render: FinishedAction,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Press "Save the room". **Use a toast:** the row already says "Saved", so the toast only confirms, out of the way, and is announced politely. **Not an alert:** it would stay on the page long after the news is old. **Not a dialog:** an "OK" to press for something that went right is a step for nothing.',
-      },
       story: { height: '320px' },
     },
   },
@@ -265,6 +263,11 @@ export const FinishedToastInteraction = FinishedToast.extend({
  * Nothing found: empty state
  * --------------------------------------------------------------- */
 
+/**
+ * **Use an empty state:** in the place of the results, it says what to try and offers one way
+ * forward. **Not an error alert:** nothing broke, and a red box would say otherwise. **Not a
+ * toast:** the empty grid would stay, with nothing to explain it.
+ */
 export const NothingFound = meta.story({
   name: 'Nothing Found: Empty State',
   render: () => (
@@ -280,14 +283,6 @@ export const NothingFound = meta.story({
       </EmptyState>
     </Situation>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '**Use an empty state:** in the place of the results, it says what to try and offers one way forward. **Not an error alert:** nothing broke, and a red box would say otherwise. **Not a toast:** the empty grid would stay, with nothing to explain it.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'No products for “sofa”' })).toBeVisible();
   },
@@ -297,6 +292,14 @@ export const NothingFound = meta.story({
  * Cannot be undone: alert dialog
  * --------------------------------------------------------------- */
 
+/**
+ * Press "Delete room". **Use an alert dialog:** the loss cannot be reversed, so it is worth one
+ * question that cannot be walked away from — the focus starts on the safe answer, and clicking
+ * outside does not dismiss it. **Not a plain `Dialog`:** a `Dialog` closes on its scrim, and a
+ * reader who clicks past it never answered the question. **Not a toast with Undo:** there is no
+ * Undo for twelve products gone with their room (when there is, see Remove with Undo). **Not an
+ * alert:** a warning on the page does not stop the click that matters.
+ */
 export const CannotBeUndone = meta.story({
   name: 'Cannot Be Undone: Alert Dialog',
   render: () => (
@@ -340,10 +343,6 @@ export const CannotBeUndone = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Press "Delete room". **Use an alert dialog:** the loss cannot be reversed, so it is worth one question that cannot be walked away from — the focus starts on the safe answer, and clicking outside does not dismiss it. **Not a plain `Dialog`:** a `Dialog` closes on its scrim, and a reader who clicks past it never answered the question. **Not a toast with Undo:** there is no Undo for twelve products gone with their room (when there is, see Remove with Undo). **Not an alert:** a warning on the page does not stop the click that matters.',
-      },
       story: { height: '360px' },
     },
   },

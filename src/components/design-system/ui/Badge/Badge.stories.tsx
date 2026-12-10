@@ -25,6 +25,9 @@ const APPEARANCES: BadgeAppearance[] = ['soft', 'fill'];
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     children: 'In stock',
@@ -64,13 +67,6 @@ export const Default = meta.story({
       description: 'Decorative icon before the text. Hidden from screen readers.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('In stock')).toBeVisible();
   },
@@ -80,6 +76,23 @@ export const Default = meta.story({
  * All variants
  * --------------------------------------------------------------- */
 
+/**
+ * Six variants in the `soft` (top) and `fill` (bottom) appearances. `secondary` is the neutral
+ * choice for categories such as a store name; the utility variants carry a status.
+ *
+ * **When to use each appearance**
+ *
+ * - **`soft` (the default choice)** — categories and quiet statuses: the room, the store, "In
+ *   stock". Use it whenever badges repeat, such as on every card in a product grid, so they inform
+ *   without competing with each other or with the main action.
+ * - **`fill`** — the one label that must catch the eye before anything else in its group, such as
+ *   "New" on a product card. Use at most one `fill` badge per card or group; next to a `primary`
+ *   fill Button, prefer `soft`, so the badge does not read as a second button.
+ *
+ * A quick test: if every badge in the group were `fill`, keep `fill` only on the one people must
+ * notice first, and make the rest `soft`. Give the same status the same appearance on every page,
+ * so people learn it.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -96,14 +109,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Six variants in the `soft` (top) and `fill` (bottom) appearances. `secondary` is the neutral choice for categories such as a store name; the utility variants carry a status.\n\n' +
-          '**When to use each appearance**\n\n' +
-          '- **`soft` (the default choice)** — categories and quiet statuses: the room, the store, "In stock". Use it whenever badges repeat, such as on every card in a product grid, so they inform without competing with each other or with the main action.\n' +
-          '- **`fill`** — the one label that must catch the eye before anything else in its group, such as "New" on a product card. Use at most one `fill` badge per card or group; next to a `primary` fill Button, prefer `soft`, so the badge does not read as a second button.\n\n' +
-          'A quick test: if every badge in the group were `fill`, keep `fill` only on the one people must notice first, and make the rest `soft`. Give the same status the same appearance on every page, so people learn it.',
-      },
       source: {
         code: `<Badge variant="success" appearance="soft" size="md">Success</Badge>\n<Badge variant="success" appearance="fill" size="md">Success</Badge>`,
       },
@@ -115,6 +120,23 @@ export const AllVariants = meta.story({
  * All sizes and shapes
  * --------------------------------------------------------------- */
 
+/**
+ * Size and shape are set separately, so any size works with any shape.
+ *
+ * - **`md`** — 24px tall with 14px text (`Label` md). Use it for a status that sits next to body
+ *   text, such as "In stock" under a product description.
+ * - **`sm`** — 20px tall with 12px text (`Label` sm). Use it in dense places, such as the row of
+ *   labels at the top of a product card.
+ *
+ * Both heights are minimums: the badge grows with the text when people enlarge it or when the text
+ * wraps.
+ *
+ * - **`pill`** (default) — fully rounded ends. Use it for statuses and categories, such as "New"
+ *   or "Bathroom".
+ * - **`rounded`** — 4px corners. It reads as a tag, such as a store name on a product card.
+ *
+ * Give each shape one meaning across the page, so people learn what it stands for.
+ */
 export const AllSizes = meta.story({
   name: 'All Sizes and Shapes',
   render: () => (
@@ -139,16 +161,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Size and shape are set separately, so any size works with any shape.\n\n' +
-          '- **`md`** — 24px tall with 14px text (`Label` md). Use it for a status that sits next to body text, such as "In stock" under a product description.\n' +
-          '- **`sm`** — 20px tall with 12px text (`Label` sm). Use it in dense places, such as the row of labels at the top of a product card.\n\n' +
-          'Both heights are minimums: the badge grows with the text when people enlarge it or when the text wraps.\n\n' +
-          '- **`pill`** (default) — fully rounded ends. Use it for statuses and categories, such as "New" or "Bathroom".\n' +
-          '- **`rounded`** — 4px corners. It reads as a tag, such as a store name on a product card.\n\n' +
-          'Give each shape one meaning across the page, so people learn what it stands for.',
-      },
       source: {
         code: `<Badge variant="primary" appearance="soft" size="md">Medium pill</Badge>\n<Badge variant="secondary" appearance="soft" size="sm" shape="rounded">Small rounded</Badge>`,
       },
@@ -160,6 +172,10 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * An icon before the text helps scanning. It is decorative and hidden from screen readers, so the
+ * text alone must name the status.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -180,10 +196,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'An icon before the text helps scanning. It is decorative and hidden from screen readers, so the text alone must name the status.',
-      },
       source: {
         code: `<Badge variant="success" appearance="soft" size="md" icon="package-check">\n  In stock\n</Badge>`,
       },
@@ -199,6 +211,12 @@ export const WithIcon = meta.story({
  * Long text in a narrow space
  * --------------------------------------------------------------- */
 
+/**
+ * A badge takes the width of its text, even in a flex column or a grid cell that stretches its
+ * children, such as the details column of a product page. When the text is wider than the space,
+ * such as a long store name in a narrow card, it wraps inside the badge instead of spilling out of
+ * it. The dashed line marks the container.
+ */
 export const LongText = meta.story({
   name: 'Long Text in a Narrow Space',
   render: () => (
@@ -223,10 +241,6 @@ export const LongText = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A badge takes the width of its text, even in a flex column or a grid cell that stretches its children, such as the details column of a product page. When the text is wider than the space, such as a long store name in a narrow card, it wraps inside the badge instead of spilling out of it. The dashed line marks the container.',
-      },
       source: {
         code: `<div style={{ display: 'flex', flexDirection: 'column' }}>\n  <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n  <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">\n    The Home Organisation Company\n  </Badge>\n</div>`,
       },
@@ -255,6 +269,11 @@ export const LongText = meta.story({
  * Product card labels (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A recipe for a product card: soft badges for the room and the store, and a status badge whose
+ * text says what the colour means. The badges are plain text inside the card, read in order with
+ * the title.
+ */
 export const ProductCardLabels = meta.story({
   name: 'Product Card Labels (A11y)',
   render: () => (
@@ -294,10 +313,6 @@ export const ProductCardLabels = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a product card: soft badges for the room and the store, and a status badge whose text says what the colour means. The badges are plain text inside the card, read in order with the title.',
-      },
       source: {
         code: `<Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n<Badge variant="secondary" appearance="soft" size="sm" shape="rounded">IKEA</Badge>\n<Heading level={3} size="sm">Bamboo shower caddy</Heading>\n<Badge variant="success" appearance="soft" size="md" icon="package-check">In stock</Badge>`,
       },

@@ -19,6 +19,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     shape: 'text',
@@ -53,19 +56,17 @@ export const Default = meta.story({
         'Height of a rectangle, e.g. `8rem`. Without it, a rectangle keeps a 4:3 ratio. A circle takes its width as its height.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * Shapes
  * --------------------------------------------------------------- */
 
+/**
+ * Three shapes: `circle` for an avatar or icon (48px by default; its width sets its height),
+ * `rectangle` for an image or block (4:3 by default, or the `height` you give it), and `text` for
+ * lines of text.
+ */
 export const AllShapes = meta.story({
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
@@ -76,10 +77,6 @@ export const AllShapes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Three shapes: `circle` for an avatar or icon (48px by default; its width sets its height), `rectangle` for an image or block (4:3 by default, or the `height` you give it), and `text` for lines of text.',
-      },
       source: {
         code: `<Skeleton shape="circle" width="3rem" />\n<Skeleton shape="rectangle" width="8rem" height="6rem" />\n<Skeleton width="12rem" lines={3} />`,
       },
@@ -91,6 +88,11 @@ export const AllShapes = meta.story({
  * Text sizes
  * --------------------------------------------------------------- */
 
+/**
+ * A text skeleton matches the `Text` size it replaces: `lg` (18px), `md` (16px, default) and `sm`
+ * (14px). Each bar is as tall as the letters and each line as tall as a line of text, so the
+ * content arrives without shifting.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -109,10 +111,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A text skeleton matches the `Text` size it replaces: `lg` (18px), `md` (16px, default) and `sm` (14px). Each bar is as tall as the letters and each line as tall as a line of text, so the content arrives without shifting.',
-      },
       source: {
         code: `<Skeleton size="lg" lines={2} />\n<Skeleton size="md" lines={2} />\n<Skeleton size="sm" lines={2} />`,
       },
@@ -124,6 +122,12 @@ export const AllSizes = meta.story({
  * Loading card (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A recipe for a loading product grid: `Card`s with the same layout as the real ones. The
+ * skeletons are hidden from screen readers; the section is `aria-busy="true"` and a visually
+ * hidden `role="status"` says "Loading products…". When the products arrive, render them and drop
+ * both.
+ */
 export const LoadingCards = meta.story({
   name: 'Loading Product Cards (A11y)',
   render: () => (
@@ -154,10 +158,6 @@ export const LoadingCards = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a loading product grid: `Card`s with the same layout as the real ones. The skeletons are hidden from screen readers; the section is `aria-busy="true"` and a visually hidden `role="status"` says "Loading products…". When the products arrive, render them and drop both.',
-      },
       source: {
         code: `<section aria-label="Products" aria-busy="true">\n  <VisuallyHidden role="status">Loading products…</VisuallyHidden>\n  <ul>\n    <Card asChild padding="sm">\n      <li>\n        <Skeleton shape="rectangle" style={{ aspectRatio: '1' }} />\n        <Skeleton width="75%" />\n        <Skeleton size="sm" lines={2} />\n      </li>\n    </Card>\n  </ul>\n</section>`,
       },

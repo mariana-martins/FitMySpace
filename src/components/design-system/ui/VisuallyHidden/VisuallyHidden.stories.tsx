@@ -63,6 +63,11 @@ function SeenAndHeard({ heard, children }: { heard: string; children: ReactNode 
  * Default: a name that needs its row
  * --------------------------------------------------------------- */
 
+/**
+ * A "Remove" button in a list row. Sighted people see which row it is in; a screen reader listing
+ * the buttons would hear "Remove, Remove, Remove" without the hidden name. The visible word stays
+ * first.
+ */
 export const Default = meta.story({
   render: () => (
     <SeenAndHeard heard="“Remove Oak wall shelf, button”">
@@ -73,10 +78,6 @@ export const Default = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A "Remove" button in a list row. Sighted people see which row it is in; a screen reader listing the buttons would hear "Remove, Remove, Remove" without the hidden name. The visible word stays first.',
-      },
       source: {
         code: `<Button variant="secondary" appearance="outline" size="sm">
   Remove<VisuallyHidden> {product.name}</VisuallyHidden>
@@ -93,6 +94,10 @@ export const Default = meta.story({
  * A prefix the colour gives
  * --------------------------------------------------------------- */
 
+/**
+ * The red text and the icon say "this is an error" to the eye. `TextField` adds a hidden "Error: "
+ * before the message, so the field's description says it in words.
+ */
 export const ErrorPrefix = meta.story({
   name: 'A Prefix the Colour Gives',
   render: () => (
@@ -110,10 +115,6 @@ export const ErrorPrefix = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The red text and the icon say "this is an error" to the eye. `TextField` adds a hidden "Error: " before the message, so the field\'s description says it in words.',
-      },
       source: {
         code: `<span id={errorId}>
   <VisuallyHidden>Error: </VisuallyHidden>
@@ -133,6 +134,10 @@ export const ErrorPrefix = meta.story({
  * What the arrow means
  * --------------------------------------------------------------- */
 
+/**
+ * The arrow tells the eye the link leaves the site. `Link` with `opensInNewTab` hides the arrow
+ * from screen readers and says " (opens in a new tab)" instead.
+ */
 export const NewTab = meta.story({
   name: 'What the Arrow Means',
   render: () => (
@@ -144,10 +149,6 @@ export const NewTab = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The arrow tells the eye the link leaves the site. `Link` with `opensInNewTab` hides the arrow from screen readers and says " (opens in a new tab)" instead.',
-      },
       source: {
         code: `<ArrowIcon aria-hidden="true" />
 <VisuallyHidden> (opens in a new tab)</VisuallyHidden>`,
@@ -165,6 +166,11 @@ export const NewTab = meta.story({
  * A status nobody needs to see
  * --------------------------------------------------------------- */
 
+/**
+ * Grey placeholders tell the eye that products are coming. A hidden status region tells the screen
+ * reader, and is updated when they arrive ("16 products"). It stays on the page between messages,
+ * so each change is read.
+ */
 export const LiveStatus = meta.story({
   name: 'A Status Nobody Needs to See',
   render: () => (
@@ -187,10 +193,6 @@ export const LiveStatus = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Grey placeholders tell the eye that products are coming. A hidden status region tells the screen reader, and is updated when they arrive ("16 products"). It stays on the page between messages, so each change is read.',
-      },
       source: {
         code: `<VisuallyHidden role="status">{isPending ? 'Loading products…' : \`\${count} products\`}</VisuallyHidden>`,
       },

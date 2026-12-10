@@ -26,6 +26,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     children: 'Button',
@@ -57,13 +60,6 @@ export const Default = meta.story({
       description: 'Where to place the icon relative to the text.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     await expect(button).toBeInTheDocument();
@@ -75,6 +71,9 @@ export const Default = meta.story({
  * All variants — Fill
  * --------------------------------------------------------------- */
 
+/**
+ * Fill buttons are solid and provide high emphasis. They are ideal for primary actions on a page.
+ */
 export const FillVariants = meta.story({
   name: 'All Variants (Fill)',
   render: () => (
@@ -99,14 +98,6 @@ export const FillVariants = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Fill buttons are solid and provide high emphasis. They are ideal for primary actions on a page.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
@@ -117,6 +108,10 @@ export const FillVariants = meta.story({
  * All variants — Outline
  * --------------------------------------------------------------- */
 
+/**
+ * Outline buttons have a transparent background and visible border. They are perfect for secondary
+ * actions that shouldn't distract from the primary focus.
+ */
 export const OutlineVariants = meta.story({
   name: 'All Variants (Outline)',
   render: () => (
@@ -141,20 +136,17 @@ export const OutlineVariants = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Outline buttons have a transparent background and visible border. They are perfect for secondary actions that shouldn't distract from the primary focus.",
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * All variants — Ghost
  * --------------------------------------------------------------- */
 
+/**
+ * Ghost buttons have no border or background until they are hovered, pressed or focused. Use them
+ * for low-emphasis actions and for controls inside other components. They keep the same size as
+ * fill and outline buttons.
+ */
 export const GhostVariants = meta.story({
   name: 'All Variants (Ghost)',
   render: () => (
@@ -179,14 +171,6 @@ export const GhostVariants = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Ghost buttons have no border or background until they are hovered, pressed or focused. Use them for low-emphasis actions and for controls inside other components. They keep the same size as fill and outline buttons.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Information' })).toBeInTheDocument();
@@ -197,6 +181,11 @@ export const GhostVariants = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The button comes in 4 sizes, 32, 40, 48 and 56px tall: `sm`, `md` and `lg` match the Input
+ * sizes, so a button lines up with the field next to it. Size `md` is the default standard size.
+ * Use `lg` for prominent calls to action, and `sm` or `xs` for dense layouts.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -214,14 +203,6 @@ export const AllSizes = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The button comes in 4 sizes, 32, 40, 48 and 56px tall: `sm`, `md` and `lg` match the Input sizes, so a button lines up with the field next to it. Size `md` is the default standard size. Use `lg` for prominent calls to action, and `sm` or `xs` for dense layouts.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Large' })).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Extra Small' })).toBeInTheDocument();
@@ -232,6 +213,10 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * Icons can be added to the start (default) or end of the button text. The gap spacing and icon
+ * size are automatically adjusted based on the button's size token.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -255,10 +240,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          "Icons can be added to the start (default) or end of the button text. The gap spacing and icon size are automatically adjusted based on the button's size token.",
-      },
       source: {
         code: `<Button icon="plus">Add Item</Button>\n<Button icon="arrow-right" iconPosition="end">Continue</Button>`,
       },
@@ -270,6 +251,11 @@ export const WithIcon = meta.story({
  * Icon-only
  * --------------------------------------------------------------- */
 
+/**
+ * Icon-only buttons **require** the `aria-label` prop — TypeScript will error if it is omitted.
+ * This ensures screen readers always announce the button's purpose. They are perfectly square, as
+ * wide as the size is tall (32px at `xs`, above the 24×24 minimum of WCAG 2.5.8).
+ */
 export const IconOnly = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -285,14 +271,6 @@ export const IconOnly = meta.story({
       <Button variant="warning" appearance="fill" size="xs" icon="star" aria-label="Favourite" />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Icon-only buttons **require** the `aria-label` prop — TypeScript will error if it is omitted. This ensures screen readers always announce the button's purpose. They are perfectly square, as wide as the size is tall (32px at `xs`, above the 24×24 minimum of WCAG 2.5.8).",
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const addBtn = canvas.getByRole('button', { name: 'Add item' });
     await expect(addBtn).toBeInTheDocument();
@@ -304,6 +282,10 @@ export const IconOnly = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A standard disabled state that removes pointer events and adjusts colours according to the
+ * design system semantic tokens.
+ */
 export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
@@ -321,20 +303,17 @@ export const Disabled = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A standard disabled state that removes pointer events and adjusts colours according to the design system semantic tokens.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * Long label
  * --------------------------------------------------------------- */
 
+/**
+ * In a 16rem column — about a phone — a label too long for one line wraps onto two balanced lines
+ * and the button grows taller; the short one next to it keeps its single line and height. Nothing
+ * pushes the page sideways.
+ */
 export const LongLabel = meta.story({
   render: () => (
     <div
@@ -360,14 +339,6 @@ export const LongLabel = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'In a 16rem column — about a phone — a label too long for one line wraps onto two balanced lines and the button grows taller; the short one next to it keeps its single line and height. Nothing pushes the page sideways.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const longButton = canvas.getByRole('button', { name: 'View at Howards Storage World' });
     const shortButton = canvas.getByRole('button', { name: 'Save' });
@@ -382,6 +353,11 @@ export const LongLabel = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the different interactive states of the button using the
+ * `storybook-addon-pseudo-states` plugin. You can also use the toolbar above the canvas to toggle
+ * these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -401,12 +377,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the different interactive states of the button using the `storybook-addon-pseudo-states` plugin. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       active: ['.pseudo-active'],
@@ -434,6 +404,12 @@ function toTitleCase(word: string) {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
+/**
+ * Every variant (rows) in every interactive state (columns), for fill, outline and ghost, for
+ * visual review. Contrast in these states is enforced by `tokens/tokens.contrast.test.ts`: the
+ * pseudo-states addon only applies hover, active and focus styles in the Storybook UI, not in the
+ * automated test runner, so axe cannot check them here.
+ */
 export const AllVariantsPseudoStates = meta.story({
   name: 'All Variants (Pseudo States)',
   render: () => (
@@ -513,13 +489,6 @@ export const AllVariantsPseudoStates = meta.story({
     await expect(canvas.getAllByRole('button', { name: 'Button' })).toHaveLength(72);
   },
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Every variant (rows) in every interactive state (columns), for fill, outline and ghost, for visual review. ' +
-          'Contrast in these states is enforced by `tokens/tokens.contrast.test.ts`: the pseudo-states addon only applies hover, active and focus styles in the Storybook UI, not in the automated test runner, so axe cannot check them here.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       active: ['.pseudo-active'],
@@ -532,6 +501,11 @@ export const AllVariantsPseudoStates = meta.story({
  * asChild
  * --------------------------------------------------------------- */
 
+/**
+ * The `asChild` prop uses Radix `Slot` to render the Button as its child element (e.g. `<a>` or
+ * Next.js `<Link>`). All button styles and classes are merged onto the child seamlessly without
+ * adding an extra wrapper node.
+ */
 export const AsChild = meta.story({
   name: 'asChild (Link)',
   render: () => (
@@ -551,15 +525,6 @@ export const AsChild = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The `asChild` prop uses Radix `Slot` to render the Button as its child element (e.g. `<a>` or Next.js `<Link>`). ' +
-          'All button styles and classes are merged onto the child seamlessly without adding an extra wrapper node.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Visit Example' });
     await expect(link).toBeInTheDocument();
@@ -571,6 +536,10 @@ export const AsChild = meta.story({
  * Click behaviour
  * --------------------------------------------------------------- */
 
+/**
+ * `onClick` fires for enabled buttons, from a pointer click or the keyboard. A disabled `asChild`
+ * link keeps its link semantics, so the Button blocks both the handler and the navigation itself.
+ */
 export const ClickBehaviour = meta.story({
   args: {
     onClick: fn(),
@@ -588,15 +557,6 @@ export const ClickBehaviour = meta.story({
       </Button>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`onClick` fires for enabled buttons, from a pointer click or the keyboard. ' +
-          'A disabled `asChild` link keeps its link semantics, so the Button blocks both the handler and the navigation itself.',
-      },
-    },
-  },
   play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Save' })).toBeEnabled();
     await expect(args.onClick).not.toHaveBeenCalled();

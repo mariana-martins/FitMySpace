@@ -74,6 +74,15 @@ function StorePopover(contentProps: PopoverContentProps) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The popover starts
+ * closed: press **Stores** to open it. The focus moves to the first store; Escape or **Done**
+ * closes it and gives the focus back to the button, and a click anywhere else closes it too.
+ *
+ * `side` is a preference, not an order: when the window has no room on that side — "top" with the
+ * button near the top of the window — Radix opens the panel on the other side, and shrinks it to
+ * the room left, with the panel scrolling.
+ */
 export const Default = meta.story({
   args: {
     size: 'sm',
@@ -117,11 +126,6 @@ export const Default = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The popover starts closed: press **Stores** to open it. The focus moves to the first store; Escape or **Done** closes it and gives the focus back to the button, and a click anywhere else closes it too.\n\n' +
-          '`side` is a preference, not an order: when the window has no room on that side — "top" with the button near the top of the window — Radix opens the panel on the other side, and shrinks it to the room left, with the panel scrolling.',
-      },
       story: { height: '40rem' },
       source: {
         code: `<Popover>
@@ -186,6 +190,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `sm` for a list of options, `md` when each option needs a line of help. Both are capped by the
+ * space on screen, so a popover never runs off a phone.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -210,10 +218,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`sm` for a list of options, `md` when each option needs a line of help. Both are capped by the space on screen, so a popover never runs off a phone.',
-      },
       source: {
         code: `<PopoverContent size="sm">…</PopoverContent>
 <PopoverContent size="md">…</PopoverContent>`,
@@ -230,6 +234,11 @@ export const AllSizes = meta.story({
  * Without a footer
  * --------------------------------------------------------------- */
 
+/**
+ * Switches change the page as soon as they are flipped, so there is nothing to confirm and no
+ * footer: Escape, a click outside or a second press of **Display** closes it. `align="end"` lines
+ * the panel up with the right edge of a button at the end of a toolbar.
+ */
 export const WithoutFooter = meta.story({
   name: 'Without a Footer (Display Options)',
   render: () => (
@@ -256,10 +265,6 @@ export const WithoutFooter = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Switches change the page as soon as they are flipped, so there is nothing to confirm and no footer: Escape, a click outside or a second press of **Display** closes it. `align="end"` lines the panel up with the right edge of a button at the end of a toolbar.',
-      },
       source: {
         code: `<PopoverContent size="md" align="end">
   <PopoverTitle>Display</PopoverTitle>
@@ -355,15 +360,17 @@ function StoreFilterRecipe() {
   );
 }
 
+/**
+ * Each store applies as soon as it is ticked, and the count below says the result through
+ * `role="status"` while the panel is still open. The trigger keeps its name and adds the number
+ * chosen ("Stores (2)"), and fills in, so the filter is visible when the panel is closed.
+ * **Clear** empties the choice without closing; **Done** only closes.
+ */
 export const StoreFilter = meta.story({
   name: 'Store Filter (A11y)',
   render: StoreFilterRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Each store applies as soon as it is ticked, and the count below says the result through `role="status"` while the panel is still open. The trigger keeps its name and adds the number chosen ("Stores (2)"), and fills in, so the filter is visible when the panel is closed. **Clear** empties the choice without closing; **Done** only closes.',
-      },
       source: {
         code: `const [stores, setStores] = useState<string[]>([]);
 

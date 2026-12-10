@@ -41,6 +41,9 @@ async function chooseOption(
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     placeholder: 'Choose a store',
@@ -90,13 +93,6 @@ export const Default = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const select = canvas.getByRole('combobox', { name: 'Store' });
     await expect(select).toHaveTextContent('Choose a store');
@@ -122,6 +118,11 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The select comes in 3 sizes with the same heights as `Input`, so a select and a text field of
+ * the same size line up. Size `md` is the default standard size. Match the `Label` size to the
+ * field.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -158,10 +159,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The select comes in 3 sizes with the same heights as `Input`, so a select and a text field of the same size line up. Size `md` is the default standard size. Match the `Label` size to the field.',
-      },
       source: {
         code: `<Label as="label" htmlFor="store" size="lg">Store</Label>\n<Select id="store" size="lg">…</Select>`,
       },
@@ -177,6 +174,10 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * An icon before the value hints at what the list holds. It is decorative and hidden from screen
+ * readers; the visible label gives the select its name.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -192,10 +193,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'An icon before the value hints at what the list holds. It is decorative and hidden from screen readers; the visible label gives the select its name.',
-      },
       source: {
         code: `<Label as="label" htmlFor="store">Store</Label>\n<Select id="store" placeholder="Choose a store" iconStart="store">\n  <SelectItem value="ikea">IKEA</SelectItem>\n  …\n</Select>`,
       },
@@ -207,6 +204,12 @@ export const WithIcon = meta.story({
  * Disabled and invalid
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` select cannot be focused or opened. An `invalid` select shows the error colour, but
+ * the bare `Select` does not draw a message and cannot require one: render it yourself and link it
+ * with `aria-describedby`, as here. In a form, use `SelectField`: it draws the message, links it,
+ * and TypeScript requires an `error` whenever `invalid` is `true`.
+ */
 export const Disabled = meta.story({
   name: 'Disabled and Invalid',
   render: () => (
@@ -250,14 +253,6 @@ export const Disabled = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` select cannot be focused or opened. An `invalid` select shows the error colour, but the bare `Select` does not draw a message and cannot require one: render it yourself and link it with `aria-describedby`, as here. In a form, use `SelectField`: it draws the message, links it, and TypeScript requires an `error` whenever `invalid` is `true`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Delivery store' })).toBeDisabled();
     const pickupStore = canvas.getByRole('combobox', { name: 'Pickup store' });
@@ -272,6 +267,13 @@ export const Disabled = meta.story({
  * Width in a Layout
  * --------------------------------------------------------------- */
 
+/**
+ * The select has no width of its own, like a native `<select>`. In a column that aligns its
+ * children to the start, such as a filter beside the results, it is as wide as its value; in a
+ * column that stretches them, such as a form field, it fills the column. To keep one width
+ * whatever is chosen, give it a width: a class on the select, or the column it sits in. The dashed
+ * lines mark the columns.
+ */
 export const WidthInLayout = meta.story({
   name: 'Width in a Layout',
   render: () => (
@@ -321,10 +323,6 @@ export const WidthInLayout = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The select has no width of its own, like a native `<select>`. In a column that aligns its children to the start, such as a filter beside the results, it is as wide as its value; in a column that stretches them, such as a form field, it fills the column. To keep one width whatever is chosen, give it a width: a class on the select, or the column it sits in. The dashed lines mark the columns.',
-      },
       source: {
         code: `<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>\n  <Label as="label" htmlFor="store" size="sm">Store</Label>\n  <Select id="store" size="sm" defaultValue="ikea">…</Select>\n</div>`,
       },
@@ -355,6 +353,22 @@ export const WidthInLayout = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states of the trigger using the `storybook-addon-pseudo-states`
+ * plugin. Only the edge of the field changes:
+ *
+ * - **Default** — a 1px neutral border.
+ * - **Hover** — the border turns darker, a hint that the field can be opened. Invalid, disabled
+ *   and open fields keep their own border.
+ * - **Focus** — keyboard focus (`:focus-visible`) thickens the border to 2px in the brand colour,
+ *   adds a pale brand halo around the field and colours the chevron. The open list uses the same
+ *   look, so focus stays visible while people pick an option.
+ * - **Invalid + focus** — the same 2px edge and halo in the error colour, so the field still reads
+ *   as invalid while focused.
+ *
+ * `className` goes to the trigger `<button>`. You can also use the toolbar above the canvas to
+ * toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -403,17 +417,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states of the trigger using the `storybook-addon-pseudo-states` plugin. Only the edge of the field changes:\n\n' +
-          '- **Default** — a 1px neutral border.\n' +
-          '- **Hover** — the border turns darker, a hint that the field can be opened. Invalid, disabled and open fields keep their own border.\n' +
-          '- **Focus** — keyboard focus (`:focus-visible`) thickens the border to 2px in the brand colour, adds a pale brand halo around the field and colours the chevron. The open list uses the same look, so focus stays visible while people pick an option.\n' +
-          '- **Invalid + focus** — the same 2px edge and halo in the error colour, so the field still reads as invalid while focused.\n\n' +
-          '`className` goes to the trigger `<button>`. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusVisible: ['.pseudo-focus-visible'],
@@ -425,6 +428,12 @@ export const PseudoStates = meta.story({
  * Sort menu (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A recipe for a results toolbar: the bare `Select` next to a short inline label. The `Label` uses
+ * `htmlFor`, so the select is named "Sort by" and clicking the label focuses it. The select takes
+ * the rest of the row (`flex: 1`), so it keeps its width whichever order is chosen. No
+ * placeholder: a sort order always has a value.
+ */
 export const SortMenu = meta.story({
   name: 'Sort Menu (A11y)',
   render: () => (
@@ -456,10 +465,6 @@ export const SortMenu = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a results toolbar: the bare `Select` next to a short inline label. The `Label` uses `htmlFor`, so the select is named "Sort by" and clicking the label focuses it. The select takes the rest of the row (`flex: 1`), so it keeps its width whichever order is chosen. No placeholder: a sort order always has a value.',
-      },
       source: {
         code: `<Label as="label" htmlFor="sort-results" size="sm">Sort by</Label>\n<Select id="sort-results" size="sm" defaultValue="relevance" iconStart="arrow-up-down" style={{ flex: 1 }}>\n  <SelectItem value="relevance">Relevance</SelectItem>\n  <SelectItem value="price-ascending">Price: low to high</SelectItem>\n  …\n</Select>`,
       },

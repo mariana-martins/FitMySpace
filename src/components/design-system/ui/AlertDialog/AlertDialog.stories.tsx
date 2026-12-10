@@ -91,6 +91,11 @@ function DeleteRoomDialog(contentProps: AlertDialogContentProps) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The dialog starts
+ * closed: press **Delete Bedroom** to open it, and Escape or **Keep room** to leave it without
+ * deleting anything.
+ */
 export const Default = meta.story({
   args: {
     size: 'sm',
@@ -117,10 +122,6 @@ export const Default = meta.story({
   render: DeleteRoomDialog,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The dialog starts closed: press **Delete Bedroom** to open it, and Escape or **Keep room** to leave it without deleting anything.',
-      },
       source: {
         code: `<AlertDialog>
   <AlertDialogTrigger asChild>
@@ -160,6 +161,11 @@ const SIZE_TRIGGERS = [
   { size: 'md', label: 'Medium alert dialog' },
 ] as const;
 
+/**
+ * `sm` for a question about one thing, `md` when the description has to name several things that
+ * are affected. On a narrow screen the margin around the dialog shrinks from 24px to 16px, and the
+ * two answers stack one under the other, each across the whole width.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -196,10 +202,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`sm` for a question about one thing, `md` when the description has to name several things that are affected. On a narrow screen the margin around the dialog shrinks from 24px to 16px, and the two answers stack one under the other, each across the whole width.',
-      },
       source: {
         code: `<AlertDialogContent size="md">
   <AlertDialogTitle>Medium alert dialog</AlertDialogTitle>
@@ -219,6 +221,14 @@ export const AllSizes = meta.story({
  * Where the focus starts
  * --------------------------------------------------------------- */
 
+/**
+ * Three dialogs, three starting points. The first is the default: the focus starts on **Keep
+ * room**, the answer that changes nothing, so the way out is already under the key before a wrong
+ * Enter can delete anything — and it stays there even though the safe answer is written first in
+ * one dialog and second in the other. The second starts on **Sign in**, because that is what the
+ * reader came for. The third has one answer and nothing to decide, so the focus starts on the
+ * title and the reader hears the sentence first.
+ */
 export const InitialFocus = meta.story({
   name: 'Initial Focus (Cancel, Action or Title)',
   render: () => (
@@ -302,10 +312,6 @@ export const InitialFocus = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Three dialogs, three starting points. The first is the default: the focus starts on **Keep room**, the answer that changes nothing, so the way out is already under the key before a wrong Enter can delete anything — and it stays there even though the safe answer is written first in one dialog and second in the other. The second starts on **Sign in**, because that is what the reader came for. The third has one answer and nothing to decide, so the focus starts on the title and the reader hears the sentence first.',
-      },
       source: {
         code: `<AlertDialogContent>                      {/* the default: focus on Cancel */}
 <AlertDialogContent initialFocus="action"> {/* the action is the expected one */}
@@ -331,6 +337,12 @@ const AFFECTED_ITEMS = [
   'One note: “the shelf above the bed needs the long anchors”.',
 ];
 
+/**
+ * When the consequence is a list, it goes in `AlertDialogBody`, and the dialog never grows past
+ * the viewport: the title and the description stay at the top, the two answers stay at the bottom,
+ * and only the body scrolls. Keep the description to the summary and the list to the items, so the
+ * reader hears the shape of it before reading the details.
+ */
 export const LongBody = meta.story({
   name: 'Long Body (Only the Body Scrolls)',
   render: () => (
@@ -375,10 +387,6 @@ export const LongBody = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When the consequence is a list, it goes in `AlertDialogBody`, and the dialog never grows past the viewport: the title and the description stay at the top, the two answers stay at the bottom, and only the body scrolls. Keep the description to the summary and the list to the items, so the reader hears the shape of it before reading the details.',
-      },
       source: {
         code: `<AlertDialogContent size="md">
   <AlertDialogTitle>Delete “Bedroom”?</AlertDialogTitle>
@@ -458,15 +466,18 @@ function ExpiredSessionDialog() {
   );
 }
 
+/**
+ * Not every alert dialog opens from a trigger. This one opens when something happens to the page,
+ * so the app owns `open` and there is no `AlertDialogTrigger` — which means there is no button for
+ * Radix to hand the focus back to when the dialog closes, and the page has to be ready for
+ * wherever the focus lands next. The action answers and says what happened in a `role="status"`
+ * line; Escape and **Not now** change nothing.
+ */
 export const SessionExpired = meta.story({
   name: 'Session Expired (A11y)',
   render: ExpiredSessionDialog,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Not every alert dialog opens from a trigger. This one opens when something happens to the page, so the app owns `open` and there is no `AlertDialogTrigger` — which means there is no button for Radix to hand the focus back to when the dialog closes, and the page has to be ready for wherever the focus lands next. The action answers and says what happened in a `role="status"` line; Escape and **Not now** change nothing.',
-      },
       source: {
         code: `const [open, setOpen] = useState(false);
 
@@ -503,17 +514,13 @@ export const SessionExpired = meta.story({
  * safe answer, the scrim that does not close, and Escape.
  * --------------------------------------------------------------- */
 
+/**
+ * Test-only: opens the delete dialog, checks that the focus starts on the safe answer, that the
+ * scrim does not close it, and that Escape gives the focus back to the button that opened it.
+ */
 export const DefaultInteraction = Default.extend({
   name: 'Default: Interaction (Test Only)',
   tags: ['!dev', '!autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Test-only: opens the delete dialog, checks that the focus starts on the safe answer, that the scrim does not close it, and that Escape gives the focus back to the button that opened it.',
-      },
-    },
-  },
   play: async ({ userEvent }) => {
     await userEvent.click(page().getByRole('button', { name: 'Delete Bedroom' }));
 

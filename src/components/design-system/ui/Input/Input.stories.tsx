@@ -20,6 +20,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     placeholder: 'e.g. Living room',
@@ -61,13 +64,6 @@ export const Default = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAttribute('type', 'text');
@@ -93,6 +89,11 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The input comes in 3 sizes, 56, 48 and 40px tall. Size `md` is the default standard size. Use
+ * `lg` for prominent fields such as a hero search, and `sm` for dense layouts such as filters.
+ * Match the `Label` size to the field.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -117,10 +118,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The input comes in 3 sizes, 56, 48 and 40px tall. Size `md` is the default standard size. Use `lg` for prominent fields such as a hero search, and `sm` for dense layouts such as filters. Match the `Label` size to the field.',
-      },
       source: {
         code: `<Label as="label" htmlFor="room-name" size="lg">Room name</Label>\n<Input id="room-name" size="lg" />`,
       },
@@ -136,6 +133,11 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * Icons can be added to the start (`iconStart`) or end (`iconEnd`) of the field. They are
+ * decorative, hidden from screen readers, and sized by the field's size token. An icon never
+ * replaces the visible label.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -168,10 +170,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          "Icons can be added to the start (`iconStart`) or end (`iconEnd`) of the field. They are decorative, hidden from screen readers, and sized by the field's size token. An icon never replaces the visible label.",
-      },
       source: {
         code: `<Label as="label" htmlFor="search-furniture">Search furniture</Label>\n<Input id="search-furniture" type="search" iconStart="search" />`,
       },
@@ -187,6 +185,12 @@ export const WithIcon = meta.story({
  * With unit
  * --------------------------------------------------------------- */
 
+/**
+ * The `unit` sits after a hairline divider, with aligned digits. It is part of the accessible
+ * description, so a screen reader announces "Depth, 240, cm". For measurements, keep the default
+ * text type and set `inputMode="decimal"`: mobile keyboards show digits, and the field avoids the
+ * known problems of `type="number"`.
+ */
 export const WithUnit = meta.story({
   render: () => (
     <div
@@ -210,10 +214,6 @@ export const WithUnit = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The `unit` sits after a hairline divider, with aligned digits. It is part of the accessible description, so a screen reader announces "Depth, 240, cm". For measurements, keep the default text type and set `inputMode="decimal"`: mobile keyboards show digits, and the field avoids the known problems of `type="number"`.',
-      },
       source: {
         code: `<Label as="label" htmlFor="depth">Depth</Label>\n<Input id="depth" inputMode="decimal" unit="cm" />`,
       },
@@ -257,15 +257,15 @@ function PasswordWithToggle() {
   );
 }
 
+/**
+ * Use `endAction` for an interactive control inside the field, such as "Show password" or "Clear
+ * search". Unlike `iconStart` / `iconEnd`, it stays visible to screen readers, receives its own
+ * clicks and follows the input in the Tab order. Give it its own accessible name.
+ */
 export const WithEndAction = meta.story({
   render: PasswordWithToggle,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use `endAction` for an interactive control inside the field, such as "Show password" or "Clear search". ' +
-          'Unlike `iconStart` / `iconEnd`, it stays visible to screen readers, receives its own clicks and follows the input in the Tab order. Give it its own accessible name.',
-      },
       source: {
         code: `<Label as="label" htmlFor="password">Password</Label>\n<Input\n  id="password"\n  type={isPasswordVisible ? 'text' : 'password'}\n  endAction={\n    <Button\n      variant="secondary"\n      appearance="ghost"\n      size="xs"\n      icon={isPasswordVisible ? 'eye-off' : 'eye'}\n      aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}\n      onClick={togglePasswordVisibility}\n    />\n  }\n/>`,
       },
@@ -297,6 +297,13 @@ export const WithEndActionInteraction = WithEndAction.extend({
  * Invalid
  * --------------------------------------------------------------- */
 
+/**
+ * The `invalid` prop sets `aria-invalid="true"` and switches the border and focus halo to the
+ * error colour. Set it only after validation. The bare `Input` does not draw a message and cannot
+ * require one, so render it yourself and link it with `aria-describedby`, as here; the unit is
+ * added to the description after it. In a form, use `TextField`: it draws the message, links it,
+ * and TypeScript requires an `error` whenever `invalid` is `true`.
+ */
 export const Invalid = meta.story({
   render: () => (
     <div style={{ width: '20rem', maxWidth: '100%' }}>
@@ -324,14 +331,6 @@ export const Invalid = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The `invalid` prop sets `aria-invalid="true"` and switches the border and focus halo to the error colour. Set it only after validation. The bare `Input` does not draw a message and cannot require one, so render it yourself and link it with `aria-describedby`, as here; the unit is added to the description after it. In a form, use `TextField`: it draws the message, links it, and TypeScript requires an `error` whenever `invalid` is `true`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room depth' });
     await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -343,6 +342,11 @@ export const Invalid = meta.story({
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` field cannot be focused and is not submitted with the form. A `readOnly` field
+ * stays focusable and is submitted, but cannot be edited — use it to show a value the user should
+ * see but not change.
+ */
 export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
@@ -366,14 +370,6 @@ export const Disabled = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` field cannot be focused and is not submitted with the form. A `readOnly` field stays focusable and is submitted, but cannot be edited — use it to show a value the user should see but not change.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Read-only' })).toHaveAttribute('readonly');
@@ -384,6 +380,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states of the input using the `storybook-addon-pseudo-states`
+ * plugin. The focus style is drawn by `:focus-within` on the field box. You can also use the
+ * toolbar above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -413,12 +414,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states of the input using the `storybook-addon-pseudo-states` plugin. The focus style is drawn by `:focus-within` on the field box. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusWithin: ['.pseudo-focus-within'],

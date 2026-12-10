@@ -93,6 +93,10 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Click the pages to
+ * move through all 12.
+ */
 export const Default = meta.story({
   args: {
     size: 'md',
@@ -112,10 +116,6 @@ export const Default = meta.story({
   render: (args) => <ProductPages initialPage={5} pageCount={12} size={args.size} />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Click the pages to move through all 12.',
-      },
       source: {
         code: `<Pagination>\n  <PaginationItem>\n    <PaginationPrevious href="?page=4" />\n  </PaginationItem>\n  {getPaginationRange({ page: 5, pageCount: 12 }).map((rangeItem) => (\n    <PaginationItem key={rangeItem}>\n      {typeof rangeItem === 'number' ? (\n        <PaginationLink\n          page={rangeItem}\n          href={\`?page=\${rangeItem}\`}\n          aria-current={rangeItem === 5 ? 'page' : undefined}\n        />\n      ) : (\n        <PaginationEllipsis />\n      )}\n    </PaginationItem>\n  ))}\n  <PaginationItem>\n    <PaginationNext href="?page=6" />\n  </PaginationItem>\n</Pagination>`,
       },
@@ -153,6 +153,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `md` (40px, default) suits search results; `sm` (32px) suits dense places such as a table
+ * footer. Both keep at least the 24px target size of WCAG 2.5.8.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -162,10 +166,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`md` (40px, default) suits search results; `sm` (32px) suits dense places such as a table footer. Both keep at least the 24px target size of WCAG 2.5.8.',
-      },
       source: {
         code: `<Pagination size="md">…</Pagination>\n<Pagination size="sm">…</Pagination>`,
       },
@@ -177,6 +177,11 @@ export const AllSizes = meta.story({
  * Long ranges
  * --------------------------------------------------------------- */
 
+/**
+ * Twenty pages on the first, a middle and the last page. `getPaginationRange` keeps 7 entries
+ * between Previous and Next, so the controls never move under the pointer; an ellipsis never hides
+ * a single page. At either end, Previous or Next is greyed out and leads nowhere.
+ */
 export const LongRanges = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -187,10 +192,6 @@ export const LongRanges = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Twenty pages on the first, a middle and the last page. `getPaginationRange` keeps 7 entries between Previous and Next, so the controls never move under the pointer; an ellipsis never hides a single page. At either end, Previous or Next is greyed out and leads nowhere.',
-      },
       source: {
         code: `getPaginationRange({ page: 10, pageCount: 20 });\n// [1, 'start-ellipsis', 9, 10, 11, 'end-ellipsis', 20]`,
       },
@@ -211,6 +212,17 @@ export const LongRanges = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the states with the `storybook-addon-pseudo-states` plugin, from left to right:
+ *
+ * - **Disabled Previous** — on the first page, Previous in grey, announced as unavailable and out
+ *   of the tab order.
+ * - **Current page (1)** — a sage fill with white text, set by `aria-current="page"`.
+ * - **Default (2)** — plain text, no box.
+ * - **Hover (3)** — a pale neutral box appears.
+ * - **Pressed (4)** — the box darkens one step.
+ * - **Focus (5)** — the shared sage focus ring.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -239,18 +251,6 @@ export const PseudoStates = meta.story({
     </Pagination>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the states with the `storybook-addon-pseudo-states` plugin, from left to right:\n\n' +
-          '- **Disabled Previous** — on the first page, Previous in grey, announced as unavailable and out of the tab order.\n' +
-          '- **Current page (1)** — a sage fill with white text, set by `aria-current="page"`.\n' +
-          '- **Default (2)** — plain text, no box.\n' +
-          '- **Hover (3)** — a pale neutral box appears.\n' +
-          '- **Pressed (4)** — the box darkens one step.\n' +
-          '- **Focus (5)** — the shared sage focus ring.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       active: ['.pseudo-active'],

@@ -72,6 +72,11 @@ function ProductTabs(listProps: TabsListProps) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Click a tab, or
+ * press Tab to reach the list and the arrow keys to move along it: the panel changes as the focus
+ * moves.
+ */
 export const Default = meta.story({
   args: {
     size: 'md',
@@ -90,10 +95,6 @@ export const Default = meta.story({
   render: ProductTabs,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Click a tab, or press Tab to reach the list and the arrow keys to move along it: the panel changes as the focus moves.',
-      },
       source: {
         code: `<Tabs defaultValue="details">
   <TabsList aria-label="Product information" size="md">
@@ -147,6 +148,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `sm` (40px, 14px label) for tabs inside a card or a side panel, `md` (48px, 16px label) for the
+ * tabs of a page section. Both share the control heights of the `Button` and the `Input`.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -186,10 +191,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`sm` (40px, 14px label) for tabs inside a card or a side panel, `md` (48px, 16px label) for the tabs of a page section. Both share the control heights of the `Button` and the `Input`.',
-      },
       source: {
         code: `<TabsList aria-label="Product information" size="sm">…</TabsList>
 <TabsList aria-label="Product information" size="md">…</TabsList>`,
@@ -205,6 +206,11 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * The `icon` prop takes a design-system icon by name and draws it before the words, hidden from
+ * screen readers: the words are the name of the tab. Give every tab an icon or none, so the row
+ * stays even.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -239,10 +245,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The `icon` prop takes a design-system icon by name and draws it before the words, hidden from screen readers: the words are the name of the tab. Give every tab an icon or none, so the row stays even.',
-      },
       source: {
         code: `<TabsTrigger value="measurements" icon="ruler">Measurements</TabsTrigger>`,
       },
@@ -257,6 +259,10 @@ export const WithIcon = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A disabled tab stays in its place, in the disabled colour, and the arrow keys pass over it. Say
+ * why in the page, as the panel does here: a greyed tab on its own does not explain itself.
+ */
 export const Disabled = meta.story({
   render: () => (
     <Tabs defaultValue="details" style={{ width: '36rem', maxWidth: '100%' }}>
@@ -286,10 +292,6 @@ export const Disabled = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A disabled tab stays in its place, in the disabled colour, and the arrow keys pass over it. Say why in the page, as the panel does here: a greyed tab on its own does not explain itself.',
-      },
       source: {
         code: `<TabsTrigger value="stores" disabled>Stores</TabsTrigger>`,
       },
@@ -304,6 +306,12 @@ export const Disabled = meta.story({
  * Vertical
  * --------------------------------------------------------------- */
 
+/**
+ * `orientation="vertical"` on `Tabs` stands the list on the side, with the indicator on its inner
+ * edge. The arrow keys turn with it, to Up and Down, and the list says so with `aria-orientation`.
+ * Use it on a wide screen when there are more tabs than fit in a row; on a phone, the row is the
+ * better choice.
+ */
 export const Vertical = meta.story({
   name: 'Vertical (Tabs on the Side)',
   render: () => (
@@ -342,10 +350,6 @@ export const Vertical = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`orientation="vertical"` on `Tabs` stands the list on the side, with the indicator on its inner edge. The arrow keys turn with it, to Up and Down, and the list says so with `aria-orientation`. Use it on a wide screen when there are more tabs than fit in a row; on a phone, the row is the better choice.',
-      },
       source: {
         code: `<Tabs defaultValue="bathroom" orientation="vertical">
   <TabsList aria-label="Rooms" size="sm">
@@ -369,6 +373,16 @@ export const Vertical = meta.story({
  * Interactive pseudo states
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the states with the `storybook-addon-pseudo-states` plugin, from left to right:
+ *
+ * - **Selected** — the darker text and the sage bar on the line.
+ * - **Default** — the quieter text and nothing else.
+ * - **Hover** — the text darkens and a faint bar, the colour of the line, fades in.
+ * - **Pressed** — the bar darkens one step.
+ * - **Focus** — the shared sage focus ring, drawn inside the tab because the row can scroll.
+ * - **Disabled** — the disabled colour, skipped by the arrow keys.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -397,18 +411,6 @@ export const PseudoStates = meta.story({
     </Tabs>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the states with the `storybook-addon-pseudo-states` plugin, from left to right:\n\n' +
-          '- **Selected** — the darker text and the sage bar on the line.\n' +
-          '- **Default** — the quieter text and nothing else.\n' +
-          '- **Hover** — the text darkens and a faint bar, the colour of the line, fades in.\n' +
-          '- **Pressed** — the bar darkens one step.\n' +
-          '- **Focus** — the shared sage focus ring, drawn inside the tab because the row can scroll.\n' +
-          '- **Disabled** — the disabled colour, skipped by the arrow keys.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       active: ['.pseudo-active'],
@@ -430,6 +432,13 @@ const ROOMS = [
   { id: 'laundry', name: 'Laundry' },
 ];
 
+/**
+ * Six rooms in 320px. The row keeps one line and scrolls sideways, so the tabs stay in the order
+ * they were written, and the arrow keys bring each tab into view as they reach it. Past six tabs,
+ * or when most of the row is out of sight, a `Select` is the better choice. Give each tab an
+ * id-like `value` (`living-room`): Radix builds the ids that tie a tab to its panel from it, and a
+ * space breaks them.
+ */
 export const ScrollingList = meta.story({
   name: 'Narrow Screen (The Row Scrolls)',
   render: () => (
@@ -452,10 +461,6 @@ export const ScrollingList = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Six rooms in 320px. The row keeps one line and scrolls sideways, so the tabs stay in the order they were written, and the arrow keys bring each tab into view as they reach it. Past six tabs, or when most of the row is out of sight, a `Select` is the better choice. Give each tab an id-like `value` (`living-room`): Radix builds the ids that tie a tab to its panel from it, and a space breaks them.',
-      },
       source: {
         code: `<TabsList aria-label="Rooms" size="sm">
   {rooms.map((room) => (

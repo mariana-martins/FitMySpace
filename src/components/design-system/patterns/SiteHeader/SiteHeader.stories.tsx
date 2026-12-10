@@ -40,6 +40,10 @@ const meta = preview.meta({
  * Wide screen
  * --------------------------------------------------------------- */
 
+/**
+ * On a desktop: the brand on the left, the sections on the right. Click a section to make it the
+ * current page.
+ */
 export const WideScreen = meta.story({
   name: 'Wide Screen (A11y)',
   render: () => (
@@ -49,10 +53,6 @@ export const WideScreen = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'On a desktop: the brand on the left, the sections on the right. Click a section to make it the current page.',
-      },
       source: {
         code: `<header>
   <span className={styles.brand}>
@@ -90,6 +90,11 @@ export const WideScreen = meta.story({
  * On a phone
  * --------------------------------------------------------------- */
 
+/**
+ * On a narrow screen the sections fold behind "Open the menu". The menu is a sheet sliding in from
+ * the end edge, where the button is, holding the same navigation as rows, the current one marked;
+ * picking one closes the menu.
+ */
 export const OnAPhone = meta.story({
   name: 'On a Phone (A11y)',
   render: () => (
@@ -99,10 +104,6 @@ export const OnAPhone = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'On a narrow screen the sections fold behind "Open the menu". The menu is a sheet sliding in from the end edge, where the button is, holding the same navigation as rows, the current one marked; picking one closes the menu.',
-      },
       source: {
         code: `<header>
   <span className={styles.brand}>

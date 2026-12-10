@@ -120,15 +120,15 @@ function ResultsToolbar() {
  * Icon toolbar
  * --------------------------------------------------------------- */
 
+/**
+ * Tab into the toolbar, then use the arrow keys: each button shows its tooltip as it takes the
+ * focus, and Tab leaves the row in one step. The ruler is a toggle.
+ */
 export const IconToolbar = meta.story({
   name: 'Icon Toolbar (A11y)',
   render: ResultsToolbar,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Tab into the toolbar, then use the arrow keys: each button shows its tooltip as it takes the focus, and Tab leaves the row in one step. The ruler is a toggle.',
-      },
       source: {
         code: `<div role="toolbar" aria-label="Results tools" onKeyDown={moveWithArrows}>
   {tools.map((tool, index) => (

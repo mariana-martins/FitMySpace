@@ -177,15 +177,16 @@ function RoomList() {
  * Delete confirmation
  * --------------------------------------------------------------- */
 
+/**
+ * Delete "Bedroom" with the keyboard: after the confirmation, the focus is on "Delete Kitchen",
+ * the next room, and the status line says what went. Delete every room to reach the empty state,
+ * with the focus on the heading.
+ */
 export const DeleteConfirmation = meta.story({
   name: 'Delete Confirmation (A11y)',
   render: RoomList,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Delete "Bedroom" with the keyboard: after the confirmation, the focus is on "Delete Kitchen", the next room, and the status line says what went. Delete every room to reach the empty state, with the focus on the heading.',
-      },
       source: {
         code: `<Button
   ref={registerDeleteButton(room.name)}

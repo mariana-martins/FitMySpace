@@ -19,6 +19,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     label: 'Email me new storage ideas',
@@ -68,13 +71,6 @@ export const Default = meta.story({
       description: 'Disables the switch and dims the label.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const switchControl = canvas.getByRole('switch', { name: 'Email me new storage ideas' });
     await expect(switchControl).toHaveAccessibleDescription('One email a week, at most.');
@@ -100,6 +96,12 @@ export const DefaultInteraction = Default.extend({
  * All variants
  * --------------------------------------------------------------- */
 
+/**
+ * Two colour variants for the checked track. `primary` (default) uses the brand colour;
+ * `secondary` is a neutral dark fill for screens with many switches, where the brand colour should
+ * stay for the main actions. The unchecked track, the error and the disabled states look the same
+ * in both.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -111,10 +113,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Two colour variants for the checked track. `primary` (default) uses the brand colour; `secondary` is a neutral dark fill for screens with many switches, where the brand colour should stay for the main actions. The unchecked track, the error and the disabled states look the same in both.',
-      },
       source: {
         code: `<Switch variant="primary" label="Primary" defaultChecked />\n<Switch variant="secondary" label="Secondary" defaultChecked />`,
       },
@@ -130,6 +128,11 @@ export const AllVariants = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The switch comes in 3 sizes: a 40, 32 or 24px track next to the `Label` lg / md / sm. The label
+ * sits centred on the track. Size `md` is the default standard size, and every size keeps the knob
+ * at least 24px away from the edge it rests on.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -140,10 +143,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The switch comes in 3 sizes: a 40, 32 or 24px track next to the `Label` lg / md / sm. The label sits centred on the track. Size `md` is the default standard size, and every size keeps the knob at least 24px away from the edge it rests on.',
-      },
       source: {
         code: `<Switch size="lg" label="Large" defaultChecked />\n<Switch size="md" label="Medium" defaultChecked />\n<Switch size="sm" label="Small" defaultChecked />`,
       },
@@ -159,6 +158,11 @@ export const AllSizes = meta.story({
  * States
  * --------------------------------------------------------------- */
 
+/**
+ * The two states of a switch, announced as "off" and "on". The knob rests on the left when off and
+ * on the right when on, so the state reads without colour. A switch has no mixed state: use
+ * `Checkbox` for a select-all box.
+ */
 export const States = meta.story({
   name: 'On and Off',
   render: () => (
@@ -167,14 +171,6 @@ export const States = meta.story({
       <Switch label="On" defaultChecked />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The two states of a switch, announced as "off" and "on". The knob rests on the left when off and on the right when on, so the state reads without colour. A switch has no mixed state: use `Checkbox` for a select-all box.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Off' })).not.toBeChecked();
     await expect(canvas.getByRole('switch', { name: 'On' })).toBeChecked();
@@ -185,6 +181,12 @@ export const States = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * When `invalid` is `true`, TypeScript requires an `error` message. The track turns to the error
+ * colour, on or off, and screen readers read the hint first, then the error. The icon and the text
+ * carry the error too, so it never depends on colour alone. Prefer a `hint` when the switch simply
+ * cannot be used yet, and reserve an error for something the person has to fix.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -213,10 +215,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When `invalid` is `true`, TypeScript requires an `error` message. The track turns to the error colour, on or off, and screen readers read the hint first, then the error. The icon and the text carry the error too, so it never depends on colour alone. Prefer a `hint` when the switch simply cannot be used yet, and reserve an error for something the person has to fix.',
-      },
       source: {
         code: `<Switch\n  label="Send me order updates by SMS"\n  hint="Message and data rates may apply."\n  invalid\n  error="Confirm your phone number to receive text messages."\n/>`,
       },
@@ -235,6 +233,10 @@ export const WithError = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` switch dims its track and label and cannot be focused or toggled. Say nearby why it
+ * is unavailable — here in the `hint` — and do not combine `required` with `disabled`.
+ */
 export const Disabled = meta.story({
   render: () => (
     <div
@@ -250,14 +252,6 @@ export const Disabled = meta.story({
       <Switch label="Order updates" defaultChecked disabled />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` switch dims its track and label and cannot be focused or toggled. Say nearby why it is unavailable — here in the `hint` — and do not combine `required` with `disabled`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const orderUpdates = canvas.getByRole('switch', { name: 'Order updates' });
     await expect(orderUpdates).toBeDisabled();
@@ -269,6 +263,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states, off, checked `primary` and checked `secondary`, using the
+ * `storybook-addon-pseudo-states` plugin. Hovering the label counts as hovering the track. You can
+ * also use the toolbar above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -291,12 +290,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states, off, checked `primary` and checked `secondary`, using the `storybook-addon-pseudo-states` plugin. Hovering the label counts as hovering the track. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover button', '.pseudo-hover label'],
       focusVisible: ['.pseudo-focus-visible button'],
@@ -350,15 +343,16 @@ function NotificationSettings() {
   );
 }
 
+/**
+ * A recipe for a preferences screen. The `<fieldset>` and `<legend>` name the group, so screen
+ * readers read "Notifications" before each switch. Each switch is controlled and applies its
+ * setting at once — there is no Save button, because a switch that needs one should be a checkbox.
+ */
 export const SettingsGroup = meta.story({
   name: 'Settings Group (A11y)',
   render: NotificationSettings,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a preferences screen. The `<fieldset>` and `<legend>` name the group, so screen readers read "Notifications" before each switch. Each switch is controlled and applies its setting at once — there is no Save button, because a switch that needs one should be a checkbox.',
-      },
       source: {
         code: `<fieldset>\n  <legend><Label size="md">Notifications</Label></legend>\n  <Switch\n    label="Order updates"\n    hint="Every step of the delivery."\n    checked={enabledSettings.includes('order-updates')}\n    onCheckedChange={toggleSetting('order-updates')}\n  />\n  <Switch label="SMS alerts" disabled hint="Available once you add a phone number." />\n</fieldset>`,
       },

@@ -151,15 +151,15 @@ function RoomPage() {
  * Room page
  * --------------------------------------------------------------- */
 
+/**
+ * A whole room page: header, breadcrumb, one heading, two sections and the footer, in one column
+ * capped at 1024px.
+ */
 export const PageLayout = meta.story({
   name: 'Room Page (A11y)',
   render: RoomPage,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A whole room page: header, breadcrumb, one heading, two sections and the footer, in one column capped at 1024px.',
-      },
       source: {
         code: `// src/app/layout.tsx
 <SkipLink targetId="main-content" />

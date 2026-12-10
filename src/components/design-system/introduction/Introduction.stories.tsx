@@ -1283,15 +1283,11 @@ const PatternsSection = () => (
 /*  Exported Story                                                     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Landing page: token architecture, principles, and links to every foundation and component page,
+ * and to the patterns.
+ */
 export const Welcome = meta.story({
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Landing page: token architecture, principles, and links to every foundation and component page, and to the patterns.',
-      },
-    },
-  },
   render: () => (
     <div
       style={{

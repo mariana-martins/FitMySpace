@@ -22,6 +22,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     label: 'Assembly notes',
@@ -81,13 +84,6 @@ export const Default = meta.story({
       <TextareaField {...args} />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAccessibleDescription('Shown to the assembly team.');
@@ -113,6 +109,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The field comes in 3 sizes. The `size` prop drives the label and the field together, so a `lg`
+ * label never sits on top of a `sm` box. Size `md` is the default standard size.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -131,10 +131,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The field comes in 3 sizes. The `size` prop drives the label and the field together, so a `lg` label never sits on top of a `sm` box. Size `md` is the default standard size.',
-      },
       source: {
         code: `<TextareaField label="Large" size="lg" />\n<TextareaField label="Medium" size="md" />\n<TextareaField label="Small" size="sm" />`,
       },
@@ -150,6 +146,11 @@ export const AllSizes = meta.story({
  * Required
  * --------------------------------------------------------------- */
 
+/**
+ * `required` sets the native attribute, so an empty field blocks a native submit, and adds an
+ * asterisk that assistive technology ignores because the field already says it is required. Say
+ * once above the form what the asterisk means.
+ */
 export const Required = meta.story({
   render: () => (
     <div
@@ -172,14 +173,6 @@ export const Required = meta.story({
       />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`required` sets the native attribute, so an empty field blocks a native submit, and adds an asterisk that assistive technology ignores because the field already says it is required. Say once above the form what the asterisk means.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Delivery instructions' })).toBeRequired();
     await expect(canvas.getByText('*')).toHaveAttribute('aria-hidden', 'true');
@@ -190,6 +183,11 @@ export const Required = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * When `invalid` is `true`, TypeScript requires an `error` message. The field takes the error
+ * border, and screen readers read the hint first and then the message, each prefixed with a spoken
+ * "Error:". The icon and the words carry the problem too, so it never depends on colour alone.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -218,10 +216,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When `invalid` is `true`, TypeScript requires an `error` message. The field takes the error border, and screen readers read the hint first and then the message, each prefixed with a spoken "Error:". The icon and the words carry the problem too, so it never depends on colour alone.',
-      },
       source: {
         code: `<TextareaField\n  label="Delivery instructions"\n  hint="Up to 280 characters."\n  invalid\n  error="Tell us how the courier gets in, in 280 characters or fewer."\n/>`,
       },
@@ -240,6 +234,11 @@ export const WithError = meta.story({
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` field dims its label, cannot be focused and is not submitted. A `readOnly` field
+ * keeps its label at full strength, stays focusable and is submitted, but cannot be edited.
+ * Explain nearby why a field is unavailable.
+ */
 export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
@@ -261,14 +260,6 @@ export const Disabled = meta.story({
       />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` field dims its label, cannot be focused and is not submitted. A `readOnly` field keeps its label at full strength, stays focusable and is submitted, but cannot be edited. Explain nearby why a field is unavailable.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Assembly notes' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Saved note' })).toHaveAttribute('readonly');
@@ -279,6 +270,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states using the `storybook-addon-pseudo-states` plugin, through
+ * `textareaClassName` because the box is the `<textarea>` itself. You can also use the toolbar
+ * above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -304,12 +300,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states using the `storybook-addon-pseudo-states` plugin, through `textareaClassName` because the box is the `<textarea>` itself. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focus: ['.pseudo-focus'],
@@ -368,15 +358,17 @@ function RoomOrderForm() {
   );
 }
 
+/**
+ * A recipe composing `TextareaField` and `Button`. Validation runs on submit: an empty required
+ * field gets an error that says how to fix it, and focus moves to the field so a keyboard and
+ * screen-reader user lands on the problem. Because the field is a native `<textarea>`, the same
+ * form works with a Next.js Server Action and no client JavaScript.
+ */
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: RoomOrderForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe composing `TextareaField` and `Button`. Validation runs on submit: an empty required field gets an error that says how to fix it, and focus moves to the field so a keyboard and screen-reader user lands on the problem. Because the field is a native `<textarea>`, the same form works with a Next.js Server Action and no client JavaScript.',
-      },
       source: {
         code: `<form noValidate onSubmit={handleSubmit}>\n  <Text size="sm">Fields marked with an asterisk (*) are required.</Text>\n  <TextareaField\n    ref={notesRef}\n    name="notes"\n    label="Assembly notes"\n    hint="Anything the assembly team should know."\n    required\n    {...(notesError ? { invalid: true, error: notesError } : { invalid: false })}\n  />\n  <Button variant="primary" appearance="fill" size="lg" type="submit">Place order</Button>\n</form>`,
       },
