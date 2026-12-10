@@ -12,15 +12,16 @@ import {
   PaginationPrevious,
   Text,
 } from '@/components/design-system';
+import { hasStatusFocusRequest, requestStatusFocus, takeStatusFocusRequest } from './statusFocus';
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
 import { parseSearchFilters, type ParsedSearchFilters } from '@/lib/parseSearchFilters';
-import { requestStatusFocus, takeStatusFocusRequest } from './statusFocus';
+import { ITEMS_PER_PAGE, RESULTS_PLACEHOLDER_DELAY_MS } from '@/lib/constants';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
 import { useSearchPending } from '@/hooks/useSearchPending';
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { ITEMS_PER_PAGE } from '@/lib/constants';
+import { useDelayedFlag } from '@/hooks/useDelayedFlag';
 import styles from './SearchResults.module.css';
 import { useSearch } from '@/hooks/useSearch';
 import Link from 'next/link';
@@ -72,6 +73,8 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   const hrefFor = (page: number) => buildPageUrl(searchParams, pathname, page);
   const { clearSearchAndFilters } = useSearch();
   const { isPending, startSearch } = useSearchPending();
+  // A slow search swaps the old products for placeholders; a quick one never shows them.
+  const showPlaceholders = useDelayedFlag(isPending, RESULTS_PLACEHOLDER_DELAY_MS);
   const statusRef = useRef<HTMLElement>(null);
 
   // e.g. `?page=99` when the results only fill 2 pages
@@ -84,6 +87,15 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
       statusRef.current?.focus();
     }
   }, [summary]);
+
+  useEffect(() => {
+    // The placeholders took the place of the button that was pressed ("Go to page N", the empty
+    // state's way out) and the focus fell to the page: the status line, which the focus is
+    // already waiting for, holds it until the results arrive.
+    if (showPlaceholders && document.activeElement === document.body && hasStatusFocusRequest()) {
+      statusRef.current?.focus();
+    }
+  }, [showPlaceholders]);
 
   // Both actions disappear with the state they sit in, so the focus goes to the status line
   // above the results, which says what took their place.
@@ -123,10 +135,20 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
     </Button>
   );
 
+  // It stays under the placeholders too, so the link that was clicked keeps the focus.
+  const pagination = !isPageOutOfRange && totalPages > 1 && (
+    <ResultsPagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      hrefFor={hrefFor}
+      onNavigate={handlePageLink}
+    />
+  );
+
   return (
     <>
       <div className={styles.status}>
-        {/* React keeps the old results on screen until the new ones arrive; the line says why. */}
+        {/* The old results stay on screen while the next ones load; the line says why. */}
         <Text ref={statusRef} tabIndex={-1} role="status" className={styles.summary}>
           {isPending ? UPDATING_STATUS : summary}
         </Text>
@@ -134,7 +156,18 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
 
       {/* Busy wraps the results only: inside a busy subtree a screen reader may hold the status back. */}
       <div aria-busy={isPending}>
-        {isPageOutOfRange ? (
+        {showPlaceholders ? (
+          <div className={styles.results}>
+            {/* As many cards as the grid it replaces, so the page holds still. A page with no
+                products is most likely followed by a full one. */}
+            <ProductGrid
+              loading
+              loadingCount={data.products.length || ITEMS_PER_PAGE}
+              announceLoading={false}
+            />
+            {pagination}
+          </div>
+        ) : isPageOutOfRange ? (
           <EmptyState
             title={`Page ${currentPage} doesn't exist`}
             description={`These results only go up to page ${totalPages}.`}
@@ -153,14 +186,7 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
               emptyAction={clearAction}
             />
 
-            {totalPages > 1 && (
-              <ResultsPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                hrefFor={hrefFor}
-                onNavigate={handlePageLink}
-              />
-            )}
+            {pagination}
           </div>
         )}
       </div>
@@ -168,11 +194,6 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
   );
 }
 
-/**
- * The page links under the results. Every page is a real link, so it can be
- * opened in a new tab, reloaded and shared; the ends stay on screen as
- * disabled links, so the row keeps its shape on the first and last page.
- */
 /**
  * The search page's Suspense fallback, for the first load: the same status line as the results,
  * so nothing moves when they arrive, saying they are loading, above the busy placeholder grid.
@@ -190,6 +211,11 @@ export function SearchResultsLoading() {
   );
 }
 
+/**
+ * The page links under the results. Every page is a real link, so it can be
+ * opened in a new tab, reloaded and shared; the ends stay on screen as
+ * disabled links, so the row keeps its shape on the first and last page.
+ */
 function ResultsPagination({
   currentPage,
   totalPages,

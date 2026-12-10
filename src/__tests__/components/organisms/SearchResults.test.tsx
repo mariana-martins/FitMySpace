@@ -1,6 +1,7 @@
 import { SearchResults, SearchResultsLoading } from '@/components/organisms/SearchResults';
 import { type SearchParamsObject } from '@/hooks/usePagination';
-import { render, screen, within } from '@/__tests__/utils';
+import { act, render, screen, within } from '@/__tests__/utils';
+import { RESULTS_PLACEHOLDER_DELAY_MS } from '@/lib/constants';
 import { type ProductSearchResponse } from '@/types';
 import userEvent from '@testing-library/user-event';
 import { mockProducts } from '@/mocks/data';
@@ -30,6 +31,15 @@ jest.mock('@/hooks/useProducts', () => ({
   useSuspenseSearchProducts: () => ({ data: mockSearchResponse }),
 }));
 
+// The shared transition cannot run in jsdom: a test sets `isPending` to stand for a search in flight.
+let mockIsPending = false;
+jest.mock('@/hooks/useSearchPending', () => ({
+  useSearchPending: () => ({
+    isPending: mockIsPending,
+    startSearch: (action: () => void) => action(),
+  }),
+}));
+
 function mockSearchResults({ total, page }: { total: number; page: number }) {
   const productsOnPage = page === 1 ? mockProducts.slice(0, Math.min(total, 12)) : [];
   mockSearchResponse = { products: productsOnPage, total, page, limit: 12 };
@@ -57,6 +67,7 @@ function resultsAt(searchParams: SearchParamsObject) {
 describe('SearchResults', () => {
   beforeEach(() => {
     mockPush.mockClear();
+    mockIsPending = false;
   });
 
   it('renders the products and pagination for a valid page', () => {
@@ -264,6 +275,109 @@ describe('SearchResults', () => {
 
       expect(screen.getByText('Showing 13–20 of 20 products')).toHaveFocus();
     });
+  });
+});
+
+describe('SearchResults — a search in flight', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    mockPush.mockClear();
+    mockIsPending = false;
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  /** The placeholder cards: hidden from assistive technology, so found by their list. */
+  function placeholderCards() {
+    return document.querySelectorAll('ul[aria-hidden="true"] > li');
+  }
+
+  /** The same results, now with a search in flight, rendered again as React would. */
+  function startPendingSearch(rerender: (ui: React.ReactElement) => void, searchParams = {}) {
+    mockIsPending = true;
+    rerender(resultsAt(searchParams));
+  }
+
+  it('keeps the old products on screen, busy, while the search is quick', () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(resultsAt({}));
+
+    startPendingSearch(rerender);
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS - 1));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Updating results…');
+    const grid = screen.getByRole('list', { name: 'Product grid' });
+    expect(grid.closest('[aria-busy]')).toHaveAttribute('aria-busy', 'true');
+    expect(placeholderCards()).toHaveLength(0);
+  });
+
+  it('swaps a slow search for as many placeholder cards, keeping the pages under them', () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(resultsAt({}));
+
+    startPendingSearch(rerender);
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS));
+
+    expect(screen.queryByRole('list', { name: 'Product grid' })).not.toBeInTheDocument();
+    expect(placeholderCards()).toHaveLength(12);
+    expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument();
+    // The status line says it once; the placeholders stay silent.
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(screen.getByRole('status')).toHaveTextContent('Updating results…');
+  });
+
+  it('brings the products back as soon as they arrive', () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(resultsAt({}));
+    startPendingSearch(rerender);
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS));
+
+    mockIsPending = false;
+    mockSearchResults({ total: 3, page: 1 });
+    rerender(resultsAt({ query: 'box' }));
+
+    expect(placeholderCards()).toHaveLength(0);
+    expect(
+      within(screen.getByRole('list', { name: 'Product grid' })).getAllByRole('listitem'),
+    ).toHaveLength(3);
+  });
+
+  it('fills a full page of placeholders when the empty state is what it replaces', () => {
+    mockSearchResults({ total: 0, page: 1 });
+    const { rerender } = render(resultsAt({ query: 'nothing' }));
+
+    startPendingSearch(rerender, { query: 'nothing' });
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS));
+
+    expect(placeholderCards()).toHaveLength(12);
+  });
+
+  it('gives the focus to the status line when the placeholders take the pressed button away', async () => {
+    mockSearchResults({ total: 20, page: 99 });
+    const { rerender } = render(resultsAt({ page: '99' }));
+
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
+    startPendingSearch(rerender, { page: '99' });
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS));
+
+    expect(screen.queryByRole('button', { name: 'Go to page 2' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveFocus();
+    expect(screen.getByRole('status')).toHaveTextContent('Updating results…');
+  });
+
+  it('leaves the focus on the page link that was followed', async () => {
+    mockSearchResults({ total: 20, page: 1 });
+    const { rerender } = render(resultsAt({}));
+
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await user.click(screen.getByRole('link', { name: 'Page 2' }));
+    startPendingSearch(rerender);
+    act(() => jest.advanceTimersByTime(RESULTS_PLACEHOLDER_DELAY_MS));
+
+    expect(screen.getByRole('link', { name: 'Page 2' })).toHaveFocus();
   });
 });
 

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import {
   chooseStoreFilter,
@@ -25,6 +25,14 @@ async function holdNavigations(page: Page): Promise<() => void> {
     await route.fallback();
   });
   return release;
+}
+
+/**
+ * The placeholder cards a slow search puts in place of the old products. They are hidden from
+ * assistive technology (the status line speaks for them), so no role finds them.
+ */
+function placeholderCards(results: Locator): Locator {
+  return results.locator('ul[aria-hidden="true"] > li');
 }
 
 test.describe('filters', () => {
@@ -104,10 +112,10 @@ test.describe('filters', () => {
     await expect(page.getByRole('combobox', { name: 'Filter by store' })).toHaveText('IKEA');
   });
 
-  // The migration plan's "Known gap": the old products stay on screen until the new ones arrive,
-  // marked busy — `aria-busy` is the ARIA state a screen reader reads, not an implementation detail —
-  // and the status line says they are updating.
-  test('a filter change keeps the old products on screen until the new ones arrive', async ({
+  // The results are marked busy from the click — `aria-busy` is the ARIA state a screen reader
+  // reads, not an implementation detail — and the status line says they are updating. A request
+  // this slow swaps the old products for as many placeholder cards, so the page holds still.
+  test('a slow filter change shows placeholders in place of the old products until the new ones arrive', async ({
     page,
   }) => {
     await openHomePage(page);
@@ -120,12 +128,11 @@ test.describe('filters', () => {
     const release = await holdNavigations(page);
     await page.getByRole('button', { name: 'Kitchen' }).click();
 
-    // The server has not answered: the old products are still on screen, busy, instead of dropping
-    // back to the loading cards for the length of the request.
     await expect(page).not.toHaveURL(/room=/);
     await expect(results.getByRole('status')).toHaveText('Updating results…');
-    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));
-    await expect(results.locator('[aria-busy="true"]')).toHaveCount(1);
+    await expect(results.locator('[aria-busy="true"]').first()).toBeAttached();
+    await expect(placeholderCards(results)).toHaveCount(expectedCardsOnFirstPage(everything.total));
+    await expect(productCards(page)).toHaveCount(0);
 
     release();
 
@@ -134,12 +141,13 @@ test.describe('filters', () => {
       new RegExp(`^Showing 1(–\\d+)? of ${kitchenMatches.total} product`),
     );
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
+    await expect(placeholderCards(results)).toHaveCount(0);
     await expect(results.locator('[aria-busy="true"]')).toHaveCount(0);
   });
 
   // The header's brand link opens the search page too: from a filtered search it runs in the same
-  // transition as the filters, so the old products are marked busy instead of sitting there unmarked.
-  test('the brand link from a filtered search marks the old products busy until the rest arrive', async ({
+  // transition as the filters, so the results are marked busy instead of sitting there unmarked.
+  test('the brand link from a filtered search marks the results busy until the rest arrive', async ({
     page,
   }) => {
     const everything = await searchThroughApi(page);
@@ -154,8 +162,10 @@ test.describe('filters', () => {
     await page.getByRole('banner').getByRole('link', { name: 'Fit My Space Home' }).click();
 
     await expect(results.getByRole('status')).toHaveText('Updating results…');
-    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(kitchenMatches.total));
-    await expect(results.locator('[aria-busy="true"]')).toHaveCount(1);
+    await expect(results.locator('[aria-busy="true"]').first()).toBeAttached();
+    await expect(placeholderCards(results)).toHaveCount(
+      expectedCardsOnFirstPage(kitchenMatches.total),
+    );
 
     release();
 

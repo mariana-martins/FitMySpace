@@ -22,3 +22,8 @@ export function takeStatusFocusRequest(): boolean {
   focusStatusOnNextSummary = false;
   return wasRequested;
 }
+
+/** Whether a request is waiting, without taking it: the line can hold the focus until it comes. */
+export function hasStatusFocusRequest(): boolean {
+  return focusStatusOnNextSummary;
+}
