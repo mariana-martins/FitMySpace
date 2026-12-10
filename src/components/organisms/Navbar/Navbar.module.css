@@ -29,7 +29,7 @@
   letter-spacing: var(--ds-semantic-typography-heading-sm-letter-spacing);
 }
 
-/* The mark sits in the line, beside the name, not as a block of its own. */
+/* The reset makes every image a block; the mark sits in the line, beside the name. */
 .brand-mark {
   display: inline-block;
   inline-size: var(--ds-semantic-size-brand-mark);

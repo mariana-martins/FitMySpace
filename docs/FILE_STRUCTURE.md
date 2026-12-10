@@ -40,7 +40,8 @@ FitMySpace/
 │   │   ├── page.tsx                  # Home: search, filters and results
 │   │   ├── providers.tsx             # TanStack Query, the search transition, the frame's error boundary
 │   │   ├── fonts.ts                  # DM Sans through next/font
-│   │   ├── globals.css               # Tailwind CSS 4 and the body's style, from the tokens
+│   │   ├── globals.css               # Loads the design system's reset; the body's style, from the tokens
+│   │   ├── container.module.css      # The page column (.container, .page), shared with Navbar and Footer
 │   │   ├── error.tsx, not-found.tsx
 │   │   ├── global-error.tsx          # When the root layout itself fails: its own document
 │   │   ├── frame-error.tsx           # The frame-failed page, for global-error and the providers
@@ -61,6 +62,7 @@ FitMySpace/
 │   │       ├── foundations/, introduction/, changelog/, contributing/   # Storybook pages
 │   │       ├── docs/                 # Storybook-only helpers
 │   │       ├── utils/                # Helpers shared by components
+│   │       ├── reset.css             # The reset every component is drawn on (globals.css loads it)
 │   │       └── index.ts              # The only entry point the app imports
 │   │
 │   ├── hooks/                        # useProducts, useSearch, usePagination
@@ -80,7 +82,7 @@ FitMySpace/
 ├── vitest.config.mts                 # Storybook play and a11y tests
 ├── playwright.config.ts              # App journeys
 ├── playwright.visual.config.ts       # Visual regression
-├── next.config.mjs, postcss.config.mjs, tsconfig.json
+├── next.config.mjs, tsconfig.json
 └── package.json
 ```
 

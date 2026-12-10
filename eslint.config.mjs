@@ -157,7 +157,7 @@ export default fixupConfigRules([
     },
   },
 
-  // No inline styles: styling lives in CSS modules (or Tailwind in legacy code), where tokens and
+  // No inline styles: styling lives in CSS Modules, where tokens and
   // Stylelint reach it. Stories are the exception, and so are the Storybook-only helpers in
   // design-system/docs. Skeleton takes its width and height as props, at run time. The shared-link
   // picture is drawn by next/og, which reads inline styles only.

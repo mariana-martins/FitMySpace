@@ -28,7 +28,7 @@ test.describe('design system in the app', () => {
     await expect(missionTitle).toHaveCSS('color', BRAND_TEXT);
 
     // The Heading sets its own font-family from its typography token, so this checks the font
-    // reaches a design-system component, not only the body Tailwind styles.
+    // reaches a design-system component, not only the body's style in globals.css.
     await expect(heading).toHaveCSS('font-family', /^"DM Sans"/);
 
     const fontLoaded = await page.evaluate(async () => {

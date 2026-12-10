@@ -16,6 +16,7 @@ A decision that changes gets a new record that supersedes the old one; the old o
 | [0008](0008-e2e-before-migration.md)              | A small app E2E suite before the migration                 | Accepted                                                       |
 | [0009](0009-csf-4-stories.md)                     | Stories in CSF 4, with the play context's `canvas`         | Accepted                                                       |
 | [0010](0010-smart-organisms-stay.md)              | Smart organisms keep their folder once migrated            | Accepted                                                       |
+| [0011](0011-css-modules-only.md)                  | Styling is CSS Modules in tokens; Tailwind is gone         | Accepted                                                       |
 
 New record: copy the shape of an existing one (Status, Context, Decision, Consequences) and add
 it to the table.

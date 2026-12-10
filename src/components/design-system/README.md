@@ -8,6 +8,7 @@ This directory houses the foundational design system components, tokens, and uti
 design-system/
 ├── index.ts         # Entry point: the app imports every component and type from here only
 ├── index.test.ts    # Every ui/ folder is re-exported by index.ts
+├── reset.css        # The reset every component is drawn on (in @layer reset); loaded first by globals.css
 ├── tokens/          # Tier 1, 2, and 3 JSON token files + Style Dictionary config
 │   ├── tier-1-definitions/    # Core literal values (do not use directly in components)
 │   │   ├── colour.json         # Hex codes and raw colour palettes
@@ -26,7 +27,7 @@ design-system/
 │   │   ├── typography.json    # Display, heading, body, control, label, and caption roles (+ generated shorthand)
 │   │   ├── spacing.json       # Inset (padding), control padding, gap, and section layout spacing
 │   │   ├── aspect-ratio.json  # Picture frames (square, landscape, wide)
-│   │   ├── size.json          # Control heights, icons, checkbox/radio boxes, switch tracks and knobs, badge heights, click targets, thumbnails, containers, prose width
+│   │   ├── size.json          # Control heights, icons, brand mark, header bar, short fields, checkbox/radio boxes, switch tracks and knobs, badge heights, click targets, thumbnails, containers, prose width
 │   │   ├── border-width.json  # Stroke roles (default, interactive, selected, indicator, halo)
 │   │   ├── radii.json         # Interactive, container, and surface border radiuses
 │   │   ├── focus.json         # Focus ring colour, width, offset and inset offset
@@ -315,9 +316,9 @@ npm run lint:css
 
 - `selector-class-pattern`: CSS Module class names are kebab-case, read with `styles['error-icon']`;
 - `csstools/value-no-unknown-custom-properties`: every `var(--ds-*)` exists in `tokens.css`;
-- `declaration-property-value-disallowed-list`: no tier-1 token (`--ds-*` that is not `--ds-semantic-*` or `--ds-component-*`) in design-system CSS.
+- `declaration-property-value-disallowed-list`: no tier-1 token (`--ds-*` that is not `--ds-semantic-*` or `--ds-component-*`) in any CSS, the app's included.
 
-`tokens.css` (generated) and `src/app/globals.css` (legacy Tailwind, until the app migrates) are ignored. Lint-staged runs `stylelint --fix` on staged CSS, and CI runs `npm run lint:css`.
+It covers the app's CSS Modules and `globals.css` too, with the same token rules; only `tokens.css` (generated) is ignored. Lint-staged runs `stylelint --fix` on staged CSS, and CI runs `npm run lint:css`.
 
 ---
 
