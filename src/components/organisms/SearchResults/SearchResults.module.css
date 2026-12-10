@@ -14,3 +14,10 @@
 .error:not(:empty) {
   margin-block-end: var(--ds-semantic-spacing-gap-lg);
 }
+
+/* The grid, then the pages a step under it. */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-section-md);
+}

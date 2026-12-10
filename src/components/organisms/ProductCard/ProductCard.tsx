@@ -1,5 +1,5 @@
 import { Badge, Card, CardMedia, Heading, Link, Text } from '@/components/design-system';
-import { cn, formatPrice, formatDimensions } from '@/lib/utils';
+import { formatPrice, formatDimensions } from '@/lib/utils';
 import styles from './ProductCard.module.css';
 import { ROOM_LABELS } from '@/lib/constants';
 import { type Product } from '@/types';
@@ -37,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
             unoptimized={product.image.startsWith('data:')}
           />
         </CardMedia>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={styles.badges}>
           <Badge variant="primary" size="sm">
             {ROOM_LABELS[product.room]}
           </Badge>
@@ -50,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <NextLink href={`/products/${product.id}`}>{product.name}</NextLink>
           </Link>
         </Heading>
-        <Text size="sm" className={cn('line-clamp-2', styles.subtle)}>
+        <Text size="sm" className={styles.description}>
           {product.description}
         </Text>
         {product.dimensions && (

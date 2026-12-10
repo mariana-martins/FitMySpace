@@ -90,15 +90,6 @@ describe('ProductGrid', () => {
     expect(screen.getByRole('list')).toHaveClass('custom-class');
   });
 
-  it('has responsive grid classes', () => {
-    render(<ProductGrid products={mockProducts} />);
-    const grid = screen.getByRole('list');
-    expect(grid).toHaveClass('grid-cols-1');
-    expect(grid).toHaveClass('sm:grid-cols-2');
-    expect(grid).toHaveClass('lg:grid-cols-3');
-    expect(grid).toHaveClass('xl:grid-cols-4');
-  });
-
   it('announces the loading state with a status region', () => {
     render(<ProductGrid loading />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading products…');

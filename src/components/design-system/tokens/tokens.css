@@ -289,6 +289,9 @@
   --ds-semantic-size-icon-md: var(--ds-font-size-20);
   --ds-semantic-size-icon-lg: var(--ds-font-size-24);
   --ds-semantic-size-brand-mark: var(--ds-spacing-8);
+  --ds-semantic-size-header-sm: var(--ds-spacing-16);
+  --ds-semantic-size-header-md: var(--ds-spacing-20);
+  --ds-semantic-size-field-sm: var(--ds-size-240);
   --ds-semantic-size-selection-control-sm: var(--ds-font-size-16);
   --ds-semantic-size-selection-control-md: var(--ds-font-size-20);
   --ds-semantic-size-selection-control-lg: var(--ds-font-size-24);

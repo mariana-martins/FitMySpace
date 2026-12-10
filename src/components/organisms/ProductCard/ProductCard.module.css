@@ -1,6 +1,24 @@
+/* The room and the store, side by side, wrapping under each other on a narrow card. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-semantic-spacing-gap-sm);
+}
+
 /* The app's own lines under the name: the description and the dimensions. */
-.subtle {
+.subtle,
+.description {
   color: var(--ds-semantic-colour-text-subtle-base);
+}
+
+/* Two lines at most, so every card in a row keeps the same rhythm. */
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .price {

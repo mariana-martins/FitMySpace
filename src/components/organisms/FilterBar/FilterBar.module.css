@@ -1,0 +1,83 @@
+/* The filters: a row on wide screens, a sheet behind a button on a phone. Both render on the
+   server; the window's width picks one. */
+
+/* From 768px the store sits under the rooms: beside them, the chips would leave one alone. From
+   1024px the rooms and the store share a row, each label over its control on a subgrid, so the
+   controls line up whatever the labels' height. */
+.wide {
+  display: none;
+}
+
+.wide-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+.phone {
+  display: block;
+}
+
+/* semantic.breakpoint.md */
+@media (width >= 768px) {
+  .wide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-semantic-spacing-gap-xl);
+  }
+
+  .phone {
+    display: none;
+  }
+
+  /* Two rows of chips rather than one long one across the page. */
+  .rooms {
+    max-inline-size: var(--ds-semantic-size-container-sm);
+  }
+}
+
+/* semantic.breakpoint.lg */
+@media (width >= 1024px) {
+  .wide {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: var(--ds-semantic-spacing-gap-md) var(--ds-semantic-spacing-section-md);
+  }
+
+  .wide-field {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+.rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+/* As wide as its longest store, so it does not change width with each choice. */
+.store {
+  inline-size: var(--ds-semantic-size-field-sm);
+}
+
+.sheet-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-xl);
+}
+
+.sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-md);
+}
+
+/* The count takes the free space, so the button rests at the end of the sheet's footer. */
+.count {
+  margin-inline-end: auto;
+}

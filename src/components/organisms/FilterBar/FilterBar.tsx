@@ -25,6 +25,7 @@ import { useSearchPending } from '@/hooks/useSearchPending';
 import { useCachedSearchState } from '@/hooks/useProducts';
 import { useOptimistic, useState } from 'react';
 import { useSearch } from '@/hooks/useSearch';
+import styles from './FilterBar.module.css';
 import { Room, type Store } from '@/types';
 
 export interface FilterBarProps {
@@ -107,7 +108,7 @@ function FilterControls({
         <div
           role="group"
           aria-labelledby={`${idPrefix}-room-filter-label`}
-          className="flex flex-wrap gap-3 md:max-w-[34rem]"
+          className={styles.rooms}
         >
           {rooms.map((room) => (
             <Chip
@@ -129,7 +130,7 @@ function FilterControls({
         <Select
           id={`${idPrefix}-store-filter`}
           size="sm"
-          className="w-[180px]"
+          className={styles.store}
           value={chosen.store || 'all'}
           onValueChange={onStoreChange}
         >
@@ -179,7 +180,7 @@ function FilterSheetFooter() {
 
   return (
     <SheetFooter>
-      <div className="me-auto">
+      <div className={styles.count}>
         <Text size="sm" role="status">
           {describeTotal(total, failed)}
         </Text>
@@ -202,15 +203,11 @@ export function FilterBar({ stores }: FilterBarProps) {
   return (
     <>
       {/* On a tablet the store sits under the rooms: beside them, the chips would leave one alone. */}
-      <div className="hidden md:flex md:flex-col md:gap-6 lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_auto] lg:items-start lg:gap-x-10 lg:gap-y-3">
-        <FilterControls
-          idPrefix="desktop"
-          fieldClassName="flex flex-col items-start gap-3 lg:grid lg:grid-rows-subgrid lg:row-span-2"
-          {...controls}
-        />
+      <div className={styles.wide}>
+        <FilterControls idPrefix="desktop" fieldClassName={styles['wide-field']} {...controls} />
       </div>
 
-      <div className="md:hidden">
+      <div className={styles.phone}>
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild>
             <Button variant="secondary" appearance="outline" size="sm" icon="sliders-horizontal">
@@ -221,10 +218,10 @@ export function FilterBar({ stores }: FilterBarProps) {
             <SheetTitle>Filters</SheetTitle>
             <SheetDescription>Narrow the products by room or store.</SheetDescription>
             <SheetBody>
-              <div className="flex flex-col gap-6">
+              <div className={styles['sheet-fields']}>
                 <FilterControls
                   idPrefix="sheet"
-                  fieldClassName="flex flex-col gap-3"
+                  fieldClassName={styles['sheet-field']}
                   {...controls}
                 />
               </div>

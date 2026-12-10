@@ -145,7 +145,7 @@ export function SearchResults({ searchParams }: SearchResultsProps) {
             </Button>
           </EmptyState>
         ) : (
-          <div className="flex flex-col gap-8">
+          <div className={styles.results}>
             <ProductGrid
               products={data.products}
               emptyTitle={emptyState.title}

@@ -33,6 +33,22 @@
         "value": "{spacing.8}",
         "comment": "The site's mark beside its name in the header: larger than an icon, as the brand leads the bar."
       },
+      "header": {
+        "sm": {
+          "value": "{spacing.16}",
+          "comment": "The site header's bar on a phone: room for the brand and a 40px menu button, with air above and below."
+        },
+        "md": {
+          "value": "{spacing.20}",
+          "comment": "The site header's bar from the sm breakpoint (640px): a taller band as the page widens."
+        }
+      },
+      "field": {
+        "sm": {
+          "value": "{size.240}",
+          "comment": "A field holding a short choice beside other controls, such as the store filter: wide enough for its longest option, so it does not change width with each one."
+        }
+      },
       "selection-control": {
         "sm": {
           "value": "{font.size.16}",
