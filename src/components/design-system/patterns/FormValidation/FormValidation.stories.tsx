@@ -34,12 +34,13 @@ const meta = preview.meta({
           '- The error summary — an `Alert` (`error`, `live="off"`) with a heading that counts the problems and one `Link` per error. It only exists after a failed submit.\n' +
           '- The fields — `TextField`, `SelectField`, `RadioGroup`, `TextareaField` and `Checkbox`, each with its own `invalid` and `error`.\n' +
           '- One submit `Button` at the end.\n' +
-          '- After a successful submit, an `Alert` (`success`) in the same place says what was saved.\n\n' +
+          '- After a successful submit, an `Alert` (`success`) under the button says what was saved, next to where people pressed. It is in the page from the start and draws nothing until then.\n\n' +
           '### Accessibility\n' +
           '- **Validate on submit, not while typing:** an error that appears before people finish is noise.\n' +
           '- **Focus moves to the summary** after a failed submit. It is not a live region: focus reads it once, and a live region on top would read it twice.\n' +
           '- **Each link focuses its field**, and each error says the field and how to fix it ("Enter the width in centimetres, from 30 to 2000"), so the summary makes sense read on its own.\n' +
           '- **The field errors stay** under each field, linked with `aria-describedby`, for people who reach the field by Tab instead of the link.\n' +
+          '- **The success message is announced** because its `Alert` is a live region that is always mounted and only its text changes. Rendered only after the save, it would be missed.\n' +
           '- **Required fields** carry the asterisk in their label and `required`; the line above the form says what it means.\n\n' +
           '### In the App\n' +
           '- Validate with the same Zod schema the server uses, and map its issues to `{ field, message }` in field order. The order of the summary is the order of the form.',
@@ -195,12 +196,6 @@ function AddRoomForm() {
         </Alert>
       )}
 
-      {savedRoom && (
-        <Alert variant="success" headingLevel={2} title="Room saved">
-          {savedRoom}
-        </Alert>
-      )}
-
       <Text size="sm" style={{ margin: 0 }}>
         Fields marked with an asterisk (*) are required.
       </Text>
@@ -276,6 +271,12 @@ function AddRoomForm() {
           Save room
         </Button>
       </div>
+
+      {/* Mounted from the start, and last, so its empty box adds no gap above the fields: a live
+          region is announced only when its content changes. */}
+      <Alert variant="success" headingLevel={2} title="Room saved">
+        {savedRoom}
+      </Alert>
     </form>
   );
 }
@@ -333,6 +334,8 @@ export const FormValidation = meta.story({
     ).toBeVisible();
     // No summary until a failed submit.
     await expect(canvas.queryByRole('heading', { name: /problem/ })).not.toBeInTheDocument();
+    // The success live region waits in the page, empty, so the save is announced.
+    await expect(canvas.getByRole('status')).toBeEmptyDOMElement();
   },
 });
 
