@@ -121,7 +121,7 @@ export const Default = meta.story({
         'The parts: `SheetTitle`, then the optional `SheetDescription`, `SheetBody`, `SheetFooter`.',
     },
   },
-  render: (args) => <FilterSheet {...args} />,
+  render: FilterSheet,
   parameters: {
     docs: {
       description: {
@@ -321,7 +321,7 @@ function FilterSheetWithStores() {
 
 export const LongBody = meta.story({
   name: 'Long Body (Only the Body Scrolls)',
-  render: () => <FilterSheetWithStores />,
+  render: FilterSheetWithStores,
   parameters: {
     docs: {
       description: {

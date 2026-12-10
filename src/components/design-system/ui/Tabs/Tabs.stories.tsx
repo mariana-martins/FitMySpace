@@ -87,7 +87,7 @@ export const Default = meta.story({
       description: 'The `TabsTrigger`s, one per panel, in the order people should read them.',
     },
   },
-  render: (args) => <ProductTabs {...args} />,
+  render: ProductTabs,
   parameters: {
     docs: {
       description: {

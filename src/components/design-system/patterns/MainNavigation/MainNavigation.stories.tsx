@@ -72,7 +72,7 @@ function MainNavigationRecipe() {
 
 export const MainNavigation = meta.story({
   name: 'Main Navigation (A11y)',
-  render: () => <MainNavigationRecipe />,
+  render: MainNavigationRecipe,
   parameters: {
     docs: {
       description: {

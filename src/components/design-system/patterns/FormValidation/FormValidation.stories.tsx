@@ -286,7 +286,7 @@ function AddRoomForm() {
 
 export const FormValidation = meta.story({
   name: 'Form Validation (A11y)',
-  render: () => <AddRoomForm />,
+  render: AddRoomForm,
   parameters: {
     docs: {
       description: {

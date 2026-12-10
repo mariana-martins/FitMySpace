@@ -380,7 +380,7 @@ function RoomSearchRecipe() {
 
 export const RoomSearch = meta.story({
   name: 'Room Search (A11y)',
-  render: () => <RoomSearchRecipe />,
+  render: RoomSearchRecipe,
   parameters: {
     docs: {
       description: {

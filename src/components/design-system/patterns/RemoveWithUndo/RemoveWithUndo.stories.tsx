@@ -176,7 +176,7 @@ function SavedList() {
 
 export const RemoveWithUndo = meta.story({
   name: 'Remove with Undo (A11y)',
-  render: () => <SavedList />,
+  render: SavedList,
   parameters: {
     docs: {
       description: {

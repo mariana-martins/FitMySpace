@@ -433,7 +433,7 @@ function SaveSearchForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <SaveSearchForm />,
+  render: SaveSearchForm,
   parameters: {
     docs: {
       description: {

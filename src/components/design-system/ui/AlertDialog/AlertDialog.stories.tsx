@@ -114,7 +114,7 @@ export const Default = meta.story({
         'The parts: `AlertDialogTitle`, `AlertDialogDescription`, the optional `AlertDialogBody`, `AlertDialogFooter`.',
     },
   },
-  render: (args) => <DeleteRoomDialog {...args} />,
+  render: DeleteRoomDialog,
   parameters: {
     docs: {
       description: {
@@ -460,7 +460,7 @@ function ExpiredSessionDialog() {
 
 export const SessionExpired = meta.story({
   name: 'Session Expired (A11y)',
-  render: () => <ExpiredSessionDialog />,
+  render: ExpiredSessionDialog,
   parameters: {
     docs: {
       description: {

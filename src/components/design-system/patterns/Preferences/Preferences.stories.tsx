@@ -161,7 +161,7 @@ function PreferencesPage() {
 
 export const Preferences = meta.story({
   name: 'Preferences (A11y)',
-  render: () => <PreferencesPage />,
+  render: PreferencesPage,
   parameters: {
     docs: {
       description: {

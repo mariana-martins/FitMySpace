@@ -101,7 +101,7 @@ export const Default = meta.story({
       description: "A registered icon in place of the variant's own. Decorative either way.",
     },
   },
-  render: (args) => <SaveRoomToast {...args} />,
+  render: SaveRoomToast,
   parameters: {
     docs: {
       description: {

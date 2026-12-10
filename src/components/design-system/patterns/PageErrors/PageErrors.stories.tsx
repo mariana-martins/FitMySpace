@@ -140,7 +140,7 @@ function SomethingWentWrong() {
 
 export const SomethingWentWrongPage = meta.story({
   name: 'Something Went Wrong (A11y)',
-  render: () => <SomethingWentWrong />,
+  render: SomethingWentWrong,
   parameters: {
     docs: {
       description: {

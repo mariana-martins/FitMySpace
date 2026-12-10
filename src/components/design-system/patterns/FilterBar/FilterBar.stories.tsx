@@ -243,7 +243,7 @@ function FilterBarRecipe() {
 
 export const FilterBar = meta.story({
   name: 'Filter Bar (A11y)',
-  render: () => <FilterBarRecipe />,
+  render: FilterBarRecipe,
   parameters: {
     docs: {
       description: {
@@ -410,7 +410,7 @@ function StorePopoverRecipe() {
 
 export const StoreFilterInAPopover = meta.story({
   name: 'Store Filter in a Popover (A11y)',
-  render: () => <StorePopoverRecipe />,
+  render: StorePopoverRecipe,
   parameters: {
     docs: {
       description: {
@@ -561,7 +561,7 @@ function FilterSheetRecipe() {
 
 export const FiltersInASheet = meta.story({
   name: 'Filters in a Sheet (A11y)',
-  render: () => <FilterSheetRecipe />,
+  render: FilterSheetRecipe,
   parameters: {
     docs: {
       description: {

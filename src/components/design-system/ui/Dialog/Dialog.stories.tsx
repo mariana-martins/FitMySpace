@@ -117,7 +117,7 @@ export const Default = meta.story({
       description: 'The parts: `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`.',
     },
   },
-  render: (args) => <EditRoomDialog {...args} />,
+  render: EditRoomDialog,
   parameters: {
     docs: {
       description: {
@@ -424,7 +424,7 @@ function SaveRoomForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <SaveRoomForm />,
+  render: SaveRoomForm,
   parameters: {
     docs: {
       description: {
@@ -536,7 +536,7 @@ export const Confirmation = meta.story({
 export const BrowserBehaviour = meta.story({
   name: 'Browser Behaviour (Test Only)',
   tags: ['!dev', '!autodocs'],
-  render: () => <SaveRoomForm />,
+  render: SaveRoomForm,
   parameters: {
     docs: {
       description: {

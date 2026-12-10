@@ -130,7 +130,7 @@ function ProductSearchRecipe() {
 
 export const ProductSearch = meta.story({
   name: 'Product Search (A11y)',
-  render: () => <ProductSearchRecipe />,
+  render: ProductSearchRecipe,
   parameters: {
     docs: {
       description: {
@@ -251,7 +251,7 @@ function SuggestionsRecipe() {
 
 export const WithSuggestions = meta.story({
   name: 'With Suggestions (A11y)',
-  render: () => <SuggestionsRecipe />,
+  render: SuggestionsRecipe,
   parameters: {
     docs: {
       description: {

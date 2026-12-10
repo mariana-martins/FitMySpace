@@ -202,7 +202,7 @@ function ProductDetailsRecipe() {
 
 export const ProductDetails = meta.story({
   name: 'Product Details (A11y)',
-  render: () => <ProductDetailsRecipe />,
+  render: ProductDetailsRecipe,
   parameters: {
     docs: {
       description: {

@@ -179,7 +179,7 @@ function RoomList() {
 
 export const DeleteConfirmation = meta.story({
   name: 'Delete Confirmation (A11y)',
-  render: () => <RoomList />,
+  render: RoomList,
   parameters: {
     docs: {
       description: {

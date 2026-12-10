@@ -378,7 +378,7 @@ function FeatureFilter() {
 
 export const SelectAll = meta.story({
   name: 'Select All Group (A11y)',
-  render: () => <FeatureFilter />,
+  render: FeatureFilter,
   parameters: {
     docs: {
       description: {
@@ -471,7 +471,7 @@ function CheckoutConsentForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <CheckoutConsentForm />,
+  render: CheckoutConsentForm,
   parameters: {
     docs: {
       description: {

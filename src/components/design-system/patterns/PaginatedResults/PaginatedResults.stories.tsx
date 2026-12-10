@@ -142,7 +142,7 @@ function PaginatedResultsRecipe() {
 
 export const PaginatedResults = meta.story({
   name: 'Paginated Results (A11y)',
-  render: () => <PaginatedResultsRecipe />,
+  render: PaginatedResultsRecipe,
   parameters: {
     docs: {
       description: {
