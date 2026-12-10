@@ -47,7 +47,7 @@ import type { Ref } from 'react';
  * - [Search Results Page](?path=/docs/design-system-patterns-pages-search-results-page--docs) — the whole page: search, filters, one summary line, the products and the pages.
  *
  * @summary Page links for a long list, each page with its own URL.
- * @import import { Pagination, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, getPaginationRange } from '@/components/design-system';
+ * @import import { Pagination } from '@/components/design-system';
  */
 export function Pagination({ ref, ...props }: PaginationProps & { ref?: Ref<HTMLElement> }) {
   const { size = 'md', className, children, 'aria-label': ariaLabel, ...rest } = props;
@@ -65,6 +65,13 @@ export function Pagination({ ref, ...props }: PaginationProps & { ref?: Ref<HTML
   );
 }
 
+/**
+ * One slot in the row, a `<li>` inside `Pagination`: wrap each `PaginationPrevious`,
+ * `PaginationLink`, `PaginationEllipsis` and `PaginationNext` in one. Every other prop goes to the
+ * `<li>`; `ref` points to it.
+ *
+ * @import import { PaginationItem } from '@/components/design-system';
+ */
 export function PaginationItem({
   className,
   ref,
@@ -80,6 +87,13 @@ export function PaginationItem({
  * of links makes sense out of context.
  * --------------------------------------------------------------- */
 
+/**
+ * The link to one page, showing its number and read as "Page 3". `page` is the number; give it an
+ * `href` (or a framework link as its child with `asChild`), and `aria-current="page"` on the
+ * current one, which draws it as selected. Every other prop goes to the `<a>`; `ref` points to it.
+ *
+ * @import import { PaginationLink } from '@/components/design-system';
+ */
 export function PaginationLink({
   page,
   asChild = false,
@@ -161,6 +175,14 @@ function PaginationDirection({
   );
 }
 
+/**
+ * The link to the previous page, with a chevron and the word "Previous" (`label` renames it; the
+ * word hides on a narrow screen, the name stays). On the first page pass `disabled`: it stays on
+ * screen, greyed, unfocusable, with `aria-disabled`. Give it an `href` or a framework link with
+ * `asChild`. Every other prop goes to the `<a>`; `ref` points to it.
+ *
+ * @import import { PaginationPrevious } from '@/components/design-system';
+ */
 export function PaginationPrevious({
   ref,
   ...props
@@ -168,6 +190,14 @@ export function PaginationPrevious({
   return <PaginationDirection ref={ref} direction="previous" {...props} />;
 }
 
+/**
+ * The link to the next page, with the word "Next" and a chevron (`label` renames it; the word
+ * hides on a narrow screen, the name stays). On the last page pass `disabled`: it stays on screen,
+ * greyed, unfocusable, with `aria-disabled`. Give it an `href` or a framework link with `asChild`.
+ * Every other prop goes to the `<a>`; `ref` points to it.
+ *
+ * @import import { PaginationNext } from '@/components/design-system';
+ */
 export function PaginationNext({
   ref,
   ...props
@@ -182,6 +212,13 @@ export function PaginationNext({
  * "horizontal ellipsis".
  * --------------------------------------------------------------- */
 
+/**
+ * Marks the pages left out of a long range; screen readers hear "More pages". Put one wherever
+ * `getPaginationRange` returns `'start-ellipsis'` or `'end-ellipsis'`. Every other prop goes to the
+ * `<span>`; `ref` points to it.
+ *
+ * @import import { PaginationEllipsis } from '@/components/design-system';
+ */
 export function PaginationEllipsis({
   className,
   ref,

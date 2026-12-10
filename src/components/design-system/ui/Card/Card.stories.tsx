@@ -9,6 +9,7 @@ import { Link } from '../Link';
 const meta = preview.meta({
   title: 'Design System/Components/Display/Card',
   component: Card,
+  subcomponents: { CardMedia },
   tags: ['autodocs'],
   args: {
     appearance: 'raised',

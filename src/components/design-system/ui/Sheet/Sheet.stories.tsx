@@ -19,6 +19,15 @@ import type { SheetContentProps } from './';
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Sheet',
   component: SheetContent,
+  subcomponents: {
+    Sheet,
+    SheetTrigger,
+    SheetTitle,
+    SheetDescription,
+    SheetBody,
+    SheetFooter,
+    SheetClose,
+  },
   tags: ['autodocs'],
   args: {
     side: 'end',

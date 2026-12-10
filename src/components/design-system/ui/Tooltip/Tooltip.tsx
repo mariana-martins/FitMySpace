@@ -45,6 +45,14 @@ type CloseTooltip = () => void;
 const OpenTooltipContext = createContext<RefObject<CloseTooltip | null> | null>(null);
 const TooltipCloseOthersContext = createContext<() => void>(() => undefined);
 
+/**
+ * Wraps the tooltips of a subtree so they share one delay and one timer: the first takes
+ * `delayDuration` (700ms by default), the ones after it appear at once until `skipDelayDuration`
+ * passes. Every tooltip needs one above it; wrap a toolbar or a page, not each tooltip. Radix
+ * `Tooltip.Provider`; it renders no element of its own.
+ *
+ * @import import { TooltipProvider } from '@/components/design-system';
+ */
 export function TooltipProvider(providerProps: TooltipProviderProps) {
   const closeOpenTooltipRef = useRef<CloseTooltip | null>(null);
 
@@ -55,6 +63,13 @@ export function TooltipProvider(providerProps: TooltipProviderProps) {
   );
 }
 
+/**
+ * The root of one tooltip: holds its open state and wraps `TooltipTrigger` and `TooltipContent`.
+ * Leave it uncontrolled; `delayDuration` overrides the provider's delay for this one. Entering
+ * another trigger closes it at once. It renders no element of its own.
+ *
+ * @import import { Tooltip } from '@/components/design-system';
+ */
 export function Tooltip({ open: openProp, defaultOpen, onOpenChange, ...rootProps }: TooltipProps) {
   const closeOpenTooltipRef = useContext(OpenTooltipContext);
   const [open, setOpen] = useControllableState({
@@ -87,6 +102,14 @@ export function Tooltip({ open: openProp, defaultOpen, onOpenChange, ...rootProp
   );
 }
 
+/**
+ * The control the tooltip describes: Radix `Tooltip.Trigger`, which puts `aria-describedby` on it
+ * while the tooltip shows. Wrap a focusable control with `asChild`, such as an icon-only `Button`,
+ * never plain text. Every other prop goes to the `<button>` (or to the child with `asChild`);
+ * `ref` points to it.
+ *
+ * @import import { TooltipTrigger } from '@/components/design-system';
+ */
 export function TooltipTrigger({
   onPointerEnter,
   ref,
@@ -133,7 +156,7 @@ export function TooltipTrigger({
  * - [Icon Toolbar](?path=/docs/design-system-patterns-page-sections-icon-toolbar--docs) — icon buttons with tooltips, one Tab stop and arrow keys along the row.
  *
  * @summary One short hint about a control, shown while it is hovered or focused.
- * @import import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/design-system';
+ * @import import { TooltipContent } from '@/components/design-system';
  */
 export function TooltipContent({
   children,

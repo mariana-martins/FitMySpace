@@ -1,9 +1,9 @@
 import type { UserEventObject } from 'storybook/test';
+import { Select, SelectGroup, SelectItem } from './';
 import { expect, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
 import { LabelledField } from '../../docs';
 import preview from '#.storybook/preview';
-import { Select, SelectItem } from './';
 
 const STORE_OPTIONS = (
   <>
@@ -16,6 +16,7 @@ const STORE_OPTIONS = (
 const meta = preview.meta({
   title: 'Design System/Components/Forms/Select',
   component: Select,
+  subcomponents: { SelectItem, SelectGroup },
   tags: ['autodocs'],
   args: {
     placeholder: 'Choose a store',

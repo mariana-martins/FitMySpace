@@ -26,6 +26,7 @@ const DEFAULT_TRAIL = (
 const meta = preview.meta({
   title: 'Design System/Components/Navigation/Breadcrumb',
   component: Breadcrumb,
+  subcomponents: { BreadcrumbItem, BreadcrumbLink },
   tags: ['autodocs'],
   args: {
     size: 'md',

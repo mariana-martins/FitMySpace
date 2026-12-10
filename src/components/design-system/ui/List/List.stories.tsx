@@ -17,6 +17,7 @@ import { Link } from '../Link';
 const meta = preview.meta({
   title: 'Design System/Components/Display/List',
   component: List,
+  subcomponents: { ListItem },
   tags: ['autodocs'],
   args: {
     appearance: 'plain',

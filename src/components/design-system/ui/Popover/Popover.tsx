@@ -27,6 +27,13 @@ const COLLISION_PADDING_PX = 16;
 
 const PopoverTitleIdContext = createContext<string | undefined>(undefined);
 
+/**
+ * The root of a `Popover`: Radix `Popover.Root`, which holds the open state and wraps
+ * `PopoverTrigger` and `PopoverContent`. Leave it uncontrolled, or pass `open` and `onOpenChange`
+ * to open it from code. It renders no element of its own.
+ *
+ * @import import { Popover } from '@/components/design-system';
+ */
 export const Popover = RadixPopover.Root;
 
 /* ---------------------------------------------------------------
@@ -36,7 +43,19 @@ export const Popover = RadixPopover.Root;
  * stays the thing you see.
  * --------------------------------------------------------------- */
 
+/**
+ * The button the panel belongs to: Radix `Popover.Trigger`, unstyled. Wrap the app's own `Button`
+ * with `asChild`; Radix sets its `aria-expanded` and returns focus to it on close.
+ *
+ * @import import { PopoverTrigger } from '@/components/design-system';
+ */
 export const PopoverTrigger = RadixPopover.Trigger;
+/**
+ * Closes the panel: Radix `Popover.Close`, unstyled. Wrap a `Button` in `PopoverFooter` with
+ * `asChild`, such as Done after picking filters. A click outside and Escape close it too.
+ *
+ * @import import { PopoverClose } from '@/components/design-system';
+ */
 export const PopoverClose = RadixPopover.Close;
 
 /* ---------------------------------------------------------------
@@ -75,7 +94,7 @@ function sizeClass(size: PopoverSize) {
  * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — the store filter in a popover on a wide screen, beside the room chips.
  *
  * @summary Non-modal panel of controls that belongs to the button that opened it.
- * @import import { Popover, PopoverClose, PopoverContent, PopoverFooter, PopoverTitle, PopoverTrigger } from '@/components/design-system';
+ * @import import { PopoverContent } from '@/components/design-system';
  */
 export function PopoverContent({
   ref,
@@ -117,6 +136,13 @@ export function PopoverContent({
  * PopoverTitle
  * --------------------------------------------------------------- */
 
+/**
+ * The heading that names the panel, drawn as an `<h2>` `Heading` at size `sm`. `PopoverContent`
+ * points `aria-labelledby` at it, so put one in every popover unless the content has its own
+ * `aria-label`. Every other prop goes to the `Heading`; `ref` points to the `<h2>`.
+ *
+ * @import import { PopoverTitle } from '@/components/design-system';
+ */
 export function PopoverTitle({
   children,
   className,
@@ -143,6 +169,12 @@ export function PopoverTitle({
  * PopoverFooter
  * --------------------------------------------------------------- */
 
+/**
+ * The row of actions at the bottom of the panel, such as Clear and Done, aligned to the end and
+ * wrapping when they do not fit. Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { PopoverFooter } from '@/components/design-system';
+ */
 export function PopoverFooter({
   children,
   className,

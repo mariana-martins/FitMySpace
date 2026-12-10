@@ -11,6 +11,7 @@ import type { IconName } from '../Icon';
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Tooltip',
   component: TooltipContent,
+  subcomponents: { TooltipProvider, Tooltip, TooltipTrigger },
   tags: ['autodocs'],
   args: {
     side: 'top',
