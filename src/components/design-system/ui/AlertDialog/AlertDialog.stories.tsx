@@ -20,6 +20,16 @@ import type { AlertDialogContentProps } from './';
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/AlertDialog',
   component: AlertDialogContent,
+  subcomponents: {
+    AlertDialog,
+    AlertDialogTrigger,
+    AlertDialogTitle,
+    AlertDialogDescription,
+    AlertDialogBody,
+    AlertDialogFooter,
+    AlertDialogCancel,
+    AlertDialogAction,
+  },
   tags: ['autodocs'],
   args: {
     size: 'sm',

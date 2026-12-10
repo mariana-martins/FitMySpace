@@ -53,10 +53,25 @@ const VARIANT_LIVENESS: Record<ToastVariant, 'foreground' | 'background'> = {
 
 const DISMISS_NEVER = Number.POSITIVE_INFINITY;
 
+/**
+ * Wraps the app once, above every `Toast` and the `ToastViewport`: Radix `Toast.Provider`, which
+ * holds the cards and the swipe direction. Its `duration` defaults to never, so no card closes by
+ * itself unless a toast sets its own. It renders no element of its own.
+ *
+ * @import import { ToastProvider } from '@/components/design-system';
+ */
 export function ToastProvider({ duration = DISMISS_NEVER, ...providerProps }: ToastProviderProps) {
   return <RadixToast.Provider duration={duration} {...providerProps} />;
 }
 
+/**
+ * The labelled region the cards stack in, once per app, inside `ToastProvider`: bottom-right, or
+ * bottom-centre on a phone. Radix renders every open `Toast` into it and shows nothing without
+ * one; F8 moves focus into it (`hotkey`, `label`). Every other prop goes to the `<ol>`; `ref`
+ * points to it.
+ *
+ * @import import { ToastViewport } from '@/components/design-system';
+ */
 export function ToastViewport({
   className,
   ref,
@@ -99,7 +114,7 @@ export function ToastViewport({
  * - [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.
  *
  * @summary Brief notice of something that happened elsewhere, such as a finished save.
- * @import import { Toast, ToastAction, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from '@/components/design-system';
+ * @import import { Toast } from '@/components/design-system';
  */
 export function Toast({
   variant = 'information',
@@ -127,6 +142,12 @@ export function Toast({
   );
 }
 
+/**
+ * The first line of the card, what happened ("Room saved"), inside `Toast`. Every other prop goes
+ * to the `<div>`; `ref` points to it.
+ *
+ * @import import { ToastTitle } from '@/components/design-system';
+ */
 export function ToastTitle({
   className,
   ref,
@@ -135,6 +156,12 @@ export function ToastTitle({
   return <RadixToast.Title ref={ref} className={clsx(styles.title, className)} {...titleProps} />;
 }
 
+/**
+ * An optional line under the title with the detail, inside `Toast`. Every other prop goes to the
+ * `<div>`; `ref` points to it.
+ *
+ * @import import { ToastDescription } from '@/components/design-system';
+ */
 export function ToastDescription({
   className,
   ref,
@@ -149,6 +176,14 @@ export function ToastDescription({
   );
 }
 
+/**
+ * One optional action in the card, such as Undo. `altText` is required: it says what the action
+ * does and how to reach it, because the announcement is heard long before the button can be
+ * pressed. Pressing it closes the card. Every other prop goes to the `<button>`; `ref` points to
+ * it.
+ *
+ * @import import { ToastAction } from '@/components/design-system';
+ */
 export function ToastAction({
   className,
   ref,
@@ -159,6 +194,13 @@ export function ToastAction({
   );
 }
 
+/**
+ * The icon-only Close button of the card, named "Close". Put one in every toast, since the default
+ * card never closes by itself. Every other prop goes to the `Button`; `ref` points to the
+ * `<button>`.
+ *
+ * @import import { ToastClose } from '@/components/design-system';
+ */
 export function ToastClose({
   className,
   ref,

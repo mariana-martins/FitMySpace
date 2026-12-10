@@ -144,8 +144,14 @@ rules below are its essentials.
     names, not in the meta: an intro, `### Best Practices`, `### Key Features` (ending with a
     **Pass-through** line: where the other props and `ref` go) and `### Patterns`, then a
     `@summary` of at most 90 characters and an `@import` line from `@/components/design-system`
-    (the whole barrel of a compound component). The Docs page and the Storybook MCP both read it;
-    the MCP ignores `parameters.docs`;
+    that names this component alone (the MCP reads only the first name, and a list turns into
+    `import { Dialog as DialogContent }`). The Docs page and the Storybook MCP both read it; the
+    MCP ignores `parameters.docs`;
+  - a compound component lists its other parts in the meta's `subcomponents`
+    (`subcomponents: { Dialog, DialogTrigger, DialogTitle, … }`), and each part has a short JSDoc
+    of its own: what it renders, where it goes, its key props, a **Pass-through** sentence and its
+    own `@import`. The MCP then prints a props table per part and imports every part from
+    `@/components/design-system` in the examples; the Docs page shows a tab per part;
   - `Default` with explicit `args`, an `argTypes` `description` for every
     control, and "Use the controls below to experiment...";
   - then `AllSizes`, `WithIcon` (named 'With Icons'), `Disabled`, and
@@ -236,7 +242,8 @@ rules below are its essentials.
 - **Storybook MCP**: `.mcp.json` registers `@storybook/addon-mcp` as `storybook`
   (`http://localhost:6006/mcp`), live only while `npm run storybook` runs. Its
   `docs-show` returns the component's JSDoc, the props table (server docgen, on by default
-  since Storybook 11) and the code of the first three stories, printed with the `@import` line;
+  since Storybook 11), a section per entry of the meta's `subcomponents` and the code of the
+  first three stories, printed with the `@import` lines;
   it never shows `parameters.docs` (story descriptions, `source.code`). The table merges a
   discriminated union into loose optional props (`invalid?: boolean`) and leaves out inherited
   native props, so the JSDoc says both. Without a dev server,

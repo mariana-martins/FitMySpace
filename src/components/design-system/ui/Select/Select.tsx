@@ -50,7 +50,7 @@ function sizeClass(size: SelectProps['size']) {
  * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — room filters, a sort order and a count, inline or in a dialog on a phone.
  *
  * @summary Bare single-choice dropdown with no label of its own; in forms use SelectField.
- * @import import { Select, SelectGroup, SelectItem } from '@/components/design-system';
+ * @import import { Select } from '@/components/design-system';
  */
 export function Select({ ref, ...props }: SelectProps & { ref?: Ref<HTMLButtonElement> }) {
   const {
@@ -131,6 +131,14 @@ export function Select({ ref, ...props }: SelectProps & { ref?: Ref<HTMLButtonEl
  * SelectItem — one option, with a check mark when chosen
  * --------------------------------------------------------------- */
 
+/**
+ * One option in the list, inside `Select` or `SelectGroup`, with a check mark when chosen. `value`
+ * is what the select reports and submits; `children` is the visible text, which the trigger shows
+ * once it is picked; `disabled` greys it out. Every other prop goes to the option `<div>`; `ref`
+ * points to it.
+ *
+ * @import import { SelectItem } from '@/components/design-system';
+ */
 export function SelectItem({
   children,
   className,
@@ -151,6 +159,12 @@ export function SelectItem({
  * SelectGroup — options under a visible heading
  * --------------------------------------------------------------- */
 
+/**
+ * Options under a visible heading, inside `Select`: `label` is the heading, `children` the
+ * `SelectItem`s. Every other prop goes to the group `<div>`; `ref` points to it.
+ *
+ * @import import { SelectGroup } from '@/components/design-system';
+ */
 export function SelectGroup({
   label,
   children,

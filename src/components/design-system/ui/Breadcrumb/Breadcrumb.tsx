@@ -46,7 +46,7 @@ import type { Ref } from 'react';
  * - [Product Details](?path=/docs/design-system-patterns-page-sections-product-details--docs) — the top of a product page: name, labels, price, actions and measurements.
  *
  * @summary Links back to every ancestor page, inside a nav landmark.
- * @import import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '@/components/design-system';
+ * @import import { Breadcrumb } from '@/components/design-system';
  */
 export function Breadcrumb({ ref, ...props }: BreadcrumbProps & { ref?: Ref<HTMLElement> }) {
   const {
@@ -78,6 +78,13 @@ export function Breadcrumb({ ref, ...props }: BreadcrumbProps & { ref?: Ref<HTML
  * BreadcrumbItem
  * --------------------------------------------------------------- */
 
+/**
+ * One step of the trail, a `<li>` inside `Breadcrumb`, holding a `BreadcrumbLink`. It draws the
+ * separator after itself, hidden from screen readers, and the last item drops it. Every other prop
+ * goes to the `<li>`; `ref` points to it.
+ *
+ * @import import { BreadcrumbItem } from '@/components/design-system';
+ */
 export function BreadcrumbItem({
   className,
   children,
@@ -99,6 +106,13 @@ export function BreadcrumbItem({
  * BreadcrumbLink
  * --------------------------------------------------------------- */
 
+/**
+ * The link of one step. Give the current page's link `aria-current="page"` and keep it a link.
+ * `home` adds the house icon, `icon` any other icon by name; give it an `href`, or a framework
+ * link as its child with `asChild`. Every other prop goes to the `<a>`; `ref` points to it.
+ *
+ * @import import { BreadcrumbLink } from '@/components/design-system';
+ */
 export function BreadcrumbLink({
   home = false,
   icon,

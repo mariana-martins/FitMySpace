@@ -8,6 +8,7 @@ import type { TabsListProps } from './';
 const meta = preview.meta({
   title: 'Design System/Components/Navigation/Tabs',
   component: TabsList,
+  subcomponents: { Tabs, TabsTrigger, TabsContent },
   tags: ['autodocs'],
   args: {
     size: 'md',

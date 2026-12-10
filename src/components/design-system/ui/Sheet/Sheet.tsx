@@ -28,6 +28,13 @@ import type { Ref } from 'react';
  * here, because Radix leaves it to the author.
  * --------------------------------------------------------------- */
 
+/**
+ * The root of a `Sheet`: holds the open state and wraps `SheetTrigger` and `SheetContent`. Leave
+ * it uncontrolled, or pass `open` and `onOpenChange` to open it from code. There is no `modal`
+ * prop: a sheet is always modal. It renders no element of its own.
+ *
+ * @import import { Sheet } from '@/components/design-system';
+ */
 export function Sheet(rootProps: SheetProps) {
   return <RadixDialog.Root modal {...rootProps} />;
 }
@@ -39,7 +46,19 @@ export function Sheet(rootProps: SheetProps) {
  * stays the thing you see.
  * --------------------------------------------------------------- */
 
+/**
+ * The control that opens the sheet: Radix `Dialog.Trigger`, unstyled. Wrap the app's own `Button`
+ * with `asChild`, so the button stays the thing you see and focus returns to it on close.
+ *
+ * @import import { SheetTrigger } from '@/components/design-system';
+ */
 export const SheetTrigger = RadixDialog.Trigger;
+/**
+ * Closes the sheet: Radix `Dialog.Close`, unstyled. Wrap the way-out `Button` in `SheetFooter`
+ * with `asChild`. `SheetContent` already draws the icon-only Close button in the corner.
+ *
+ * @import import { SheetClose } from '@/components/design-system';
+ */
 export const SheetClose = RadixDialog.Close;
 
 /* ---------------------------------------------------------------
@@ -72,7 +91,7 @@ export const SheetClose = RadixDialog.Close;
  * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — the phone filters, from the end edge, applied with one button.
  *
  * @summary Modal dialog that slides in from an edge: phone menu, filters, side details.
- * @import import { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetTitle, SheetTrigger } from '@/components/design-system';
+ * @import import { SheetContent } from '@/components/design-system';
  */
 export function SheetContent({ ref, ...props }: SheetContentProps & { ref?: Ref<HTMLDivElement> }) {
   const {
@@ -132,6 +151,14 @@ export function SheetContent({ ref, ...props }: SheetContentProps & { ref?: Ref<
  * `tabindex="-1"` is what lets `initialFocus="title"` land on it.
  * --------------------------------------------------------------- */
 
+/**
+ * The heading that names the sheet (Radix links it with `aria-labelledby`), drawn as an `<h2>`
+ * `Heading` at size `md`. Required in every sheet. It takes `tabindex="-1"`, so
+ * `initialFocus="title"` can land on it. Every other prop goes to the `Heading`; `ref` points to
+ * the `<h2>`.
+ *
+ * @import import { SheetTitle } from '@/components/design-system';
+ */
 export function SheetTitle({
   children,
   className,
@@ -161,6 +188,13 @@ export function SheetTitle({
 
 /* The ref is the paragraph `Text` renders, so it is typed as loosely as `Text`
    itself rather than as the `<p>` Radix would have rendered. */
+/**
+ * One optional line under the title that adds to it (Radix links it with `aria-describedby`),
+ * drawn as a `<p>` `Text` at size `md`. Leave it out when the title says it all. Every other prop
+ * goes to the `Text`; `ref` points to the `<p>`.
+ *
+ * @import import { SheetDescription } from '@/components/design-system';
+ */
 export function SheetDescription({
   children,
   className,
@@ -186,6 +220,12 @@ export function SheetDescription({
  * SheetBody and SheetFooter
  * --------------------------------------------------------------- */
 
+/**
+ * The part of the sheet that scrolls, between the title and the footer: the menu, the filters, the
+ * details. Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { SheetBody } from '@/components/design-system';
+ */
 export function SheetBody({
   children,
   className,
@@ -199,6 +239,13 @@ export function SheetBody({
   );
 }
 
+/**
+ * The row of actions at the bottom, such as Apply and Clear for filters. It stays in sight while
+ * the body scrolls, and its buttons stack full width on a narrow screen. Every other prop goes to
+ * the `<div>`; `ref` points to it.
+ *
+ * @import import { SheetFooter } from '@/components/design-system';
+ */
 export function SheetFooter({
   children,
   className,

@@ -42,7 +42,7 @@ import type { ListItemProps, ListProps } from './List.types';
  * - [Page Layout](?path=/docs/design-system-patterns-pages-page-layout--docs) — header, one main area and footer, one h1 and the same section rhythm.
  *
  * @summary Rows about one kind of thing, each a ListItem with start, title, description, end.
- * @import import { List, ListItem } from '@/components/design-system';
+ * @import import { List } from '@/components/design-system';
  */
 export function List({ ref, ...props }: ListProps & { ref?: Ref<HTMLElement> }) {
   const {
@@ -81,6 +81,15 @@ export function List({ ref, ...props }: ListProps & { ref?: Ref<HTMLElement> }) 
  * above that area, so a button there still gets its own clicks.
  * --------------------------------------------------------------- */
 
+/**
+ * One row of a `List`, in four slots. `children` is the title: a string, a `Link` (with
+ * `stretched`, the whole row is its click area), or a whole `Checkbox` or `Switch`. `description`
+ * goes under it. The start is `icon` (a name, in a soft circle) or `leading` (a picture), never
+ * both. `trailing` holds an action or a short fact: a `Button`, a `Badge`, a price. Every other
+ * prop goes to the `<li>`; `ref` points to it.
+ *
+ * @import import { ListItem } from '@/components/design-system';
+ */
 export function ListItem({ ref, ...props }: ListItemProps & { ref?: Ref<HTMLLIElement> }) {
   const { icon, leading, description, trailing, children, className, ...rest } = props;
 

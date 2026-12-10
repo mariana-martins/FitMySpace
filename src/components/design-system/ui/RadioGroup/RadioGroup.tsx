@@ -56,7 +56,7 @@ const RadioGroupSizeContext = createContext<RadioGroupSize>('md');
  * - [Preferences](?path=/docs/design-system-patterns-tasks-preferences--docs) — settings that apply the moment they change, with a status line for each save.
  *
  * @summary One question with a few mutually exclusive answers, with label, hint, error.
- * @import import { RadioGroup, RadioGroupItem } from '@/components/design-system';
+ * @import import { RadioGroup } from '@/components/design-system';
  */
 export function RadioGroup({ ref, ...props }: RadioGroupProps & { ref?: Ref<HTMLDivElement> }) {
   const {
@@ -150,6 +150,14 @@ export function RadioGroup({ ref, ...props }: RadioGroupProps & { ref?: Ref<HTML
  * indicator's data-state, so it can scale in and out.
  * --------------------------------------------------------------- */
 
+/**
+ * One answer of a `RadioGroup`: a radio with its visible `label` and an optional `hint` under it,
+ * linked with `aria-describedby`. `value` is what the group reports when it is picked; `disabled`
+ * greys out this one answer. It takes its size from the group. Every other prop goes to the radio
+ * `<button>`; `ref` points to it.
+ *
+ * @import import { RadioGroupItem } from '@/components/design-system';
+ */
 export function RadioGroupItem({
   ref,
   ...props

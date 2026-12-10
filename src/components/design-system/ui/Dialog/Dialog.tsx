@@ -39,6 +39,13 @@ import type { Ref } from 'react';
    this context carries both down. */
 const DialogStateContext = createContext({ modal: true, open: false });
 
+/**
+ * The root of a `Dialog`: holds the open state and wraps `DialogTrigger` and `DialogContent`.
+ * Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from code. `modal` defaults
+ * to `true`; `false` leaves the rest of the page usable. It renders no element of its own.
+ *
+ * @import import { Dialog } from '@/components/design-system';
+ */
 export function Dialog({
   modal = true,
   open: openProp,
@@ -67,7 +74,19 @@ export function Dialog({
  * stays the thing you see.
  * --------------------------------------------------------------- */
 
+/**
+ * The control that opens the dialog: Radix `Dialog.Trigger`, unstyled. Wrap the app's own `Button`
+ * with `asChild`, so the button stays the thing you see and focus returns to it on close.
+ *
+ * @import import { DialogTrigger } from '@/components/design-system';
+ */
 export const DialogTrigger = RadixDialog.Trigger;
+/**
+ * Closes the dialog: Radix `Dialog.Close`, unstyled. Wrap the way-out `Button` in `DialogFooter`
+ * with `asChild`. `DialogContent` already draws the icon-only Close button in the corner.
+ *
+ * @import import { DialogClose } from '@/components/design-system';
+ */
 export const DialogClose = RadixDialog.Close;
 
 /* ---------------------------------------------------------------
@@ -110,7 +129,7 @@ function sizeClass(size: DialogSize) {
  * - [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.
  *
  * @summary Modal window for a form, a confirmation or a long explanation.
- * @import import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from '@/components/design-system';
+ * @import import { DialogContent } from '@/components/design-system';
  */
 export function DialogContent({
   ref,
@@ -177,6 +196,14 @@ export function DialogContent({
  * dialog's name, so the heading needs no other help.
  * --------------------------------------------------------------- */
 
+/**
+ * The heading that names the dialog (Radix links it with `aria-labelledby`), drawn as an `<h2>`
+ * `Heading` at size `md`. Required in every dialog. It takes `tabindex="-1"`, so
+ * `initialFocus="title"` can land on it. Every other prop goes to the `Heading`; `ref` points to
+ * the `<h2>`.
+ *
+ * @import import { DialogTitle } from '@/components/design-system';
+ */
 export function DialogTitle({
   children,
   className,
@@ -206,6 +233,13 @@ export function DialogTitle({
 
 /* The ref is the paragraph `Text` renders, so it is typed as loosely as `Text`
    itself rather than as the `<p>` Radix would have rendered. */
+/**
+ * One optional line under the title that adds to it (Radix links it with `aria-describedby`),
+ * drawn as a `<p>` `Text` at size `md`. Leave it out when the title says it all. Every other prop
+ * goes to the `Text`; `ref` points to the `<p>`.
+ *
+ * @import import { DialogDescription } from '@/components/design-system';
+ */
 export function DialogDescription({
   children,
   className,
@@ -231,6 +265,12 @@ export function DialogDescription({
  * DialogBody
  * --------------------------------------------------------------- */
 
+/**
+ * The part of the dialog that scrolls, between the title and the footer: the form, the text, the
+ * list. Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { DialogBody } from '@/components/design-system';
+ */
 export function DialogBody({
   children,
   className,
@@ -248,6 +288,13 @@ export function DialogBody({
  * DialogFooter
  * --------------------------------------------------------------- */
 
+/**
+ * The row of actions at the bottom: the confirming action and a way out, always both. It stays in
+ * sight while the body scrolls, and its buttons stack full width on a narrow screen. Every other
+ * prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { DialogFooter } from '@/components/design-system';
+ */
 export function DialogFooter({
   children,
   className,

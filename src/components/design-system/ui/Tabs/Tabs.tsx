@@ -17,6 +17,14 @@ import type { Ref } from 'react';
  * and End. This file only draws it.
  * --------------------------------------------------------------- */
 
+/**
+ * The root of the tabs: holds the selected tab and wraps `TabsList` and the `TabsContent` panels.
+ * Give it `defaultValue` (or `value` and `onValueChange` to control it); `activationMode="manual"`
+ * makes Enter or Space pick a tab, for panels that are slow to show. Every other prop goes to the
+ * `<div>`; `ref` points to it.
+ *
+ * @import import { Tabs } from '@/components/design-system';
+ */
 export function Tabs({ className, ref, ...rootProps }: TabsProps & { ref?: Ref<HTMLDivElement> }) {
   return <RadixTabs.Root ref={ref} className={clsx(styles.root, className)} {...rootProps} />;
 }
@@ -58,7 +66,7 @@ function sizeClass(size: NonNullable<TabsListProps['size']>) {
  * - [Product Details](?path=/docs/design-system-patterns-page-sections-product-details--docs) — the description and the measurements of one product, one tab each.
  *
  * @summary A few views of one subject, of the same weight, shown one at a time.
- * @import import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/design-system';
+ * @import import { TabsList } from '@/components/design-system';
  */
 export function TabsList({
   size = 'md',
@@ -82,6 +90,14 @@ export function TabsList({
  * so the selection never rests on colour alone.
  * --------------------------------------------------------------- */
 
+/**
+ * One tab, inside `TabsList`. Its `value` names the `TabsContent` it shows; keep it id-like
+ * (`living-room`), because Radix builds the ids behind `aria-controls` from it. `children` is the
+ * visible name, required; `icon` takes a name from the design system's icons and draws it before
+ * the words. Every other prop goes to the `<button>`; `ref` points to it.
+ *
+ * @import import { TabsTrigger } from '@/components/design-system';
+ */
 export function TabsTrigger({
   icon,
   children,
@@ -101,6 +117,13 @@ export function TabsTrigger({
  * TabsContent
  * --------------------------------------------------------------- */
 
+/**
+ * The panel a tab shows, with the same `value` as its `TabsTrigger`. Radix gives it
+ * `role="tabpanel"` and makes it focusable, so a panel with nothing to focus inside can still be
+ * reached. Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { TabsContent } from '@/components/design-system';
+ */
 export function TabsContent({
   className,
   ref,

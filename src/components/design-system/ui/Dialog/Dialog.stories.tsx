@@ -20,6 +20,15 @@ import type { FormEvent } from 'react';
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Dialog',
   component: DialogContent,
+  subcomponents: {
+    Dialog,
+    DialogTrigger,
+    DialogTitle,
+    DialogDescription,
+    DialogBody,
+    DialogFooter,
+    DialogClose,
+  },
   tags: ['autodocs'],
   args: {
     size: 'md',

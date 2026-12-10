@@ -40,7 +40,7 @@ import type { Ref } from 'react';
  * - [Store Offers](?path=/docs/design-system-patterns-page-sections-store-offers--docs) — the same product in several stores, cheapest first, each link naming its store.
  *
  * @summary Surface for content about one thing; compose CardMedia, Heading and Text inside.
- * @import import { Card, CardMedia } from '@/components/design-system';
+ * @import import { Card } from '@/components/design-system';
  */
 export function Card({ ref, ...props }: CardProps & { ref?: Ref<HTMLDivElement> }) {
   const { appearance = 'raised', padding = 'md', asChild = false, className, ...rest } = props;
@@ -76,6 +76,15 @@ function ratioClasses(aspectRatio: NonNullable<CardMediaProps['aspectRatio']>): 
   return [styles[`ratio-${aspectRatio.initial}`], ...atBreakpoints];
 }
 
+/**
+ * The frame for the card's image or video, first inside `Card`: a fixed aspect ratio, rounded
+ * corners and a placeholder colour while the image loads, with the child (`<img>`, Next.js `<Image
+ * fill>`, `<video>`) cropped to fill it. `aspectRatio` is `square`, `landscape` (default) or
+ * `wide`, or an object that changes it with the screen width (`{ initial: 'landscape', sm:
+ * 'square' }`). Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { CardMedia } from '@/components/design-system';
+ */
 export function CardMedia({ ref, ...props }: CardMediaProps & { ref?: Ref<HTMLDivElement> }) {
   const { aspectRatio = 'landscape', className, ...rest } = props;
 

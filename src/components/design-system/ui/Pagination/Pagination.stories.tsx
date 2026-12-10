@@ -75,6 +75,13 @@ function ProductPages({
 const meta = preview.meta({
   title: 'Design System/Components/Navigation/Pagination',
   component: Pagination,
+  subcomponents: {
+    PaginationItem,
+    PaginationLink,
+    PaginationPrevious,
+    PaginationNext,
+    PaginationEllipsis,
+  },
   tags: ['autodocs'],
   args: {
     size: 'md',

@@ -19,6 +19,7 @@ import type { PopoverContentProps } from './';
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Popover',
   component: PopoverContent,
+  subcomponents: { Popover, PopoverTrigger, PopoverTitle, PopoverFooter, PopoverClose },
   tags: ['autodocs'],
   args: {
     size: 'sm',

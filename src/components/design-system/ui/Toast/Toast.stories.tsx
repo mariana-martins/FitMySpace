@@ -19,6 +19,14 @@ import type { ToastProps, ToastVariant } from './';
 const meta = preview.meta({
   title: 'Design System/Components/Feedback/Toast',
   component: Toast,
+  subcomponents: {
+    ToastProvider,
+    ToastViewport,
+    ToastTitle,
+    ToastDescription,
+    ToastAction,
+    ToastClose,
+  },
   tags: ['autodocs'],
   args: {
     variant: 'success',

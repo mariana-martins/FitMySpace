@@ -39,6 +39,14 @@ import type { Ref } from 'react';
    `data-state` on the centring box, so this context carries it down. */
 const AlertDialogStateContext = createContext(false);
 
+/**
+ * The root of an `AlertDialog`: holds the open state and wraps `AlertDialogTrigger` and
+ * `AlertDialogContent`. Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from
+ * code. There is no `modal` prop: an alert dialog is always modal. It renders no element of its
+ * own.
+ *
+ * @import import { AlertDialog } from '@/components/design-system';
+ */
 export function AlertDialog({
   open: openProp,
   defaultOpen,
@@ -66,6 +74,13 @@ export function AlertDialog({
  * stays the thing you see.
  * --------------------------------------------------------------- */
 
+/**
+ * The control that opens the alert dialog: Radix `AlertDialog.Trigger`, unstyled. Wrap the app's
+ * own `Button` with `asChild`, so the button stays the thing you see and focus returns to it on
+ * close.
+ *
+ * @import import { AlertDialogTrigger } from '@/components/design-system';
+ */
 export const AlertDialogTrigger = RadixAlertDialog.Trigger;
 
 /* ---------------------------------------------------------------
@@ -77,6 +92,14 @@ export const AlertDialogTrigger = RadixAlertDialog.Trigger;
  * passing a ref.
  * --------------------------------------------------------------- */
 
+/**
+ * The safe answer, which closes the dialog and changes nothing; Escape takes the same path. Radix
+ * `AlertDialog.Cancel`, unstyled: wrap a `Button` with `asChild`, in `AlertDialogFooter`. It is
+ * where the focus starts by default (`initialFocus="cancel"`). Every other prop goes to the
+ * `<button>`; `ref` points to it.
+ *
+ * @import import { AlertDialogCancel } from '@/components/design-system';
+ */
 export function AlertDialogCancel({
   ref,
   ...cancelProps
@@ -84,6 +107,13 @@ export function AlertDialogCancel({
   return <RadixAlertDialog.Cancel ref={ref} data-alert-dialog-cancel="" {...cancelProps} />;
 }
 
+/**
+ * The answer that does the thing the dialog asks about (delete, discard, sign out), then closes
+ * it. Radix `AlertDialog.Action`, unstyled: wrap a `Button` with `asChild`, in
+ * `AlertDialogFooter`. Every other prop goes to the `<button>`; `ref` points to it.
+ *
+ * @import import { AlertDialogAction } from '@/components/design-system';
+ */
 export function AlertDialogAction({
   ref,
   ...actionProps
@@ -138,7 +168,7 @@ function sizeClass(size: AlertDialogSize) {
  * - [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.
  *
  * @summary Modal question that must be answered before going back, such as a delete.
- * @import import { AlertDialog, AlertDialogAction, AlertDialogBody, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from '@/components/design-system';
+ * @import import { AlertDialogContent } from '@/components/design-system';
  */
 export function AlertDialogContent({
   ref,
@@ -195,6 +225,14 @@ export function AlertDialogContent({
  * name either way, so the heading needs no other help.
  * --------------------------------------------------------------- */
 
+/**
+ * The heading that states the question (Radix links it with `aria-labelledby`), drawn as an `<h2>`
+ * `Heading` at size `md`. Required in every alert dialog. It takes `tabindex="-1"`, so
+ * `initialFocus="title"` can land on it. Every other prop goes to the `Heading`; `ref` points to
+ * the `<h2>`.
+ *
+ * @import import { AlertDialogTitle } from '@/components/design-system';
+ */
 export function AlertDialogTitle({
   children,
   className,
@@ -224,6 +262,13 @@ export function AlertDialogTitle({
 
 /* The ref is the paragraph `Text` renders, so it is typed as loosely as `Text`
    itself rather than as the `<p>` Radix would have rendered. */
+/**
+ * What happens if the reader says yes, under the title (Radix links it with `aria-describedby`),
+ * drawn as a `<p>` `Text` at size `md`. Every other prop goes to the `Text`; `ref` points to the
+ * `<p>`.
+ *
+ * @import import { AlertDialogDescription } from '@/components/design-system';
+ */
 export function AlertDialogDescription({
   children,
   className,
@@ -249,6 +294,12 @@ export function AlertDialogDescription({
  * AlertDialogBody
  * --------------------------------------------------------------- */
 
+/**
+ * Optional content between the title and the footer, such as the list of what will be deleted; it
+ * scrolls when it is long. Every other prop goes to the `<div>`; `ref` points to it.
+ *
+ * @import import { AlertDialogBody } from '@/components/design-system';
+ */
 export function AlertDialogBody({
   children,
   className,
@@ -266,6 +317,13 @@ export function AlertDialogBody({
  * AlertDialogFooter
  * --------------------------------------------------------------- */
 
+/**
+ * The row of the two answers, `AlertDialogCancel` and `AlertDialogAction`. It stays in sight while
+ * the body scrolls, and its buttons stack full width on a narrow screen. Every other prop goes to
+ * the `<div>`; `ref` points to it.
+ *
+ * @import import { AlertDialogFooter } from '@/components/design-system';
+ */
 export function AlertDialogFooter({
   children,
   className,

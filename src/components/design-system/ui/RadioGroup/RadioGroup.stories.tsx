@@ -17,6 +17,7 @@ const DELIVERY_OPTIONS = (
 const meta = preview.meta({
   title: 'Design System/Components/Forms/RadioGroup',
   component: RadioGroup,
+  subcomponents: { RadioGroupItem },
   tags: ['autodocs'],
   args: {
     label: 'Delivery',
