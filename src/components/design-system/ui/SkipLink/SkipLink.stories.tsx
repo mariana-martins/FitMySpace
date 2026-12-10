@@ -71,6 +71,10 @@ function SamplePage({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The link is in the
+ * page but out of sight: click the frame and press Tab to bring it in.
+ */
 export const Default = meta.story({
   argTypes: {
     targetId: {
@@ -85,10 +89,6 @@ export const Default = meta.story({
   render: (args) => <SamplePage targetId={args.targetId} skipLink={<SkipLink {...args} />} />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The link is in the page but out of sight: click the frame and press Tab to bring it in.',
-      },
       source: {
         code: `// src/app/layout.tsx
 <body>
@@ -128,18 +128,16 @@ export const DefaultInteraction = Default.extend({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * The link as a keyboard user sees it, shown with the `storybook-addon-pseudo-states` plugin: in
+ * the top corner, over the page, in the brand fill with the sage focus ring.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
     <SamplePage skipLink={<SkipLink className="pseudo-focus pseudo-focus-visible" />} />
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'The link as a keyboard user sees it, shown with the `storybook-addon-pseudo-states` plugin: in the top corner, over the page, in the brand fill with the sage focus ring.',
-      },
-    },
     pseudo: {
       focus: ['.pseudo-focus'],
       focusVisible: ['.pseudo-focus-visible'],
@@ -151,6 +149,10 @@ export const PseudoStates = meta.story({
  * Another target (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A search page whose reason to exist is its results: the link skips the header and the filters
+ * too, and says so.
+ */
 export const AnotherTarget = meta.story({
   name: 'Another Target (A11y)',
   render: () => (
@@ -161,10 +163,6 @@ export const AnotherTarget = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A search page whose reason to exist is its results: the link skips the header and the filters too, and says so.',
-      },
       source: {
         code: `<SkipLink targetId="results">Skip to results</SkipLink>\n…\n<section id="results" tabIndex={-1}>…</section>`,
       },

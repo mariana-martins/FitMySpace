@@ -62,6 +62,11 @@ function ClearFiltersTooltip(contentProps: TooltipContentProps) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The bubble is
+ * hidden: hover the button, or press Tab to reach it with the keyboard. The first tooltip of a
+ * group waits 700ms; the ones after it appear at once.
+ */
 export const Default = meta.story({
   args: {
     side: 'top',
@@ -91,10 +96,6 @@ export const Default = meta.story({
   render: ClearFiltersTooltip,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The bubble is hidden: hover the button, or press Tab to reach it with the keyboard. The first tooltip of a group waits 700ms; the ones after it appear at once.',
-      },
       source: {
         code: `<TooltipProvider>
   <Tooltip>
@@ -131,6 +132,10 @@ export const DefaultInteraction = Default.extend({
 
 const SIDES = ['top', 'right', 'bottom', 'left'] as const;
 
+/**
+ * Four sides, one arrow that always points at the control. Ask for the side the content around the
+ * control leaves free; Radix takes care of the case where that side runs out of room.
+ */
 export const AllSides = meta.story({
   render: () => (
     <div style={{ padding: '120px 96px', display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
@@ -153,10 +158,6 @@ export const AllSides = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Four sides, one arrow that always points at the control. Ask for the side the content around the control leaves free; Radix takes care of the case where that side runs out of room.',
-      },
       source: {
         code: `<Tooltip>
   <TooltipTrigger asChild>…</TooltipTrigger>
@@ -181,6 +182,11 @@ const TOOLBAR: { icon: IconName; label: string; tip: string }[] = [
   },
 ];
 
+/**
+ * The button is named by `aria-label` — that name is what a screen reader reads, and what a
+ * keyboard user reaches with Tab. The tooltip then adds what the button does, which the icon alone
+ * cannot say. Nothing depends on the bubble being open: close it and every control is still named.
+ */
 export const OnIconButton = meta.story({
   name: 'On an Icon-only Button',
   render: () => (
@@ -211,10 +217,6 @@ export const OnIconButton = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The button is named by `aria-label` — that name is what a screen reader reads, and what a keyboard user reaches with Tab. The tooltip then adds what the button does, which the icon alone cannot say. Nothing depends on the bubble being open: close it and every control is still named.',
-      },
       source: {
         code: `<Tooltip>
   <TooltipTrigger asChild>
@@ -247,6 +249,10 @@ export const OnIconButtonInteraction = OnIconButton.extend({
  * Long text
  * --------------------------------------------------------------- */
 
+/**
+ * The bubble never grows past 240px, so the lines stay short enough to read in one glance. An
+ * explanation that needs more than that is not a tooltip: it goes in the page, or in a dialog.
+ */
 export const LongText = meta.story({
   name: 'Long Text (It Wraps at 240px)',
   render: () => (
@@ -266,14 +272,6 @@ export const LongText = meta.story({
       </TooltipProvider>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The bubble never grows past 240px, so the lines stay short enough to read in one glance. An explanation that needs more than that is not a tooltip: it goes in the page, or in a dialog.',
-      },
-    },
-  },
   play: async () => {
     await expect(page().getByRole('button', { name: 'Why this fits' })).toBeEnabled();
     await expect(page().queryByRole('tooltip')).not.toBeInTheDocument();
@@ -296,6 +294,12 @@ export const LongTextInteraction = LongText.extend({
  * A disabled control (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A disabled control takes no pointer events, so a tooltip on it would never open — the reason
+ * would stay hidden from everyone, which is the opposite of why you wrote it. The reason goes next
+ * to the button instead, where it is read the first time. The same rule holds for anything that
+ * only looks disabled: if it can be hovered or focused, it can carry a tooltip.
+ */
 export const DisabledControl = meta.story({
   name: 'A Disabled Control (No Tooltip)',
   render: () => (
@@ -308,10 +312,6 @@ export const DisabledControl = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A disabled control takes no pointer events, so a tooltip on it would never open — the reason would stay hidden from everyone, which is the opposite of why you wrote it. The reason goes next to the button instead, where it is read the first time. The same rule holds for anything that only looks disabled: if it can be hovered or focused, it can carry a tooltip.',
-      },
       source: {
         code: `<Button variant="secondary" appearance="outline" size="md" disabled>
   Share room

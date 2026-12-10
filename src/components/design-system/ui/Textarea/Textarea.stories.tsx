@@ -19,6 +19,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     placeholder: 'e.g. Two people, start with the shelf',
@@ -67,13 +70,6 @@ export const Default = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Assembly notes' });
     await expect(textarea).toHaveAttribute('rows', '4');
@@ -99,6 +95,11 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The field comes in 3 sizes, each with its own padding and font. Size `md` is the default
+ * standard size. Match the `Label` size to the field. Even with `rows={1}`, the box is never
+ * shorter than the `Button` next to it.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -129,10 +130,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The field comes in 3 sizes, each with its own padding and font. Size `md` is the default standard size. Match the `Label` size to the field. Even with `rows={1}`, the box is never shorter than the `Button` next to it.',
-      },
       source: {
         code: `<Label as="label" htmlFor="notes" size="lg">Assembly notes</Label>\n<Textarea id="notes" size="lg" />`,
       },
@@ -148,6 +145,12 @@ export const AllSizes = meta.story({
  * Rows
  * --------------------------------------------------------------- */
 
+/**
+ * `rows` is the visible line count, so set it to the height the shortest useful answer needs. Cap
+ * the answer with `maxLength`, which stops the field accepting more characters, and say the limit
+ * in the hint: no browser shows a counter for you, so render one yourself and link it with
+ * `aria-describedby`.
+ */
 export const WithRows = meta.story({
   name: 'Rows and Limits',
   render: () => (
@@ -174,10 +177,6 @@ export const WithRows = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`rows` is the visible line count, so set it to the height the shortest useful answer needs. Cap the answer with `maxLength`, which stops the field accepting more characters, and say the limit in the hint: no browser shows a counter for you, so render one yourself and link it with `aria-describedby`.',
-      },
       source: {
         code: `<Label as="label" htmlFor="gate-code">Gate code</Label>\n<Textarea id="gate-code" rows={1} maxLength={40} />`,
       },
@@ -196,6 +195,12 @@ export const WithRows = meta.story({
  * Resize
  * --------------------------------------------------------------- */
 
+/**
+ * The resize grip sits in the bottom-right corner and is part of the native control. `vertical` is
+ * the default: people can make the field tall enough to read, and a drag can never widen it out of
+ * the column it sits in. Use `none` where the field grows on its own, and `both` only for a pane
+ * the person is meant to size, such as a notes panel.
+ */
 export const WithResize = meta.story({
   name: 'Resizing',
   render: () => (
@@ -225,10 +230,6 @@ export const WithResize = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The resize grip sits in the bottom-right corner and is part of the native control. `vertical` is the default: people can make the field tall enough to read, and a drag can never widen it out of the column it sits in. Use `none` where the field grows on its own, and `both` only for a pane the person is meant to size, such as a notes panel.',
-      },
       source: {
         code: `<Textarea resize="vertical" />\n<Textarea resize="none" />\n<Textarea resize="both" />`,
       },
@@ -243,6 +244,12 @@ export const WithResize = meta.story({
  * Invalid
  * --------------------------------------------------------------- */
 
+/**
+ * The `invalid` prop sets `aria-invalid="true"` and switches the border and focus halo to the
+ * error colour. The bare `Textarea` does not draw a message and cannot require one, so render it
+ * yourself and link it with `aria-describedby`, as here. In a form, use `TextareaField`: it draws
+ * the message, links it, and TypeScript requires an `error` whenever `invalid` is `true`.
+ */
 export const Invalid = meta.story({
   render: () => (
     <div style={{ width: '26rem', maxWidth: '100%' }}>
@@ -268,14 +275,6 @@ export const Invalid = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The `invalid` prop sets `aria-invalid="true"` and switches the border and focus halo to the error colour. The bare `Textarea` does not draw a message and cannot require one, so render it yourself and link it with `aria-describedby`, as here. In a form, use `TextareaField`: it draws the message, links it, and TypeScript requires an `error` whenever `invalid` is `true`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Delivery instructions' });
     await expect(textarea).toHaveAttribute('aria-invalid', 'true');
@@ -287,6 +286,11 @@ export const Invalid = meta.story({
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` field cannot be focused and is not submitted with the form. A `readOnly` field
+ * stays focusable and is submitted, but cannot be edited — use it to show an answer the person
+ * should read and copy but not change.
+ */
 export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
@@ -309,14 +313,6 @@ export const Disabled = meta.story({
       </LabelledField>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` field cannot be focused and is not submitted with the form. A `readOnly` field stays focusable and is submitted, but cannot be edited — use it to show an answer the person should read and copy but not change.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Disabled' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Read-only' })).toHaveAttribute('readonly');
@@ -327,6 +323,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states of the field using the `storybook-addon-pseudo-states`
+ * plugin. Unlike `Input`, the box is the element itself, so the focus style is drawn by `:focus`.
+ * You can also use the toolbar above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -366,12 +367,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states of the field using the `storybook-addon-pseudo-states` plugin. Unlike `Input`, the box is the element itself, so the focus style is drawn by `:focus`. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focus: ['.pseudo-focus'],

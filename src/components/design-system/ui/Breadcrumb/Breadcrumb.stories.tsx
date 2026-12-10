@@ -39,6 +39,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     size: 'md',
@@ -62,9 +65,6 @@ export const Default = meta.story({
   },
   parameters: {
     docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
       source: {
         code: `<Breadcrumb size="md" separator="chevron">\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/" home>Home</BreadcrumbLink>\n  </BreadcrumbItem>\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/rooms">Rooms</BreadcrumbLink>\n  </BreadcrumbItem>\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/rooms/bathroom" aria-current="page">\n      Bathroom\n    </BreadcrumbLink>\n  </BreadcrumbItem>\n</Breadcrumb>`,
       },
@@ -83,6 +83,10 @@ export const Default = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `md` (14px, default) works above page headings; `sm` (12px) suits compact product headers and
+ * dense mobile layouts.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -120,10 +124,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`md` (14px, default) works above page headings; `sm` (12px) suits compact product headers and dense mobile layouts.',
-      },
       source: {
         code: `<Breadcrumb size="sm">\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/" home>Home</BreadcrumbLink>\n  </BreadcrumbItem>\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/kitchen" aria-current="page">Kitchen</BreadcrumbLink>\n  </BreadcrumbItem>\n</Breadcrumb>`,
       },
@@ -135,6 +135,12 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * `home` adds the `home` icon before the first step; `icon` takes any name from the `DS_ICONS`
+ * registry, such as a room (`"bath"`), and wins over `home` when both are set. Icons are
+ * decorative and hidden from screen readers. For a compact trail, leave the Home link without text
+ * and give it `aria-label="Home"`, so it keeps an accessible name.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -173,10 +179,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`home` adds the `home` icon before the first step; `icon` takes any name from the `DS_ICONS` registry, such as a room (`"bath"`), and wins over `home` when both are set. Icons are decorative and hidden from screen readers. For a compact trail, leave the Home link without text and give it `aria-label="Home"`, so it keeps an accessible name.',
-      },
       source: {
         code: `<BreadcrumbLink href="/" home>Home</BreadcrumbLink>\n<BreadcrumbLink href="/rooms/bathroom" icon="bath">Bathroom</BreadcrumbLink>\n\n{/* Icon only */}\n<BreadcrumbLink href="/" home aria-label="Home" />`,
       },
@@ -197,6 +199,11 @@ export const WithIcon = meta.story({
  * Separators
  * --------------------------------------------------------------- */
 
+/**
+ * Choose between `chevron` (default) and `slash` (`/`). Both dividers are marked
+ * `aria-hidden="true"` so screen readers announce the hierarchy cleanly without reading
+ * punctuation.
+ */
 export const Separators = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -234,10 +241,6 @@ export const Separators = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Choose between `chevron` (default) and `slash` (`/`). Both dividers are marked `aria-hidden="true"` so screen readers announce the hierarchy cleanly without reading punctuation.',
-      },
       source: {
         code: `<Breadcrumb separator="slash">\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/" home>Home</BreadcrumbLink>\n  </BreadcrumbItem>\n  <BreadcrumbItem>\n    <BreadcrumbLink href="/wardrobe" aria-current="page">Wardrobe</BreadcrumbLink>\n  </BreadcrumbItem>\n</Breadcrumb>`,
       },
@@ -249,6 +252,15 @@ export const Separators = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates interactive states with `storybook-addon-pseudo-states`:
+ *
+ * - **Default** — ancestor links stay subtle charcoal so they do not compete with the page
+ *   heading.
+ * - **Hover** — turns sage and gains an underline.
+ * - **Focus** — shows the shared sage focus ring and an underline.
+ * - **Current page** — `aria-current="page"` uses darker default ink and medium weight.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -274,16 +286,6 @@ export const PseudoStates = meta.story({
     </Breadcrumb>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates interactive states with `storybook-addon-pseudo-states`:\n\n' +
-          '- **Default** — ancestor links stay subtle charcoal so they do not compete with the page heading.\n' +
-          '- **Hover** — turns sage and gains an underline.\n' +
-          '- **Focus** — shows the shared sage focus ring and an underline.\n' +
-          '- **Current page** — `aria-current="page"` uses darker default ink and medium weight.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusVisible: ['.pseudo-focus-visible'],

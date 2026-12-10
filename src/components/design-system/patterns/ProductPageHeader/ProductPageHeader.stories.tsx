@@ -36,6 +36,9 @@ const meta = preview.meta({
  * Product page header
  * --------------------------------------------------------------- */
 
+/**
+ * A five-step trail in a narrow column: it wraps onto a second line and never scrolls sideways.
+ */
 export const ProductPageHeader = meta.story({
   name: 'Product Page Header (A11y)',
   render: () => (
@@ -76,10 +79,6 @@ export const ProductPageHeader = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A five-step trail in a narrow column: it wraps onto a second line and never scrolls sideways.',
-      },
       source: {
         code: `<Breadcrumb>\n  {crumbs.map((crumb, index) => (\n    <BreadcrumbItem key={crumb.href}>\n      <BreadcrumbLink\n        asChild\n        home={index === 0}\n        aria-current={index === crumbs.length - 1 ? 'page' : undefined}\n      >\n        <NextLink href={crumb.href}>{crumb.label}</NextLink>\n      </BreadcrumbLink>\n    </BreadcrumbItem>\n  ))}\n</Breadcrumb>\n<Heading level={1} size="lg">{product.name}</Heading>`,
       },

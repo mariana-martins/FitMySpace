@@ -177,15 +177,15 @@ function StoreOffersRecipe() {
  * Store offers
  * --------------------------------------------------------------- */
 
+/**
+ * Four stores for the same shower caddy. Kmart is cheapest and says so in words; Howards Storage
+ * World is out of stock, so it goes last, but stays listed.
+ */
 export const StoreOffers = meta.story({
   name: 'Store Offers (A11y)',
   render: StoreOffersRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Four stores for the same shower caddy. Kmart is cheapest and says so in words; Howards Storage World is out of stock, so it goes last, but stays listed.',
-      },
       source: {
         code: `<section aria-labelledby="offers-heading">
   <Heading id="offers-heading" level={2} size="sm">Where to buy</Heading>

@@ -241,15 +241,15 @@ function FilterBarRecipe() {
   );
 }
 
+/**
+ * Pick "Kitchen" and "Bathroom": the count drops to 8 and the grid follows. Sort by price, then
+ * press "Clear filters": every product comes back and the focus lands on the first chip.
+ */
 export const FilterBar = meta.story({
   name: 'Filter Bar (A11y)',
   render: FilterBarRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Pick "Kitchen" and "Bathroom": the count drops to 8 and the grid follows. Sort by price, then press "Clear filters": every product comes back and the focus lands on the first chip.',
-      },
       source: {
         code: `<Label id="room-filter-label" size="sm">Filter by room</Label>
 <div role="group" aria-labelledby="room-filter-label">
@@ -408,15 +408,18 @@ function StorePopoverRecipe() {
   );
 }
 
+/**
+ * On a wide screen, a filter with more options than fit as chips goes behind a button. Press
+ * "Stores": the panel opens below it, the focus moves to the first store, and each store applies
+ * at once — the count changes while the panel is open, and the grid behind it stays in view. The
+ * button then says how many stores are chosen and fills in, so the filter shows when the panel is
+ * closed.
+ */
 export const StoreFilterInAPopover = meta.story({
   name: 'Store Filter in a Popover (A11y)',
   render: StorePopoverRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'On a wide screen, a filter with more options than fit as chips goes behind a button. Press "Stores": the panel opens below it, the focus moves to the first store, and each store applies at once — the count changes while the panel is open, and the grid behind it stays in view. The button then says how many stores are chosen and fills in, so the filter shows when the panel is closed.',
-      },
       source: {
         code: `<Popover>
   <PopoverTrigger asChild>
@@ -559,15 +562,17 @@ function FilterSheetRecipe() {
   );
 }
 
+/**
+ * The same controls on a phone, behind a "Filters" button, in a `Sheet` that slides in from the
+ * end edge. Inside, the choices are a draft: the main button counts what they would show ("Show 8
+ * products") and only that button applies them. The trigger then says how many filters are on, and
+ * the focus returns to it.
+ */
 export const FiltersInASheet = meta.story({
   name: 'Filters in a Sheet (A11y)',
   render: FilterSheetRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'The same controls on a phone, behind a "Filters" button, in a `Sheet` that slides in from the end edge. Inside, the choices are a draft: the main button counts what they would show ("Show 8 products") and only that button applies them. The trigger then says how many filters are on, and the focus returns to it.',
-      },
       source: {
         code: `<Sheet open={sheetOpen} onOpenChange={openWithFiltersInUse}>
   <SheetTrigger asChild>

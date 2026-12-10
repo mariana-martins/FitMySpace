@@ -128,15 +128,16 @@ function ProductSearchRecipe() {
  * Product search
  * --------------------------------------------------------------- */
 
+/**
+ * Try the three endings: search "wire" to find one product, "sofa" to find nothing, and "a" to see
+ * the error. The line under the search box always says what happened, and screen readers read it
+ * without moving the focus.
+ */
 export const ProductSearch = meta.story({
   name: 'Product Search (A11y)',
   render: ProductSearchRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Try the three endings: search "wire" to find one product, "sofa" to find nothing, and "a" to see the error. The line under the search box always says what happened, and screen readers read it without moving the focus.',
-      },
       source: {
         code: `<SearchField\n  ref={searchInputRef}\n  label="Search products"\n  defaultValue={searchParams.q}\n  onSearch={search}\n  onClear={() => router.push('/')}\n  {...(queryError ? { invalid: true, error: queryError } : { invalid: false })}\n/>\n<Text as="p" role="status">{resultsSummary}</Text>\n{products.length > 0 ? (\n  <ProductList products={products} />\n) : (\n  <EmptyState title={\`No products for “\${query}”\`} headingLevel={2} description="…">\n    <Button variant="secondary" appearance="outline" size="md" onClick={showAll}>\n      Show all products\n    </Button>\n  </EmptyState>\n)}`,
       },
@@ -249,15 +250,18 @@ function SuggestionsRecipe() {
   );
 }
 
+/**
+ * Type "bas": after two letters the field suggests the products that match. ArrowDown highlights
+ * one without leaving the field, and Enter searches for it at once; Enter with nothing
+ * highlighted, or the Search button, searches for what was typed. The suggestions come from the
+ * app (here, a filter of the local list; in the app, a TanStack Query request debounced on the
+ * typing).
+ */
 export const WithSuggestions = meta.story({
   name: 'With Suggestions (A11y)',
   render: SuggestionsRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Type "bas": after two letters the field suggests the products that match. ArrowDown highlights one without leaving the field, and Enter searches for it at once; Enter with nothing highlighted, or the Search button, searches for what was typed. The suggestions come from the app (here, a filter of the local list; in the app, a TanStack Query request debounced on the typing).',
-      },
       source: {
         code: `<form role="search" aria-label="Products" onSubmit={searchForWhatWasTyped}>
   <Combobox

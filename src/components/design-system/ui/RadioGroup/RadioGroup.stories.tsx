@@ -31,6 +31,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     label: 'Delivery',
@@ -97,13 +100,6 @@ export const Default = meta.story({
       description: 'The `RadioGroupItem` elements.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const group = canvas.getByRole('radiogroup', { name: 'Delivery' });
     await expect(group).toHaveAccessibleDescription('Free delivery on orders over €50.');
@@ -129,6 +125,11 @@ export const DefaultInteraction = Default.extend({
  * All variants
  * --------------------------------------------------------------- */
 
+/**
+ * Two colours for the checked radio, the same as `Checkbox`. `primary` (default) uses the brand
+ * colour; `secondary` is a neutral dark fill for dense forms and filter panels, where the brand
+ * colour should stay for the main actions. Use one variant per form.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem' }}>
@@ -142,10 +143,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Two colours for the checked radio, the same as `Checkbox`. `primary` (default) uses the brand colour; `secondary` is a neutral dark fill for dense forms and filter panels, where the brand colour should stay for the main actions. Use one variant per form.',
-      },
       source: {
         code: `<RadioGroup label="Delivery" variant="secondary" defaultValue="express">\n  <RadioGroupItem value="standard" label="Standard" />\n  …\n</RadioGroup>`,
       },
@@ -161,6 +158,11 @@ export const AllVariants = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * Three sizes, the same as `Checkbox`: a 24, 20 or 16px circle (in rem, so it grows with the text)
+ * next to the `Label` lg / md / sm, with a 12, 12 or 8px dot. Size `md` is the default standard
+ * size; the group label scales with it.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
@@ -177,10 +179,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Three sizes, the same as `Checkbox`: a 24, 20 or 16px circle (in rem, so it grows with the text) next to the `Label` lg / md / sm, with a 12, 12 or 8px dot. Size `md` is the default standard size; the group label scales with it.',
-      },
       source: {
         code: `<RadioGroup label="Delivery" size="lg">…</RadioGroup>\n<RadioGroup label="Delivery" size="md">…</RadioGroup>\n<RadioGroup label="Delivery" size="sm">…</RadioGroup>`,
       },
@@ -196,6 +194,11 @@ export const AllSizes = meta.story({
  * Hints and horizontal layout
  * --------------------------------------------------------------- */
 
+/**
+ * An option `hint` adds a short detail under its label and is read after the option name. Use
+ * `orientation="horizontal"` only for 2 or 3 short options; the arrow keys work the same way in
+ * both layouts.
+ */
 export const WithHints = meta.story({
   name: 'Option Hints and Horizontal Layout',
   render: () => (
@@ -213,10 +216,6 @@ export const WithHints = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'An option `hint` adds a short detail under its label and is read after the option name. Use `orientation="horizontal"` only for 2 or 3 short options; the arrow keys work the same way in both layouts.',
-      },
       source: {
         code: `<RadioGroup label="Delivery" defaultValue="standard">\n  <RadioGroupItem value="standard" label="Standard" hint="3 to 5 working days. Free." />\n  <RadioGroupItem value="express" label="Express" hint="Next working day. €9." />\n</RadioGroup>\n<RadioGroup label="Gift wrap" orientation="horizontal">…</RadioGroup>`,
       },
@@ -233,6 +232,11 @@ export const WithHints = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * When `invalid` is `true`, TypeScript requires an `error` message. Every circle turns to the
+ * error colour, and screen readers read the hint first, then the error. The icon and the text
+ * carry the error too, so it never depends on colour alone.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -248,10 +252,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When `invalid` is `true`, TypeScript requires an `error` message. Every circle turns to the error colour, and screen readers read the hint first, then the error. The icon and the text carry the error too, so it never depends on colour alone.',
-      },
       source: {
         code: `<RadioGroup\n  label="Delivery"\n  hint="Free delivery on orders over €50."\n  required\n  invalid\n  error="Choose how to receive the order."\n>\n  …\n</RadioGroup>`,
       },
@@ -270,6 +270,11 @@ export const WithError = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * Disable one option with `disabled` on the item, and say why in its hint; the arrow keys skip it.
+ * Disable the whole group with `disabled` on the group: every option dims, but the group label
+ * stays readable, so people still see the question. Disabled radios cannot be focused or checked.
+ */
 export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
@@ -289,14 +294,6 @@ export const Disabled = meta.story({
       </RadioGroup>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Disable one option with `disabled` on the item, and say why in its hint; the arrow keys skip it. Disable the whole group with `disabled` on the group: every option dims, but the group label stays readable, so people still see the question. Disabled radios cannot be focused or checked.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: 'Store pickup' })).toBeDisabled();
     await expect(canvas.getByRole('radio', { name: 'Card' })).toBeDisabled();
@@ -307,6 +304,16 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states with the `storybook-addon-pseudo-states` plugin. Hovering
+ * the label counts as hovering the radio:
+ *
+ * - **Hover** — the circle border turns darker; a checked radio takes the darker step of its fill.
+ * - **Focus** — keyboard focus draws the shared sage focus ring around the circle.
+ *
+ * `className` goes to the option wrapper. You can also use the toolbar above the canvas to toggle
+ * these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -326,15 +333,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states with the `storybook-addon-pseudo-states` plugin. Hovering the label counts as hovering the radio:\n\n' +
-          '- **Hover** — the circle border turns darker; a checked radio takes the darker step of its fill.\n' +
-          '- **Focus** — keyboard focus draws the shared sage focus ring around the circle.\n\n' +
-          '`className` goes to the option wrapper. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover button', '.pseudo-hover label'],
       focusVisible: ['.pseudo-focus-visible button'],
@@ -393,15 +391,16 @@ function DeliveryForm() {
   );
 }
 
+/**
+ * A recipe composing `RadioGroup` and `Button`. The choice must be deliberate, so nothing is
+ * preselected and the group is `required`. Validation runs on submit: the error says how to fix
+ * it, and focus moves to the first option.
+ */
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: DeliveryForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe composing `RadioGroup` and `Button`. The choice must be deliberate, so nothing is preselected and the group is `required`. Validation runs on submit: the error says how to fix it, and focus moves to the first option.',
-      },
       source: {
         code: `<form noValidate onSubmit={handleSubmit}>\n  <Text size="sm">Fields marked with an asterisk (*) are required.</Text>\n  <RadioGroup\n    name="delivery"\n    label="Delivery"\n    required\n    {...(deliveryError ? { invalid: true, error: deliveryError } : { invalid: false })}\n  >\n    <RadioGroupItem ref={firstOptionRef} value="standard" label="Standard" />\n    <RadioGroupItem value="express" label="Express" />\n  </RadioGroup>\n  <Button variant="primary" appearance="fill" size="lg" type="submit">Place order</Button>\n</form>`,
       },

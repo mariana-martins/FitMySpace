@@ -200,15 +200,17 @@ function ProductDetailsRecipe() {
  * Product details
  * --------------------------------------------------------------- */
 
+/**
+ * Press "Measurements" to see the sizes in place of the description. Press "Save": the button
+ * fills in and is announced as pressed, with the same word. "View at The Container Store" says,
+ * before you follow it, that it opens a new tab; on a narrow screen its label wraps onto two lines
+ * instead of pushing the page sideways.
+ */
 export const ProductDetails = meta.story({
   name: 'Product Details (A11y)',
   render: ProductDetailsRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Press "Measurements" to see the sizes in place of the description. Press "Save": the button fills in and is announced as pressed, with the same word. "View at The Container Store" says, before you follow it, that it opens a new tab; on a narrow screen its label wraps onto two lines instead of pushing the page sideways.',
-      },
       source: {
         code: `<Breadcrumb>…</Breadcrumb>
 <Heading level={1} size="lg">{product.name}</Heading>

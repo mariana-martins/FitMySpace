@@ -18,6 +18,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     title: 'No products found',
@@ -54,13 +57,6 @@ export const Default = meta.story({
       </Button>
     </EmptyState>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'No products found' })).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Clear filters' })).toBeVisible();
@@ -71,6 +67,10 @@ export const Default = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * Pick an icon that matches the situation: an open box for an empty list, sliders when filters
+ * hide everything. It stays decorative; the title carries the meaning.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -101,10 +101,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Pick an icon that matches the situation: an open box for an empty list, sliders when filters hide everything. It stays decorative; the title carries the meaning.',
-      },
       source: {
         code: `<EmptyState title="Your list is empty" icon="package-open" description="…" />`,
       },

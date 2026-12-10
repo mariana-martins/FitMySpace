@@ -184,15 +184,16 @@ function FitCheckRecipe() {
  * Fit check
  * --------------------------------------------------------------- */
 
+/**
+ * A 48 × 26 × 70 cm shower caddy against three saved spaces. "Bathroom niche": it fits with room
+ * to spare. "Gap beside the washing machine": it fits with 1 cm to spare. "Bathroom cupboard
+ * shelf": it is too wide and too tall.
+ */
 export const FitCheck = meta.story({
   name: 'Fit Check (A11y)',
   render: FitCheckRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A 48 × 26 × 70 cm shower caddy against three saved spaces. "Bathroom niche": it fits with room to spare. "Gap beside the washing machine": it fits with 1 cm to spare. "Bathroom cupboard shelf": it is too wide and too tall.',
-      },
       source: {
         code: `const result = checkFit(product.size, space.size); // { variant, title, detail }
 

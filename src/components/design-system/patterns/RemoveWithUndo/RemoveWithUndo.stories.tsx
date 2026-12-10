@@ -174,15 +174,15 @@ function SavedList() {
  * Remove with undo
  * --------------------------------------------------------------- */
 
+/**
+ * Remove "Oak wall shelf": it goes at once, the focus moves to "Remove Linen storage box", and a
+ * toast offers Undo. Press Undo: the shelf comes back in its place, with the focus on its button.
+ */
 export const RemoveWithUndo = meta.story({
   name: 'Remove with Undo (A11y)',
   render: SavedList,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Remove "Oak wall shelf": it goes at once, the focus moves to "Remove Linen storage box", and a toast offers Undo. Press Undo: the shelf comes back in its place, with the focus on its button.',
-      },
       source: {
         code: `function remove(item) {
   const next = itemAfter(item) ?? itemBefore(item);

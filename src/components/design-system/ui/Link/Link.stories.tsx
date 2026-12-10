@@ -17,6 +17,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     href: '#recent',
@@ -71,13 +74,6 @@ export const Default = meta.story({
       description: 'Render as the child element (Radix Slot), e.g. Next.js `<Link>`.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Recent arrivals' })).toHaveAttribute(
       'href',
@@ -90,6 +86,17 @@ export const Default = meta.story({
  * Appearances
  * --------------------------------------------------------------- */
 
+/**
+ * Choose the appearance by where the link sits.
+ *
+ * - **`inline`** (default) — inside a sentence. It takes the font of the text around it and keeps
+ *   a thin underline at rest, so people can find it without relying on colour. It stays sage,
+ *   darkens on hover, and the underline thickens.
+ * - **`standalone`** — on its own, where the context already says it is a link: the main
+ *   navigation, a footer, a "See all" link. It is dark like the text around it, with no underline;
+ *   on hover the text turns sage and a sage underline slides in from the left and leaves to the
+ *   right. Hover each link to compare.
+ */
 export const AllAppearances = meta.story({
   name: 'Inline and Standalone',
   render: () => (
@@ -118,12 +125,6 @@ export const AllAppearances = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Choose the appearance by where the link sits.\n\n' +
-          '- **`inline`** (default) — inside a sentence. It takes the font of the text around it and keeps a thin underline at rest, so people can find it without relying on colour. It stays sage, darkens on hover, and the underline thickens.\n' +
-          '- **`standalone`** — on its own, where the context already says it is a link: the main navigation, a footer, a "See all" link. It is dark like the text around it, with no underline; on hover the text turns sage and a sage underline slides in from the left and leaves to the right. Hover each link to compare.',
-      },
       source: {
         code: `<Text>\n  Read our <Link href="/returns">returns policy</Link> before you order.\n</Text>\n<Link href="/recent" appearance="standalone">Recent arrivals</Link>`,
       },
@@ -141,6 +142,12 @@ export const AllAppearances = meta.story({
  * Wrapping title
  * --------------------------------------------------------------- */
 
+/**
+ * A card title can wrap onto two or three lines. The sliding underline (left) is one bar drawn
+ * under the whole box, so it crosses only the last line and slides across the width of the longest
+ * one. With `animated={false}` (right) the underline is a text decoration: it shows at once on
+ * hover, under every line. Hover both to compare.
+ */
 export const WrappingTitle = meta.story({
   name: 'Wrapping Title (No Slide)',
   render: () => (
@@ -159,10 +166,6 @@ export const WrappingTitle = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A card title can wrap onto two or three lines. The sliding underline (left) is one bar drawn under the whole box, so it crosses only the last line and slides across the width of the longest one. With `animated={false}` (right) the underline is a text decoration: it shows at once on hover, under every line. Hover both to compare.',
-      },
       source: {
         code: `<Heading level={3} size="sm">\n  <Link asChild appearance="standalone" animated={false} stretched>\n    <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n  </Link>\n</Heading>`,
       },
@@ -179,6 +182,13 @@ export const WrappingTitle = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * Standalone links come in 3 sizes on the `Label` styles: `lg` (16px) for the main navigation,
+ * `md` (14px, default) for most links, and `sm` (12px) for footers and dense lists. All three use
+ * the medium weight of `Label`, so a standalone link reads as a control. Leave `size` out to take
+ * the font of the parent, such as a card title inside a `Heading`. Inline links have no size: they
+ * match the sentence they sit in.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem' }}>
@@ -195,10 +205,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Standalone links come in 3 sizes on the `Label` styles: `lg` (16px) for the main navigation, `md` (14px, default) for most links, and `sm` (12px) for footers and dense lists. All three use the medium weight of `Label`, so a standalone link reads as a control. Leave `size` out to take the font of the parent, such as a card title inside a `Heading`. Inline links have no size: they match the sentence they sit in.',
-      },
       source: {
         code: `<Link href="/recent" appearance="standalone" size="lg">Recent arrivals</Link>`,
       },
@@ -210,6 +216,13 @@ export const AllSizes = meta.story({
  * With an icon
  * --------------------------------------------------------------- */
 
+/**
+ * `icon` draws one of the design system's icons before the text of a standalone link. It is sized
+ * in `em`, so it follows the link at every size, and it centres on the lower-case letters instead
+ * of resting on the baseline. The underline runs under the icon too, since both are the link. The
+ * icon is hidden from screen readers: the text names the link. Use it only where the icon adds a
+ * direction or a place, such as a way back.
+ */
 export const WithStartIcon = meta.story({
   name: 'With an Icon',
   render: () => (
@@ -227,10 +240,6 @@ export const WithStartIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          "`icon` draws one of the design system's icons before the text of a standalone link. It is sized in `em`, so it follows the link at every size, and it centres on the lower-case letters instead of resting on the baseline. The underline runs under the icon too, since both are the link. The icon is hidden from screen readers: the text names the link. Use it only where the icon adds a direction or a place, such as a way back.",
-      },
       source: {
         code: `<Link asChild appearance="standalone" size="md" icon="chevron-left">
   <NextLink href="/">Back to results</NextLink>
@@ -251,6 +260,11 @@ export const WithStartIcon = meta.story({
  * Opens in a new tab
  * --------------------------------------------------------------- */
 
+/**
+ * `opensInNewTab` sets `target="_blank"` with `rel="noopener noreferrer"`, adds an arrow icon and
+ * tells screen readers "(opens in a new tab)". Use it only when leaving the page would lose
+ * people's place, such as a store's own website.
+ */
 export const WithIcon = meta.story({
   name: 'Opens in a New Tab',
   render: () => (
@@ -269,10 +283,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`opensInNewTab` sets `target="_blank"` with `rel="noopener noreferrer"`, adds an arrow icon and tells screen readers "(opens in a new tab)". Use it only when leaving the page would lose people\'s place, such as a store\'s own website.',
-      },
       source: {
         code: `<Link href="https://www.ikea.com" opensInNewTab>IKEA</Link>`,
       },
@@ -288,6 +298,17 @@ export const WithIcon = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states with the `storybook-addon-pseudo-states` plugin.
+ *
+ * - **Hover** — a standalone link turns from dark to sage and gains a 2px sage underline that
+ *   slides in from the left; an inline link darkens and its underline thickens from 1px to 2px.
+ * - **Focus** — keyboard focus draws the shared sage focus ring around the link.
+ * - **Current page** — `aria-current="page"` keeps the standalone link sage with its underline
+ *   visible, so people see where they are.
+ *
+ * You can also use the toolbar above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -320,16 +341,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states with the `storybook-addon-pseudo-states` plugin.\n\n' +
-          '- **Hover** — a standalone link turns from dark to sage and gains a 2px sage underline that slides in from the left; an inline link darkens and its underline thickens from 1px to 2px.\n' +
-          '- **Focus** — keyboard focus draws the shared sage focus ring around the link.\n' +
-          '- **Current page** — `aria-current="page"` keeps the standalone link sage with its underline visible, so people see where they are.\n\n' +
-          'You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusVisible: ['.pseudo-focus-visible'],

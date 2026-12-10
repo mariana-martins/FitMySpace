@@ -44,6 +44,10 @@ const meta = preview.meta({
  * Not found
  * --------------------------------------------------------------- */
 
+/**
+ * An old link or a product that has gone. The way on is a search, because people came for a kind
+ * of product, not that exact page.
+ */
 export const NotFound = meta.story({
   name: 'Not Found (A11y)',
   render: () => (
@@ -63,10 +67,6 @@ export const NotFound = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'An old link or a product that has gone. The way on is a search, because people came for a kind of product, not that exact page.',
-      },
       source: {
         code: `// src/app/not-found.tsx — served with a 404 status
 <EmptyState
@@ -138,15 +138,16 @@ function SomethingWentWrong() {
   );
 }
 
+/**
+ * The page broke. It reassures first (nothing is lost), then offers "Try again", which here fails
+ * again on purpose to show the status line that answers it. The reference is for support, out of
+ * the way.
+ */
 export const SomethingWentWrongPage = meta.story({
   name: 'Something Went Wrong (A11y)',
   render: SomethingWentWrong,
   parameters: {
     docs: {
-      description: {
-        story:
-          'The page broke. It reassures first (nothing is lost), then offers "Try again", which here fails again on purpose to show the status line that answers it. The reference is for support, out of the way.',
-      },
       source: {
         code: `// src/app/error.tsx
 <EmptyState

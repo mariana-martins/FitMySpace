@@ -27,9 +27,9 @@ rule behind each step. When a rule changes, it changes there.
   `@import`) is JSDoc on the component, where the Docs page and the Storybook MCP both read it.
   A compound component lists its parts in the meta's `subcomponents`, each with a JSDoc of its own.
   Every state the component can reach (an error, loading, empty, open or long-text state) has a
-  story. `play` takes `canvas` and `userEvent` from its context, and a
-  `play` that clicks or types goes in a hidden `Interaction (Test Only)` copy made with
-  `Story.extend()`.
+  story, described in a JSDoc above its export. `play` takes `canvas` and `userEvent` from its
+  context, and a `play` that clicks or types goes in a hidden `Interaction (Test Only)` copy made
+  with `Story.extend()`.
   [Story rules →][rules]
 - **5. Patterns.** If a pattern drew around the missing component, switch it to the new one, take
   it off the Overview's "Not in the design system yet" list, and link the pattern from the

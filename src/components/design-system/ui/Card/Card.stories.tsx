@@ -21,6 +21,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     appearance: 'raised',
@@ -54,13 +57,6 @@ export const Default = meta.story({
       </Card>
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Bathroom' })).toBeVisible();
   },
@@ -70,6 +66,11 @@ export const Default = meta.story({
  * Appearances
  * --------------------------------------------------------------- */
 
+/**
+ * `raised` (default) suits cards on the plain page, such as a product grid. `outline` suits flat
+ * or dense layouts, such as cards inside a panel or a settings list, where many shadows would feel
+ * heavy.
+ */
 export const AllAppearances = meta.story({
   name: 'Raised and Outline',
   render: () => (
@@ -94,10 +95,6 @@ export const AllAppearances = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`raised` (default) suits cards on the plain page, such as a product grid. `outline` suits flat or dense layouts, such as cards inside a panel or a settings list, where many shadows would feel heavy.',
-      },
       source: {
         code: `<Card appearance="raised">…</Card>\n<Card appearance="outline">…</Card>`,
       },
@@ -109,6 +106,10 @@ export const AllAppearances = meta.story({
  * Paddings
  * --------------------------------------------------------------- */
 
+/**
+ * Three paddings: `sm` (16px, gap 12px) for compact cards in dense grids, `md` (24px, gap 16px,
+ * default) for most cards, and `lg` (32px, gap 24px) for a featured card.
+ */
 export const AllSizes = meta.story({
   name: 'All Paddings',
   render: () => (
@@ -127,10 +128,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Three paddings: `sm` (16px, gap 12px) for compact cards in dense grids, `md` (24px, gap 16px, default) for most cards, and `lg` (32px, gap 24px) for a featured card.',
-      },
       source: {
         code: `<Card padding="sm">…</Card>\n<Card padding="md">…</Card>\n<Card padding="lg">…</Card>`,
       },
@@ -142,6 +139,11 @@ export const AllSizes = meta.story({
  * Media
  * --------------------------------------------------------------- */
 
+/**
+ * `CardMedia` frames the image in a `square`, `landscape` (4:3, default) or `wide` (16:9) ratio
+ * and crops it to fill, so cards in a grid line up whatever the photo size. With Next.js, pass
+ * `<Image fill sizes="…" />` as the child.
+ */
 export const WithMedia = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '1.5rem' }}>
@@ -159,10 +161,6 @@ export const WithMedia = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          '`CardMedia` frames the image in a `square`, `landscape` (4:3, default) or `wide` (16:9) ratio and crops it to fill, so cards in a grid line up whatever the photo size. With Next.js, pass `<Image fill sizes="…" />` as the child.',
-      },
       source: {
         code: `<Card padding="sm">\n  <CardMedia aspectRatio="square">\n    <Image src={product.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" />\n  </CardMedia>\n  …\n</Card>`,
       },
@@ -174,6 +172,13 @@ export const WithMedia = meta.story({
  * Media ratio by screen width
  * --------------------------------------------------------------- */
 
+/**
+ * Pass an object to change the ratio with the screen width: `initial` applies from 0, and `sm`,
+ * `md`, `lg` or `xl` from that breakpoint up (640, 768, 1024, 1280px). A product grid of one
+ * column on a phone uses `landscape` there, so a full-width square picture does not fill the
+ * screen, and `square` once the grid has columns. Resize the window, or pick a phone viewport in
+ * the toolbar, to see it change.
+ */
 export const ResponsiveMedia = meta.story({
   name: 'Media Ratio by Screen Width',
   render: () => (
@@ -191,10 +196,6 @@ export const ResponsiveMedia = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Pass an object to change the ratio with the screen width: `initial` applies from 0, and `sm`, `md`, `lg` or `xl` from that breakpoint up (640, 768, 1024, 1280px). A product grid of one column on a phone uses `landscape` there, so a full-width square picture does not fill the screen, and `square` once the grid has columns. Resize the window, or pick a phone viewport in the toolbar, to see it change.',
-      },
       source: {
         code: `<CardMedia aspectRatio={{ initial: 'landscape', sm: 'square' }}>\n  <Image src={product.image} alt="" fill sizes="…" />\n</CardMedia>`,
       },
@@ -229,6 +230,17 @@ function LinkedCard({ title, className }: { title: string; className?: string })
   );
 }
 
+/**
+ * A card with a `<Link stretched>` in its title, shown with the `storybook-addon-pseudo-states`
+ * plugin:
+ *
+ * - **Hover** — anywhere on the card: the shadow deepens and the title gains the standalone
+ *   underline.
+ * - **Focus** — keyboard focus on the title link draws the sage focus ring around the whole card,
+ *   with its rounded corners.
+ *
+ * A card without a stretched link is static and never reacts to the pointer.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -239,15 +251,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'A card with a `<Link stretched>` in its title, shown with the `storybook-addon-pseudo-states` plugin:\n\n' +
-          '- **Hover** — anywhere on the card: the shadow deepens and the title gains the standalone underline.\n' +
-          '- **Focus** — keyboard focus on the title link draws the sage focus ring around the whole card, with its rounded corners.\n\n' +
-          'A card without a stretched link is static and never reacts to the pointer.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover', '.pseudo-hover a'],
       focusVisible: ['.pseudo-focus-visible a'],

@@ -22,6 +22,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     label: 'Room name',
@@ -74,13 +77,6 @@ export const Default = meta.story({
       <TextField {...args} />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room name' });
     await expect(input).toHaveAccessibleDescription('Shown on your saved rooms.');
@@ -106,6 +102,10 @@ export const DefaultInteraction = Default.extend({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The text field comes in 3 sizes. The label scales with the field (`Label` sm / md / lg). Size
+ * `md` is the default standard size.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -124,10 +124,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The text field comes in 3 sizes. The label scales with the field (`Label` sm / md / lg). Size `md` is the default standard size.',
-      },
       source: {
         code: `<TextField size="lg" label="Large" />\n<TextField size="md" label="Medium" />\n<TextField size="sm" label="Small" />`,
       },
@@ -143,6 +139,10 @@ export const AllSizes = meta.story({
  * With icons
  * --------------------------------------------------------------- */
 
+/**
+ * Icons are passed straight to the `Input`. They are decorative and hidden from screen readers;
+ * the label gives the field its name.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -172,10 +172,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Icons are passed straight to the `Input`. They are decorative and hidden from screen readers; the label gives the field its name.',
-      },
       source: {
         code: `<TextField label="Email" type="email" autoComplete="email" iconStart="mail" />`,
       },
@@ -187,20 +183,16 @@ export const WithIcon = meta.story({
  * Required
  * --------------------------------------------------------------- */
 
+/**
+ * The `required` prop sets the native `required` attribute, which screen readers announce. The
+ * asterisk is decorative and hidden from them, so "required" is not read twice.
+ */
 export const Required = meta.story({
   render: () => (
     <div style={{ width: '22rem', maxWidth: '100%' }}>
       <TextField label="Room width" inputMode="decimal" unit="cm" required />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The `required` prop sets the native `required` attribute, which screen readers announce. The asterisk is decorative and hidden from them, so "required" is not read twice.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Room width' })).toBeRequired();
   },
@@ -210,6 +202,11 @@ export const Required = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * When `invalid` is `true`, TypeScript requires an `error` message. The field is marked invalid
+ * and the message is linked to it; screen readers read the hint first, then the error, then the
+ * unit.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -227,10 +224,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When `invalid` is `true`, TypeScript requires an `error` message. The field is marked invalid and the message is linked to it; screen readers read the hint first, then the error, then the unit.',
-      },
       source: {
         code: `<TextField\n  label="Room depth"\n  inputMode="decimal"\n  unit="cm"\n  defaultValue={-40}\n  hint="Measure wall to wall."\n  invalid\n  error="Enter a room depth above 0 cm."\n/>`,
       },
@@ -249,6 +242,10 @@ export const WithError = meta.story({
  * Disabled and read-only
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` field dims its label and cannot be focused. A `readOnly` field stays focusable and
+ * readable. Do not combine `required` with `disabled`.
+ */
 export const Disabled = meta.story({
   name: 'Disabled and Read-only',
   render: () => (
@@ -270,14 +267,6 @@ export const Disabled = meta.story({
       <TextField label="Saved on" defaultValue="5 November 2026" readOnly />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` field dims its label and cannot be focused. A `readOnly` field stays focusable and readable. Do not combine `required` with `disabled`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Ceiling height' })).toBeDisabled();
     await expect(canvas.getByRole('textbox', { name: 'Saved on' })).toHaveAttribute('readonly');
@@ -288,6 +277,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states of the field using the `storybook-addon-pseudo-states`
+ * plugin. `inputClassName` targets the field box. You can also use the toolbar above the canvas to
+ * toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -310,12 +304,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states of the field using the `storybook-addon-pseudo-states` plugin. `inputClassName` targets the field box. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover'],
       focusWithin: ['.pseudo-focus-within'],
@@ -398,15 +386,16 @@ function RoomDimensionsForm() {
   );
 }
 
+/**
+ * A recipe composing `TextField` and `Button`. A line above the fields explains the asterisk.
+ * Validation runs on submit, each error names the field and how to fix it, and focus moves to the
+ * first invalid field.
+ */
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: RoomDimensionsForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe composing `TextField` and `Button`. A line above the fields explains the asterisk. Validation runs on submit, each error names the field and how to fix it, and focus moves to the first invalid field.',
-      },
       source: {
         code: `<form noValidate onSubmit={handleSubmit}>\n  <Text size="sm">Fields marked with an asterisk (*) are required.</Text>\n  <TextField\n    name="width"\n    label="Width"\n    inputMode="decimal"\n    unit="cm"\n    required\n    {...(errors.width ? { invalid: true, error: errors.width } : { invalid: false })}\n  />\n  <Button variant="primary" appearance="fill" size="lg" type="submit">Save room</Button>\n</form>`,
       },

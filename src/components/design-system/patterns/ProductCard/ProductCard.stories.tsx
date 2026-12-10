@@ -44,6 +44,10 @@ const meta = preview.meta({
  * Product card
  * --------------------------------------------------------------- */
 
+/**
+ * Two products in the grid. Hover or tab to a card: the whole card is the link, and the focus ring
+ * wraps it.
+ */
 export const ProductCard = meta.story({
   name: 'Product Card (A11y)',
   render: () => (
@@ -92,10 +96,6 @@ export const ProductCard = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Two products in the grid. Hover or tab to a card: the whole card is the link, and the focus ring wraps it.',
-      },
       source: {
         code: `<ul>\n  <Card asChild padding="sm">\n    <li>\n      <CardMedia aspectRatio={{ initial: 'landscape', sm: 'square' }}>\n        <Image src={product.image} alt="" fill sizes="…" />\n      </CardMedia>\n      <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n      <Heading level={3} size="sm">\n        <Link asChild appearance="standalone" animated={false} stretched>\n          <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n        </Link>\n      </Heading>\n      <Text size="sm">{formatPrice(product.price)}</Text>\n    </li>\n  </Card>\n</ul>`,
       },

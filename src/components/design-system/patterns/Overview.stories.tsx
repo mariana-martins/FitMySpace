@@ -390,15 +390,11 @@ const GuidesGrid = () => (
  * Overview
  * --------------------------------------------------------------- */
 
+/**
+ * The front page of the Patterns section: what a pattern is, the rules every pattern follows, and
+ * a link to each one.
+ */
 export const Overview = meta.story({
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The front page of the Patterns section: what a pattern is, the rules every pattern follows, and a link to each one.',
-      },
-    },
-  },
   render: () => (
     <FoundationPage
       title="Patterns"

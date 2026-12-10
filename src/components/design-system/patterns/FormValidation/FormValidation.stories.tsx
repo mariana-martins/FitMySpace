@@ -284,15 +284,16 @@ function AddRoomForm() {
  * Form validation
  * --------------------------------------------------------------- */
 
+/**
+ * Press "Save room" with the form empty: the summary appears above the form and takes the focus,
+ * and each link in it jumps to its field. Fill everything in and save again to see the
+ * confirmation in the same place.
+ */
 export const FormValidation = meta.story({
   name: 'Form Validation (A11y)',
   render: AddRoomForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Press "Save room" with the form empty: the summary appears above the form and takes the focus, and each link in it jumps to its field. Fill everything in and save again to see the confirmation in the same place.',
-      },
       source: {
         code: `{errors.length > 0 && (
   <Alert

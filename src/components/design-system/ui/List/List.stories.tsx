@@ -38,6 +38,10 @@ const ROOMS = [
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. Three rooms, each
+ * with its icon and how many products are saved in it.
+ */
 export const Default = meta.story({
   argTypes: {
     appearance: {
@@ -78,10 +82,6 @@ export const Default = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. Three rooms, each with its icon and how many products are saved in it.',
-      },
       source: {
         code: `<List aria-label="Your rooms">
   <ListItem icon="bath" description="12 saved products">Bathroom</ListItem>
@@ -101,6 +101,10 @@ export const Default = meta.story({
  * Appearances
  * --------------------------------------------------------------- */
 
+/**
+ * `plain` (left) belongs in a page section, its rows lined up with the heading above. `outline`
+ * (right) stands on its own, as a panel in a layout or inside a card-less settings screen.
+ */
 export const AllAppearances = meta.story({
   render: () => (
     <div
@@ -122,20 +126,16 @@ export const AllAppearances = meta.story({
       ))}
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`plain` (left) belongs in a page section, its rows lined up with the heading above. `outline` (right) stands on its own, as a panel in a layout or inside a card-less settings screen.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * `sm` (left) for dense lists in a sidebar or a dialog: 48px rows, a 40px icon circle. `md`
+ * (right) for the main list of a page: 56px rows, a 48px circle.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div
@@ -157,20 +157,17 @@ export const AllSizes = meta.story({
       ))}
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`sm` (left) for dense lists in a sidebar or a dialog: 48px rows, a 40px icon circle. `md` (right) for the main list of a page: 56px rows, a 48px circle.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------
  * With icons and pictures
  * --------------------------------------------------------------- */
 
+/**
+ * Left: `icon` names a registry icon, drawn in a soft sage circle — right for categories. Right:
+ * `leading` takes anything else, here a picture of the product. Both are decorative: the title
+ * says what the row is.
+ */
 export const WithIcon = meta.story({
   name: 'With Icons',
   render: () => (
@@ -216,10 +213,6 @@ export const WithIcon = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Left: `icon` names a registry icon, drawn in a soft sage circle — right for categories. Right: `leading` takes anything else, here a picture of the product. Both are decorative: the title says what the row is.',
-      },
       source: {
         code: `<ListItem icon="bath">Bathroom</ListItem>
 
@@ -235,6 +228,15 @@ export const WithIcon = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Rows whose title is a `<Link stretched>`, shown with the `storybook-addon-pseudo-states` plugin,
+ * from top to bottom:
+ *
+ * - **Default** — the row steps out by its side padding, so its icon and text stay aligned with
+ *   plain rows.
+ * - **Hover** — anywhere on the row: a pale fill, and the title gains the standalone underline.
+ * - **Focus** — the sage ring is drawn inside the row, so it never covers the rows next to it.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -260,15 +262,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Rows whose title is a `<Link stretched>`, shown with the `storybook-addon-pseudo-states` plugin, from top to bottom:\n\n' +
-          '- **Default** — the row steps out by its side padding, so its icon and text stay aligned with plain rows.\n' +
-          '- **Hover** — anywhere on the row: a pale fill, and the title gains the standalone underline.\n' +
-          '- **Focus** — the sage ring is drawn inside the row, so it never covers the rows next to it.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover', '.pseudo-hover a'],
       focusVisible: ['.pseudo-focus-visible a'],
@@ -280,6 +273,10 @@ export const PseudoStates = meta.story({
  * Links (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * Each row opens its room. The title is the link, so screen readers hear one link per row, named
+ * by the room, and the whole row is the click area.
+ */
 export const NavigationExample = meta.story({
   name: 'Links (A11y)',
   render: () => (
@@ -306,10 +303,6 @@ export const NavigationExample = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Each row opens its room. The title is the link, so screen readers hear one link per row, named by the room, and the whole row is the click area.',
-      },
       source: {
         code: `<ListItem icon="bath" description="12 saved products">
   <Link asChild appearance="standalone" stretched>
@@ -332,6 +325,11 @@ export const NavigationExample = meta.story({
  * Actions (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * One action per row, at the end. Each button is named after its row ("Remove Oak wall shelf")
+ * with screen-reader-only text, so the list of buttons makes sense on its own. See the Remove with
+ * Undo pattern for what happens after the click.
+ */
 export const ActionsExample = meta.story({
   name: 'Actions (A11y)',
   render: () => (
@@ -355,10 +353,6 @@ export const ActionsExample = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'One action per row, at the end. Each button is named after its row ("Remove Oak wall shelf") with screen-reader-only text, so the list of buttons makes sense on its own. See the Remove with Undo pattern for what happens after the click.',
-      },
       source: {
         code: `<ListItem
   description="Saved yesterday"
@@ -379,6 +373,10 @@ export const ActionsExample = meta.story({
  * Choices (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A `Switch` or `Checkbox` fills the row and keeps its own label and hint, so clicking the label
+ * still toggles it. The list adds the rhythm and the dividers.
+ */
 export const ChoicesExample = meta.story({
   name: 'Choices (A11y)',
   render: () => (
@@ -398,10 +396,6 @@ export const ChoicesExample = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A `Switch` or `Checkbox` fills the row and keeps its own label and hint, so clicking the label still toggles it. The list adds the rhythm and the dividers.',
-      },
       source: {
         code: `<List appearance="outline" aria-label="Notifications">
   <ListItem>

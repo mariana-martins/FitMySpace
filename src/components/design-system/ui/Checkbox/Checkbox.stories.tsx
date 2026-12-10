@@ -22,6 +22,9 @@ const meta = preview.meta({
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props.
+ */
 export const Default = meta.story({
   args: {
     label: 'Waterproof',
@@ -71,13 +74,6 @@ export const Default = meta.story({
       description: 'Disables the checkbox and dims the label.',
     },
   },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Use the controls below to experiment with all possible combinations of props.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const checkbox = canvas.getByRole('checkbox', { name: 'Waterproof' });
     await expect(checkbox).toHaveAccessibleDescription(
@@ -107,6 +103,12 @@ export const DefaultInteraction = Default.extend({
  * All variants
  * --------------------------------------------------------------- */
 
+/**
+ * Two colour variants for the checked and mixed box. `primary` (default) uses the brand colour;
+ * `secondary` is a neutral dark fill for dense lists, such as filters, where the brand colour
+ * should stay for the main actions. The unchecked box, the error and the disabled states look the
+ * same in both.
+ */
 export const AllVariants = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -122,10 +124,6 @@ export const AllVariants = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Two colour variants for the checked and mixed box. `primary` (default) uses the brand colour; `secondary` is a neutral dark fill for dense lists, such as filters, where the brand colour should stay for the main actions. The unchecked box, the error and the disabled states look the same in both.',
-      },
       source: {
         code: `<Checkbox variant="primary" label="Primary" />\n<Checkbox variant="secondary" label="Secondary" />`,
       },
@@ -141,6 +139,11 @@ export const AllVariants = meta.story({
  * All sizes
  * --------------------------------------------------------------- */
 
+/**
+ * The checkbox comes in 3 sizes: a 24, 20 or 16px box (in rem, so it grows with the text) next to
+ * the `Label` lg / md / sm. The box stays centred on the first line of the label. Size `md` is the
+ * default standard size.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -151,10 +154,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The checkbox comes in 3 sizes: a 24, 20 or 16px box (in rem, so it grows with the text) next to the `Label` lg / md / sm. The box stays centred on the first line of the label. Size `md` is the default standard size.',
-      },
       source: {
         code: `<Checkbox size="lg" label="Large" />\n<Checkbox size="md" label="Medium" />\n<Checkbox size="sm" label="Small" />`,
       },
@@ -170,6 +169,11 @@ export const AllSizes = meta.story({
  * States
  * --------------------------------------------------------------- */
 
+/**
+ * The three states of a checkbox. The mixed state is set with `checked` or `defaultChecked` set to
+ * `"indeterminate"` and is announced as "mixed"; the form submits it as unchecked. Clicking a
+ * mixed box asks for `true`.
+ */
 export const States = meta.story({
   name: 'Checked and Mixed',
   render: () => (
@@ -179,14 +183,6 @@ export const States = meta.story({
       <Checkbox label="Mixed" defaultChecked="indeterminate" />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The three states of a checkbox. The mixed state is set with `checked` or `defaultChecked` set to `"indeterminate"` and is announced as "mixed"; the form submits it as unchecked. Clicking a mixed box asks for `true`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('checkbox', { name: 'Unchecked' })).not.toBeChecked();
     await expect(canvas.getByRole('checkbox', { name: 'Checked' })).toBeChecked();
@@ -198,6 +194,11 @@ export const States = meta.story({
  * Error
  * --------------------------------------------------------------- */
 
+/**
+ * When `invalid` is `true`, TypeScript requires an `error` message. The box turns to the error
+ * colour, checked or not, and screen readers read the hint first, then the error. The icon and the
+ * text carry the error too, so it never depends on colour alone.
+ */
 export const WithError = meta.story({
   name: 'Error State',
   render: () => (
@@ -227,10 +228,6 @@ export const WithError = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'When `invalid` is `true`, TypeScript requires an `error` message. The box turns to the error colour, checked or not, and screen readers read the hint first, then the error. The icon and the text carry the error too, so it never depends on colour alone.',
-      },
       source: {
         code: `<Checkbox\n  label="I accept the terms of sale"\n  hint="Returns are free within 30 days."\n  required\n  invalid\n  error="Accept the terms to place the order."\n/>`,
       },
@@ -249,6 +246,10 @@ export const WithError = meta.story({
  * Disabled
  * --------------------------------------------------------------- */
 
+/**
+ * A `disabled` checkbox dims its box and label and cannot be focused or toggled. Explain nearby
+ * why it is unavailable, and do not combine `required` with `disabled`.
+ */
 export const Disabled = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -257,14 +258,6 @@ export const Disabled = meta.story({
       <Checkbox label="Partly included" defaultChecked="indeterminate" disabled />
     </div>
   ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A `disabled` checkbox dims its box and label and cannot be focused or toggled. Explain nearby why it is unavailable, and do not combine `required` with `disabled`.',
-      },
-    },
-  },
   play: async ({ canvas }) => {
     const included = canvas.getByRole('checkbox', { name: 'Included in the price' });
     await expect(included).toBeDisabled();
@@ -276,6 +269,11 @@ export const Disabled = meta.story({
  * Interactive Pseudo States
  * --------------------------------------------------------------- */
 
+/**
+ * Demonstrates the interactive states, unchecked, checked `primary` and checked `secondary`, using
+ * the `storybook-addon-pseudo-states` plugin. Hovering the label counts as hovering the box. You
+ * can also use the toolbar above the canvas to toggle these states globally on any component.
+ */
 export const PseudoStates = meta.story({
   name: 'Interactive Pseudo States',
   render: () => (
@@ -303,12 +301,6 @@ export const PseudoStates = meta.story({
     </div>
   ),
   parameters: {
-    docs: {
-      description: {
-        story:
-          'Demonstrates the interactive states, unchecked, checked `primary` and checked `secondary`, using the `storybook-addon-pseudo-states` plugin. Hovering the label counts as hovering the box. You can also use the toolbar above the canvas to toggle these states globally on any component.',
-      },
-    },
     pseudo: {
       hover: ['.pseudo-hover button', '.pseudo-hover label'],
       focusVisible: ['.pseudo-focus-visible button'],
@@ -376,15 +368,16 @@ function FeatureFilter() {
   );
 }
 
+/**
+ * A recipe for a filter group. The `<fieldset>` and `<legend>` name the group, so screen readers
+ * read "Features" before each option. The parent box is mixed while only some children are
+ * checked; clicking it checks them all, and clicking again clears them.
+ */
 export const SelectAll = meta.story({
   name: 'Select All Group (A11y)',
   render: FeatureFilter,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe for a filter group. The `<fieldset>` and `<legend>` name the group, so screen readers read "Features" before each option. The parent box is mixed while only some children are checked; clicking it checks them all, and clicking again clears them.',
-      },
       source: {
         code: `<fieldset>\n  <legend><Label size="md">Features</Label></legend>\n  <Checkbox\n    label="All features"\n    checked={areSomeSelected ? 'indeterminate' : areAllSelected}\n    onCheckedChange={toggleAll}\n  />\n  {FEATURES.map((feature) => (\n    <Checkbox\n      key={feature}\n      label={feature}\n      name="feature"\n      value={feature.toLowerCase()}\n      checked={selectedFeatures.includes(feature)}\n      onCheckedChange={toggleFeature(feature)}\n    />\n  ))}\n</fieldset>`,
       },
@@ -469,15 +462,15 @@ function CheckoutConsentForm() {
   );
 }
 
+/**
+ * A recipe composing `Checkbox` and `Button`. Validation runs on submit: an unchecked required box
+ * gets an error that says how to fix it, and focus moves to it.
+ */
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: CheckoutConsentForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'A recipe composing `Checkbox` and `Button`. Validation runs on submit: an unchecked required box gets an error that says how to fix it, and focus moves to it.',
-      },
       source: {
         code: `<form noValidate onSubmit={handleSubmit}>\n  <Text size="sm">Fields marked with an asterisk (*) are required.</Text>\n  <Checkbox name="newsletter" value="subscribed" label="Email me new storage ideas" />\n  <Checkbox\n    ref={termsRef}\n    name="terms"\n    value="accepted"\n    label="I accept the terms of sale"\n    required\n    {...(termsError ? { invalid: true, error: termsError } : { invalid: false })}\n  />\n  <Button variant="primary" appearance="fill" size="lg" type="submit">Place order</Button>\n</form>`,
       },

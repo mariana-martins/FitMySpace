@@ -330,15 +330,16 @@ function PageLinks({ page, pageCount, hrefFor, onPick }: PageLinksProps) {
  * Search results page
  * --------------------------------------------------------------- */
 
+/**
+ * Search "shelf", then pick "Bedroom": the line under "Results" follows every step. Clear the
+ * search to get 16 products over two pages, and use the page links: the focus moves to "Results".
+ * Search "sofa" to reach the empty state.
+ */
 export const SearchResultsPage = meta.story({
   name: 'Search Results Page (A11y)',
   render: SearchResultsPageRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Search "shelf", then pick "Bedroom": the line under "Results" follows every step. Clear the search to get 16 products over two pages, and use the page links: the focus moves to "Results". Search "sofa" to reach the empty state.',
-      },
       source: {
         code: `<PageHero title="Find storage that fits" description="Search shelves, baskets and drawers.">
   <SearchField

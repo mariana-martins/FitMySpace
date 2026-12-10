@@ -140,15 +140,15 @@ function PaginatedResultsRecipe() {
  * Paginated results
  * --------------------------------------------------------------- */
 
+/**
+ * Click "2" or "Next": the products change, the line above them now says "Showing 13–24 of 47",
+ * and the keyboard focus jumps up to that line, ready to read the new page from the top.
+ */
 export const PaginatedResults = meta.story({
   name: 'Paginated Results (A11y)',
   render: PaginatedResultsRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Click "2" or "Next": the products change, the line above them now says "Showing 13–24 of 47", and the keyboard focus jumps up to that line, ready to read the new page from the top.',
-      },
       source: {
         code: `<section aria-labelledby="results-summary">
   <Text as="p" id="results-summary" tabIndex={-1}>

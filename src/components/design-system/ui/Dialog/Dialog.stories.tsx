@@ -90,6 +90,10 @@ function EditRoomDialog(contentProps: DialogContentProps) {
   );
 }
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The dialog starts
+ * closed: press **Edit room** to open it, and Escape, Cancel or the Close button to leave it.
+ */
 export const Default = meta.story({
   args: {
     size: 'md',
@@ -120,10 +124,6 @@ export const Default = meta.story({
   render: EditRoomDialog,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The dialog starts closed: press **Edit room** to open it, and Escape, Cancel or the Close button to leave it.',
-      },
       source: {
         code: `<Dialog>
   <DialogTrigger asChild>
@@ -164,6 +164,11 @@ const SIZE_TRIGGERS = [
   { size: 'lg', label: 'Large dialog' },
 ] as const;
 
+/**
+ * Three widths, one rule: the dialog is as wide as its content needs and never wider than the
+ * screen. `sm` for a confirmation, `md` for a short form, `lg` for a table or a long explanation.
+ * On a narrow screen the margin around the dialog shrinks from 24px to 16px.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
@@ -198,10 +203,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Three widths, one rule: the dialog is as wide as its content needs and never wider than the screen. `sm` for a confirmation, `md` for a short form, `lg` for a table or a long explanation. On a narrow screen the margin around the dialog shrinks from 24px to 16px.',
-      },
       source: {
         code: `<DialogContent size="lg">
   <DialogTitle>Large dialog</DialogTitle>
@@ -222,6 +223,11 @@ export const AllSizes = meta.story({
  * Read-only
  * --------------------------------------------------------------- */
 
+/**
+ * A dialog with nothing to fill in has no first field to focus, so `initialFocus="title"` puts the
+ * focus on the heading instead: the reader hears the title before anything else. The heading
+ * carries `tabindex="-1"`, which is what lets the focus rest there; it stays out of the tab order.
+ */
 export const ReadOnly = meta.story({
   name: 'Read-only (Focus on the Title)',
   render: () => (
@@ -252,10 +258,6 @@ export const ReadOnly = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A dialog with nothing to fill in has no first field to focus, so `initialFocus="title"` puts the focus on the heading instead: the reader hears the title before anything else. The heading carries `tabindex="-1"`, which is what lets the focus rest there; it stays out of the tab order.',
-      },
       source: {
         code: `<DialogContent initialFocus="title">
   <DialogTitle>Why this fits</DialogTitle>
@@ -287,6 +289,11 @@ const MEASUREMENTS = [
   'Delivery: two people, because each panel weighs 28kg.',
 ];
 
+/**
+ * The dialog never grows past the viewport: its height stops at the margin, and the body is the
+ * part that scrolls. The title and the description stay at the top, the footer stays at the
+ * bottom, so the reader always knows which dialog this is and how to leave it.
+ */
 export const LongContent = meta.story({
   name: 'Long Content (Only the Body Scrolls)',
   render: () => (
@@ -328,10 +335,6 @@ export const LongContent = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The dialog never grows past the viewport: its height stops at the margin, and the body is the part that scrolls. The title and the description stay at the top, the footer stays at the bottom, so the reader always knows which dialog this is and how to leave it.',
-      },
       source: {
         code: `<DialogContent initialFocus="title">
   <DialogTitle>Delivery checklist</DialogTitle>
@@ -422,15 +425,18 @@ function SaveRoomForm() {
   );
 }
 
+/**
+ * The whole dialog is a `<form>`, so Enter in the field submits it and the submit button keeps its
+ * native behaviour. The state lives with the app (`open` and `onOpenChange`), because the app also
+ * has to know when the dialog closed — and the trigger stays a `DialogTrigger`, so focus goes back
+ * to the button that opened the dialog. The field is focused the moment it opens, and every field
+ * has a visible label: `aria-label` alone is never enough.
+ */
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
   render: SaveRoomForm,
   parameters: {
     docs: {
-      description: {
-        story:
-          'The whole dialog is a `<form>`, so Enter in the field submits it and the submit button keeps its native behaviour. The state lives with the app (`open` and `onOpenChange`), because the app also has to know when the dialog closed — and the trigger stays a `DialogTrigger`, so focus goes back to the button that opened the dialog. The field is focused the moment it opens, and every field has a visible label: `aria-label` alone is never enough.',
-      },
       source: {
         code: `const [dialogOpen, setDialogOpen] = useState(false);
 
@@ -469,6 +475,12 @@ export const FormExample = meta.story({
  * Confirmation (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * A confirmation is short, so it takes `size="sm"`, and it has nothing to fill in, so the focus
+ * starts on the title and the reader hears what is about to happen before anything else. The title
+ * is the whole question and the description says what is lost. Both ways out are in the footer: on
+ * a phone they stack, so the destructive action is never the one a thumb hits by accident.
+ */
 export const Confirmation = meta.story({
   render: () => (
     <Dialog>
@@ -499,10 +511,6 @@ export const Confirmation = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'A confirmation is short, so it takes `size="sm"`, and it has nothing to fill in, so the focus starts on the title and the reader hears what is about to happen before anything else. The title is the whole question and the description says what is lost. Both ways out are in the footer: on a phone they stack, so the destructive action is never the one a thumb hits by accident.',
-      },
       source: {
         code: `<DialogContent size="sm" initialFocus="title" closeLabel="Close delete confirmation">
   <DialogTitle>Delete “Bedroom”?</DialogTitle>
@@ -533,18 +541,14 @@ export const Confirmation = meta.story({
  * jsdom cannot show: the exit animation, and the form recipe end to end.
  * --------------------------------------------------------------- */
 
+/**
+ * Test-only: opens the form recipe, submits it, and checks that the dialog fades out with the
+ * scrim instead of vanishing at once.
+ */
 export const BrowserBehaviour = meta.story({
   name: 'Browser Behaviour (Test Only)',
   tags: ['!dev', '!autodocs'],
   render: SaveRoomForm,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Test-only: opens the form recipe, submits it, and checks that the dialog fades out with the scrim instead of vanishing at once.',
-      },
-    },
-  },
   play: async ({ userEvent }) => {
     await userEvent.click(page().getByRole('button', { name: 'Add room' }));
 

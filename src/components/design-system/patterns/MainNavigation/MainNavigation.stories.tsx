@@ -70,15 +70,14 @@ function MainNavigationRecipe() {
  * Main navigation
  * --------------------------------------------------------------- */
 
+/**
+ * Click a section: it becomes the current page, marked for screen readers and by its underline.
+ */
 export const MainNavigation = meta.story({
   name: 'Main Navigation (A11y)',
   render: MainNavigationRecipe,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Click a section: it becomes the current page, marked for screen readers and by its underline.',
-      },
       source: {
         code: `<nav aria-label="Main navigation">\n  <ul>\n    {navigation.map((item) => (\n      <li key={item.href}>\n        <Link\n          asChild\n          appearance="standalone"\n          size="lg"\n          aria-current={pathname === item.href ? 'page' : undefined}\n        >\n          <NextLink href={item.href}>{item.name}</NextLink>\n        </Link>\n      </li>\n    ))}\n  </ul>\n</nav>`,
       },

@@ -199,15 +199,16 @@ const sourceCode = `<section aria-labelledby="results-heading" aria-busy={isPend
  * Loading
  * --------------------------------------------------------------- */
 
+/**
+ * Placeholders the shape of the product cards, so nothing jumps when the products arrive. The
+ * section is `aria-busy` and the status line says "Loading products…"; the skeletons themselves
+ * are silent.
+ */
 export const Loading = meta.story({
   name: 'Loading (A11y)',
   render: () => <ResultsArea initialState="loading" />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Placeholders the shape of the product cards, so nothing jumps when the products arrive. The section is `aria-busy` and the status line says "Loading products…"; the skeletons themselves are silent.',
-      },
       source: { code: sourceCode },
     },
   },
@@ -224,14 +225,14 @@ export const Loading = meta.story({
  * Products
  * --------------------------------------------------------------- */
 
+/**
+ * The products, and the status line that counts them.
+ */
 export const Products = meta.story({
   name: 'Products (A11y)',
   render: () => <ResultsArea initialState="products" />,
   parameters: {
     docs: {
-      description: {
-        story: 'The products, and the status line that counts them.',
-      },
       source: { code: sourceCode },
     },
   },
@@ -245,15 +246,15 @@ export const Products = meta.story({
  * No products
  * --------------------------------------------------------------- */
 
+/**
+ * Nothing matched, which is not an error: the empty state says what to change and offers one way
+ * out. "Clear filters" brings the products back and moves the focus to the heading.
+ */
 export const NoProducts = meta.story({
   name: 'No Products (A11y)',
   render: () => <ResultsArea initialState="empty" />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Nothing matched, which is not an error: the empty state says what to change and offers one way out. "Clear filters" brings the products back and moves the focus to the heading.',
-      },
       source: { code: sourceCode },
     },
   },
@@ -267,15 +268,15 @@ export const NoProducts = meta.story({
  * Failed
  * --------------------------------------------------------------- */
 
+/**
+ * The request failed. The alert interrupts, says what to do and keeps the way forward inside it.
+ * Press "Try again": the placeholders come back, then the products, with the focus on the heading.
+ */
 export const Failed = meta.story({
   name: 'Failed (A11y)',
   render: () => <ResultsArea initialState="error" />,
   parameters: {
     docs: {
-      description: {
-        story:
-          'The request failed. The alert interrupts, says what to do and keeps the way forward inside it. Press "Try again": the placeholders come back, then the products, with the focus on the heading.',
-      },
       source: { code: sourceCode },
     },
   },

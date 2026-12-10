@@ -159,15 +159,15 @@ function PreferencesPage() {
  * Preferences
  * --------------------------------------------------------------- */
 
+/**
+ * Flip a switch, pick a unit or change the region: the line under the heading confirms each save,
+ * and the focus stays on the control you used.
+ */
 export const Preferences = meta.story({
   name: 'Preferences (A11y)',
   render: PreferencesPage,
   parameters: {
     docs: {
-      description: {
-        story:
-          'Flip a switch, pick a unit or change the region: the line under the heading confirms each save, and the focus stays on the control you used.',
-      },
       source: {
         code: `<Heading level={1} size="md">Preferences</Heading>
 <Text as="p" size="sm" role="status">{lastSaved}</Text>

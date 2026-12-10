@@ -29,6 +29,11 @@ const ICON_NAMES = Object.keys(DS_ICONS) as IconName[];
  * Default (with controls)
  * --------------------------------------------------------------- */
 
+/**
+ * Use the controls below to experiment with all possible combinations of props. The icon sits next
+ * to the words it belongs to, so it is hidden by default: type a `label` to see the box become one
+ * named image instead.
+ */
 export const Default = meta.story({
   args: {
     size: 'md',
@@ -59,10 +64,6 @@ export const Default = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Use the controls below to experiment with all possible combinations of props. The icon sits next to the words it belongs to, so it is hidden by default: type a `label` to see the box become one named image instead.',
-      },
       source: {
         code: `<Icon size="md">{DS_ICONS['map-pin'].icon}</Icon>
 <Text size="sm">Room · Rua do Alecrim, 12</Text>`,
@@ -84,6 +85,12 @@ const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const SIZE_PIXELS: Record<IconSize, number> = { xs: 12, sm: 16, md: 20, lg: 24 };
 
+/**
+ * Four boxes on the icon scale, each one the size of the text it is meant to sit beside: `xs` with
+ * a caption, `sm` with small body text or a label, `md` with body text and a `md` control, `lg`
+ * with a heading. The box is square and the SVG fills it, so the number is both the width and the
+ * height.
+ */
 export const AllSizes = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', alignItems: 'flex-end', gap: '32px' }}>
@@ -99,10 +106,6 @@ export const AllSizes = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'Four boxes on the icon scale, each one the size of the text it is meant to sit beside: `xs` with a caption, `sm` with small body text or a label, `md` with body text and a `md` control, `lg` with a heading. The box is square and the SVG fills it, so the number is both the width and the height.',
-      },
       source: {
         code: `<Icon size="xs">…</Icon>
 <Icon size="sm">…</Icon>
@@ -121,6 +124,12 @@ export const AllSizes = meta.story({
  * Used in the design system (the registry)
  * --------------------------------------------------------------- */
 
+/**
+ * This list is not written out: the story renders `DS_ICONS`, so a new icon added for a component
+ * shows up here on its own, and an icon nobody draws any more would have to be deleted from the
+ * registry to leave. It is also the whole set a component may be given by name — an icon outside
+ * it is a type error.
+ */
 export const UsedInTheDesignSystem = meta.story({
   render: () => (
     <div style={{ padding: '32px' }}>
@@ -163,10 +172,6 @@ export const UsedInTheDesignSystem = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'This list is not written out: the story renders `DS_ICONS`, so a new icon added for a component shows up here on its own, and an icon nobody draws any more would have to be deleted from the registry to leave. It is also the whole set a component may be given by name — an icon outside it is a type error.',
-      },
       source: {
         code: `const ICON_NAMES = Object.keys(DS_ICONS) as IconName[];
 
@@ -191,6 +196,13 @@ export const UsedInTheDesignSystem = meta.story({
  * Hidden or named (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * The same kind of mark, read two ways. On the left the icon sits inside a control or beside a
+ * word, so it stays out of the accessibility tree — a reader hears "Open the listing", never
+ * "arrow up right". On the right the three icons are the whole row: with nothing to read, they are
+ * named, and each becomes a single image with a name of its own. A screen reader hears "The room
+ * has a bath, image", not the paths inside.
+ */
 export const HiddenOrNamed = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', gap: '48px', flexWrap: 'wrap' }}>
@@ -217,10 +229,6 @@ export const HiddenOrNamed = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The same kind of mark, read two ways. On the left the icon sits inside a control or beside a word, so it stays out of the accessibility tree — a reader hears "Open the listing", never "arrow up right". On the right the three icons are the whole row: with nothing to read, they are named, and each becomes a single image with a name of its own. A screen reader hears "The room has a bath, image", not the paths inside.',
-      },
       source: {
         code: `{/* Hidden: the text carries it. */}
 <Button icon="arrow-up-right">Open the listing</Button>
@@ -244,6 +252,12 @@ export const HiddenOrNamed = meta.story({
  * Beside text (recipe)
  * --------------------------------------------------------------- */
 
+/**
+ * The size ladder read against the text it pairs with. An icon that is smaller than its words
+ * looks like a mistake and one that is larger looks like the heading; matching the text role is
+ * what makes the pair read as one thing. Colour follows the same rule — each icon here is stroked
+ * in the colour of the text beside it, never its own.
+ */
 export const BesideText = meta.story({
   render: () => (
     <div style={{ padding: '32px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -267,10 +281,6 @@ export const BesideText = meta.story({
   ),
   parameters: {
     docs: {
-      description: {
-        story:
-          'The size ladder read against the text it pairs with. An icon that is smaller than its words looks like a mistake and one that is larger looks like the heading; matching the text role is what makes the pair read as one thing. Colour follows the same rule — each icon here is stroked in the colour of the text beside it, never its own.',
-      },
       source: {
         code: `<Icon size="xs">{DS_ICONS.clock.icon}</Icon>
 <Caption>Updated 2 hours ago</Caption>
