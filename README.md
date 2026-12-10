@@ -2,9 +2,9 @@
 
 ![FitMySpace Preview](public/images/fitmyspace-preview.jpg)
 
-**FitMySpace** is a modern, search engine designed to help users find the perfect home organization products across various e-commerce platforms.
+**FitMySpace** is a modern search engine designed to help users find the perfect home organization products across various e-commerce platforms.
 
-Inspired by the clean and aesthetic approach of _The Home Edit_, this project combines a minimalist design with powerful filtering capabilities, allowing users to organize their homes room by room with ease.
+Inspired by the clean and aesthetic approach of _The Home Edit_, this project combines a calm, minimalist design with powerful filtering capabilities, allowing users to organize their homes room by room with ease. Every screen is built from its own in-repo design system, documented in a public [Storybook](https://mariana-martins.github.io/FitMySpace/).
 
 ## ✨ Key Features
 
@@ -12,20 +12,22 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 - **Advanced Filtering:** Filter by room (Kitchen, Pantry, Bathroom, etc.) and store to find exactly what you need.
 - **Product Details:** Detailed product views with dimensions and direct links to purchase.
 - **Recent Arrivals:** Stay updated with the latest organizational products.
-- **Accessible by Design:** Built with Radix UI Primitives and strictly following WCAG AA standards (Keyboard nav, Screen Readers).
-- **Premium Aesthetic:** A clean, clutter-free UI with subtle rainbow accents and smooth micro-interactions.
+- **Accessible by Design:** Built on Radix UI Primitives and following WCAG 2.2 AA (keyboard navigation, screen readers, visible focus, reduced motion and forced colours).
+- **Calm, Modern Look:** Sage green on warm neutrals, DM Sans, generous white space and quiet micro-interactions.
+- **Design System:** 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression.
 - **High Performance:** Powered by Next.js 16 (SSR/ISR/SSG) and TanStack Query.
 
 ## 🛠️ The Tech Stack
 
-- **Framework:** Next.js 16 (App Router)
+- **Framework:** Next.js 16 (App Router), React 19
 - **Language:** TypeScript
-- **Styling:** CSS Modules on the design system's Style Dictionary tokens (no Tailwind)
-- **Components:** Radix UI Primitives & Lucide Icons
+- **Styling:** CSS Modules on the design system's Style Dictionary tokens (no Tailwind: [ADR 0011](docs/adr/0011-css-modules-only.md))
+- **Components:** the in-repo design system (`src/components/design-system/`), on Radix UI Primitives & Lucide Icons
+- **Documentation:** Storybook, published to GitHub Pages
 - **Data Fetching:** TanStack Query (React Query)
 - **Validation:** Zod (runtime API validation)
 - **State Management:** URL-based state (search params)
-- **Testing:** Jest, React Testing Library, MSW, `jest-axe`, Playwright (app journeys and visual regression)
+- **Testing:** Jest, React Testing Library, MSW, `jest-axe`, Storybook with Vitest, Playwright (app journeys and visual regression)
 
 ## 🚀 Getting Started
 
@@ -56,6 +58,9 @@ npm test
 # Run accessibility tests
 npm test -- --testPathPatterns="a11y"
 
+# Design-system stories: play and accessibility tests
+npm run test:storybook
+
 # App journeys in a real browser (Chromium; the keyboard path also in WebKit; the phone layout on a Pixel 7)
 npx playwright install chromium webkit   # once
 npm run test:e2e
@@ -66,6 +71,9 @@ npm run test:visual
 npm run test:visual:ui   # the same screenshots in UI Mode, with the diffs
 ```
 
+To browse the design system locally, run `npm run storybook` and open
+[http://localhost:6006](http://localhost:6006).
+
 GitHub Actions (`.github/workflows/ci.yml`) runs formatting, lint (ESLint and Stylelint), types, the token check, Jest, the Storybook tests, a production build, the app journeys and the visual regression on every pull request. A change that alters the look fails until its new baseline is committed: see `npm run visual:baseline` in the design-system README.
 
 ## 📂 Documentation
@@ -73,8 +81,12 @@ GitHub Actions (`.github/workflows/ci.yml`) runs formatting, lint (ESLint and St
 For deeper architectural details, check out the `docs/` folder:
 
 - [File Structure](docs/FILE_STRUCTURE.md)
+- [Requirements](docs/REQUIREMENTS.md)
 - [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Design System](src/components/design-system/README.md)
+- [Migration Plan](docs/migration-plan.md): how the app moved onto the design system, and off Tailwind
+- [Architecture Decision Records](docs/adr/README.md)
 
 ---
 
