@@ -8,7 +8,7 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 ### Phase 1: Project Initialization & Configuration
 
 - ✅ Next.js 16 project initialized with TypeScript and App Router
-- ✅ TailwindCSS 4 configured with @theme directive (no config.ts)
+- ✅ TailwindCSS 4 configured with @theme directive (no config.ts); removed in Phase 10
 - ✅ ESLint configured with Next.js rules and jsx-a11y plugin
 - ✅ Prettier configured with sort-imports plugin
 - ✅ Husky hooks: lint-staged and the tests on commit, commitlint on the message, e2e on push
@@ -54,7 +54,8 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ Test utilities and custom render functions
 - ✅ MSW server setup for tests
 - ✅ Playwright journeys (`e2e/app/`) against a production build: search, filters, pagination, the
-  product 404 and the keyboard path, the last also in WebKit, plus the phone layout
+  product 404, a new page opening at its top and the keyboard path, the last also in WebKit, plus
+  the phone layout and the design system's tokens and font on the About page
 
 ### Phase 7: Polish & Optimization
 
@@ -72,7 +73,7 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ In-repo design system in `src/components/design-system/`, documented in Storybook and
   published to GitHub Pages
 - ✅ Three tiers of Style Dictionary tokens, with tests for tiers, usage, contrast and breakpoints
-- ✅ 32 components and 22 patterns, each with stories, play tests and axe checks
+- ✅ 33 components and 22 patterns, each with stories, play tests and axe checks
 - ✅ Visual regression of the stories with Playwright, against a Linux baseline
 - ✅ Versions and `CHANGELOG.md` from `npm run release`
 - ✅ Decisions recorded as ADRs in `docs/adr/`
@@ -87,6 +88,16 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ The page markup step: `about/page.tsx` composes the design system (Cards, registry icons,
   brand tints), and the `/design-system` check page is deleted — its token and font guard lives
   on the About page
+
+### Phase 10: Off Tailwind (done)
+
+- ✅ `PageHero` in the design system: the medallion, title and lead at the top of the home, About
+  and Recent Arrivals pages
+- ✅ The pages' and organisms' layout in CSS Modules on tokens; the page column is
+  `src/app/container.module.css`
+- ✅ Tailwind, `tailwind-merge` and PostCSS removed; the design system's `reset.css` replaces
+  Preflight, and Stylelint checks every CSS file in `src/`
+  ([ADR 0011](adr/0011-css-modules-only.md))
 
 ## 🚀 Running the Application
 
@@ -143,8 +154,7 @@ npm run format
 
 - **Framework**: Next.js 16 (App Router), React 19
 - **Language**: TypeScript
-- **Styling**: TailwindCSS 4 (legacy components), CSS Modules with Style Dictionary tokens (design
-  system)
+- **Styling**: CSS Modules with Style Dictionary tokens, in the design system and the app
 - **Components**: Radix UI Primitives, Lucide Icons
 - **Data Fetching**: TanStack Query (React Query)
 - **Testing**: Jest, React Testing Library, MSW, jest-axe, Storybook with Vitest, Playwright
@@ -153,7 +163,6 @@ npm run format
 
 ## ✨ Next Steps (Optional Enhancements)
 
-- Finish the migration onto the design system
 - Add more product images
 - Add sorting options
 - Add favorites/wishlist functionality
