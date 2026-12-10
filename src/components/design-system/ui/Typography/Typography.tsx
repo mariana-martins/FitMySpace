@@ -27,6 +27,20 @@ const HEADING_TAGS: Record<HeadingLevel, React.ElementType> = {
   6: 'h6',
 };
 
+/**
+ * The `Heading` component is the foundation for titles across the application. It is designed with a crucial principle in mind: **decoupling visual sizing from semantic HTML structure (Accessibility & SEO)**.
+ *
+ * Use the `level` prop to choose the correct HTML tag (`h1` through `h6`) based on your page document outline. Then, use the `size` prop to dictate how large the text should visually appear. This allows you to render an `<h3>` that visually looks like an `<h2>`, keeping your accessibility tree perfect without compromising the design.
+ *
+ * `xs` is for the title of a small group of links, such as a footer column: at 16px it sits one step above `sm` links, where `sm` (20px) would outshout them.
+ *
+ * The values behind each size (font size, weight, line height, letter spacing) are on the [Foundation / Typography](?path=/story/design-system-foundation-typography--type-scale) page.
+ *
+ * **Pass-through** — every other heading prop (`id`, `aria-*`…) goes to the `<h1>`–`<h6>`; `ref` points to it.
+ *
+ * @summary Section title whose visual size is independent of its heading level.
+ * @import import { Heading } from '@/components/design-system';
+ */
 export function Heading({
   level = 2,
   size = 'lg',
@@ -48,6 +62,18 @@ export function Heading({
  * switch to <span> via the `as` prop.
  * --------------------------------------------------------------- */
 
+/**
+ * The `Text` component is the workhorse for all standard reading material in your application, designed to optimise legibility and accessibility.
+ *
+ * By default, it renders as a semantic `<p>` paragraph, which is ideal for long-form content and screen readers. If you need to drop text inside another element (like a button or a badge) where a paragraph would create invalid HTML, you can switch it to an inline element using `as="span"`. The `size` prop adjusts the body scale without affecting the underlying HTML structure.
+ *
+ * The values behind each size (font size, weight, line height, letter spacing) are on the [Foundation / Typography](?path=/story/design-system-foundation-typography--type-scale) page.
+ *
+ * **Pass-through** — every other prop of the element it renders (`id`, `aria-*`…) goes to it; `ref` points to it.
+ *
+ * @summary Body text for standard reading material.
+ * @import import { Text } from '@/components/design-system';
+ */
 export function Text({
   as = 'p',
   size = 'md',
@@ -75,6 +101,18 @@ export function Text({
  *   <Label as="label" htmlFor="id">…</>   → <label> (htmlFor required)
  * --------------------------------------------------------------- */
 
+/**
+ * The `Label` component is built with strict accessibility rules in mind (WCAG guidelines).
+ *
+ * By default, it renders as a purely visual `<span>`. When you use it to label form controls, pass `as="label"`: it renders the `@radix-ui/react-label` primitive (a native `<label>` that also prevents accidental text selection on double-click), and TypeScript makes the `htmlFor` prop **mandatory** so labels are always tied to their respective controls for screen readers.
+ *
+ * The values behind each size (font size, weight, line height, letter spacing) are on the [Foundation / Typography](?path=/story/design-system-foundation-typography--type-scale) page.
+ *
+ * **Pass-through** — every other prop (`htmlFor`, `id`…) goes to the `<label>` or `<span>`; `ref` points to it.
+ *
+ * @summary Label text; with `as="label"` it labels a form control and requires htmlFor.
+ * @import import { Label } from '@/components/design-system';
+ */
 export function Label({ ref, ...props }: LabelProps & { ref?: Ref<HTMLElement> }) {
   const { as = 'span', size = 'md', className, ...rest } = props;
 
@@ -91,6 +129,18 @@ export function Label({ ref, ...props }: LabelProps & { ref?: Ref<HTMLElement> }
  * Small, supplementary text. Renders <span> by default.
  * --------------------------------------------------------------- */
 
+/**
+ * The `Caption` component is designed for small, supplementary information that provides extra context without competing for the user's primary attention.
+ *
+ * By default, it renders as an inline `<span>` so it can easily sit inside or alongside other text elements (like timestamps or tiny metadata). If you need it to behave as a standalone block of text, you can use the `as="p"` prop. It naturally adopts a subtle colour to enforce proper visual hierarchy.
+ *
+ * The values behind the caption style (font size, weight, line height, letter spacing) are on the [Foundation / Typography](?path=/story/design-system-foundation-typography--type-scale) page.
+ *
+ * **Pass-through** — every other prop of the element it renders (`id`, `aria-*`…) goes to it; `ref` points to it.
+ *
+ * @summary Small supplementary text that adds context without competing for attention.
+ * @import import { Caption } from '@/components/design-system';
+ */
 export function Caption({
   as = 'span',
   className,

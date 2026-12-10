@@ -16,29 +16,6 @@ const meta = preview.meta({
     appearance: 'soft',
     size: 'md',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Badge` component is a short, static label for a status or category, such as "In stock", "Bathroom" or "New". It renders a `<span>` and is never interactive.\n\n' +
-          '### Best Practices\n' +
-          '- **Short text:** One or two words; long text belongs in a sentence. When the text comes from data, such as a store name, and does not fit, it wraps inside the badge (see Long Text in a Narrow Space).\n' +
-          '- **Text carries the meaning:** Colour only reinforces it. "Out of stock" in red, never a red dot on its own.\n' +
-          '- **Soft by default:** Use `soft` for categories, quiet statuses and any badge that repeats across cards. Keep `fill` for the one label per card or group that must stand out (see All Variants).\n' +
-          '- **Not a button:** For something people click to filter or remove, use a button (a future Chip), not a Badge.\n' +
-          '- **Counts need context:** A number such as "3" means nothing out of context. Write "3 new" or add visually hidden text.\n\n' +
-          '### Key Features\n' +
-          '- **6 variants** with the same names as Button, each in a `fill` and a `soft` appearance, all at 4.5:1 text contrast.\n' +
-          '- **2 sizes** (`sm` 20px, `md` 24px) and **2 shapes** (`pill`, `rounded`).\n' +
-          '- **Sized by its text** — it never stretches to fill a flex column or a grid cell, and never grows wider than its container.\n' +
-          '- **Decorative icon** — `icon` is hidden from screen readers; the text names the badge.\n' +
-          '- **High contrast** — in Windows High Contrast the fill disappears, so an outline keeps the shape visible.\n\n' +
-          '### Patterns\n' +
-          '- [Product Details](?path=/docs/design-system-patterns-page-sections-product-details--docs) — the top of a product page: name, labels, price, actions and measurements.\n' +
-          '- [Store Offers](?path=/docs/design-system-patterns-page-sections-store-offers--docs) — the same product in several stores, cheapest first, each link naming its store.',
-      },
-    },
-  },
 });
 
 const VARIANTS: BadgeVariant[] = ['primary', 'secondary', ...UTILITY_VARIANTS];

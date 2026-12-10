@@ -16,28 +16,6 @@ const meta = preview.meta({
     hint: 'Shown to the assembly team.',
     size: 'md',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `TextareaField` component is a `Textarea` with its label, hint and error message wired together for assistive technology: the label is a real `<label for>`, `aria-describedby` points at the hint and then the error, and `aria-invalid` is set when the value is wrong.\n\n' +
-          '### Best Practices\n' +
-          '- **Always use it for a labelled multi-line field:** `Textarea` on its own has no label. If the label, hint and error are not linked, the field fails WCAG 1.3.1 and 3.3.1.\n' +
-          '- **One line, one field:** use `TextField` for anything that fits on a line. A multi-line box asks for an answer in sentences: delivery instructions, assembly notes, a room description.\n' +
-          '- **Say what good looks like:** the `hint` is where the limit, the audience or the format belongs ("Up to 280 characters", "Shown to the assembly team").\n' +
-          '- **Errors:** whenever `invalid` is `true`, pass an `error` message that names the field and says how to fix it. Validate on submit and move focus to the field.\n' +
-          '- **Required fields:** pass `required` and say once above the form that an asterisk (*) marks a required field.\n\n' +
-          '### Key Features\n' +
-          '- **Composed, not configured** — `Label` + `Textarea` + hint + error, using the same box, sizes and states as `TextField`.\n' +
-          '- **Sizes** — `sm`, `md`, `lg` drive the field and the label together, so they never drift apart.\n' +
-          '- **Descriptions** — `aria-describedby` points to the hint, then the error, so a screen reader reads them in that order.\n' +
-          '- **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. The message gets an icon, a screen-reader-only "Error:" prefix, and `aria-invalid` on the field.\n' +
-          '- **Pass-through** — every other prop (`name`, `rows`, `maxLength`, `required`, `defaultValue`…) goes to the native `<textarea>`; `ref` points to it.\n\n' +
-          '### Patterns\n' +
-          '- [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

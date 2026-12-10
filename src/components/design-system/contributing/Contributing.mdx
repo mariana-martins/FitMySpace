@@ -23,8 +23,10 @@ rule behind each step. When a rule changes, it changes there.
   point `index.ts`. `ref` is a prop, not `forwardRef`. Icons come from the `Icon` registry,
   screen-reader text from `VisuallyHidden`. [Folder and API rules →][rules]
 - **4. Stories.** CSF 4, in the same order and shape as the `Button` stories, with a description
-  for every control. Every state the component can reach (an error, loading, empty, open or
-  long-text state) has a story. `play` takes `canvas` and `userEvent` from its context, and a
+  for every control. The component's own description (Best Practices, Key Features, `@summary`,
+  `@import`) is JSDoc on the component, where the Docs page and the Storybook MCP both read it.
+  Every state the component can reach (an error, loading, empty, open or long-text state) has a
+  story. `play` takes `canvas` and `userEvent` from its context, and a
   `play` that clicks or types goes in a hidden `Interaction (Test Only)` copy made with
   `Story.extend()`.
   [Story rules →][rules]

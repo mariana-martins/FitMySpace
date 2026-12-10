@@ -31,6 +31,33 @@ import type { Ref } from 'react';
  * The ref points to the <button>.
  * --------------------------------------------------------------- */
 
+/**
+ * The `Checkbox` component is built on Radix Checkbox, with a visible `label`, an optional `hint` and an `error` message required whenever `invalid` is `true`, all linked for assistive technology.
+ *
+ * ### Best Practices
+ * - **Independent choices:** Use checkboxes when people can pick any number of options, including none. For exactly one choice from a list, use radio buttons; for a setting that applies at once, use a switch.
+ * - **Group related boxes:** Wrap them in a `<fieldset>` whose `<legend>` asks the question ("Features"), so screen readers read it before each option.
+ * - **Colour:** Keep the default `primary` (brand) colour. Use `secondary` (neutral) where many boxes sit together, such as a long filter list, so the brand colour stays for the main actions. Use one variant per group.
+ * - **Short, positive labels:** "Waterproof", not "Not waterproof". Clicking the label toggles the box, so it doubles as a larger target.
+ * - **Select all:** Set `checked="indeterminate"` on the parent box when only some children are checked, and recompute it on every change.
+ * - **Errors:** Whenever `invalid` is `true`, pass an `error` message that says how to fix it ("Accept the terms to place the order"). Validate on submit and move focus to the box.
+ *
+ * ### Key Features
+ * - **Radix Checkbox** — a `<button role="checkbox">` with `aria-checked` true, false or "mixed". Space toggles it and Enter does nothing, as on a native checkbox. Inside a `<form>`, a hidden native checkbox submits `name` and `value` and follows form reset.
+ * - **Variants** — `primary` (brand) and `secondary` (neutral) colour the checked and mixed box, with the same names as `Button`.
+ * - **Label** — a real `<label for>` built from the Typography `Label`, scaled with the box size.
+ * - **Descriptions** — `aria-describedby` points to the hint, then the error.
+ * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **State** — the Radix API, as in `Select`: `checked` / `defaultChecked` take `true`, `false` or `"indeterminate"`, and `onCheckedChange` receives the new state.
+ * - **Pass-through** — every other prop (`name`, `value`, `id`, `aria-*`…) goes to the Radix root; `ref` points to the `<button>`.
+ *
+ * ### Patterns
+ * - [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.
+ *
+ * @summary One independent on/off choice in a form, with label, hint and error.
+ * @import import { Checkbox } from '@/components/design-system';
+ */
 export function Checkbox({ ref, ...props }: CheckboxProps & { ref?: Ref<HTMLButtonElement> }) {
   const {
     label,

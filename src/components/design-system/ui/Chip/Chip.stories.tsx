@@ -29,31 +29,6 @@ const meta = preview.meta({
     selected: false,
     size: 'md',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Chip` component is a toggle button for filters: a native `<button>` with `aria-pressed`, pill-shaped, that people switch on and off. Its state is controlled by the parent through `selected` and `onSelectedChange`.\n\n' +
-          '### Best Practices\n' +
-          '- **Filters, not actions:** Use chips to narrow a list ("Bathroom", "Under €50"). For a one-off action, use a Button; for a static label, use a Badge.\n' +
-          '- **Name the group:** Wrap related chips in an element with `role="group"` and an `aria-labelledby` that points to a visible heading or label, so screen readers say what the chips filter.\n' +
-          '- **Keep the text:** The label must not change between states ("Bathroom", never "Remove Bathroom"); screen readers announce "pressed" instead.\n' +
-          '- **Inside forms:** For a choice that is submitted with a form, use a Checkbox or radio buttons instead.\n' +
-          '- **Show the result:** Update the list right away and say how many items match, e.g. in a live region near the results.\n\n' +
-          '### Key Features\n' +
-          '- **Native toggle** — `<button type="button" aria-pressed>`: Enter and Space work, and screen readers announce the state.\n' +
-          '- **Brand at rest, filled when on** — a chip rests on a pale brand tint, so a row of filters carries the brand; the selected one takes the full brand fill with white text.\n' +
-          '- **Not colour alone** — a selected chip gains a check mark and a 2px darker edge, drawn with an inset shadow so the layout never shifts.\n' +
-          '- **Motion** — the mark that leaves shrinks, turns and fades; then the check mark is drawn in, short stroke first, while the chip widens around it, so moving the selection from one chip to another reads as one motion. The text changes colour in one step, when the fill is half way, so it never fades into it. With reduced motion everything changes at once.\n' +
-          '- **2 sizes** — `sm` (32px) and `md` (40px), the Button heights, so chips and buttons line up.\n' +
-          '- **Decorative icon** — `icon` is hidden from screen readers and swaps for the check mark while selected.\n' +
-          '- **High contrast** — a selected chip uses the system highlight colours in Windows High Contrast.\n\n' +
-          '### Patterns\n' +
-          '- [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — room filters, a sort order and a count, inline or in a dialog on a phone.\n' +
-          '- [Search Results Page](?path=/docs/design-system-patterns-pages-search-results-page--docs) — the whole page: search, filters, one summary line, the products and the pages.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

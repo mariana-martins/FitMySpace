@@ -80,31 +80,6 @@ const meta = preview.meta({
     size: 'md',
     children: null,
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Pagination` component splits a long list, such as search results, into pages and links to each one. It renders a `<nav aria-label="Pagination">` with an ordered list of links: each page has its own URL, so people can open a page in a new tab, share it or go back to it.\n\n' +
-          '### Best Practices\n' +
-          '- **Links, not buttons:** Give every page a real `href` (`?page=3`) that keeps the current filters. With Next.js, pass `<Link>` through `asChild`.\n' +
-          '- **Build the list with `getPaginationRange`:** It always shows the first and last pages, the pages next to the current one, and an ellipsis for the rest, with the same number of entries on every page so the controls never jump.\n' +
-          '- **Mark the current page:** Set `aria-current="page"` on its `PaginationLink`.\n' +
-          '- **Hide it when there is one page:** Render `Pagination` only when there is more than one page.\n' +
-          '- **Move focus to the results:** After a page change, move focus to the top of the results (e.g. their heading), so keyboard and screen reader users start at the new content.\n\n' +
-          '### Key Features\n' +
-          '- **Clear names** — page links read "Page 3"; Previous and Next read "Previous page" and "Next page"; an ellipsis reads "More pages".\n' +
-          '- **Ends of the list** — on the first or last page, Previous or Next stays in place in grey and is not a link, so the row keeps its width and the page numbers stay put.\n' +
-          '- **Centred** — the row sits in the centre of its container, and each line stays centred when it wraps on narrow screens.\n' +
-          '- **Narrow screens** — below 640px Previous and Next show only their chevron; they still read "Previous page" and "Next page".\n' +
-          '- **2 sizes** — `sm` (32px) and `md` (40px, default), the Chip heights, with tabular numbers so the entries keep their width.\n' +
-          '- **Server-rendered** — no client hooks; `asChild` uses Radix `Slot`.\n' +
-          '- **High contrast** — the current page keeps an outline in Windows High Contrast, where its fill disappears.\n\n' +
-          '### Patterns\n' +
-          '- [Paginated Results](?path=/docs/design-system-patterns-page-sections-paginated-results--docs) — the summary line, the products and the page links, with the focus moved to the new range.\n' +
-          '- [Search Results Page](?path=/docs/design-system-patterns-pages-search-results-page--docs) — the whole page: search, filters, one summary line, the products and the pages.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

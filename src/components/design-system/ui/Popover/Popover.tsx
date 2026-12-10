@@ -51,6 +51,32 @@ function sizeClass(size: PopoverSize) {
   return styles[`size-${size}` as keyof typeof styles];
 }
 
+/**
+ * A `Popover` is a small panel of controls that belongs to the button that opened it: the stores to filter by, a few display options. It is built on Radix Popover. The panel is a `role="dialog"` that is **not modal** — the page stays usable, there is no scrim, and a click anywhere else closes it — which is what tells it apart from a `Dialog`.
+ *
+ * You compose it like `Dialog`: `PopoverTrigger`, then `PopoverContent` with a `PopoverTitle`, the controls, and an optional `PopoverFooter` with a `PopoverClose`.
+ *
+ * ### Best Practices
+ * - **Reach for it for a few controls about one thing,** next to the button that names it. A form with a Save step, or anything that must be answered, wants a `Dialog`; one short thought about a control wants a `Tooltip`.
+ * - **Always give it a title,** the same word as the trigger ("Stores"): it names the panel, so a screen reader says "Stores, dialog" when the focus moves in. When the panel needs no visible heading, pass `aria-label` to `PopoverContent` instead.
+ * - **Apply each change at once,** as the filter bar does, and say the result on the page (a `role="status"` count). A "Done" in the footer only closes the panel.
+ * - **Keep it short:** it is capped by the space on screen and scrolls past it, but a popover that scrolls is a page squeezed into a corner. On a phone, put the same controls in a `Dialog`.
+ * - **Never nest one popover in another.**
+ *
+ * ### Key Features
+ * - **Two widths** — `sm` 288px and `md` 384px, each capped by the space on screen.
+ * - **Placed by Radix** — `side` (`bottom` by default) and `align` (`start`), flipped and shifted to stay 16px inside the window.
+ * - **Focus** — moves to the first control on open and back to the trigger on Escape or Done; the trigger says `aria-expanded`.
+ * - **Named** — `PopoverContent` points `aria-labelledby` at its `PopoverTitle`, or uses your `aria-label`.
+ * - **Reduced motion and `forced-colors`** — the panel stops scaling in when asked, and draws a solid edge when the system drops shadows.
+ * - **Pass-through** — every other prop of Radix `Popover.Content` (`side`, `align`, `sideOffset`, `onOpenAutoFocus`…) goes to Radix; `ref` points to the panel.
+ *
+ * ### Patterns
+ * - [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — the store filter in a popover on a wide screen, beside the room chips.
+ *
+ * @summary Non-modal panel of controls that belongs to the button that opened it.
+ * @import import { Popover, PopoverClose, PopoverContent, PopoverFooter, PopoverTitle, PopoverTrigger } from '@/components/design-system';
+ */
 export function PopoverContent({
   ref,
   ...props

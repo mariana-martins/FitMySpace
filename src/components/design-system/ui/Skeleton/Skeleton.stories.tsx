@@ -13,26 +13,6 @@ const meta = preview.meta({
     size: 'md',
     lines: 1,
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `Skeleton` component is a softly pulsing placeholder that holds the shape of content while it loads, so the page does not jump when the content arrives.\n\n' +
-          '### Best Practices\n' +
-          '- **Match the layout:** Mirror the real content: an image block, a title line, two lines of text. A skeleton that looks nothing like the result makes the page jump anyway.\n' +
-          '- **Announce the loading on the container:** Skeletons are hidden from screen readers. Set `aria-busy="true"` on the region that is loading and add a visually hidden `role="status"` message such as "Loading products…"; remove both when the content arrives.\n' +
-          '- **Only for short waits:** Use skeletons for content that arrives in a few seconds. For long tasks, show progress or a message.\n' +
-          '- **Not for actions:** Do not use a skeleton for a button or field people can already use.\n\n' +
-          '### Key Features\n' +
-          '- **3 shapes** — `text` (one or more lines, sized like `Text` sm / md / lg), `rectangle` (images and blocks) and `circle` (avatars and icons).\n' +
-          '- **Text rhythm** — a text bar is one line tall at the size it replaces, so stacked lines keep the spacing of real text; the last of several lines is shorter.\n' +
-          '- **Calm motion** — a slow pulse between two pale neutrals; it stops with `prefers-reduced-motion`.\n' +
-          '- **Hidden from assistive technology** — always `aria-hidden`; Windows High Contrast keeps an outline.\n\n' +
-          '### Patterns\n' +
-          '- [Results States](?path=/docs/design-system-patterns-tasks-results-states--docs) — loading, products, no products and a failed request in the same place.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

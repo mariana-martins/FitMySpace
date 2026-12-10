@@ -24,6 +24,32 @@ import type { Ref } from 'react';
  * The ref points to the trigger <button>.
  * --------------------------------------------------------------- */
 
+/**
+ * The `SelectField` component is the default single-choice form field: a visible `label`, the `Select`, an optional `hint` and an `error` message required whenever `invalid` is `true`, all linked for assistive technology.
+ *
+ * ### Best Practices
+ * - **Always label:** The label stays visible. Never use the placeholder as the label.
+ * - **Required fields:** Explain the asterisk once above the first field. Give a required field a `placeholder` so it starts empty and the person makes a real choice.
+ * - **Hints:** Use them for context ("Shows products made for this room"), not to repeat the label.
+ * - **Errors:** Whenever `invalid` is `true`, pass an `error` that says how to fix it ("Choose the room the product is for"). Validate on submit and move focus to the first invalid field.
+ * - **Groups:** Use `SelectGroup label` to split a long list into named sections.
+ *
+ * ### Key Features
+ * - **Label** — a real `<label for>` built from the Typography `Label`, scaled with the field size.
+ * - **Descriptions** — `aria-describedby` points to the hint, then the error.
+ * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Required** — `required` sets `aria-required`, shows a decorative asterisk and, inside a form, makes the hidden native select validate the value.
+ * - **Pass-through** — every other prop (`name`, `value`, `onValueChange`, the `SelectItem` children…) goes to the `Select`; `ref` points to the trigger `<button>`.
+ *
+ * ### Patterns
+ * - [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.
+ * - [Preferences](?path=/docs/design-system-patterns-tasks-preferences--docs) — settings that apply the moment they change, with a status line for each save.
+ * - [Fit Check](?path=/docs/design-system-patterns-page-sections-fit-check--docs) — compares a product with a saved space and says whether it fits, and why.
+ *
+ * @summary Single-choice form field: label, Select, hint and error, all linked.
+ * @import import { SelectField } from '@/components/design-system';
+ */
 export function SelectField({
   ref,
   ...props

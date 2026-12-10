@@ -33,6 +33,34 @@ import type { Ref } from 'react';
  * The ref points to the <button>.
  * --------------------------------------------------------------- */
 
+/**
+ * The `Switch` component is built on Radix Switch, with a visible `label`, an optional `hint` and an `error` message required whenever `invalid` is `true`, all linked for assistive technology. It represents **one setting that takes effect the moment it is flipped**.
+ *
+ * ### Best Practices
+ * - **Immediate settings only:** A switch says "this is on now". Where the change only applies once the form is submitted, or where the option is one of several independent choices, use `Checkbox` instead.
+ * - **Name the setting, not the state:** "Notifications", not "Enable notifications?". Screen readers announce the state themselves ("on", "off"), so a label that repeats it reads as "Enable notifications, on".
+ * - **Group related switches:** Wrap them in a `<fieldset>` whose `<legend>` names the group ("Notifications"), so screen readers read it before each switch.
+ * - **Colour:** Keep the default `primary` (brand) colour. Use `secondary` (neutral) where many switches sit together, so the brand colour stays for the main actions. Use one variant per group.
+ * - **Explain what it changes:** The `hint` is where "One email a week, at most" belongs, next to the switch that turns it on.
+ * - **Errors:** Whenever `invalid` is `true`, pass an `error` message that says how to fix it ("Confirm your email address to receive notifications").
+ *
+ * ### Key Features
+ * - **Radix Switch** — a `<button role="switch">` with `aria-checked` true or false. Space and Enter both toggle it. Once the page is hydrated, Radix adds a hidden native checkbox inside a `<form>`, so `name` and `value` submit and follow form reset; without JavaScript the switch does not submit.
+ * - **State in the shape** — the knob sits left for off and right for on, and it changes colour with the track, so the state never rests on colour alone.
+ * - **Variants** — `primary` (brand) and `secondary` (neutral) colour the checked track, with the same names as `Button` and `Checkbox`.
+ * - **Sizes** — `sm`, `md`, `lg` track and knob sizes next to the `Label` lg / md / sm, with the shared focus ring.
+ * - **Descriptions** — `aria-describedby` points to the hint, then the error.
+ * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **State** — the Radix API: `checked` / `defaultChecked` take a boolean and `onCheckedChange` receives the new one. A switch has no mixed state, so unlike `Checkbox` there is no `"indeterminate"`.
+ * - **Pass-through** — every other prop (`name`, `value`, `id`, `aria-*`…) goes to the Radix root; `ref` points to the `<button>`.
+ *
+ * ### Patterns
+ * - [Preferences](?path=/docs/design-system-patterns-tasks-preferences--docs) — settings that apply the moment they change, with a status line for each save.
+ *
+ * @summary One setting that takes effect the moment it is flipped.
+ * @import import { Switch } from '@/components/design-system';
+ */
 export function Switch({ ref, ...props }: SwitchProps & { ref?: Ref<HTMLButtonElement> }) {
   const {
     label,

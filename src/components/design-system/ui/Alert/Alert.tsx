@@ -43,6 +43,33 @@ function hasMessage(children: ReactNode): boolean {
   return children != null && typeof children !== 'boolean';
 }
 
+/**
+ * The `Alert` component is a status message in one of the four utility colours, with an icon, an optional title and the message itself. By default it is a **live region**: `role="status"` (`live="polite"`), `role="alert"` with `live="assertive"`, and no role with `live="off"` for a fixed note.
+ *
+ * ### Best Practices
+ * - **Keep it mounted, swap the text:** A live region is only announced when its content changes, so render the `Alert` once and change what is inside it. With no message it draws nothing but stays on the page, so never hide it with `hidden`: that takes it out of the accessibility tree and the next message is missed.
+ * - **Use `live="assertive"` sparingly:** `role="alert"` interrupts whatever the screen reader is saying. Reserve it for a payment that just failed or a session about to end; everything else is a status.
+ * - **Fixed notes are not live:** A note that is on the page from the start, such as "Delivery dates are estimates", takes `live="off"`, so the page does not fill up with live regions.
+ * - **Never put controls inside:** An alert holds text only. A message that needs a dismiss button or an action belongs to a different pattern, such as an `alertdialog`.
+ * - **Say the type in words:** The icon is decorative and colour alone is not enough, so a screen-reader-only prefix reads "Error:", "Success:" and so on. Write the message so it stands on its own too.
+ * - **Fit the page outline:** Set `headingLevel` so the title sits under the heading above it.
+ *
+ * ### Key Features
+ * - **Four utility colours** — `information`, `success`, `warning` and `error`, each with a `soft` block for a message inside a page and a `fill` block for when the message is the main thing on the screen.
+ * - **One icon per variant** — drawn from the `DS_ICONS` registry; pass `icon` with another registry name to replace it.
+ * - **Links in the message** — take the alert's text colour and keep their underline, so an error summary reads as one red block.
+ * - **Text or structure** — plain text is set in a paragraph; pass your own `<p>` or `<ul>` for longer messages, such as a list of errors.
+ * - **Server-rendered** — no client hooks.
+ * - **Pass-through** — every other `<div>` prop (`id`, `aria-*`…) goes to the root `<div>`; `ref` points to it.
+ *
+ * ### Patterns
+ * - [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.
+ * - [Fit Check](?path=/docs/design-system-patterns-page-sections-fit-check--docs) — compares a product with a saved space and says whether it fits, and why.
+ * - [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.
+ *
+ * @summary Status message in a utility colour; a polite live region by default.
+ * @import import { Alert } from '@/components/design-system';
+ */
 export function Alert({ ref, ...props }: AlertProps & { ref?: Ref<HTMLDivElement> }) {
   const {
     variant = 'information',

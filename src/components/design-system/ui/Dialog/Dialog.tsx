@@ -82,6 +82,36 @@ function sizeClass(size: DialogSize) {
   return styles[`size-${size}` as keyof typeof styles];
 }
 
+/**
+ * A `Dialog` interrupts the page with something that has to be dealt with before going back: a form, a confirmation, a long explanation. It is built on Radix Dialog, which owns the scrim, the focus trap, Escape, the scroll lock, the return of focus to the trigger and the `aria-hidden` it puts on the rest of the page. `role="dialog"` and `aria-labelledby` come from Radix too; this component adds `aria-modal`.
+ *
+ * You compose it rather than configure it: `DialogTrigger`, then `DialogContent` with `DialogTitle`, an optional `DialogDescription`, `DialogBody` and `DialogFooter`. The header and the footer stay put while only the body scrolls, so the title and the actions are always in sight.
+ *
+ * ### Best Practices
+ * - **Always give it a title:** Radix names the dialog with `aria-labelledby` from `DialogTitle`. A dialog with no title opens with nothing to tell the reader what it is.
+ * - **Say what the dialog does, not that it opened:** the title is a label ("Move the shelf"), the description is the one line that adds something. Leave the description out when the title already says it all — Radix then drops `aria-describedby`.
+ * - **Choose where the focus starts:** the first control (`initialFocus="first"`, right for a form, so typing starts at once) or the title (`"title"`, right for a dialog with nothing to fill in, so the reader hears the title first).
+ * - **Keep the actions in the footer:** the confirming action and a way out, always both. On a narrow screen they stack, full width, so neither becomes a missed tap.
+ * - **Do not bury the page in dialogs:** never open one from another, and never put a Toast inside one. If the dialog is only telling the user something, an `Alert` in the page is usually the better answer.
+ * - **An error is not a dialog:** a form that failed stays open and shows its own `Alert`; do not close it and announce the failure somewhere else.
+ *
+ * ### Key Features
+ * - **Composed parts** — trigger, content, title, description, body, footer and close, so any content fits.
+ * - **Three widths** — `sm` 400px, `md` 560px, `lg` 720px, each capped by the viewport minus its margin.
+ * - **Fixed header and footer** — only the body scrolls, on any height.
+ * - **Close button included** — icon-only, in the corner, named by `closeLabel`, so no dialog can be rendered without a way out.
+ * - **`modal` on `Dialog`** — defaults to `true`; `false` leaves the page usable, and `aria-modal` follows it.
+ * - **Reduced motion and `forced-colors`** — the scrim and the dialog stop moving when asked, and the dialog draws its own edge when the system drops shadows.
+ * - **Pass-through** — every other prop of Radix `Dialog.Content` (`onOpenAutoFocus`, `onEscapeKeyDown`, `onInteractOutside`…) goes to Radix; `ref` points to the panel `<div>`.
+ *
+ * ### Patterns
+ * - [Dialog Form](?path=/docs/design-system-patterns-tasks-dialog-form--docs) — a short form in a dialog, then a toast once the dialog has closed.
+ * - [Delete Confirmation](?path=/docs/design-system-patterns-tasks-delete-confirmation--docs) — a delete that cannot be undone asks with `AlertDialog` instead, and shows where the focus goes after a delete.
+ * - [Choosing Feedback](?path=/docs/design-system-patterns-guides-choosing-feedback--docs) — field error, alert, toast, empty state or dialog: which fits which situation.
+ *
+ * @summary Modal window for a form, a confirmation or a long explanation.
+ * @import import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from '@/components/design-system';
+ */
 export function DialogContent({
   ref,
   ...props

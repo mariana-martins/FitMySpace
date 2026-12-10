@@ -28,30 +28,6 @@ const meta = preview.meta({
     size: 'md',
     children: ROOM_OPTIONS,
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The `SelectField` component is the default single-choice form field: a visible `label`, the `Select`, an optional `hint` and an `error` message required whenever `invalid` is `true`, all linked for assistive technology.\n\n' +
-          '### Best Practices\n' +
-          '- **Always label:** The label stays visible. Never use the placeholder as the label.\n' +
-          '- **Required fields:** Explain the asterisk once above the first field. Give a required field a `placeholder` so it starts empty and the person makes a real choice.\n' +
-          '- **Hints:** Use them for context ("Shows products made for this room"), not to repeat the label.\n' +
-          '- **Errors:** Whenever `invalid` is `true`, pass an `error` that says how to fix it ("Choose the room the product is for"). Validate on submit and move focus to the first invalid field.\n' +
-          '- **Groups:** Use `SelectGroup label` to split a long list into named sections.\n\n' +
-          '### Key Features\n' +
-          '- **Label** — a real `<label for>` built from the Typography `Label`, scaled with the field size.\n' +
-          '- **Descriptions** — `aria-describedby` points to the hint, then the error.\n' +
-          '- **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".\n' +
-          '- **Required** — `required` sets `aria-required`, shows a decorative asterisk and, inside a form, makes the hidden native select validate the value.\n' +
-          '- **Pass-through** — every other prop (`name`, `value`, `onValueChange`, the `SelectItem` children…) goes to the `Select`; `ref` points to the trigger `<button>`.\n\n' +
-          '### Patterns\n' +
-          '- [Form Validation](?path=/docs/design-system-patterns-tasks-form-validation--docs) — field errors plus a summary at the top that links to each one.\n' +
-          '- [Preferences](?path=/docs/design-system-patterns-tasks-preferences--docs) — settings that apply the moment they change, with a status line for each save.\n' +
-          '- [Fit Check](?path=/docs/design-system-patterns-page-sections-fit-check--docs) — compares a product with a saved space and says whether it fits, and why.',
-      },
-    },
-  },
 });
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */

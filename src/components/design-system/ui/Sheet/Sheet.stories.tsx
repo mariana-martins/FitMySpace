@@ -26,29 +26,6 @@ const meta = preview.meta({
     initialFocus: 'first',
     closeLabel: 'Close',
   },
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A `Sheet` is a modal dialog that slides in from an edge of the screen instead of floating in the middle: the menu on a phone, the filters on a phone, the details of one item beside a list. It is built on Radix Dialog, so it behaves exactly like `Dialog` — scrim, focus trap, Escape, a click on the scrim, scroll lock, focus back to the trigger — and it is composed from the same parts: `SheetTrigger`, then `SheetContent` with `SheetTitle`, the optional `SheetDescription`, `SheetBody` and `SheetFooter`.\n\n' +
-          '### Best Practices\n' +
-          '- **Reach for it when the content is a place, not a question:** a menu, a set of filters, a long list. A short question wants a `Dialog`; one that must be answered wants an `AlertDialog`; a few controls that leave the page usable want a `Popover`.\n' +
-          '- **Pick the side by what it holds:** `start` for the menu (where the menu button sits), `end` for filters and details, `bottom` for a few actions on a phone, within reach of the thumb.\n' +
-          '- **Always give it a title** — it names the sheet — and keep the actions in the footer, which stays at the bottom while the body scrolls.\n' +
-          '- **A sheet always leaves a strip of the page in sight,** so it reads as something on top of the page, not a new page. Never open one from another.\n\n' +
-          '### Key Features\n' +
-          '- **Three sides** — `start` and `end` (logical: they swap in a right-to-left page) take the full height; `bottom` takes the full width and only the height it needs.\n' +
-          '- **Two widths** for side sheets — `sm` 384px and `md` 560px, always leaving a 32px strip of scrim.\n' +
-          '- **`initialFocus`** — `first` (the first control, the default) or `title` (for a menu of links).\n' +
-          '- **A Close button** in the corner, named by `closeLabel`, so a sheet cannot be built without a way out.\n' +
-          '- **Modal, always** — `aria-modal` is ours to add, as in `Dialog`; there is no `modal` prop.\n' +
-          '- **Reduced motion and `forced-colors`** — the sheet stops sliding when asked, and draws a solid edge when the system drops shadows.\n\n' +
-          '### Patterns\n' +
-          '- [Site Header](?path=/docs/design-system-patterns-page-sections-site-header--docs) — the phone menu, from the start edge.\n' +
-          '- [Filter Bar](?path=/docs/design-system-patterns-page-sections-filter-bar--docs) — the phone filters, from the end edge, applied with one button.',
-      },
-    },
-  },
 });
 
 /* The sheet opens in a portal at the end of <body>, outside the story's own
