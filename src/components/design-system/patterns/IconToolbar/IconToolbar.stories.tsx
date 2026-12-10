@@ -122,7 +122,7 @@ function ResultsToolbar() {
 
 export const IconToolbar = meta.story({
   name: 'Icon Toolbar (A11y)',
-  render: () => <ResultsToolbar />,
+  render: ResultsToolbar,
   parameters: {
     docs: {
       description: {

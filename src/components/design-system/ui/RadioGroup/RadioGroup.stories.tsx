@@ -395,7 +395,7 @@ function DeliveryForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <DeliveryForm />,
+  render: DeliveryForm,
   parameters: {
     docs: {
       description: {

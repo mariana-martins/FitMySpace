@@ -124,7 +124,7 @@ function WrongValue() {
 
 export const FieldError = meta.story({
   name: 'A Value Is Wrong: Field Error',
-  render: () => <WrongValue />,
+  render: WrongValue,
   parameters: {
     docs: {
       description: {
@@ -236,7 +236,7 @@ function FinishedAction() {
 
 export const FinishedToast = meta.story({
   name: 'An Action Finished: Toast',
-  render: () => <FinishedAction />,
+  render: FinishedAction,
   parameters: {
     docs: {
       description: {

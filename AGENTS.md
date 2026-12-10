@@ -161,6 +161,10 @@ rules below are its essentials.
     an error, loading, empty, open or long-text state (e.g. `WithError`, `LongText`);
   - recipes that show this one component in a real setting, e.g. 'Form Example (A11y)'
     (a composition of several components is a pattern, see **Patterns**);
+  - a render that needs state or a handler lives in a named function passed by reference,
+    `render: RoomDimensionsForm`, never wrapped as `render: () => <RoomDimensionsForm />`: the
+    Storybook MCP prints the code of the function it is given, so the arrow shows an agent one
+    line and the reference shows the whole recipe. Patterns follow the same rule;
   - every story has a `/* --- Name --- */` header comment,
     `parameters.docs.description.story`, a `play` test where it adds value, and
     `docs.source.code` when the render is complex;

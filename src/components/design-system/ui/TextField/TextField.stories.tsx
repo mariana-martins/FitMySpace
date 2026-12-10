@@ -400,7 +400,7 @@ function RoomDimensionsForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <RoomDimensionsForm />,
+  render: RoomDimensionsForm,
   parameters: {
     docs: {
       description: {

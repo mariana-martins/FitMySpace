@@ -153,7 +153,7 @@ function RoomPage() {
 
 export const PageLayout = meta.story({
   name: 'Room Page (A11y)',
-  render: () => <RoomPage />,
+  render: RoomPage,
   parameters: {
     docs: {
       description: {

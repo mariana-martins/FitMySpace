@@ -357,7 +357,7 @@ function StoreFilterRecipe() {
 
 export const StoreFilter = meta.story({
   name: 'Store Filter (A11y)',
-  render: () => <StoreFilterRecipe />,
+  render: StoreFilterRecipe,
   parameters: {
     docs: {
       description: {

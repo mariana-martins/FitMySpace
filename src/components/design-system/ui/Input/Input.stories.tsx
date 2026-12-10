@@ -258,7 +258,7 @@ function PasswordWithToggle() {
 }
 
 export const WithEndAction = meta.story({
-  render: () => <PasswordWithToggle />,
+  render: PasswordWithToggle,
   parameters: {
     docs: {
       description: {

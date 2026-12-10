@@ -179,7 +179,7 @@ function StoreOffersRecipe() {
 
 export const StoreOffers = meta.story({
   name: 'Store Offers (A11y)',
-  render: () => <StoreOffersRecipe />,
+  render: StoreOffersRecipe,
   parameters: {
     docs: {
       description: {

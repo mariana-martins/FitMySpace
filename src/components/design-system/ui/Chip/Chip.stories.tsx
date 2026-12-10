@@ -337,7 +337,7 @@ function RoomFilter() {
 
 export const RoomFilterExample = meta.story({
   name: 'Room Filter (A11y)',
-  render: () => <RoomFilter />,
+  render: RoomFilter,
   parameters: {
     docs: {
       description: {

@@ -175,7 +175,7 @@ function AddRoomDialog() {
 
 export const DialogForm = meta.story({
   name: 'Dialog Form (A11y)',
-  render: () => <AddRoomDialog />,
+  render: AddRoomDialog,
   parameters: {
     docs: {
       description: {

@@ -352,7 +352,7 @@ function NotificationSettings() {
 
 export const SettingsGroup = meta.story({
   name: 'Settings Group (A11y)',
-  render: () => <NotificationSettings />,
+  render: NotificationSettings,
   parameters: {
     docs: {
       description: {

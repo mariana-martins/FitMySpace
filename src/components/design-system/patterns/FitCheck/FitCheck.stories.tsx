@@ -186,7 +186,7 @@ function FitCheckRecipe() {
 
 export const FitCheck = meta.story({
   name: 'Fit Check (A11y)',
-  render: () => <FitCheckRecipe />,
+  render: FitCheckRecipe,
   parameters: {
     docs: {
       description: {

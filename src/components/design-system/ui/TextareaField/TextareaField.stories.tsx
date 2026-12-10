@@ -370,7 +370,7 @@ function RoomOrderForm() {
 
 export const FormExample = meta.story({
   name: 'Form Example (A11y)',
-  render: () => <RoomOrderForm />,
+  render: RoomOrderForm,
   parameters: {
     docs: {
       description: {

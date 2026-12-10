@@ -332,7 +332,7 @@ function PageLinks({ page, pageCount, hrefFor, onPick }: PageLinksProps) {
 
 export const SearchResultsPage = meta.story({
   name: 'Search Results Page (A11y)',
-  render: () => <SearchResultsPageRecipe />,
+  render: SearchResultsPageRecipe,
   parameters: {
     docs: {
       description: {

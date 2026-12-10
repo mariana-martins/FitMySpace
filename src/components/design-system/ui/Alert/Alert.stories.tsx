@@ -304,7 +304,7 @@ function SaveRoomStatus() {
 
 export const LiveUpdate = meta.story({
   name: 'Live Update (A11y)',
-  render: () => <SaveRoomStatus />,
+  render: SaveRoomStatus,
   parameters: {
     docs: {
       description: {

@@ -88,7 +88,7 @@ export const Default = meta.story({
       description: 'Gap between the control and the bubble. Defaults to 12px, the arrow included.',
     },
   },
-  render: (args) => <ClearFiltersTooltip {...args} />,
+  render: ClearFiltersTooltip,
   parameters: {
     docs: {
       description: {
