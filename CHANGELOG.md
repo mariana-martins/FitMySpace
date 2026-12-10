@@ -1,5 +1,21 @@
 # Changelog
 
+# [0.9.0](https://github.com/mariana-martins/FitMySpace/compare/v0.8.0...v0.9.0) (2026-12-10)
+
+### Bug Fixes
+
+* **app:** draw the not-found and error pages with the Page Errors pattern ([fe4d882](https://github.com/mariana-martins/FitMySpace/commit/fe4d882a4655b71d3aa1076ff8dd4aad89289dcd))
+
+### Documentation
+
+* record the closed Known gap of the search results ([68c7b1f](https://github.com/mariana-martins/FitMySpace/commit/68c7b1f6f3d26bbbae2cd20627b49eab82ad0dcd))
+
+### Features
+
+* **page-hero:** add PageHero, the top of a page: its h1, a line under it, icon and children ([e60cf39](https://github.com/mariana-martins/FitMySpace/commit/e60cf394e32228ae0421fa49f5bf333bc722ee76))
+* **search:** show placeholder cards when a search takes longer than 400ms ([1481e80](https://github.com/mariana-martins/FitMySpace/commit/1481e800a2c60184fa2b6cb704e4fb2411c6ce46))
+* **tokens:** add semantic.size.header and semantic.size.field.sm ([6c6c714](https://github.com/mariana-martins/FitMySpace/commit/6c6c714c359bbc044467ea5ad6bdd060f2ca9877))
+
 # [0.8.0](https://github.com/mariana-martins/FitMySpace/compare/v0.7.0...v0.8.0) (2026-12-09)
 
 ### Bug Fixes
