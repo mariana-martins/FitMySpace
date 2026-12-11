@@ -39,8 +39,8 @@ const filterRowStyle: CSSProperties = {
   gridTemplateColumns: 'auto 14rem',
   gridTemplateRows: 'auto auto',
   justifyContent: 'start',
-  columnGap: '1.5rem',
-  rowGap: '0.5rem',
+  columnGap: 'var(--ds-semantic-spacing-gap-xl)',
+  rowGap: 'var(--ds-semantic-spacing-gap-sm)',
   alignItems: 'center',
 };
 
@@ -146,7 +146,7 @@ function SearchResultsPageRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '2rem',
+        gap: 'var(--ds-semantic-spacing-section-md)',
         width: '60rem',
         maxWidth: '100%',
       }}
@@ -173,7 +173,7 @@ function SearchResultsPageRecipe() {
           <div
             role="group"
             aria-labelledby="page-room-filter-label"
-            style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-semantic-spacing-gap-sm)' }}
           >
             {SAMPLE_ROOMS.map((room) => (
               <Chip
@@ -212,7 +212,11 @@ function SearchResultsPageRecipe() {
 
       <section
         aria-labelledby="page-results-heading"
-        style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-lg)',
+        }}
       >
         <Heading
           ref={resultsHeadingRef}

@@ -34,7 +34,7 @@ export const ProductCard = meta.story({
         width: '100%',
         gridTemplateColumns:
           'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         margin: 0,
         padding: 0,
         listStyle: 'none',
@@ -46,7 +46,7 @@ export const ProductCard = meta.story({
             <CardMedia aspectRatio="square">
               <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="15rem" />
             </CardMedia>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: 'var(--ds-semantic-spacing-gap-sm)' }}>
               <Badge variant="primary" appearance="soft" size="sm">
                 Bathroom
               </Badge>

@@ -31,10 +31,10 @@ const meta = preview.meta({
 
 const ruleListStyle: CSSProperties = {
   margin: 0,
-  paddingInlineStart: '1.25rem',
+  paddingInlineStart: 'var(--ds-semantic-spacing-inset-lg)',
   display: 'flex',
   flexDirection: 'column',
-  gap: '8px',
+  gap: 'var(--ds-semantic-spacing-gap-sm)',
 };
 
 /** One grid of cards per group. Previews are pictures: LinkCard makes them inert. */
@@ -46,7 +46,13 @@ const PageSectionsGrid = () => (
       title="Site Header"
       description="The brand and the main sections, folding into a menu sheet on a phone."
       preview={
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--ds-semantic-spacing-gap-lg)',
+          }}
+        >
           <Text size="sm" as="span">
             <strong>Fit My Space</strong>
           </Text>
@@ -60,7 +66,7 @@ const PageSectionsGrid = () => (
       title="Main Navigation"
       description="The links to the main sections of the site, with the current one said and seen."
       preview={
-        <div style={{ display: 'flex', gap: '16px' }}>
+        <div style={{ display: 'flex', gap: 'var(--ds-semantic-spacing-gap-lg)' }}>
           <Link href="#recent" appearance="standalone" size="sm" aria-current="page">
             Recent
           </Link>
@@ -107,7 +113,7 @@ const PageSectionsGrid = () => (
       title="Product Details"
       description="The top of a product page: name, labels, price, the store link and Save, then details and measurements in tabs."
       preview={
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: 'var(--ds-semantic-spacing-gap-sm)' }}>
           <Button
             variant="primary"
             appearance="fill"
@@ -147,7 +153,13 @@ const PageSectionsGrid = () => (
       title="Store Offers"
       description="The same product in several stores: price, delivery and stock, cheapest first."
       preview={
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--ds-semantic-spacing-gap-sm)',
+          }}
+        >
           <Text size="sm" as="span">
             Kmart · $22.00
           </Text>
@@ -174,7 +186,7 @@ const PageSectionsGrid = () => (
       title="Filter Bar"
       description="Room filters, a sort order and a count that follows them, and the same controls in a dialog on a phone."
       preview={
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: 'var(--ds-semantic-spacing-gap-sm)' }}>
           <Chip size="sm" selected>
             Kitchen
           </Chip>
@@ -209,7 +221,7 @@ const PageSectionsGrid = () => (
       title="Icon Toolbar"
       description="Icon buttons with tooltips, one Tab stop for the row and the arrow keys to move along it."
       preview={
-        <div style={{ display: 'flex', gap: '4px' }}>
+        <div style={{ display: 'flex', gap: 'var(--ds-semantic-spacing-gap-xs)' }}>
           <Button
             variant="secondary"
             appearance="ghost"
@@ -267,7 +279,13 @@ const TasksGrid = () => (
       title="Delete Confirmation"
       description="One question before a delete, and a focus that lands on the next item once it is gone."
       preview={
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--ds-semantic-spacing-gap-lg)',
+          }}
+        >
           <Text size="sm" as="span">
             Bedroom
           </Text>
@@ -283,7 +301,13 @@ const TasksGrid = () => (
       title="Remove with Undo"
       description="Take an item out at once, then offer Undo in a toast, with the focus kept in place."
       preview={
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--ds-semantic-spacing-gap-md)',
+          }}
+        >
           <Text size="sm" as="span">
             Removed from your list
           </Text>
@@ -299,7 +323,13 @@ const TasksGrid = () => (
       title="Preferences"
       description="Settings that apply the moment they change, with one quiet line that confirms each save."
       preview={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--ds-semantic-spacing-gap-sm)',
+          }}
+        >
           <Switch size="sm" label="Order updates" defaultChecked />
           <Switch size="sm" label="Price alerts" />
         </div>
@@ -318,7 +348,14 @@ const TasksGrid = () => (
       title="Results States"
       description="Loading, products, no products and a failed request: what each one shows and says."
       preview={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', inlineSize: '160px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--ds-semantic-spacing-gap-sm)',
+            inlineSize: '160px',
+          }}
+        >
           <Skeleton shape="rectangle" height="48px" />
           <Skeleton size="sm" width="70%" />
         </div>
@@ -346,7 +383,13 @@ const PagesGrid = () => (
       title="Search Results Page"
       description="The whole page: search, filters, one summary line, the products and the pages, sharing one state."
       preview={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--ds-semantic-spacing-gap-xs)',
+          }}
+        >
           <Text size="sm" as="span">
             <strong>Find storage that fits</strong>
           </Text>

@@ -45,7 +45,7 @@ function Situation({ context, children }: { context: string; children: ReactNode
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
         width: '30rem',
         maxWidth: '100%',
       }}
@@ -77,7 +77,12 @@ function WrongValue() {
         noValidate
         aria-label="Bathroom niche"
         onSubmit={handleSubmit}
-        style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          gap: 'var(--ds-semantic-spacing-gap-lg)',
+        }}
       >
         <TextField
           name="width"
@@ -138,7 +143,13 @@ export const InlineAlert = meta.story({
   name: 'Something to Know Here: Alert',
   render: () => (
     <Situation context="A wardrobe is sold only for pickup, and it is too deep for most lifts.">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-md)',
+        }}
+      >
         <Heading level={3} size="md" style={{ margin: 0 }}>
           Two-door oak wardrobe
         </Heading>

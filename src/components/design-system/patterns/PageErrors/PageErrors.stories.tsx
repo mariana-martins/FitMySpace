@@ -101,7 +101,7 @@ function SomethingWentWrong() {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '0.25rem',
+          gap: 'var(--ds-semantic-spacing-gap-xs)',
           flexBasis: '100%',
         }}
       >

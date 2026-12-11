@@ -39,7 +39,7 @@ function LoadingCards() {
         width: '100%',
         gridTemplateColumns:
           'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         margin: 0,
         padding: 0,
         listStyle: 'none',
@@ -80,7 +80,12 @@ function ResultsArea({ initialState }: { initialState: ResultsState }) {
     <section
       aria-labelledby="results-heading"
       aria-busy={state === 'loading'}
-      style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' }}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
+        width: '100%',
+      }}
     >
       <Heading
         ref={headingRef}

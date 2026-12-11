@@ -27,7 +27,7 @@ export const ProductPageHeader = meta.story({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '0.75rem',
+        gap: 'var(--ds-semantic-spacing-gap-md)',
         width: '22rem',
         maxWidth: '100%',
       }}

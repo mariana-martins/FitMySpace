@@ -82,7 +82,7 @@ function SavedList() {
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
+          gap: 'var(--ds-semantic-spacing-gap-lg)',
           width: '26rem',
           maxWidth: '100%',
         }}

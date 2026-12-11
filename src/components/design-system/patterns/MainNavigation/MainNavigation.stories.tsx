@@ -24,7 +24,15 @@ function MainNavigationRecipe() {
 
   return (
     <nav aria-label="Main navigation">
-      <ul style={{ display: 'flex', gap: '1.5rem', margin: 0, padding: 0, listStyle: 'none' }}>
+      <ul
+        style={{
+          display: 'flex',
+          gap: 'var(--ds-semantic-spacing-gap-xl)',
+          margin: 0,
+          padding: 0,
+          listStyle: 'none',
+        }}
+      >
         {NAVIGATION_ITEMS.map((item) => (
           <li key={item.href}>
             <Link

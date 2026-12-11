@@ -52,7 +52,7 @@ function PaginatedResultsRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
         width: '36rem',
         maxWidth: '100%',
       }}
@@ -65,7 +65,7 @@ function PaginatedResultsRecipe() {
           display: 'grid',
           width: '100%',
           gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))',
-          gap: '0.5rem 1.5rem',
+          gap: 'var(--ds-semantic-spacing-gap-sm) var(--ds-semantic-spacing-gap-xl)',
           margin: 0,
           padding: 0,
           listStyle: 'none',
