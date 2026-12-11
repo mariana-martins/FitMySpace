@@ -47,6 +47,14 @@ const FOUNDATION_ORDER = [
   'Motion',
 ];
 
+// The pages that are neither a component, a pattern nor a foundation, by their source file.
+const START_HERE_PAGES = [
+  { name: 'Introduction', source: 'introduction/Introduction.stories.tsx' },
+  { name: 'Contributing & Accessibility', source: 'contributing/Contributing.mdx' },
+  { name: 'Patterns Overview', source: 'patterns/Overview.stories.tsx' },
+];
+const OPTIONAL_PAGES = [{ name: 'Changelog', source: 'changelog/Changelog.mdx' }];
+
 const A11Y_LINE_PATTERN =
   /aria-|role=|screen reader|screen-reader|keyboard|focus|visually ?hidden|live region|WCAG/i;
 const A11Y_LINE_LIMIT = 8;
@@ -55,9 +63,8 @@ const A11Y_LINE_LIMIT = 8;
 
 function findStoryFiles(directoryPath) {
   const storyFiles = [];
-  for (const entry of readdirSync(directoryPath, { withFileTypes: true }).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  )) {
+  const entries = readdirSync(directoryPath, { withFileTypes: true }).sort(byName);
+  for (const entry of entries) {
     const entryPath = join(directoryPath, entry.name);
     if (entry.isDirectory()) {
       storyFiles.push(...findStoryFiles(entryPath));
@@ -75,6 +82,8 @@ function parseStoryMeta(storyFilePath) {
   const title = /title:\s*'([^']+)'/.exec(metaBlock)?.[1];
   if (title === undefined) return undefined;
   const component = /component:\s*([A-Za-z0-9_]+)/.exec(metaBlock)?.[1];
+  const hasAutodocs = /tags:\s*\[[^\]]*'autodocs'/.test(metaBlock);
+  const firstStory = /export const ([A-Za-z0-9_]+) = meta\.story\(/.exec(storyText)?.[1];
   const subcomponentsBlock = /subcomponents:\s*\{([^}]*)\}/.exec(metaBlock)?.[1];
   const subcomponents =
     subcomponentsBlock === undefined
@@ -83,7 +92,7 @@ function parseStoryMeta(storyFilePath) {
           .split(',')
           .map((name) => name.trim())
           .filter((name) => name !== '');
-  return { title, component, subcomponents };
+  return { title, component, subcomponents, hasAutodocs, firstStory };
 }
 
 function classifyPage(title) {
@@ -101,12 +110,57 @@ function classifyPage(title) {
   return undefined;
 }
 
+// Storybook's own id rule: lower case, and every run of other characters becomes one hyphen
+// ("Contributing & Accessibility" is contributing-accessibility).
+function sanitizeId(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function storybookIdOf(title) {
-  return title.toLowerCase().replace(/\s+/g, '-').split('/').join('-');
+  return sanitizeId(title);
+}
+
+// A story's id comes from its export name in words: CorePalettes is core-palettes.
+function storyIdOf(title, exportName) {
+  const words = exportName.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+  return `${storybookIdOf(title)}--${sanitizeId(words)}`;
 }
 
 function docsUrlOf(storybookId) {
   return `${STORYBOOK_BASE_URL}/?path=/docs/${storybookId}--docs`;
+}
+
+function storyUrlOf(storyId) {
+  return `${STORYBOOK_BASE_URL}/?path=/story/${storyId}`;
+}
+
+// A page has a Docs page when its meta is tagged autodocs or an MDX page is attached to it;
+// the Introduction, the Foundation pages and the Patterns overview have none, so their link
+// opens their first story.
+function pageUrlOf(storyFilePath, meta) {
+  const folderPath = dirname(storyFilePath);
+  const hasAttachedMdx = existsSync(join(folderPath, `${folderPath.split('/').pop()}.mdx`));
+  if (meta.hasAutodocs || hasAttachedMdx || meta.firstStory === undefined) {
+    return docsUrlOf(storybookIdOf(meta.title));
+  }
+  return storyUrlOf(storyIdOf(meta.title, meta.firstStory));
+}
+
+function mdxPageUrlOf(mdxPath) {
+  const title = /<Meta title="([^"]+)"/.exec(readFileSync(mdxPath, 'utf8'))?.[1];
+  if (title === undefined) throw new Error(`No <Meta title> in ${relative(REPO_ROOT, mdxPath)}`);
+  return docsUrlOf(storybookIdOf(title));
+}
+
+function sourcePageUrlOf(source) {
+  const sourcePath = join(DESIGN_SYSTEM_ROOT, source);
+  if (sourcePath.endsWith('.mdx')) return mdxPageUrlOf(sourcePath);
+  const meta = parseStoryMeta(sourcePath);
+  if (meta === undefined) throw new Error(`No story meta title in ${source}`);
+  return pageUrlOf(sourcePath, meta);
 }
 
 /* --- JSDoc ----------------------------------------------------------------- */
@@ -117,7 +171,7 @@ function componentSourceFiles(folderPath) {
       (name) =>
         name.endsWith('.tsx') && !name.endsWith('.stories.tsx') && !name.endsWith('.test.tsx'),
     )
-    .sort((a, b) => a.localeCompare(b))
+    .sort(byText)
     .map((name) => join(folderPath, name));
 }
 
@@ -194,7 +248,7 @@ function accessibilityLines(lines) {
 function typesFilesIn(folderPath) {
   return readdirSync(folderPath)
     .filter((name) => name.endsWith('.types.ts'))
-    .sort((a, b) => a.localeCompare(b))
+    .sort(byText)
     .map((name) => join(folderPath, name));
 }
 
@@ -291,14 +345,14 @@ function parsePropsFromTypesFile(typesFilePath, propsTypeName) {
       if (typeName.includes('.')) return;
       const localDeclaration = localDeclarations.get(typeName);
       if (localDeclaration !== undefined) {
-        collect(ts.isTypeAliasDeclaration(localDeclaration) ? localDeclaration.type : localDeclaration);
+        collect(
+          ts.isTypeAliasDeclaration(localDeclaration) ? localDeclaration.type : localDeclaration,
+        );
       }
     }
   };
 
-  collect(
-    ts.isTypeAliasDeclaration(propsDeclaration) ? propsDeclaration.type : propsDeclaration,
-  );
+  collect(ts.isTypeAliasDeclaration(propsDeclaration) ? propsDeclaration.type : propsDeclaration);
   if (members.length === 0) return undefined;
   return groupProps(members);
 }
@@ -324,6 +378,7 @@ function buildComponentEntry(page, storyFilePath, meta) {
     name: page.name,
     category: page.category,
     storybookId: storybookIdOf(meta.title),
+    url: pageUrlOf(storyFilePath, meta),
   };
   const importLine = jsDocTagValue(lines, 'import');
   if (importLine !== undefined) entry.import = importLine;
@@ -361,6 +416,7 @@ function buildPatternEntry(page, storyFilePath, meta) {
     name: page.name,
     group: page.group,
     storybookId: storybookIdOf(meta.title),
+    url: pageUrlOf(storyFilePath, meta),
   };
   const summary = mdxFirstParagraph(join(folderPath, `${folderName}.mdx`));
   if (summary !== undefined) entry.summary = summary;
@@ -389,7 +445,8 @@ function mdxFirstParagraph(mdxPath) {
 function buildTokenReferenceEntry() {
   const entry = {
     name: 'Token Reference',
-    storybookId: 'design-system-foundation-token-reference--docs',
+    storybookId: 'design-system-foundation-token-reference',
+    url: docsUrlOf('design-system-foundation-token-reference'),
   };
   // The generated page has no <Title />: its summary is the first paragraph under the H1.
   const mdxPath = join(DESIGN_SYSTEM_ROOT, 'foundations', 'token-reference', 'TokenReference.mdx');
@@ -413,6 +470,14 @@ function buildTokenReferenceEntry() {
 
 /* --- Manifest and llms.txt ------------------------------------------------------ */
 
+function byText(first, second) {
+  return first.localeCompare(second);
+}
+
+function byName(first, second) {
+  return byText(first.name, second.name);
+}
+
 function orderIn(knownOrder, name) {
   const index = knownOrder.indexOf(name);
   return index === -1 ? Number.MAX_SAFE_INTEGER : index;
@@ -434,25 +499,29 @@ function buildManifest() {
       } else if (page.kind === 'pattern') {
         patterns.push(buildPatternEntry(page, storyFilePath, meta));
       } else {
-        foundations.push({ name: page.name, storybookId: storybookIdOf(meta.title) });
+        foundations.push({
+          name: page.name,
+          storybookId: storybookIdOf(meta.title),
+          url: pageUrlOf(storyFilePath, meta),
+        });
       }
     }
   }
 
   components.sort(
-    (a, b) =>
-      orderIn(CATEGORY_ORDER, a.category) - orderIn(CATEGORY_ORDER, b.category) ||
-      a.name.localeCompare(b.name),
+    (first, second) =>
+      orderIn(CATEGORY_ORDER, first.category) - orderIn(CATEGORY_ORDER, second.category) ||
+      byName(first, second),
   );
   patterns.sort(
-    (a, b) =>
-      orderIn(GROUP_ORDER, a.group) - orderIn(GROUP_ORDER, b.group) ||
-      a.name.localeCompare(b.name),
+    (first, second) =>
+      orderIn(GROUP_ORDER, first.group) - orderIn(GROUP_ORDER, second.group) ||
+      byName(first, second),
   );
   foundations.sort(
-    (a, b) =>
-      orderIn(FOUNDATION_ORDER, a.name) - orderIn(FOUNDATION_ORDER, b.name) ||
-      a.name.localeCompare(b.name),
+    (first, second) =>
+      orderIn(FOUNDATION_ORDER, first.name) - orderIn(FOUNDATION_ORDER, second.name) ||
+      byName(first, second),
   );
 
   return {
@@ -474,25 +543,34 @@ function buildLlmsTxt(manifest) {
     '',
     "The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json",
     '',
+    '## Start Here',
+    '',
+    ...START_HERE_PAGES.map((page) => `- [${page.name}](${sourcePageUrlOf(page.source)})`),
+    '',
     '## Components',
     '',
   ];
   for (const component of manifest.components) {
     const note = component.summary === undefined ? '' : `: ${component.summary}`;
-    lines.push(`- [${component.name}](${docsUrlOf(component.storybookId)})${note}`);
+    lines.push(`- [${component.name}](${component.url})${note}`);
   }
   lines.push('', '## Patterns', '');
   for (const pattern of manifest.patterns) {
     const note = pattern.summary === undefined ? '' : `: ${pattern.summary}`;
-    lines.push(`- [${pattern.name}](${docsUrlOf(pattern.storybookId)})${note}`);
+    lines.push(`- [${pattern.name}](${pattern.url})${note}`);
   }
   lines.push('', '## Foundations', '');
   for (const foundation of manifest.foundations) {
-    lines.push(`- [${foundation.name}](${docsUrlOf(foundation.storybookId)})`);
+    lines.push(`- [${foundation.name}](${foundation.url})`);
   }
   const tokenReference = manifest.tokenReference;
   const tokenNote = tokenReference.summary === undefined ? '' : `: ${tokenReference.summary}`;
-  lines.push(`- [${tokenReference.name}](${docsUrlOf(tokenReference.storybookId)})${tokenNote}`);
+  lines.push(`- [${tokenReference.name}](${tokenReference.url})${tokenNote}`);
+  // llmstxt.org: links under "Optional" can be skipped when a shorter context is needed.
+  lines.push('', '## Optional', '');
+  for (const page of OPTIONAL_PAGES) {
+    lines.push(`- [${page.name}](${sourcePageUrlOf(page.source)})`);
+  }
   lines.push('');
   return lines.join('\n');
 }

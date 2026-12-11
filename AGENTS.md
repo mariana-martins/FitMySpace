@@ -314,6 +314,8 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run test:storybook` — Storybook play and a11y tests (design system).
 - `npm run tokens:check` — `tokens.css` and `tokens.docs.json` match the token JSON (run
   `npm run tokens:build` if it does not).
+- `npm run manifest:check` — `manifest.json` and `llms.txt` match the stories, types and MDX pages
+  (run `npm run manifest:build` if they do not).
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
   pagination, the product 404, a new page opening at its top, and the keyboard path, the last
   also in WebKit, plus
@@ -351,7 +353,7 @@ to `main`.
 - Conventional Commits, enforced by commitlint (`feat(button): ...`,
   `fix(typography): ...`). Keep the header and each body bullet on a single line
   of at most 100 characters (`header-max-length`, `body-max-line-length`).
-- The pre-commit hook runs lint-staged, the token check and the full test suite.
+- The pre-commit hook runs lint-staged, the token and manifest checks and the full test suite.
   The pre-push hook runs the app journeys (`npm run test:e2e`) on a fresh build;
   it fails if something already listens on port 3300, so it never tests an old build.
 - Versions, tags and `CHANGELOG.md` come only from `npm run release`. Never

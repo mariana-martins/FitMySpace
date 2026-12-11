@@ -4,6 +4,12 @@
 
 The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json
 
+## Start Here
+
+- [Introduction](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome)
+- [Contributing & Accessibility](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-contributing-accessibility--docs)
+- [Patterns Overview](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-patterns-overview--overview)
+
 ## Components
 
 - [Button](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-actions-button--docs): Clickable action, or a link drawn as a button through asChild.
@@ -71,15 +77,19 @@ The machine-readable manifest — every component's props and accessibility note
 
 ## Foundations
 
-- [Colour](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-colour--docs)
-- [Typography](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-typography--docs)
-- [Spacing](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-spacing--docs)
-- [Size](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-size--docs)
-- [Aspect Ratio](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-aspect-ratio--docs)
-- [Radii](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-radii--docs)
-- [Border Width](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-border-width--docs)
-- [Shadow](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-shadow--docs)
-- [Layer](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-layer--docs)
-- [Focus](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-focus--docs)
-- [Motion](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-motion--docs)
-- [Token Reference](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-token-reference--docs--docs): Every semantic token, with its value. Semantic tokens are the ones app code and stories read: in a CSS Module, write `var(--ds-semantic-spacing-gap-md)`, never the value itself. Use only names from this page. A name that is not here does not exist, and Stylelint rejects it.
+- [Colour](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-colour--core-palettes)
+- [Typography](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-typography--type-scale)
+- [Spacing](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-spacing--semantic-spacing)
+- [Size](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-size--semantic-size)
+- [Aspect Ratio](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-aspect-ratio--semantic-aspect-ratio)
+- [Radii](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-radii--semantic-radii)
+- [Border Width](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-border-width--semantic-border-width)
+- [Shadow](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-shadow--semantic-shadow)
+- [Layer](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-layer--semantic-layers)
+- [Focus](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-focus--focus-ring)
+- [Motion](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-motion--semantic-motion)
+- [Token Reference](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-token-reference--docs): Every semantic token, with its value. Semantic tokens are the ones app code and stories read: in a CSS Module, write `var(--ds-semantic-spacing-gap-md)`, never the value itself. Use only names from this page. A name that is not here does not exist, and Stylelint rejects it.
+
+## Optional
+
+- [Changelog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-changelog--docs)
