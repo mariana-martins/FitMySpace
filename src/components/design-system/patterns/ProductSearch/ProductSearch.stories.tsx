@@ -59,7 +59,7 @@ function ProductSearchRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         width: '36rem',
         maxWidth: '100%',
       }}
@@ -184,7 +184,7 @@ function SuggestionsRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         width: '36rem',
         maxWidth: '100%',
       }}
@@ -193,7 +193,11 @@ function SuggestionsRecipe() {
         role="search"
         aria-label="Products"
         onSubmit={handleSubmit}
-        style={{ display: 'flex', alignItems: 'flex-end', gap: '0.75rem' }}
+        style={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          gap: 'var(--ds-semantic-spacing-gap-md)',
+        }}
       >
         <div style={{ flex: 1 }}>
           <Combobox

@@ -44,12 +44,18 @@ function ProductDetailsRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         width: '56rem',
         maxWidth: '100%',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-md)',
+        }}
+      >
         <Breadcrumb>
           <BreadcrumbItem>
             <BreadcrumbLink href="#home" home>
@@ -75,7 +81,7 @@ function ProductDetailsRecipe() {
           display: 'grid',
           width: '100%',
           gridTemplateColumns: 'repeat(auto-fit, minmax(16rem, 1fr))',
-          gap: '2rem',
+          gap: 'var(--ds-semantic-spacing-section-sm)',
           alignItems: 'start',
         }}
       >
@@ -83,8 +89,16 @@ function ProductDetailsRecipe() {
           <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="24rem" />
         </CardMedia>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--ds-semantic-spacing-gap-xl)',
+          }}
+        >
+          <div
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-semantic-spacing-gap-sm)' }}
+          >
             <Badge variant="primary" appearance="soft" size="md">
               {PRODUCT.room}
             </Badge>
@@ -95,7 +109,9 @@ function ProductDetailsRecipe() {
 
           <p style={priceStyle}>{formatPrice(PRODUCT.priceInCents)}</p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-semantic-spacing-gap-md)' }}
+          >
             <Button
               asChild
               variant="primary"
@@ -142,7 +158,7 @@ function ProductDetailsRecipe() {
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'auto 1fr',
-                  gap: '0.5rem 1.5rem',
+                  gap: 'var(--ds-semantic-spacing-gap-sm) var(--ds-semantic-spacing-gap-xl)',
                   margin: 0,
                 }}
               >

@@ -83,12 +83,18 @@ function StoreOffersRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
         width: '36rem',
         maxWidth: '100%',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-xs)',
+        }}
+      >
         <Heading id="offers-heading" level={2} size="sm" style={{ margin: 0 }}>
           Where to buy
         </Heading>
@@ -101,7 +107,7 @@ function StoreOffersRecipe() {
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '0.75rem',
+          gap: 'var(--ds-semantic-spacing-gap-md)',
           margin: 0,
           padding: 0,
           listStyle: 'none',
@@ -114,12 +120,23 @@ function StoreOffersRecipe() {
                 display: 'grid',
                 gridTemplateColumns: '1fr auto',
                 alignItems: 'center',
-                gap: '0.25rem 1rem',
+                gap: 'var(--ds-semantic-spacing-gap-xs) var(--ds-semantic-spacing-gap-lg)',
               }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--ds-semantic-spacing-gap-xs)',
+                }}
+              >
                 <div
-                  style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: 'var(--ds-semantic-spacing-gap-sm)',
+                  }}
                 >
                   <Heading level={3} size="sm" style={{ margin: 0 }}>
                     {offer.store}

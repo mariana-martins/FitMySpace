@@ -74,7 +74,7 @@ function toggle(rooms: SampleRoom[], room: SampleRoom, isSelected: boolean) {
 const stackedFieldStyle: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  gap: '0.5rem',
+  gap: 'var(--ds-semantic-spacing-gap-sm)',
 };
 
 /* The filter row is a two-row grid: the labels share the first row and the controls the
@@ -85,8 +85,8 @@ const filterRowStyle: CSSProperties = {
   gridTemplateColumns: 'auto 14rem',
   gridTemplateRows: 'auto auto',
   justifyContent: 'start',
-  columnGap: '1.5rem',
-  rowGap: '0.5rem',
+  columnGap: 'var(--ds-semantic-spacing-gap-xl)',
+  rowGap: 'var(--ds-semantic-spacing-gap-sm)',
   alignItems: 'center',
 };
 
@@ -115,7 +115,7 @@ function RoomChips({ labelId, selectedRooms, onChange, firstChipRef, style }: Ro
       <div
         role="group"
         aria-labelledby={labelId}
-        style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--ds-semantic-spacing-gap-sm)' }}
       >
         {SAMPLE_ROOMS.map((room, index) => (
           <Chip
@@ -181,7 +181,9 @@ function FilterBarRecipe() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ds-semantic-spacing-gap-xl)' }}
+    >
       <div style={filterRowStyle}>
         <RoomChips
           labelId="room-filter-label"
@@ -198,7 +200,14 @@ function FilterBarRecipe() {
         />
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minBlockSize: '2rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'var(--ds-semantic-spacing-gap-lg)',
+          minBlockSize: '2rem',
+        }}
+      >
         <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
           {countProducts(products.length)}
         </Text>
@@ -317,8 +326,17 @@ function StorePopoverRecipe() {
   const storesLabel = selectedStores.length ? `Stores (${selectedStores.length})` : 'Stores';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '1.5rem' }}>
+    <div
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ds-semantic-spacing-gap-xl)' }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'flex-end',
+          gap: 'var(--ds-semantic-spacing-gap-xl)',
+        }}
+      >
         <RoomChips
           labelId="room-filter-popover-label"
           selectedRooms={selectedRooms}
@@ -339,7 +357,13 @@ function StorePopoverRecipe() {
           </PopoverTrigger>
           <PopoverContent>
             <PopoverTitle>Stores</PopoverTitle>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 'var(--ds-semantic-spacing-gap-lg)',
+              }}
+            >
               {SAMPLE_STORES.map((store) => (
                 <Checkbox
                   key={store}
@@ -482,7 +506,7 @@ function FilterSheetRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
         width: '22rem',
         maxWidth: '100%',
       }}
@@ -503,7 +527,13 @@ function FilterSheetRecipe() {
             <SheetTitle>Filters</SheetTitle>
             <SheetDescription>Nothing changes until you show the products.</SheetDescription>
             <SheetBody>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--ds-semantic-spacing-gap-xl)',
+                }}
+              >
                 <RoomChips
                   labelId="sheet-room-filter-label"
                   selectedRooms={draftRooms}

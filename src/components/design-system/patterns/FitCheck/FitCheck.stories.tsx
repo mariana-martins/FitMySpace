@@ -96,7 +96,7 @@ function describeMargin(margin: number) {
 const rowStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '6rem 1fr',
-  gap: '0.25rem 1rem',
+  gap: 'var(--ds-semantic-spacing-gap-xs) var(--ds-semantic-spacing-gap-lg)',
   margin: 0,
 };
 
@@ -111,7 +111,7 @@ function FitCheckRecipe() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: 'var(--ds-semantic-spacing-gap-lg)',
         width: '32rem',
         maxWidth: '100%',
       }}
@@ -136,7 +136,14 @@ function FitCheckRecipe() {
         {result.detail}
       </Alert>
 
-      <dl style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', margin: 0 }}>
+      <dl
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-md)',
+          margin: 0,
+        }}
+      >
         {DIMENSIONS.map((dimension) => {
           const margin = space.size[dimension] - PRODUCT.size[dimension];
           return (

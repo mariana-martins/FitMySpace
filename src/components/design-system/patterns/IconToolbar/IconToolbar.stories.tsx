@@ -65,7 +65,11 @@ function ResultsToolbar() {
         role="toolbar"
         aria-label="Results tools"
         onKeyDown={handleKeyDown}
-        style={{ display: 'flex', gap: '0.5rem', inlineSize: 'fit-content' }}
+        style={{
+          display: 'flex',
+          gap: 'var(--ds-semantic-spacing-gap-sm)',
+          inlineSize: 'fit-content',
+        }}
       >
         {TOOLS.map((tool, index) => (
           <Tooltip key={tool.label}>

@@ -19,7 +19,11 @@ const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Preferences',
 });
 
-const sectionStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: '1rem' };
+const sectionStyle: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--ds-semantic-spacing-gap-lg)',
+};
 
 const UNIT_LABELS = { cm: 'centimetres', in: 'inches' } as const;
 type Unit = keyof typeof UNIT_LABELS;
@@ -48,12 +52,18 @@ function PreferencesPage() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '2rem',
+        gap: 'var(--ds-semantic-spacing-section-sm)',
         width: '28rem',
         maxWidth: '100%',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-sm)',
+        }}
+      >
         <Heading level={2} size="md" style={{ margin: 0 }}>
           Preferences
         </Heading>
