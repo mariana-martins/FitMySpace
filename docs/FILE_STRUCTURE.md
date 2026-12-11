@@ -28,9 +28,11 @@ FitMySpace/
 │   ├── visual/                       # Story screenshots and their Linux baselines
 │   └── support/                      # serve-static.mjs, serves the built Storybook to the visual run
 │
+├── llms.txt                          # Generated: the design-system index for LLMs (npm run manifest:build)
 ├── public/                           # images/, favicon.ico, mockServiceWorker.js (MSW)
 ├── scripts/
 │   ├── adoption-report.mjs           # npm run adoption
+│   ├── generate-ds-manifest.mjs      # npm run manifest:build / manifest:check
 │   └── visual-baseline.mjs           # npm run visual:baseline
 │
 ├── src/
@@ -61,6 +63,7 @@ FitMySpace/
 │   │       ├── tokens/               # Three tiers of JSON, generated tokens.css and tokens.docs.json
 │   │       ├── foundations/, introduction/, changelog/, contributing/   # Storybook pages
 │   │       ├── docs/                 # Storybook-only helpers
+│   │       ├── manifest.json         # Generated: the component, pattern and foundation index for agents
 │   │       ├── utils/                # Helpers shared by components
 │   │       ├── reset.css             # The reset every component is drawn on (globals.css loads it)
 │   │       └── index.ts              # The only entry point the app imports

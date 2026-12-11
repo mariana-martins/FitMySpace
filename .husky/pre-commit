@@ -1,1 +1,1 @@
-npx lint-staged && npm run tokens:check && npm test
+npx lint-staged && npm run tokens:check && npm run manifest:check && npm test

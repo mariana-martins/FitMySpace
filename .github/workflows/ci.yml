@@ -36,6 +36,8 @@ jobs:
       - run: npx tsc --noEmit -p .
       - name: tokens.css matches the token JSON
         run: npm run tokens:check
+      - name: manifest.json and llms.txt match the sources
+        run: npm run manifest:check
       - run: npm test
       - name: Design-system adoption
         run: npm run adoption

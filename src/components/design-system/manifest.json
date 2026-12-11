@@ -1,0 +1,2297 @@
+{
+  "generatedBy": "npm run manifest:build — generated from the stories, the types files and the MDX pages; do not edit by hand",
+  "storybook": "https://mariana-martins.github.io/FitMySpace/",
+  "components": [
+    {
+      "name": "Button",
+      "category": "Actions",
+      "storybookId": "design-system-components-actions-button",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-actions-button--docs",
+      "import": "import { Button } from '@/components/design-system';",
+      "summary": "Clickable action, or a link drawn as a button through asChild.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "required": false,
+          "description": "Visual colour variant. Defaults to `primary`."
+        },
+        {
+          "name": "appearance",
+          "type": "ButtonAppearance",
+          "required": false,
+          "description": "Fill, outline or ghost appearance. Defaults to `fill`."
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "required": false,
+          "description": "Button size. Defaults to `md`."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships, asked for by name."
+        },
+        {
+          "name": "iconPosition",
+          "type": "IconPosition",
+          "required": false,
+          "description": "Position of the icon relative to the text."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "Render as a child element (Radix Slot pattern)."
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "required": false,
+          "description": "Native button type. Defaults to `\"button\"` so a button inside a form never submits by accident. Use `\"submit\"` for the form's main action. Ignored when `asChild` is true."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode | never",
+          "required": false
+        },
+        {
+          "name": "'aria-label'",
+          "type": "string",
+          "required": false,
+          "description": "Required for icon-only buttons to provide an accessible name."
+        }
+      ],
+      "accessibility": [
+        "Icon-only Buttons: Always provide an aria-label when using a button without text to ensure screen reader support.",
+        "Icon-only mode — TypeScript enforces aria-label when children is omitted.",
+        "Keyboard accessible — :focus-visible ring, native <button> semantics, and scale(0.96) on press.",
+        "Pass-through — every other <button> prop (onClick, disabled, name, form, aria-*…) goes to the <button>, or to the child with asChild; ref points to it."
+      ]
+    },
+    {
+      "name": "Chip",
+      "category": "Actions",
+      "storybookId": "design-system-components-actions-chip",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-actions-chip--docs",
+      "import": "import { Chip } from '@/components/design-system';",
+      "summary": "Pressed/unpressed toggle button for filters, controlled by the parent.",
+      "props": [
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "ChipSize",
+          "required": false,
+          "description": "Defaults to `md`."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships, asked for by name."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "accessibility": [
+        "Name the group: Wrap related chips in an element with role=\"group\" and an aria-labelledby that points to a visible heading or label, so screen readers say what the chips filter.",
+        "Keep the text: The label must not change between states (\"Bathroom\", never \"Remove Bathroom\"); screen readers announce \"pressed\" instead.",
+        "Show the result: Update the list right away and say how many items match, e.g. in a live region near the results.",
+        "Native toggle — <button type=\"button\" aria-pressed>: Enter and Space work, and screen readers announce the state.",
+        "Decorative icon — icon is hidden from screen readers and swaps for the check mark while selected.",
+        "Pass-through — every other <button> prop (onClick, disabled, name, aria-*…) goes to the <button>; ref points to it."
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-checkbox",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-checkbox--docs",
+      "import": "import { Checkbox } from '@/components/design-system';",
+      "summary": "One independent on/off choice in a form, with label, hint and error.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "CheckboxVariant",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "CheckboxSize",
+          "required": false
+        },
+        {
+          "name": "checked",
+          "type": "CheckboxCheckedState",
+          "required": false
+        },
+        {
+          "name": "defaultChecked",
+          "type": "CheckboxCheckedState",
+          "required": false
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: CheckboxCheckedState) => void",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Group related boxes: Wrap them in a <fieldset> whose <legend> asks the question (\"Features\"), so screen readers read it before each option.",
+        "Errors: Whenever invalid is true, pass an error message that says how to fix it (\"Accept the terms to place the order\"). Validate on submit and move focus to the box.",
+        "Radix Checkbox — a <button role=\"checkbox\"> with aria-checked true, false or \"mixed\". Space toggles it and Enter does nothing, as on a native checkbox. Inside a <form>, a hidden native checkbox submits name and value and follows form reset.",
+        "Descriptions — aria-describedby points to the hint, then the error.",
+        "Errors — TypeScript enforces a required error message whenever invalid is true. Sets aria-invalid and prefixes the message with a screen-reader-only \"Error:\".",
+        "Pass-through — every other prop (name, value, id, aria-*…) goes to the Radix root; ref points to the <button>."
+      ]
+    },
+    {
+      "name": "Combobox",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-combobox",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-combobox--docs",
+      "import": "import { Combobox } from '@/components/design-system';",
+      "summary": "Text field that suggests options while you type (ARIA editable combobox).",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "ComboboxSize",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class name for the field's root (label, box, hint and error)."
+        },
+        {
+          "name": "inputClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class name for the visible box around the input."
+        },
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "required": true,
+          "description": "The suggestions to show for what is typed now, already filtered by the app."
+        },
+        {
+          "name": "inputValue",
+          "type": "string",
+          "required": false,
+          "description": "The text in the field, controlled."
+        },
+        {
+          "name": "defaultInputValue",
+          "type": "string",
+          "required": false,
+          "description": "The text in the field at first, uncontrolled."
+        },
+        {
+          "name": "onInputValueChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called on every change of the text, typed or picked."
+        },
+        {
+          "name": "onOptionSelect",
+          "type": "(option: ComboboxOption) => void",
+          "required": false,
+          "description": "Called when an option is picked, after its label is written into the field."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "description": "Shown in place of the list when the field has text and there is no option, e.g. \"No rooms match\". Without it, the list simply stays closed."
+        },
+        {
+          "name": "formatResultCount",
+          "type": "(count: number) => string",
+          "required": false,
+          "description": "The words of the status line. Defaults to \"1 suggestion\" / \"5 suggestions\"."
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Keyboard — ArrowDown and ArrowUp move and wrap, skipping disabled options; Alt+ArrowDown opens without moving; Enter picks; Escape closes, then clears.",
+        "Announced — the number of suggestions, or the empty message, through a role=\"status\" line (formatResultCount for other words)."
+      ]
+    },
+    {
+      "name": "Input",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-input",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-input--docs",
+      "import": "import { Input } from '@/components/design-system';",
+      "summary": "Bare text input with no label of its own; in forms use TextField.",
+      "props": [
+        {
+          "name": "size",
+          "type": "InputSize",
+          "required": false,
+          "description": "Visual size. Controls height, padding, font size and icon size. Defaults to `md`."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the value as invalid. Sets `aria-invalid` and shows the error style, but draws no message and cannot require one: render it and link it through `aria-describedby`. `TextField` draws it and requires an `error`."
+        },
+        {
+          "name": "iconStart",
+          "type": "IconName",
+          "required": false,
+          "description": "Decorative icon before the value, by name. Hidden from assistive technology."
+        },
+        {
+          "name": "iconEnd",
+          "type": "IconName",
+          "required": false,
+          "description": "Decorative icon after the value, by name. Hidden from assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "description": "Unit shown after the value, e.g. `\"cm\"`. It is visible and also added to the field's accessible description, so screen readers announce it."
+        },
+        {
+          "name": "endAction",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Interactive control at the end of the field, e.g. a \"Clear search\" or \"Show password\" button. Unlike the icons it stays visible to assistive technology, receives its own clicks and comes right after the input in the Tab order. It must have its own accessible name."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class name for the outer field wrapper (the visible box)."
+        }
+      ],
+      "accessibility": [
+        "Standalone use: Use Input directly only for layouts TextField does not cover, and still tie it to visible text: a <Label as=\"label\" htmlFor> or aria-labelledby pointing at a visible heading. Never rely on aria-label or the placeholder alone: the placeholder disappears once people type.",
+        "Errors: Always pair invalid with a visible message linked through aria-describedby. Colour alone never conveys the error.",
+        "Input type: Pick the right type, inputMode and autoComplete so mobile keyboards and autofill help the user.",
+        "Focus — the border turns sage, thickens and gains a soft halo, so the change is visible without relying on colour alone.",
+        "Adornments — decorative iconStart / iconEnd, a unit suffix (e.g. cm) that is also announced to screen readers, and an interactive endAction slot.",
+        "Native first — the real <input> keeps autofill, mobile keyboards and spellcheck; ref points to it."
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-radiogroup",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-radiogroup--docs",
+      "import": "import { RadioGroup } from '@/components/design-system';",
+      "summary": "One question with a few mutually exclusive answers, with label, hint, error.",
+      "parts": [
+        {
+          "name": "RadioGroupItem",
+          "description": "One answer of a `RadioGroup`: a radio with its visible `label` and an optional `hint` under it, linked with `aria-describedby`. `value` is what the group reports when it is picked; `disabled` greys out this one answer. It takes its size from the group. Every other prop goes to the radio `<button>`; `ref` points to it.",
+          "import": "import { RadioGroupItem } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "RadioGroupVariant",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "RadioGroupSize",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "RadioGroupOrientation",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Errors: Whenever invalid is true, pass an error that says how to fix it (\"Choose how to receive the order\"). Move focus to the group on submit.",
+        "Radix RadioGroup — role=\"radiogroup\" with one <button role=\"radio\"> per option. Tab enters on the checked option, the arrow keys move and check (skipping disabled options), and Space checks. Inside a <form>, hidden native radios submit name and the value and follow form reset.",
+        "Labels — the group is named by its visible label (aria-labelledby); each option has a real <label for>, and an optional hint per option is linked with aria-describedby.",
+        "Required and errors — aria-required and aria-invalid sit on the group, as MDN asks. TypeScript enforces the error message, prefixed with a screen-reader-only \"Error:\"."
+      ]
+    },
+    {
+      "name": "SearchField",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-searchfield",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-searchfield--docs",
+      "import": "import { SearchField } from '@/components/design-system';",
+      "summary": "Complete search form: label, input with Clear, Search button, search landmark.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "SearchFieldSize",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Announce the results: After a search, update a results summary inside a live region that is already on the page, such as \"12 products for basket\".",
+        "Search landmark — <form role=\"search\"> named by the visible label through aria-labelledby.",
+        "Clear button — appears while there is text, has its own name (\"Clear search\"), empties the field and returns focus to it. The browser's own clear control is hidden, so there is only one.",
+        "Mobile keyboards — type=\"search\" and enterKeyHint=\"search\" show a Search key; Enter submits.",
+        "Errors — the TextField pattern: TypeScript requires an error message whenever invalid is true; the field gets aria-invalid and the error style, and the message, prefixed with a screen-reader-only \"Error:\", is linked after the hint."
+      ]
+    },
+    {
+      "name": "Select",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-select",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-select--docs",
+      "import": "import { Select } from '@/components/design-system';",
+      "summary": "Bare single-choice dropdown with no label of its own; in forms use SelectField.",
+      "parts": [
+        {
+          "name": "SelectItem",
+          "description": "One option in the list, inside `Select` or `SelectGroup`, with a check mark when chosen. `value` is what the select reports and submits; `children` is the visible text, which the trigger shows once it is picked; `disabled` greys it out. Every other prop goes to the option `<div>`; `ref` points to it.",
+          "import": "import { SelectItem } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "SelectGroup",
+          "description": "Options under a visible heading, inside `Select`: `label` is the heading, `children` the `SelectItem`s. Every other prop goes to the group `<div>`; `ref` points to it.",
+          "import": "import { SelectGroup } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "SelectSize",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "iconStart",
+          "type": "IconName",
+          "required": false,
+          "description": "Decorative icon before the value, by name. Hidden from assistive technology."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Visible label: Use SelectField for form fields. Use the bare Select only for layouts it does not cover, such as an inline \"Sort by\", and still tie it to visible text: a <Label as=\"label\" htmlFor> or aria-labelledby pointing at a visible heading. Never rely on aria-label or the placeholder alone: the placeholder disappears once an option is chosen.",
+        "Radix Select — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native <select> submits the value inside a <form>.",
+        "Same box as Input — border, focus halo, sizes (40/48/56px) and colours match Input, so the two line up in a form.",
+        "Decorative icons — the chevron and iconStart are hidden from screen readers.",
+        "Pass-through — state props (value, onValueChange, name, required…) go to the Radix root and the rest (id, aria-*…) to the trigger; ref points to the trigger <button>."
+      ]
+    },
+    {
+      "name": "SelectField",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-selectfield",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-selectfield--docs",
+      "import": "import { SelectField } from '@/components/design-system';",
+      "summary": "Single-choice form field: label, Select, hint and error, all linked.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selectClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Errors: Whenever invalid is true, pass an error that says how to fix it (\"Choose the room the product is for\"). Validate on submit and move focus to the first invalid field.",
+        "Descriptions — aria-describedby points to the hint, then the error.",
+        "Errors — TypeScript enforces a required error message whenever invalid is true. Sets aria-invalid and prefixes the message with a screen-reader-only \"Error:\".",
+        "Required — required sets aria-required, shows a decorative asterisk and, inside a form, makes the hidden native select validate the value."
+      ]
+    },
+    {
+      "name": "Switch",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-switch",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-switch--docs",
+      "import": "import { Switch } from '@/components/design-system';",
+      "summary": "One setting that takes effect the moment it is flipped.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "SwitchVariant",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "SwitchSize",
+          "required": false
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Name the setting, not the state: \"Notifications\", not \"Enable notifications?\". Screen readers announce the state themselves (\"on\", \"off\"), so a label that repeats it reads as \"Enable notifications, on\".",
+        "Group related switches: Wrap them in a <fieldset> whose <legend> names the group (\"Notifications\"), so screen readers read it before each switch.",
+        "Radix Switch — a <button role=\"switch\"> with aria-checked true or false. Space and Enter both toggle it. Once the page is hydrated, Radix adds a hidden native checkbox inside a <form>, so name and value submit and follow form reset; without JavaScript the switch does not submit.",
+        "Sizes — sm, md, lg track and knob sizes next to the Label lg / md / sm, with the shared focus ring.",
+        "Descriptions — aria-describedby points to the hint, then the error.",
+        "Errors — TypeScript enforces a required error message whenever invalid is true. Sets aria-invalid and prefixes the message with a screen-reader-only \"Error:\".",
+        "Pass-through — every other prop (name, value, id, aria-*…) goes to the Radix root; ref points to the <button>."
+      ]
+    },
+    {
+      "name": "Textarea",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-textarea",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textarea--docs",
+      "import": "import { Textarea } from '@/components/design-system';",
+      "summary": "Bare multi-line text input with no label of its own; in forms use TextareaField.",
+      "props": [
+        {
+          "name": "size",
+          "type": "TextareaSize",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "resize",
+          "type": "TextareaResize",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Standalone use: Use Textarea directly only for layouts TextareaField does not cover, and still tie it to visible text: a <Label as=\"label\" htmlFor> or aria-labelledby pointing at a visible heading. Never rely on aria-label or the placeholder alone: the placeholder disappears once people type.",
+        "Errors: Always pair invalid with a visible message linked through aria-describedby. Colour alone never conveys the error.",
+        "Same box as Input — the border, the sage focus edge and halo, and the resting shadow, so a multi-line field sits in a form without looking like a different system.",
+        "Native first, server first — a real <textarea> with no client hooks: it renders on the server, and spellcheck, undo and mobile keyboards keep working."
+      ]
+    },
+    {
+      "name": "TextareaField",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-textareafield",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textareafield--docs",
+      "import": "import { TextareaField } from '@/components/design-system';",
+      "summary": "Multi-line form field: label, Textarea, hint and error, all linked.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "textareaClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Always use it for a labelled multi-line field: Textarea on its own has no label. If the label, hint and error are not linked, the field fails WCAG 1.3.1 and 3.3.1.",
+        "Errors: whenever invalid is true, pass an error message that names the field and says how to fix it. Validate on submit and move focus to the field.",
+        "Descriptions — aria-describedby points to the hint, then the error, so a screen reader reads them in that order.",
+        "Errors — TypeScript enforces a required error message whenever invalid is true. The message gets an icon, a screen-reader-only \"Error:\" prefix, and aria-invalid on the field."
+      ]
+    },
+    {
+      "name": "TextField",
+      "category": "Forms",
+      "storybookId": "design-system-components-forms-textfield",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textfield--docs",
+      "import": "import { TextField } from '@/components/design-system';",
+      "summary": "Default text form field: label, Input, hint and error, all linked.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "inputClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "invalid",
+          "type": "false | true",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "never | string",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Required fields: When a form marks fields with the asterisk, explain it once above the first field: \"Fields marked with an asterisk (*) are required.\" The asterisk is hidden from screen readers, which announce the native required instead.",
+        "Validation: Validate on submit, then move focus to the first invalid field. Add noValidate to the <form> so the browser's own bubbles do not appear.",
+        "Input type: Use the right type and autoComplete (email, tel, given-name…) so mobile keyboards and autofill help the user.",
+        "Descriptions — aria-describedby points to the hint, then the error, then the unit, read in that order.",
+        "Errors — TypeScript enforces a required error message whenever invalid is true. Sets aria-invalid and prefixes the message with a screen-reader-only \"Error:\". No live region, because focus moves to the field on submit."
+      ]
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "Navigation",
+      "storybookId": "design-system-components-navigation-breadcrumb",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-breadcrumb--docs",
+      "import": "import { Breadcrumb } from '@/components/design-system';",
+      "summary": "Links back to every ancestor page, inside a nav landmark.",
+      "parts": [
+        {
+          "name": "BreadcrumbItem",
+          "description": "One step of the trail, a `<li>` inside `Breadcrumb`, holding a `BreadcrumbLink`. It draws the separator after itself, hidden from screen readers, and the last item drops it. Every other prop goes to the `<li>`; `ref` points to it.",
+          "import": "import { BreadcrumbItem } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbLink",
+          "description": "The link of one step. Give the current page's link `aria-current=\"page\"` and keep it a link. `home` adds the house icon, `icon` any other icon by name; give it an `href`, or a framework link as its child with `asChild`. Every other prop goes to the `<a>`; `ref` points to it.",
+          "import": "import { BreadcrumbLink } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "home",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "icon",
+              "type": "IconName",
+              "required": false,
+              "description": "One of the icons the design system ships. `home` defaults it to the house."
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "BreadcrumbSize",
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "BreadcrumbSeparator",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "accessibility": [
+        "Keep the current page as a link: Put aria-current=\"page\" on the final BreadcrumbLink so the trail structure stays consistent and screen readers announce \"current page\".",
+        "One landmark name: Breadcrumb sets aria-label=\"Breadcrumb\" automatically so screen readers distinguish it from the main <nav>.",
+        "Semantic HTML — renders <nav aria-label=\"Breadcrumb\"> and an <ol> with decorative aria-hidden dividers inside each <li>.",
+        "2 sizes (sm 12px, md 14px) with heavier weight and darker text on [aria-current=\"page\"].",
+        "asChild support — Radix Slot on BreadcrumbLink forwards styles and aria-current onto Next.js <Link> or any router link.",
+        "Reflow and contrast — items wrap cleanly on narrow screens, meet 24px target height (WCAG 2.5.8), and restore an underline on the current page in Windows High Contrast.",
+        "Pass-through — every other <nav> prop (id, aria-*…) goes to the <nav>; ref points to it."
+      ]
+    },
+    {
+      "name": "Link",
+      "category": "Navigation",
+      "storybookId": "design-system-components-navigation-link",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-link--docs",
+      "import": "import { Link } from '@/components/design-system';",
+      "summary": "Takes people to another page: a native a, or your router link through asChild.",
+      "props": [
+        {
+          "name": "opensInNewTab",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "stretched",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "appearance",
+          "type": "'inline' | 'standalone'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "never | LinkSize",
+          "required": false
+        },
+        {
+          "name": "animated",
+          "type": "never | boolean",
+          "required": false,
+          "description": "Whether the hover underline slides in (default). Set it to false for a link that can wrap onto two lines, such as a card title: the sliding underline is drawn once, under the last line."
+        },
+        {
+          "name": "icon",
+          "type": "never | IconName",
+          "required": false,
+          "description": "One of the icons the design system ships, asked for by name, drawn before the text and sized to it, e.g. `chevron-left` on a \"Back to results\" link. It is decorative: the text names the link."
+        }
+      ],
+      "accessibility": [
+        "Say where it goes: The text should make sense out of context (\"Read the returns policy\", never \"click here\"); screen readers often list links on their own.",
+        "Current page: In navigation, set aria-current=\"page\" on the link to the page people are on. The standalone underline stays visible on it.",
+        "New tabs: Avoid them. When a link must open a new tab, such as a store's own website, use opensInNewTab, which says so with an icon and to screen readers.",
+        "2 appearances — inline keeps a resting underline so it never depends on colour alone (WCAG 1.4.1); standalone is dark at rest and, on hover, turns sage while an underline in the same colour slides in from the left and leaves to the right, in a calm 400ms.",
+        "stretched — makes a whole Card the click area of its title link, with the focus ring around the card.",
+        "Pass-through — every other <a> prop (target, rel, download, aria-*…) goes to the <a>, or to the child with asChild; ref points to it."
+      ]
+    },
+    {
+      "name": "Pagination",
+      "category": "Navigation",
+      "storybookId": "design-system-components-navigation-pagination",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-pagination--docs",
+      "import": "import { Pagination } from '@/components/design-system';",
+      "summary": "Page links for a long list, each page with its own URL.",
+      "parts": [
+        {
+          "name": "PaginationItem",
+          "description": "One slot in the row, a `<li>` inside `Pagination`: wrap each `PaginationPrevious`, `PaginationLink`, `PaginationEllipsis` and `PaginationNext` in one. Every other prop goes to the `<li>`; `ref` points to it.",
+          "import": "import { PaginationItem } from '@/components/design-system';"
+        },
+        {
+          "name": "PaginationLink",
+          "description": "The link to one page, showing its number and read as \"Page 3\". `page` is the number; give it an `href` (or a framework link as its child with `asChild`), and `aria-current=\"page\"` on the current one, which draws it as selected. Every other prop goes to the `<a>`; `ref` points to it.",
+          "import": "import { PaginationLink } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "children",
+              "type": "ReactElement",
+              "required": false
+            },
+            {
+              "name": "page",
+              "type": "number",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "PaginationPrevious",
+          "description": "The link to the previous page, with a chevron and the word \"Previous\" (`label` renames it; the word hides on a narrow screen, the name stays). On the first page pass `disabled`: it stays on screen, greyed, unfocusable, with `aria-disabled`. Give it an `href` or a framework link with `asChild`. Every other prop goes to the `<a>`; `ref` points to it.",
+          "import": "import { PaginationPrevious } from '@/components/design-system';"
+        },
+        {
+          "name": "PaginationNext",
+          "description": "The link to the next page, with the word \"Next\" and a chevron (`label` renames it; the word hides on a narrow screen, the name stays). On the last page pass `disabled`: it stays on screen, greyed, unfocusable, with `aria-disabled`. Give it an `href` or a framework link with `asChild`. Every other prop goes to the `<a>`; `ref` points to it.",
+          "import": "import { PaginationNext } from '@/components/design-system';"
+        },
+        {
+          "name": "PaginationEllipsis",
+          "description": "Marks the pages left out of a long range; screen readers hear \"More pages\". Put one wherever `getPaginationRange` returns `'start-ellipsis'` or `'end-ellipsis'`. Every other prop goes to the `<span>`; `ref` points to it.",
+          "import": "import { PaginationEllipsis } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "PaginationSize",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "accessibility": [
+        "Mark the current page: Set aria-current=\"page\" on its PaginationLink.",
+        "Move focus to the results: After a page change, move focus to the top of the results (e.g. their heading), so keyboard and screen reader users start at the new content.",
+        "Pass-through — every other <nav> prop (aria-label, id…) goes to the <nav>; ref points to it.",
+        "[Paginated Results](?path=/docs/design-system-patterns-page-sections-paginated-results--docs) — the summary line, the products and the page links, with the focus moved to the new range."
+      ]
+    },
+    {
+      "name": "SkipLink",
+      "category": "Navigation",
+      "storybookId": "design-system-components-navigation-skiplink",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-skiplink--docs",
+      "import": "import { SkipLink } from '@/components/design-system';",
+      "summary": "First focusable link on a page; jumps past the header to the main content.",
+      "props": [
+        {
+          "name": "targetId",
+          "type": "string",
+          "required": false,
+          "description": "The id of the element the link skips to. Defaults to `main-content`."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The words of the link. Defaults to \"Skip to content\"."
+        }
+      ],
+      "accessibility": [
+        "Point at the main content: <main id=\"main-content\"> is the default target. Give the target tabIndex={-1}: following the link moves the screen reader there, and the next Tab continues from the content instead of the header, in every browser, Safari included.",
+        "Never hide it for good: it is out of sight, not gone. display: none or aria-hidden would remove it for the people it exists for.",
+        "Shown on focus — fixed at the top start of the window, it slides in when focused, over the header, and leaves when the focus moves on.",
+        "Brand fill — white on sage, with the shared focus ring and the floating shadow; a drawn edge in Windows High Contrast.",
+        "Pass-through — every other <a> prop (id, aria-*…) goes to the <a>; ref points to it."
+      ]
+    },
+    {
+      "name": "Tabs",
+      "category": "Navigation",
+      "storybookId": "design-system-components-navigation-tabs",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-tabs--docs",
+      "import": "import { TabsList } from '@/components/design-system';",
+      "summary": "A few views of one subject, of the same weight, shown one at a time.",
+      "parts": [
+        {
+          "name": "Tabs",
+          "description": "The root of the tabs: holds the selected tab and wraps `TabsList` and the `TabsContent` panels. Give it `defaultValue` (or `value` and `onValueChange` to control it); `activationMode=\"manual\"` makes Enter or Space pick a tab, for panels that are slow to show. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { Tabs } from '@/components/design-system';"
+        },
+        {
+          "name": "TabsTrigger",
+          "description": "One tab, inside `TabsList`. Its `value` names the `TabsContent` it shows; keep it id-like (`living-room`), because Radix builds the ids behind `aria-controls` from it. `children` is the visible name, required; `icon` takes a name from the design system's icons and draws it before the words. Every other prop goes to the `<button>`; `ref` points to it.",
+          "import": "import { TabsTrigger } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "icon",
+              "type": "IconName",
+              "required": false,
+              "description": "One of the icons the design system ships, asked for by name, drawn before the words. It is decoration: the words are the tab's name."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "The tab's visible name. Required: a tab is never an icon alone."
+            }
+          ]
+        },
+        {
+          "name": "TabsContent",
+          "description": "The panel a tab shows, with the same `value` as its `TabsTrigger`. Radix gives it `role=\"tabpanel\"` and makes it focusable, so a panel with nothing to focus inside can still be reached. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { TabsContent } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "TabsSize",
+          "required": false,
+          "description": "Height and type of the tabs: `sm` 40px, `md` 48px."
+        }
+      ],
+      "accessibility": [
+        "Name the list with aria-label (\"Product information\"), or with aria-labelledby pointing at the heading above it.",
+        "Pass-through — every other prop of Radix Tabs.List (loop, aria-label…) goes to Radix; ref points to the role=\"tablist\" element."
+      ]
+    },
+    {
+      "name": "Badge",
+      "category": "Display",
+      "storybookId": "design-system-components-display-badge",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-badge--docs",
+      "import": "import { Badge } from '@/components/design-system';",
+      "summary": "Short static label for a status or category. Never interactive.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "BadgeVariant",
+          "required": false,
+          "description": "Colour role. Defaults to `primary`."
+        },
+        {
+          "name": "appearance",
+          "type": "BadgeAppearance",
+          "required": false,
+          "description": "Defaults to `soft`, a quiet tint; `fill` is for the label that must stand out."
+        },
+        {
+          "name": "size",
+          "type": "BadgeSize",
+          "required": false,
+          "description": "Defaults to `md`."
+        },
+        {
+          "name": "shape",
+          "type": "BadgeShape",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships, asked for by name."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "accessibility": [
+        "Counts need context: A number such as \"3\" means nothing out of context. Write \"3 new\" or add visually hidden text.",
+        "Decorative icon — icon is hidden from screen readers; the text names the badge.",
+        "Pass-through — every other <span> prop (id, aria-*…) goes to the <span>; ref points to it."
+      ]
+    },
+    {
+      "name": "Card",
+      "category": "Display",
+      "storybookId": "design-system-components-display-card",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-card--docs",
+      "import": "import { Card } from '@/components/design-system';",
+      "summary": "Surface for content about one thing; compose CardMedia, Heading and Text inside.",
+      "parts": [
+        {
+          "name": "CardMedia",
+          "description": "The frame for the card's image or video, first inside `Card`: a fixed aspect ratio, rounded corners and a placeholder colour while the image loads, with the child (`<img>`, Next.js `<Image fill>`, `<video>`) cropped to fill it. `aspectRatio` is `square`, `landscape` (default) or `wide`, or an object that changes it with the screen width (`{ initial: 'landscape', sm: 'square' }`). Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { CardMedia } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "aspectRatio",
+              "type": "CardMediaAspectRatio | CardMediaResponsiveAspectRatio",
+              "required": false,
+              "description": "`square` (1:1), `landscape` (4:3, default) or `wide` (16:9). Pass an object to change it with the screen width, e.g. `{ initial: 'landscape', sm: 'square' }`."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "description": "The image or video. Give it `alt=\"\"` when the card title already names it."
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "appearance",
+          "type": "CardAppearance",
+          "required": false,
+          "description": "A soft shadow (`raised`, default) or a 1px border (`outline`)."
+        },
+        {
+          "name": "padding",
+          "type": "CardPadding",
+          "required": false,
+          "description": "Inner padding and the gap between its children. Defaults to `md`."
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "Render as the child element (Radix Slot), e.g. `<article>` or `<li>`."
+        }
+      ],
+      "accessibility": [
+        "Pick the element: Use asChild to render an <article> for self-contained items (a product in a grid) or an <li> inside a list, so screen readers announce the structure.",
+        "Whole-card links: Put a <Link stretched> in the title. The whole card becomes the click area, the link name stays the title, and the focus ring wraps the card. Do not nest other links or buttons on top of a stretched link: they would sit under its click area.",
+        "Pass-through — every other <div> prop (id, aria-*…) goes to the root <div>, or to the child with asChild; ref points to it."
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "category": "Display",
+      "storybookId": "design-system-components-display-emptystate",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-emptystate--docs",
+      "import": "import { EmptyState } from '@/components/design-system';",
+      "summary": "Fills an empty list or page: what happened and what to do next.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "headingLevel",
+          "type": "HeadingLevel",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships. Defaults to `search-x`."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Announce it elsewhere: EmptyState is not a live region. Announce \"0 products\" in a results summary that is already on the page.",
+        "Calm by default — a search icon with a cross in a pale sage circle; pass icon with another name from the DS_ICONS registry. The icon is decorative and hidden from screen readers.",
+        "Pass-through — every other <div> prop (id, aria-*…) goes to the root <div>; ref points to it."
+      ]
+    },
+    {
+      "name": "Icon",
+      "category": "Display",
+      "storybookId": "design-system-components-display-icon",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-icon--docs",
+      "import": "import { Icon, DS_ICONS } from '@/components/design-system';",
+      "summary": "Box that sizes a registry icon and decides whether assistive technology sees it.",
+      "props": [
+        {
+          "name": "size",
+          "type": "IconSize",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "The icon is the information: it is exposed as an image with this name. Leave it out when the icon only decorates text that already says it."
+        }
+      ],
+      "accessibility": [
+        "Never make the box focusable: an aria-hidden element that takes focus is a dead stop for a keyboard reader. The box is a <span>; the control that owns the icon is the focusable thing.",
+        "Named when it has to be — label sets role=\"img\" and aria-label; aria-hidden is not in the props, because writing it beside a label would hide the name.",
+        "Pass-through — every other <span> prop (id, aria-*…) goes to the <span>; ref points to it."
+      ]
+    },
+    {
+      "name": "List",
+      "category": "Display",
+      "storybookId": "design-system-components-display-list",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-list--docs",
+      "import": "import { List } from '@/components/design-system';",
+      "summary": "Rows about one kind of thing, each a ListItem with start, title, description, end.",
+      "parts": [
+        {
+          "name": "ListItem",
+          "description": "One row of a `List`, in four slots. `children` is the title: a string, a `Link` (with `stretched`, the whole row is its click area), or a whole `Checkbox` or `Switch`. `description` goes under it. The start is `icon` (a name, in a soft circle) or `leading` (a picture), never both. `trailing` holds an action or a short fact: a `Button`, a `Badge`, a price. Every other prop goes to the `<li>`; `ref` points to it.",
+          "import": "import { ListItem } from '@/components/design-system';",
+          "props": [
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false
+            },
+            {
+              "name": "trailing",
+              "type": "ReactNode",
+              "required": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true
+            },
+            {
+              "name": "icon",
+              "type": "IconName | never",
+              "required": false,
+              "description": "A registry icon, decorative, drawn in a soft circle at the start of the row."
+            },
+            {
+              "name": "leading",
+              "type": "never | ReactNode",
+              "required": false,
+              "description": "Anything else at the start of the row, such as a product picture."
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "appearance",
+          "type": "ListAppearance",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "ListSize",
+          "required": false
+        },
+        {
+          "name": "dividers",
+          "type": "boolean",
+          "required": false,
+          "description": "Lines between rows. On by default."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "as",
+          "type": "'ul' | 'ol'",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Name each action after its row: \"Remove Oak wall shelf\", with the item's name in screen-reader-only text, so a list of buttons is not \"Remove, Remove, Remove\".",
+        "Clickable rows — a stretched link title gives the row a hover fill and an inset focus ring; in a plain list the row steps out so its text stays aligned.",
+        "List semantics kept — role=\"list\" is written out, because Safari drops it from an unstyled list, and as=\"ol\" gives an ordered list.",
+        "Pass-through — every other <ul> or <ol> prop (id, aria-*…) goes to the list; ref points to it."
+      ]
+    },
+    {
+      "name": "PageHero",
+      "category": "Display",
+      "storybookId": "design-system-components-display-pagehero",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-pagehero--docs",
+      "import": "import { PageHero } from '@/components/design-system';",
+      "summary": "Opens a page: its h1, a line about the page and its first action.",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The page's title, rendered as its `h1` in the display scale."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One or two sentences under the title: what the page is for."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships, drawn in a soft circle above the title. Decorative."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "What follows the text, such as a search field or actions. A search field at `inline-size: 100%` fills the column."
+        }
+      ],
+      "accessibility": [
+        "An icon only when it adds something: a clock for what is new, nothing on a page whose title says it all. It is decorative and hidden from screen readers.",
+        "Pass-through — every other <div> prop (id, aria-*…) goes to the root <div>; ref points to it."
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "category": "Display",
+      "storybookId": "design-system-components-display-skeleton",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-skeleton--docs",
+      "import": "import { Skeleton } from '@/components/design-system';",
+      "summary": "Pulsing placeholder that holds the shape of content while it loads.",
+      "props": [
+        {
+          "name": "shape",
+          "type": "SkeletonShape",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "SkeletonSize",
+          "required": false
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "CSSProperties['inlineSize']",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "CSSProperties['blockSize']",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Announce the loading on the container: Skeletons are hidden from screen readers. Set aria-busy=\"true\" on the region that is loading and add a visually hidden role=\"status\" message such as \"Loading products…\"; remove both when the content arrives.",
+        "Hidden from assistive technology — always aria-hidden; Windows High Contrast keeps an outline.",
+        "Pass-through — every other <span> prop (id, aria-*…) goes to the <span>; ref points to it."
+      ]
+    },
+    {
+      "name": "Alert",
+      "category": "Feedback",
+      "storybookId": "design-system-components-feedback-alert",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-alert--docs",
+      "import": "import { Alert } from '@/components/design-system';",
+      "summary": "Status message in a utility colour; a polite live region by default.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "AlertVariant",
+          "required": false
+        },
+        {
+          "name": "appearance",
+          "type": "AlertAppearance",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "headingLevel",
+          "type": "HeadingLevel",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships. Defaults to the variant's own."
+        },
+        {
+          "name": "live",
+          "type": "AlertLive",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "Keep it mounted, swap the text: A live region is only announced when its content changes, so render the Alert once and change what is inside it. With no message it draws nothing but stays on the page, so never hide it with hidden: that takes it out of the accessibility tree and the next message is missed.",
+        "Use live=\"assertive\" sparingly: role=\"alert\" interrupts whatever the screen reader is saying. Reserve it for a payment that just failed or a session about to end; everything else is a status.",
+        "Fixed notes are not live: A note that is on the page from the start, such as \"Delivery dates are estimates\", takes live=\"off\", so the page does not fill up with live regions.",
+        "Say the type in words: The icon is decorative and colour alone is not enough, so a screen-reader-only prefix reads \"Error:\", \"Success:\" and so on. Write the message so it stands on its own too.",
+        "Pass-through — every other <div> prop (id, aria-*…) goes to the root <div>; ref points to it."
+      ]
+    },
+    {
+      "name": "Toast",
+      "category": "Feedback",
+      "storybookId": "design-system-components-feedback-toast",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-toast--docs",
+      "import": "import { Toast } from '@/components/design-system';",
+      "summary": "Brief notice of something that happened elsewhere, such as a finished save.",
+      "parts": [
+        {
+          "name": "ToastProvider",
+          "description": "Wraps the app once, above every `Toast` and the `ToastViewport`: Radix `Toast.Provider`, which holds the cards and the swipe direction. Its `duration` defaults to never, so no card closes by itself unless a toast sets its own. It renders no element of its own.",
+          "import": "import { ToastProvider } from '@/components/design-system';"
+        },
+        {
+          "name": "ToastViewport",
+          "description": "The labelled region the cards stack in, once per app, inside `ToastProvider`: bottom-right, or bottom-centre on a phone. Radix renders every open `Toast` into it and shows nothing without one; F8 moves focus into it (`hotkey`, `label`). Every other prop goes to the `<ol>`; `ref` points to it.",
+          "import": "import { ToastViewport } from '@/components/design-system';"
+        },
+        {
+          "name": "ToastTitle",
+          "description": "The first line of the card, what happened (\"Room saved\"), inside `Toast`. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { ToastTitle } from '@/components/design-system';"
+        },
+        {
+          "name": "ToastDescription",
+          "description": "An optional line under the title with the detail, inside `Toast`. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { ToastDescription } from '@/components/design-system';"
+        },
+        {
+          "name": "ToastAction",
+          "description": "One optional action in the card, such as Undo. `altText` is required: it says what the action does and how to reach it, because the announcement is heard long before the button can be pressed. Pressing it closes the card. Every other prop goes to the `<button>`; `ref` points to it.",
+          "import": "import { ToastAction } from '@/components/design-system';"
+        },
+        {
+          "name": "ToastClose",
+          "description": "The icon-only Close button of the card, named \"Close\". Put one in every toast, since the default card never closes by itself. Every other prop goes to the `Button`; `ref` points to the `<button>`.",
+          "import": "import { ToastClose } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "ToastVariant",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "One of the icons the design system ships. Defaults to the variant's own."
+        }
+      ],
+      "accessibility": [
+        "Leave the timer off unless you must: the default is no auto-dismiss, because a card that vanishes mid-sentence is a card nobody read. Count down only for a low-importance confirmation, and give it 6–8 seconds — the timer pauses while the pointer is over the card or focus is inside it.",
+        "The card is not the live region — Radix announces through a hidden region of its own, which is what lets the card hold a button: MDN says role=\"alert\" holds text, not controls.",
+        "[Remove with Undo](?path=/docs/design-system-patterns-tasks-remove-with-undo--docs) — remove at once, then offer Undo in a toast, with the focus kept in place."
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "category": "Overlays",
+      "storybookId": "design-system-components-overlays-alertdialog",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-alertdialog--docs",
+      "import": "import { AlertDialogContent } from '@/components/design-system';",
+      "summary": "Modal question that must be answered before going back, such as a delete.",
+      "parts": [
+        {
+          "name": "AlertDialog",
+          "description": "The root of an `AlertDialog`: holds the open state and wraps `AlertDialogTrigger` and `AlertDialogContent`. Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from code. There is no `modal` prop: an alert dialog is always modal. It renders no element of its own.",
+          "import": "import { AlertDialog } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogTrigger",
+          "description": "The control that opens the alert dialog: Radix `AlertDialog.Trigger`, unstyled. Wrap the app's own `Button` with `asChild`, so the button stays the thing you see and focus returns to it on close.",
+          "import": "import { AlertDialogTrigger } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogTitle",
+          "description": "The heading that states the question (Radix links it with `aria-labelledby`), drawn as an `<h2>` `Heading` at size `md`. Required in every alert dialog. It takes `tabindex=\"-1\"`, so `initialFocus=\"title\"` can land on it. Every other prop goes to the `Heading`; `ref` points to the `<h2>`.",
+          "import": "import { AlertDialogTitle } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogDescription",
+          "description": "What happens if the reader says yes, under the title (Radix links it with `aria-describedby`), drawn as a `<p>` `Text` at size `md`. Every other prop goes to the `Text`; `ref` points to the `<p>`.",
+          "import": "import { AlertDialogDescription } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogBody",
+          "description": "Optional content between the title and the footer, such as the list of what will be deleted; it scrolls when it is long. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { AlertDialogBody } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogFooter",
+          "description": "The row of the two answers, `AlertDialogCancel` and `AlertDialogAction`. It stays in sight while the body scrolls, and its buttons stack full width on a narrow screen. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { AlertDialogFooter } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogCancel",
+          "description": "The safe answer, which closes the dialog and changes nothing; Escape takes the same path. Radix `AlertDialog.Cancel`, unstyled: wrap a `Button` with `asChild`, in `AlertDialogFooter`. It is where the focus starts by default (`initialFocus=\"cancel\"`). Every other prop goes to the `<button>`; `ref` points to it.",
+          "import": "import { AlertDialogCancel } from '@/components/design-system';"
+        },
+        {
+          "name": "AlertDialogAction",
+          "description": "The answer that does the thing the dialog asks about (delete, discard, sign out), then closes it. Radix `AlertDialog.Action`, unstyled: wrap a `Button` with `asChild`, in `AlertDialogFooter`. Every other prop goes to the `<button>`; `ref` points to it.",
+          "import": "import { AlertDialogAction } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "AlertDialogSize",
+          "required": false
+        },
+        {
+          "name": "initialFocus",
+          "type": "AlertDialogInitialFocus",
+          "required": false,
+          "description": "Where the focus goes when the dialog opens. Defaults to `cancel`, which is what the alert dialog pattern asks for before an irreversible action: the reader can always leave safely with the key already on a button. Use `action` when the action is the expected one (sign in again, continue) and `title` when the dialog only tells the reader something."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The parts: `AlertDialogTitle`, `AlertDialogDescription`, then the optional `AlertDialogBody` and the `AlertDialogFooter`."
+        }
+      ],
+      "accessibility": [
+        "The title is the whole question, the description is what is lost: \"Delete “Bedroom”?\" and \"This removes 12 saved items.\" The description is not optional here, as it is in Dialog: the alert dialog pattern asks for aria-describedby pointing at the consequence, so the reader hears it with the question.",
+        "Put the safe answer first and leave the focus on it: that is what initialFocus defaults to, and it is what the pattern asks for before an irreversible action — the way out is already under the key. Use initialFocus=\"action\" when the action is the expected one, and \"title\" when the dialog only tells the reader something.",
+        "initialFocus — cancel (the default), action or title, aimed at whichever answer the app wrote, in either order.",
+        "Modal, always — aria-modal is ours to add, as in Dialog; there is no modal prop, because there is no non-modal alert dialog.",
+        "Pass-through — every other prop of Radix AlertDialog.Content (onOpenAutoFocus, onEscapeKeyDown…) goes to Radix; ref points to the panel <div>.",
+        "[Delete Confirmation](?path=/docs/design-system-patterns-tasks-delete-confirmation--docs) — one alert dialog for a list of Delete buttons, and where the focus goes after a delete."
+      ]
+    },
+    {
+      "name": "Dialog",
+      "category": "Overlays",
+      "storybookId": "design-system-components-overlays-dialog",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-dialog--docs",
+      "import": "import { DialogContent } from '@/components/design-system';",
+      "summary": "Modal window for a form, a confirmation or a long explanation.",
+      "parts": [
+        {
+          "name": "Dialog",
+          "description": "The root of a `Dialog`: holds the open state and wraps `DialogTrigger` and `DialogContent`. Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from code. `modal` defaults to `true`; `false` leaves the rest of the page usable. It renders no element of its own.",
+          "import": "import { Dialog } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogTrigger",
+          "description": "The control that opens the dialog: Radix `Dialog.Trigger`, unstyled. Wrap the app's own `Button` with `asChild`, so the button stays the thing you see and focus returns to it on close.",
+          "import": "import { DialogTrigger } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogTitle",
+          "description": "The heading that names the dialog (Radix links it with `aria-labelledby`), drawn as an `<h2>` `Heading` at size `md`. Required in every dialog. It takes `tabindex=\"-1\"`, so `initialFocus=\"title\"` can land on it. Every other prop goes to the `Heading`; `ref` points to the `<h2>`.",
+          "import": "import { DialogTitle } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogDescription",
+          "description": "One optional line under the title that adds to it (Radix links it with `aria-describedby`), drawn as a `<p>` `Text` at size `md`. Leave it out when the title says it all. Every other prop goes to the `Text`; `ref` points to the `<p>`.",
+          "import": "import { DialogDescription } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogBody",
+          "description": "The part of the dialog that scrolls, between the title and the footer: the form, the text, the list. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { DialogBody } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogFooter",
+          "description": "The row of actions at the bottom: the confirming action and a way out, always both. It stays in sight while the body scrolls, and its buttons stack full width on a narrow screen. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { DialogFooter } from '@/components/design-system';"
+        },
+        {
+          "name": "DialogClose",
+          "description": "Closes the dialog: Radix `Dialog.Close`, unstyled. Wrap the way-out `Button` in `DialogFooter` with `asChild`. `DialogContent` already draws the icon-only Close button in the corner.",
+          "import": "import { DialogClose } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "DialogSize",
+          "required": false
+        },
+        {
+          "name": "initialFocus",
+          "type": "DialogInitialFocus",
+          "required": false,
+          "description": "Where the focus goes when the dialog opens: the first control, which is right for a form, or the title, which is right for a dialog with nothing to fill in."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the icon-only Close button. Defaults to `Close`."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The parts: `DialogTitle`, then the optional `DialogDescription`, `DialogBody`, `DialogFooter`."
+        }
+      ],
+      "accessibility": [
+        "Always give it a title: Radix names the dialog with aria-labelledby from DialogTitle. A dialog with no title opens with nothing to tell the reader what it is.",
+        "Say what the dialog does, not that it opened: the title is a label (\"Move the shelf\"), the description is the one line that adds something. Leave the description out when the title already says it all — Radix then drops aria-describedby.",
+        "Choose where the focus starts: the first control (initialFocus=\"first\", right for a form, so typing starts at once) or the title (\"title\", right for a dialog with nothing to fill in, so the reader hears the title first).",
+        "modal on Dialog — defaults to true; false leaves the page usable, and aria-modal follows it.",
+        "Pass-through — every other prop of Radix Dialog.Content (onOpenAutoFocus, onEscapeKeyDown, onInteractOutside…) goes to Radix; ref points to the panel <div>.",
+        "[Delete Confirmation](?path=/docs/design-system-patterns-tasks-delete-confirmation--docs) — a delete that cannot be undone asks with AlertDialog instead, and shows where the focus goes after a delete."
+      ]
+    },
+    {
+      "name": "Popover",
+      "category": "Overlays",
+      "storybookId": "design-system-components-overlays-popover",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-popover--docs",
+      "import": "import { PopoverContent } from '@/components/design-system';",
+      "summary": "Non-modal panel of controls that belongs to the button that opened it.",
+      "parts": [
+        {
+          "name": "Popover",
+          "description": "The root of a `Popover`: Radix `Popover.Root`, which holds the open state and wraps `PopoverTrigger` and `PopoverContent`. Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from code. It renders no element of its own.",
+          "import": "import { Popover } from '@/components/design-system';"
+        },
+        {
+          "name": "PopoverTrigger",
+          "description": "The button the panel belongs to: Radix `Popover.Trigger`, unstyled. Wrap the app's own `Button` with `asChild`; Radix sets its `aria-expanded` and returns focus to it on close.",
+          "import": "import { PopoverTrigger } from '@/components/design-system';"
+        },
+        {
+          "name": "PopoverTitle",
+          "description": "The heading that names the panel, drawn as an `<h2>` `Heading` at size `sm`. `PopoverContent` points `aria-labelledby` at it, so put one in every popover unless the content has its own `aria-label`. Every other prop goes to the `Heading`; `ref` points to the `<h2>`.",
+          "import": "import { PopoverTitle } from '@/components/design-system';"
+        },
+        {
+          "name": "PopoverFooter",
+          "description": "The row of actions at the bottom of the panel, such as Clear and Done, aligned to the end and wrapping when they do not fit. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { PopoverFooter } from '@/components/design-system';"
+        },
+        {
+          "name": "PopoverClose",
+          "description": "Closes the panel: Radix `Popover.Close`, unstyled. Wrap a `Button` in `PopoverFooter` with `asChild`, such as Done after picking filters. A click outside and Escape close it too.",
+          "import": "import { PopoverClose } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "PopoverSize",
+          "required": false,
+          "description": "Width: `sm` 288px, `md` 384px, each capped by the space on screen."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The parts: a `PopoverTitle` first, then the controls, then the optional `PopoverFooter`. The panel is named by its title; without one, pass `aria-label`."
+        }
+      ],
+      "accessibility": [
+        "Always give it a title, the same word as the trigger (\"Stores\"): it names the panel, so a screen reader says \"Stores, dialog\" when the focus moves in. When the panel needs no visible heading, pass aria-label to PopoverContent instead.",
+        "Apply each change at once, as the filter bar does, and say the result on the page (a role=\"status\" count). A \"Done\" in the footer only closes the panel.",
+        "Focus — moves to the first control on open and back to the trigger on Escape or Done; the trigger says aria-expanded.",
+        "Named — PopoverContent points aria-labelledby at its PopoverTitle, or uses your aria-label.",
+        "Pass-through — every other prop of Radix Popover.Content (side, align, sideOffset, onOpenAutoFocus…) goes to Radix; ref points to the panel."
+      ]
+    },
+    {
+      "name": "Sheet",
+      "category": "Overlays",
+      "storybookId": "design-system-components-overlays-sheet",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-sheet--docs",
+      "import": "import { SheetContent } from '@/components/design-system';",
+      "summary": "Modal dialog that slides in from an edge: phone menu, filters, side details.",
+      "parts": [
+        {
+          "name": "Sheet",
+          "description": "The root of a `Sheet`: holds the open state and wraps `SheetTrigger` and `SheetContent`. Leave it uncontrolled, or pass `open` and `onOpenChange` to open it from code. There is no `modal` prop: a sheet is always modal. It renders no element of its own.",
+          "import": "import { Sheet } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetTrigger",
+          "description": "The control that opens the sheet: Radix `Dialog.Trigger`, unstyled. Wrap the app's own `Button` with `asChild`, so the button stays the thing you see and focus returns to it on close.",
+          "import": "import { SheetTrigger } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetTitle",
+          "description": "The heading that names the sheet (Radix links it with `aria-labelledby`), drawn as an `<h2>` `Heading` at size `md`. Required in every sheet. It takes `tabindex=\"-1\"`, so `initialFocus=\"title\"` can land on it. Every other prop goes to the `Heading`; `ref` points to the `<h2>`.",
+          "import": "import { SheetTitle } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetDescription",
+          "description": "One optional line under the title that adds to it (Radix links it with `aria-describedby`), drawn as a `<p>` `Text` at size `md`. Leave it out when the title says it all. Every other prop goes to the `Text`; `ref` points to the `<p>`.",
+          "import": "import { SheetDescription } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetBody",
+          "description": "The part of the sheet that scrolls, between the title and the footer: the menu, the filters, the details. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { SheetBody } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetFooter",
+          "description": "The row of actions at the bottom, such as Apply and Clear for filters. It stays in sight while the body scrolls, and its buttons stack full width on a narrow screen. Every other prop goes to the `<div>`; `ref` points to it.",
+          "import": "import { SheetFooter } from '@/components/design-system';"
+        },
+        {
+          "name": "SheetClose",
+          "description": "Closes the sheet: Radix `Dialog.Close`, unstyled. Wrap the way-out `Button` in `SheetFooter` with `asChild`. `SheetContent` already draws the icon-only Close button in the corner.",
+          "import": "import { SheetClose } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "side",
+          "type": "SheetSide",
+          "required": false,
+          "description": "The edge it slides in from. `start` (the left in a left-to-right page) for a menu, `end` for filters and details, `bottom` for a few actions on a phone."
+        },
+        {
+          "name": "size",
+          "type": "SheetSize",
+          "required": false,
+          "description": "Width of a `start` or `end` sheet: `sm` 384px, `md` 560px. A `bottom` sheet takes the full width."
+        },
+        {
+          "name": "initialFocus",
+          "type": "SheetInitialFocus",
+          "required": false,
+          "description": "Where the focus goes when the sheet opens: the first control, which is right for filters, or the title, which is right for a menu of links."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the icon-only Close button. Defaults to `Close`."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "The parts: `SheetTitle`, then the optional `SheetDescription`, `SheetBody`, `SheetFooter`."
+        }
+      ],
+      "accessibility": [
+        "initialFocus — first (the first control, the default) or title (for a menu of links).",
+        "Modal, always — aria-modal is ours to add, as in Dialog; there is no modal prop.",
+        "Pass-through — every other prop of Radix Dialog.Content (onOpenAutoFocus, onEscapeKeyDown, onInteractOutside…) goes to Radix; ref points to the panel <div>."
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "category": "Overlays",
+      "storybookId": "design-system-components-overlays-tooltip",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-tooltip--docs",
+      "import": "import { TooltipContent } from '@/components/design-system';",
+      "summary": "One short hint about a control, shown while it is hovered or focused.",
+      "parts": [
+        {
+          "name": "TooltipProvider",
+          "description": "Wraps the tooltips of a subtree so they share one delay and one timer: the first takes `delayDuration` (700ms by default), the ones after it appear at once until `skipDelayDuration` passes. Every tooltip needs one above it; wrap a toolbar or a page, not each tooltip. Radix `Tooltip.Provider`; it renders no element of its own.",
+          "import": "import { TooltipProvider } from '@/components/design-system';"
+        },
+        {
+          "name": "Tooltip",
+          "description": "The root of one tooltip: holds its open state and wraps `TooltipTrigger` and `TooltipContent`. Leave it uncontrolled; `delayDuration` overrides the provider's delay for this one. Entering another trigger closes it at once. It renders no element of its own.",
+          "import": "import { Tooltip } from '@/components/design-system';"
+        },
+        {
+          "name": "TooltipTrigger",
+          "description": "The control the tooltip describes: Radix `Tooltip.Trigger`, which puts `aria-describedby` on it while the tooltip shows. Wrap a focusable control with `asChild`, such as an icon-only `Button`, never plain text. Every other prop goes to the `<button>` (or to the child with `asChild`); `ref` points to it.",
+          "import": "import { TooltipTrigger } from '@/components/design-system';"
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "accessibility": [
+        "The control keeps its own name: an icon-only Button still needs aria-label. The tooltip describes the control, it does not name it, and a screen reader reads the two in one breath."
+      ]
+    },
+    {
+      "name": "Caption",
+      "category": "Typography",
+      "storybookId": "design-system-components-typography-caption",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-caption--docs",
+      "import": "import { Caption } from '@/components/design-system';",
+      "summary": "Small supplementary text that adds context without competing for attention.",
+      "props": [
+        {
+          "name": "as",
+          "type": "CaptionElement",
+          "required": false,
+          "description": "Rendered HTML element."
+        }
+      ]
+    },
+    {
+      "name": "Heading",
+      "category": "Typography",
+      "storybookId": "design-system-components-typography-heading",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-heading--docs",
+      "import": "import { Heading } from '@/components/design-system';",
+      "summary": "Section title whose visual size is independent of its heading level.",
+      "props": [
+        {
+          "name": "level",
+          "type": "HeadingLevel",
+          "required": false,
+          "description": "Semantic heading level (1–6). Controls the rendered HTML tag."
+        },
+        {
+          "name": "size",
+          "type": "HeadingSize",
+          "required": false,
+          "description": "Typography scale variant. Independent of `level`."
+        },
+        {
+          "name": "displaySize",
+          "type": "DisplaySize",
+          "required": false,
+          "description": "When set, uses the larger display scale instead of heading scale."
+        }
+      ]
+    },
+    {
+      "name": "Label",
+      "category": "Typography",
+      "storybookId": "design-system-components-typography-label",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-label--docs",
+      "import": "import { Label } from '@/components/design-system';",
+      "summary": "Label text; with `as=\"label\"` it labels a form control and requires htmlFor.",
+      "props": [
+        {
+          "name": "size",
+          "type": "LabelSize",
+          "required": false,
+          "description": "Typography scale variant."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "'span' | 'label'",
+          "required": false
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": true,
+          "description": "Associates this label with a form input. Required when `as=\"label\"`."
+        }
+      ]
+    },
+    {
+      "name": "Text",
+      "category": "Typography",
+      "storybookId": "design-system-components-typography-text",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-text--docs",
+      "import": "import { Text } from '@/components/design-system';",
+      "summary": "Body text for standard reading material.",
+      "props": [
+        {
+          "name": "as",
+          "type": "TextElement",
+          "required": false,
+          "description": "Rendered HTML element."
+        },
+        {
+          "name": "size",
+          "type": "TextSize",
+          "required": false,
+          "description": "Typography scale variant."
+        }
+      ]
+    },
+    {
+      "name": "VisuallyHidden",
+      "category": "Utilities",
+      "storybookId": "design-system-components-utilities-visuallyhidden",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-utilities-visuallyhidden--docs",
+      "import": "import { VisuallyHidden } from '@radix-ui/react-visually-hidden';",
+      "summary": "Words screen readers read and nobody sees; Radix's own, not wrapped.",
+      "accessibility": [
+        "Keep the visible words first: add to a name, never replace it, so voice users can still say what they see (WCAG 2.5.3, Label in Name).",
+        "Announce changes with it: a VisuallyHidden with role=\"status\" that is always on the page reads out \"Loading products…\" or \"3 products\" without showing a second copy.",
+        "Never put anything focusable in it: a link or button nobody can see, but the keyboard can reach, is a trap."
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Filter Bar",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-filter-bar",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-filter-bar--docs",
+      "summary": "The controls that narrow and order a list of products: a row of room filters, a sort order, and a line that counts what is left."
+    },
+    {
+      "name": "Fit Check",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-fit-check",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-fit-check--docs",
+      "summary": "Does this product fit the space people saved? The product page compares the two, gives a clear answer, and shows the numbers behind it."
+    },
+    {
+      "name": "Footer",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-footer",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-footer--docs",
+      "summary": "The end of every page: the brand again, a sitemap of two named groups of links that are useful from anywhere, and the small print about where the prices come from."
+    },
+    {
+      "name": "Icon Toolbar",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-icon-toolbar",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-icon-toolbar--docs",
+      "summary": "A row of icon-only buttons that act on the same thing — the results — with a tooltip that names each one, and one stop in the tab order for the whole row."
+    },
+    {
+      "name": "Main Navigation",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-main-navigation",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-main-navigation--docs",
+      "summary": "The few links to the main sections of the site, with the current one marked."
+    },
+    {
+      "name": "Paginated Results",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-paginated-results",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-paginated-results--docs",
+      "summary": "A list too long for one screen, split into pages: a line that says which products are on screen, the products, and the page links underneath."
+    },
+    {
+      "name": "Product Card",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-product-card",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-card--docs",
+      "summary": "One product in a grid of results: its picture, the room and store it belongs to, its name and its price, with the whole card leading to the product page."
+    },
+    {
+      "name": "Product Details",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-product-details",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-details--docs",
+      "summary": "The top of a product page: where it sits in the catalogue, what it is, what it costs, its measurements, and the two things people do next — go to the store, or save it for later."
+    },
+    {
+      "name": "Product Page Header",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-product-page-header",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-page-header--docs",
+      "summary": "The top of a product page: the trail back through the rooms and categories, then the one page heading that names the product."
+    },
+    {
+      "name": "Site Header",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-site-header",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-site-header--docs",
+      "summary": "The band at the top of every page: the name of the site and the few main sections. On a phone the sections move behind a menu button."
+    },
+    {
+      "name": "Store Offers",
+      "group": "Page Sections",
+      "storybookId": "design-system-patterns-page-sections-store-offers",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-store-offers--docs",
+      "summary": "The same product in several stores: the price, how it gets to you, and a link to each store, cheapest first."
+    },
+    {
+      "name": "Delete Confirmation",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-delete-confirmation",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-delete-confirmation--docs",
+      "summary": "Removing one item from a list: each item has its own Delete button, an alert dialog asks once, and after the delete the focus lands somewhere that still exists."
+    },
+    {
+      "name": "Dialog Form",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-dialog-form",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-dialog-form--docs",
+      "summary": "A short form in a dialog, from the button that opens it to the confirmation after it closes: the dialog checks its own field, closes on save, gives the focus back, and only then a toast says what happened."
+    },
+    {
+      "name": "Form Validation",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-form-validation",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-form-validation--docs",
+      "summary": "A form long enough to need a list of what went wrong: each field says its own error, and a summary at the top lists every error with a link to its field."
+    },
+    {
+      "name": "Preferences",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-preferences",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-preferences--docs",
+      "summary": "A settings page where each choice applies the moment it changes: no Save button, and one quiet line that confirms what was just saved."
+    },
+    {
+      "name": "Product Search",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-product-search",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-product-search--docs",
+      "summary": "A search box above the products it finds, and what the page says after each search."
+    },
+    {
+      "name": "Remove with Undo",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-remove-with-undo",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-remove-with-undo--docs",
+      "summary": "Taking something out of a list at once, with a way back: the item goes, a toast says so, and \"Undo\" puts it back where it was."
+    },
+    {
+      "name": "Results States",
+      "group": "Tasks",
+      "storybookId": "design-system-patterns-tasks-results-states",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-results-states--docs",
+      "summary": "The four things the results area can show, and how it moves between them: loading, products, no products, and a request that failed."
+    },
+    {
+      "name": "Page Errors",
+      "group": "Pages",
+      "storybookId": "design-system-patterns-pages-page-errors",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-page-errors--docs",
+      "summary": "The whole page when there is nothing to show: a page that does not exist, and a page that broke. Each says what happened in plain words and offers a way on."
+    },
+    {
+      "name": "Page Layout",
+      "group": "Pages",
+      "storybookId": "design-system-patterns-pages-page-layout",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-page-layout--docs",
+      "summary": "The frame every page shares: the header, one main area that holds the page's own content, and the footer — with a readable width, one `h1` and the same spacing between sections everywhere."
+    },
+    {
+      "name": "Search Results Page",
+      "group": "Pages",
+      "storybookId": "design-system-patterns-pages-search-results-page",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-search-results-page--docs",
+      "summary": "The whole results page, put together from the other search patterns: the search box, the filters and sort order, the line that sums up the results, the products, and the pages."
+    },
+    {
+      "name": "Choosing Feedback",
+      "group": "Guides",
+      "storybookId": "design-system-patterns-guides-choosing-feedback",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-guides-choosing-feedback--docs",
+      "summary": "Which way to tell people something: a field error, an alert, a toast, an empty state or an alert dialog. Each one interrupts a different amount and lives in a different place."
+    }
+  ],
+  "foundations": [
+    {
+      "name": "Colour",
+      "storybookId": "design-system-foundation-colour",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-colour--core-palettes"
+    },
+    {
+      "name": "Typography",
+      "storybookId": "design-system-foundation-typography",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-typography--type-scale"
+    },
+    {
+      "name": "Spacing",
+      "storybookId": "design-system-foundation-spacing",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-spacing--semantic-spacing"
+    },
+    {
+      "name": "Size",
+      "storybookId": "design-system-foundation-size",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-size--semantic-size"
+    },
+    {
+      "name": "Aspect Ratio",
+      "storybookId": "design-system-foundation-aspect-ratio",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-aspect-ratio--semantic-aspect-ratio"
+    },
+    {
+      "name": "Radii",
+      "storybookId": "design-system-foundation-radii",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-radii--semantic-radii"
+    },
+    {
+      "name": "Border Width",
+      "storybookId": "design-system-foundation-border-width",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-border-width--semantic-border-width"
+    },
+    {
+      "name": "Shadow",
+      "storybookId": "design-system-foundation-shadow",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-shadow--semantic-shadow"
+    },
+    {
+      "name": "Layer",
+      "storybookId": "design-system-foundation-layer",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-layer--semantic-layers"
+    },
+    {
+      "name": "Focus",
+      "storybookId": "design-system-foundation-focus",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-focus--focus-ring"
+    },
+    {
+      "name": "Motion",
+      "storybookId": "design-system-foundation-motion",
+      "url": "https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-motion--semantic-motion"
+    }
+  ],
+  "tokenReference": {
+    "name": "Token Reference",
+    "storybookId": "design-system-foundation-token-reference",
+    "url": "https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-token-reference--docs",
+    "summary": "Every semantic token, with its value. Semantic tokens are the ones app code and stories read: in a CSS Module, write `var(--ds-semantic-spacing-gap-md)`, never the value itself. Use only names from this page. A name that is not here does not exist, and Stylelint rejects it."
+  }
+}

@@ -8,6 +8,7 @@ This directory houses the foundational design system components, tokens, and uti
 design-system/
 ├── index.ts         # Entry point: the app imports every component and type from here only
 ├── index.test.ts    # Every ui/ folder is re-exported by index.ts
+├── manifest.json    # Generated: the component, pattern and foundation index for agents (npm run manifest:build)
 ├── reset.css        # The reset every component is drawn on (in @layer reset); loaded first by globals.css
 ├── tokens/          # Tier 1, 2, and 3 JSON token files + Style Dictionary config
 │   ├── tier-1-definitions/    # Core literal values (do not use directly in components)

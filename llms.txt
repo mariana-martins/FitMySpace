@@ -1,0 +1,95 @@
+# FitMySpace Design System
+
+> The design system of FitMySpace, a search engine for home organisation products: 37 components, 22 recipes and 11 foundation pages, each documented with its purpose, props, accessibility notes and usage guidance.
+
+The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json
+
+## Start Here
+
+- [Introduction](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome)
+- [Contributing & Accessibility](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-contributing-accessibility--docs)
+- [Patterns Overview](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-patterns-overview--overview)
+
+## Components
+
+- [Button](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-actions-button--docs): Clickable action, or a link drawn as a button through asChild.
+- [Chip](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-actions-chip--docs): Pressed/unpressed toggle button for filters, controlled by the parent.
+- [Checkbox](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-checkbox--docs): One independent on/off choice in a form, with label, hint and error.
+- [Combobox](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-combobox--docs): Text field that suggests options while you type (ARIA editable combobox).
+- [Input](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-input--docs): Bare text input with no label of its own; in forms use TextField.
+- [RadioGroup](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-radiogroup--docs): One question with a few mutually exclusive answers, with label, hint, error.
+- [SearchField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-searchfield--docs): Complete search form: label, input with Clear, Search button, search landmark.
+- [Select](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-select--docs): Bare single-choice dropdown with no label of its own; in forms use SelectField.
+- [SelectField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-selectfield--docs): Single-choice form field: label, Select, hint and error, all linked.
+- [Switch](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-switch--docs): One setting that takes effect the moment it is flipped.
+- [Textarea](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textarea--docs): Bare multi-line text input with no label of its own; in forms use TextareaField.
+- [TextareaField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textareafield--docs): Multi-line form field: label, Textarea, hint and error, all linked.
+- [TextField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textfield--docs): Default text form field: label, Input, hint and error, all linked.
+- [Breadcrumb](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-breadcrumb--docs): Links back to every ancestor page, inside a nav landmark.
+- [Link](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-link--docs): Takes people to another page: a native a, or your router link through asChild.
+- [Pagination](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-pagination--docs): Page links for a long list, each page with its own URL.
+- [SkipLink](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-skiplink--docs): First focusable link on a page; jumps past the header to the main content.
+- [Tabs](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-tabs--docs): A few views of one subject, of the same weight, shown one at a time.
+- [Badge](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-badge--docs): Short static label for a status or category. Never interactive.
+- [Card](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-card--docs): Surface for content about one thing; compose CardMedia, Heading and Text inside.
+- [EmptyState](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-emptystate--docs): Fills an empty list or page: what happened and what to do next.
+- [Icon](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-icon--docs): Box that sizes a registry icon and decides whether assistive technology sees it.
+- [List](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-list--docs): Rows about one kind of thing, each a ListItem with start, title, description, end.
+- [PageHero](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-pagehero--docs): Opens a page: its h1, a line about the page and its first action.
+- [Skeleton](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-skeleton--docs): Pulsing placeholder that holds the shape of content while it loads.
+- [Alert](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-alert--docs): Status message in a utility colour; a polite live region by default.
+- [Toast](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-toast--docs): Brief notice of something that happened elsewhere, such as a finished save.
+- [AlertDialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-alertdialog--docs): Modal question that must be answered before going back, such as a delete.
+- [Dialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-dialog--docs): Modal window for a form, a confirmation or a long explanation.
+- [Popover](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-popover--docs): Non-modal panel of controls that belongs to the button that opened it.
+- [Sheet](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-sheet--docs): Modal dialog that slides in from an edge: phone menu, filters, side details.
+- [Tooltip](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-tooltip--docs): One short hint about a control, shown while it is hovered or focused.
+- [Caption](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-caption--docs): Small supplementary text that adds context without competing for attention.
+- [Heading](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-heading--docs): Section title whose visual size is independent of its heading level.
+- [Label](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-label--docs): Label text; with `as="label"` it labels a form control and requires htmlFor.
+- [Text](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-text--docs): Body text for standard reading material.
+- [VisuallyHidden](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-utilities-visuallyhidden--docs): Words screen readers read and nobody sees; Radix's own, not wrapped.
+
+## Patterns
+
+- [Filter Bar](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-filter-bar--docs): The controls that narrow and order a list of products: a row of room filters, a sort order, and a line that counts what is left.
+- [Fit Check](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-fit-check--docs): Does this product fit the space people saved? The product page compares the two, gives a clear answer, and shows the numbers behind it.
+- [Footer](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-footer--docs): The end of every page: the brand again, a sitemap of two named groups of links that are useful from anywhere, and the small print about where the prices come from.
+- [Icon Toolbar](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-icon-toolbar--docs): A row of icon-only buttons that act on the same thing — the results — with a tooltip that names each one, and one stop in the tab order for the whole row.
+- [Main Navigation](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-main-navigation--docs): The few links to the main sections of the site, with the current one marked.
+- [Paginated Results](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-paginated-results--docs): A list too long for one screen, split into pages: a line that says which products are on screen, the products, and the page links underneath.
+- [Product Card](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-card--docs): One product in a grid of results: its picture, the room and store it belongs to, its name and its price, with the whole card leading to the product page.
+- [Product Details](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-details--docs): The top of a product page: where it sits in the catalogue, what it is, what it costs, its measurements, and the two things people do next — go to the store, or save it for later.
+- [Product Page Header](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-product-page-header--docs): The top of a product page: the trail back through the rooms and categories, then the one page heading that names the product.
+- [Site Header](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-site-header--docs): The band at the top of every page: the name of the site and the few main sections. On a phone the sections move behind a menu button.
+- [Store Offers](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-page-sections-store-offers--docs): The same product in several stores: the price, how it gets to you, and a link to each store, cheapest first.
+- [Delete Confirmation](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-delete-confirmation--docs): Removing one item from a list: each item has its own Delete button, an alert dialog asks once, and after the delete the focus lands somewhere that still exists.
+- [Dialog Form](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-dialog-form--docs): A short form in a dialog, from the button that opens it to the confirmation after it closes: the dialog checks its own field, closes on save, gives the focus back, and only then a toast says what happened.
+- [Form Validation](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-form-validation--docs): A form long enough to need a list of what went wrong: each field says its own error, and a summary at the top lists every error with a link to its field.
+- [Preferences](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-preferences--docs): A settings page where each choice applies the moment it changes: no Save button, and one quiet line that confirms what was just saved.
+- [Product Search](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-product-search--docs): A search box above the products it finds, and what the page says after each search.
+- [Remove with Undo](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-remove-with-undo--docs): Taking something out of a list at once, with a way back: the item goes, a toast says so, and "Undo" puts it back where it was.
+- [Results States](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-tasks-results-states--docs): The four things the results area can show, and how it moves between them: loading, products, no products, and a request that failed.
+- [Page Errors](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-page-errors--docs): The whole page when there is nothing to show: a page that does not exist, and a page that broke. Each says what happened in plain words and offers a way on.
+- [Page Layout](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-page-layout--docs): The frame every page shares: the header, one main area that holds the page's own content, and the footer — with a readable width, one `h1` and the same spacing between sections everywhere.
+- [Search Results Page](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-pages-search-results-page--docs): The whole results page, put together from the other search patterns: the search box, the filters and sort order, the line that sums up the results, the products, and the pages.
+- [Choosing Feedback](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-patterns-guides-choosing-feedback--docs): Which way to tell people something: a field error, an alert, a toast, an empty state or an alert dialog. Each one interrupts a different amount and lives in a different place.
+
+## Foundations
+
+- [Colour](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-colour--core-palettes)
+- [Typography](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-typography--type-scale)
+- [Spacing](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-spacing--semantic-spacing)
+- [Size](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-size--semantic-size)
+- [Aspect Ratio](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-aspect-ratio--semantic-aspect-ratio)
+- [Radii](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-radii--semantic-radii)
+- [Border Width](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-border-width--semantic-border-width)
+- [Shadow](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-shadow--semantic-shadow)
+- [Layer](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-layer--semantic-layers)
+- [Focus](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-focus--focus-ring)
+- [Motion](https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-foundation-motion--semantic-motion)
+- [Token Reference](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-foundation-token-reference--docs): Every semantic token, with its value. Semantic tokens are the ones app code and stories read: in a CSS Module, write `var(--ds-semantic-spacing-gap-md)`, never the value itself. Use only names from this page. A name that is not here does not exist, and Stylelint rejects it.
+
+## Optional
+
+- [Changelog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-changelog--docs)
