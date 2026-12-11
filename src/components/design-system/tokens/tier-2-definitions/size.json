@@ -152,7 +152,7 @@
       "thumbnail": {
         "sm": {
           "value": "{spacing.12}",
-          "comment": "The small square placeholder, 48px: a skeleton's block, the page hero's icon circle."
+          "comment": "The small square, 48px: a skeleton circle, the page hero's icon circle."
         },
         "md": {
           "value": "{spacing.16}",
@@ -170,19 +170,19 @@
       "container": {
         "sm": {
           "value": "{size.640}",
-          "comment": "The narrowest page column, 640px: reading text on a phone."
+          "comment": "The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens."
         },
         "md": {
           "value": "{size.768}",
-          "comment": "The page column, 768px: a tablet's width."
+          "comment": "The reading column, 768px: the About page's text."
         },
         "lg": {
           "value": "{size.1024}",
-          "comment": "The desktop page column, 1024px: the Page Layout pattern's maximum width."
+          "comment": "The wide column, 1024px: the About page's wider sections, the Page Layout pattern's column."
         },
         "xl": {
           "value": "{size.1280}",
-          "comment": "The widest page column, 1280px."
+          "comment": "The app's page column, 1280px: the frame every page sits in (container.module.css)."
         }
       },
       "card-grid": {

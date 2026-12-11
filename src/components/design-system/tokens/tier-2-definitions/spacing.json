@@ -30,19 +30,19 @@
         },
         "sm": {
           "value": "{spacing.2}",
-          "comment": "The small gap, 8px: between a field and its hint, between chips in a row."
+          "comment": "The small gap, 8px: between a field's label, control and hint, between a dialog's footer buttons, between stacked toasts."
         },
         "md": {
           "value": "{spacing.3}",
-          "comment": "The default gap, 12px: between form fields in a column."
+          "comment": "The default gap, 12px: between chips in a row, between radio options in a column, between an input's icon and its text."
         },
         "lg": {
           "value": "{spacing.4}",
-          "comment": "The roomy gap, 16px: between cards in a row, between a title and its text."
+          "comment": "The roomy gap, 16px: between a title and its text, between the sections of a dialog or sheet, between a tab list and its panel."
         },
         "xl": {
           "value": "{spacing.6}",
-          "comment": "The widest gap, 24px: between sections of a page and across a grid of cards."
+          "comment": "The widest gap, 24px: across a grid of cards, between the fields of a form."
         }
       },
       "section": {
@@ -52,7 +52,7 @@
         },
         "md": {
           "value": "{spacing.10}",
-          "comment": "The space between sections, 40px: under a page hero."
+          "comment": "The space between sections, 40px: between the blocks of a page, above a page hero's actions."
         },
         "lg": {
           "value": "{spacing.16}",

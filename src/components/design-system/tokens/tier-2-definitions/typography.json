@@ -89,7 +89,7 @@
         "sm": {
           "fontSize": {
             "value": "{font.size.14}",
-            "comment": "The small body, 14px: a card's price and description, dense reading material."
+            "comment": "The small body, 14px: a card's description, a field's hint, a tooltip, dense reading material."
           },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
@@ -101,7 +101,7 @@
         "md": {
           "fontSize": {
             "value": "{font.size.16}",
-            "comment": "The text of a default-size control, 16px: a select or combobox trigger."
+            "comment": "The value inside a default-size control, 16px: an input, a textarea, a select, a combobox, at sm and md."
           },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
@@ -111,7 +111,7 @@
         "lg": {
           "fontSize": {
             "value": "{font.size.18}",
-            "comment": "The text of a large control, 18px: a large select or combobox."
+            "comment": "The value inside a large control, 18px: a large input, textarea, select or combobox."
           },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
@@ -123,7 +123,7 @@
         "lg": {
           "fontSize": {
             "value": "{font.size.16}",
-            "comment": "The largest label, 16px: a field label beside an lg control."
+            "comment": "The largest label, 16px: a field label beside an lg control, a large button, a product card's price."
           },
           "fontWeight": { "value": "{font.weight.500}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },

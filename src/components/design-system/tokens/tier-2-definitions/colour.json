@@ -9,11 +9,11 @@
           },
           "hover": {
             "value": "{colour.charcoal.50}",
-            "comment": "The surface under the pointer: an outline button's fill, a card's hover."
+            "comment": "The surface under the pointer: an outline or ghost button, a list row, a pagination page. Also the fill of a read-only field and of a card image placeholder."
           },
           "active": {
             "value": "{colour.charcoal.100}",
-            "comment": "The surface while pressed: an outline button's fill under the pointer."
+            "comment": "The surface while pressed: an outline or ghost button, a pagination page. Also the resting block of a skeleton."
           }
         },
         "brand": {
@@ -138,7 +138,7 @@
         },
         "disabled": {
           "value": "{colour.charcoal.100}",
-          "comment": "The muted fill of a disabled control: a button, an input, a chip at rest."
+          "comment": "The muted fill of a disabled control: a button, an input, a chip, a checkbox."
         },
         "inverse": {
           "value": "{colour.charcoal.800}",
@@ -171,15 +171,15 @@
         "brand": {
           "base": {
             "value": "{colour.sage.700}",
-            "comment": "The brand text: a link at rest, the current breadcrumb, the accent of an empty state or page hero."
+            "comment": "The brand text: an inline link at rest, a breadcrumb link under the pointer, the required asterisk, the icon of an empty state or page hero."
           },
           "hover": {
             "value": "{colour.sage.800}",
-            "comment": "The brand text under the pointer: a link, a chip."
+            "comment": "The brand text under the pointer: an inline link, a primary outline or ghost button. Also a chip's label at rest."
           },
           "active": {
             "value": "{colour.sage.900}",
-            "comment": "The brand text while pressed: a link, a selected option."
+            "comment": "The brand text while pressed: a primary outline or ghost button. Also the highlighted option of a select or combobox."
           }
         },
         "subtle": {
@@ -231,7 +231,7 @@
         "utility-warning": {
           "base": {
             "value": "{colour.honey.900}",
-            "comment": "The warning text: the darkest honey, readable on the pale warning fills."
+            "comment": "The warning text: the darkest honey, readable on the pale and the bright warning fills alike."
           },
           "hover": {
             "value": "{colour.honey.900}",
@@ -273,17 +273,17 @@
           },
           "hover": {
             "value": "{colour.charcoal.500}",
-            "comment": "The edge under the pointer: a breadcrumb link, a secondary button, a tab."
+            "comment": "The edge under the pointer: a secondary outline button. Also the breadcrumb separator and a pressed tab's indicator."
           },
           "active": {
             "value": "{colour.charcoal.600}",
-            "comment": "The edge while pressed: a control's border darkens under the pointer."
+            "comment": "The darker neutral edge: a field, checkbox, radio or switch under the pointer, a secondary outline button while pressed."
           }
         },
         "brand": {
           "base": {
             "value": "{colour.sage.600}",
-            "comment": "The sage edge: an outline button's border, a focused field, a selected chip."
+            "comment": "The sage edge: a primary button's border, a focused field, a chip at rest, the selected tab's indicator."
           },
           "hover": {
             "value": "{colour.sage.700}",
@@ -291,7 +291,7 @@
           },
           "active": {
             "value": "{colour.sage.800}",
-            "comment": "The sage edge while pressed."
+            "comment": "The sage edge while pressed: a primary button. Also a selected chip's border."
           }
         },
         "subtle": {
@@ -319,7 +319,7 @@
           },
           "active": {
             "value": "{colour.berry.800}",
-            "comment": "The error edge while pressed: a button's, an alert's or a toast's."
+            "comment": "The darker error edge: an error button while pressed, and the border of an error alert or toast."
           }
         },
         "utility-success": {
@@ -333,7 +333,7 @@
           },
           "active": {
             "value": "{colour.jade.800}",
-            "comment": "The success edge while pressed: a button's, an alert's or a toast's."
+            "comment": "The darker success edge: a success button while pressed, and the border of a success alert or toast."
           }
         },
         "utility-warning": {
@@ -347,7 +347,7 @@
           },
           "active": {
             "value": "{colour.honey.800}",
-            "comment": "The warning edge while pressed: a button's, an alert's or a toast's."
+            "comment": "The darker warning edge: a warning button while pressed, and the border of a warning alert or toast."
           }
         },
         "utility-information": {
@@ -361,7 +361,7 @@
           },
           "active": {
             "value": "{colour.ocean.800}",
-            "comment": "The information edge while pressed: a button's, an alert's or a toast's."
+            "comment": "The darker information edge: an information button while pressed, and the border of an information alert or toast."
           }
         },
         "transparent": {

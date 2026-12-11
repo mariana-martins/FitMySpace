@@ -22,8 +22,8 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 ### background
 
 - `--ds-semantic-colour-background-default-base`: `#ffffff`. The default surface: the page background, a card, an input's fill.
-- `--ds-semantic-colour-background-default-hover`: `#f5f5f4`. The surface under the pointer: an outline button's fill, a card's hover.
-- `--ds-semantic-colour-background-default-active`: `#e7e5e4`. The surface while pressed: an outline button's fill under the pointer.
+- `--ds-semantic-colour-background-default-hover`: `#f5f5f4`. The surface under the pointer: an outline or ghost button, a list row, a pagination page. Also the fill of a read-only field and of a card image placeholder.
+- `--ds-semantic-colour-background-default-active`: `#e7e5e4`. The surface while pressed: an outline or ghost button, a pagination page. Also the resting block of a skeleton.
 - `--ds-semantic-colour-background-brand-base`: `#335f3f`. The brand fill: the primary button, the selected chip, the checked control, the current page.
 - `--ds-semantic-colour-background-brand-hover`: `#264830`. The brand fill under the pointer, one step darker.
 - `--ds-semantic-colour-background-brand-active`: `#1a3322`. The brand fill while pressed, one step darker still.
@@ -51,7 +51,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 - `--ds-semantic-colour-background-utility-information-active`: `#1e3a8a`. The information fill while pressed: an information button.
 - `--ds-semantic-colour-background-utility-information-soft`: `#dbeafe`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
 - `--ds-semantic-colour-background-transparent`: `transparent`. No fill at all: a ghost button, so the page shows through.
-- `--ds-semantic-colour-background-disabled`: `#e7e5e4`. The muted fill of a disabled control: a button, an input, a chip at rest.
+- `--ds-semantic-colour-background-disabled`: `#e7e5e4`. The muted fill of a disabled control: a button, an input, a chip, a checkbox.
 - `--ds-semantic-colour-background-inverse`: `#292524`. The dark side of the palette: a surface for text.inverse, such as a tooltip.
 - `--ds-semantic-colour-background-scrim`: `rgba(28, 25, 23, 0.4)`. The veil over the page behind an open dialog. It dims whatever is underneath, so it is not a surface colour.
 
@@ -61,9 +61,9 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 - `--ds-semantic-colour-text-default-base`: `#1c1917`. The primary reading colour: headings, body copy, a product's name.
 - `--ds-semantic-colour-text-default-hover`: `#362f2b`. The label under the pointer: a secondary button's, a tab's.
 - `--ds-semantic-colour-text-default-active`: `#292524`. The label while pressed: a secondary button's.
-- `--ds-semantic-colour-text-brand-base`: `#335f3f`. The brand text: a link at rest, the current breadcrumb, the accent of an empty state or page hero.
-- `--ds-semantic-colour-text-brand-hover`: `#264830`. The brand text under the pointer: a link, a chip.
-- `--ds-semantic-colour-text-brand-active`: `#1a3322`. The brand text while pressed: a link, a selected option.
+- `--ds-semantic-colour-text-brand-base`: `#335f3f`. The brand text: an inline link at rest, a breadcrumb link under the pointer, the required asterisk, the icon of an empty state or page hero.
+- `--ds-semantic-colour-text-brand-hover`: `#264830`. The brand text under the pointer: an inline link, a primary outline or ghost button. Also a chip's label at rest.
+- `--ds-semantic-colour-text-brand-active`: `#1a3322`. The brand text while pressed: a primary outline or ghost button. Also the highlighted option of a select or combobox.
 - `--ds-semantic-colour-text-subtle-base`: `#44403c`. The secondary text: a hint, a description, a caption — readable but never first.
 - `--ds-semantic-colour-text-subtle-hover`: `#362f2b`. The secondary text under the pointer.
 - `--ds-semantic-colour-text-subtle-active`: `#292524`. The secondary text while pressed.
@@ -74,7 +74,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 - `--ds-semantic-colour-text-utility-success-base`: `#047857`. The success text: a success alert's words, a success badge.
 - `--ds-semantic-colour-text-utility-success-hover`: `#065f46`. The success text under the pointer.
 - `--ds-semantic-colour-text-utility-success-active`: `#064e3b`. The success text while pressed.
-- `--ds-semantic-colour-text-utility-warning-base`: `#78350f`. The warning text: the darkest honey, readable on the pale warning fills.
+- `--ds-semantic-colour-text-utility-warning-base`: `#78350f`. The warning text: the darkest honey, readable on the pale and the bright warning fills alike.
 - `--ds-semantic-colour-text-utility-warning-hover`: `#78350f`. The warning text under the pointer.
 - `--ds-semantic-colour-text-utility-warning-active`: `#78350f`. The warning text while pressed.
 - `--ds-semantic-colour-text-utility-information-base`: `#1d4ed8`. The information text: an information alert's words, an information badge.
@@ -86,26 +86,26 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 ### border
 
 - `--ds-semantic-colour-border-default-base`: `#78716c`. The quiet edge: a card, an input at rest, a dialog's frame.
-- `--ds-semantic-colour-border-default-hover`: `#57534e`. The edge under the pointer: a breadcrumb link, a secondary button, a tab.
-- `--ds-semantic-colour-border-default-active`: `#44403c`. The edge while pressed: a control's border darkens under the pointer.
-- `--ds-semantic-colour-border-brand-base`: `#437a52`. The sage edge: an outline button's border, a focused field, a selected chip.
+- `--ds-semantic-colour-border-default-hover`: `#57534e`. The edge under the pointer: a secondary outline button. Also the breadcrumb separator and a pressed tab's indicator.
+- `--ds-semantic-colour-border-default-active`: `#44403c`. The darker neutral edge: a field, checkbox, radio or switch under the pointer, a secondary outline button while pressed.
+- `--ds-semantic-colour-border-brand-base`: `#437a52`. The sage edge: a primary button's border, a focused field, a chip at rest, the selected tab's indicator.
 - `--ds-semantic-colour-border-brand-hover`: `#335f3f`. The sage edge under the pointer.
-- `--ds-semantic-colour-border-brand-active`: `#264830`. The sage edge while pressed.
+- `--ds-semantic-colour-border-brand-active`: `#264830`. The sage edge while pressed: a primary button. Also a selected chip's border.
 - `--ds-semantic-colour-border-subtle-base`: `#44403c`. Darker than border.default on purpose: a neutral edge that pairs with background.subtle. For faint dividers use border.disabled.
 - `--ds-semantic-colour-border-subtle-hover`: `#362f2b`. The neutral edge under the pointer: the secondary button.
 - `--ds-semantic-colour-border-subtle-active`: `#292524`. The neutral edge while pressed: the secondary button.
 - `--ds-semantic-colour-border-utility-error-base`: `#dc2626`. The error edge: an invalid field's border, an error button.
 - `--ds-semantic-colour-border-utility-error-hover`: `#b91c1c`. The error edge under the pointer.
-- `--ds-semantic-colour-border-utility-error-active`: `#991b1b`. The error edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-error-active`: `#991b1b`. The darker error edge: an error button while pressed, and the border of an error alert or toast.
 - `--ds-semantic-colour-border-utility-success-base`: `#059669`. The success edge: a success button's border.
 - `--ds-semantic-colour-border-utility-success-hover`: `#047857`. The success edge under the pointer.
-- `--ds-semantic-colour-border-utility-success-active`: `#065f46`. The success edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-success-active`: `#065f46`. The darker success edge: a success button while pressed, and the border of a success alert or toast.
 - `--ds-semantic-colour-border-utility-warning-base`: `#d97706`. The warning edge: a warning button's border.
 - `--ds-semantic-colour-border-utility-warning-hover`: `#b45309`. The warning edge under the pointer.
-- `--ds-semantic-colour-border-utility-warning-active`: `#92400e`. The warning edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-warning-active`: `#92400e`. The darker warning edge: a warning button while pressed, and the border of a warning alert or toast.
 - `--ds-semantic-colour-border-utility-information-base`: `#2563eb`. The information edge: an information button's border.
 - `--ds-semantic-colour-border-utility-information-hover`: `#1d4ed8`. The information edge under the pointer.
-- `--ds-semantic-colour-border-utility-information-active`: `#1e40af`. The information edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-information-active`: `#1e40af`. The darker information edge: an information button while pressed, and the border of an information alert or toast.
 - `--ds-semantic-colour-border-transparent`: `transparent`. A border that takes space but draws nothing: a ghost button keeps its size.
 - `--ds-semantic-colour-border-disabled`: `#d6d3d1`. The faintest edge: a disabled control's border, a list's divider.
 
@@ -172,7 +172,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 - `--ds-semantic-typography-body-md-font-family`: `var(--font-dm-sans, 'DM Sans'), sans-serif`
 - `--ds-semantic-typography-body-md-letter-spacing`: `0em`
 - `--ds-semantic-typography-body-md-shorthand`: `400 1rem/1.625 var(--font-dm-sans, 'DM Sans'), sans-serif`. The CSS font shorthand. It cannot carry letter spacing: set letter-spacing too.
-- `--ds-semantic-typography-body-sm-font-size`: `0.875rem`. The small body, 14px: a card's price and description, dense reading material.
+- `--ds-semantic-typography-body-sm-font-size`: `0.875rem`. The small body, 14px: a card's description, a field's hint, a tooltip, dense reading material.
 - `--ds-semantic-typography-body-sm-font-weight`: `400`
 - `--ds-semantic-typography-body-sm-line-height`: `1.5`
 - `--ds-semantic-typography-body-sm-font-family`: `var(--font-dm-sans, 'DM Sans'), sans-serif`
@@ -181,13 +181,13 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 
 ### control
 
-- `--ds-semantic-typography-control-md-font-size`: `1rem`. The text of a default-size control, 16px: a select or combobox trigger.
+- `--ds-semantic-typography-control-md-font-size`: `1rem`. The value inside a default-size control, 16px: an input, a textarea, a select, a combobox, at sm and md.
 - `--ds-semantic-typography-control-md-font-weight`: `400`
 - `--ds-semantic-typography-control-md-line-height`: `1.5`
 - `--ds-semantic-typography-control-md-font-family`: `var(--font-dm-sans, 'DM Sans'), sans-serif`
 - `--ds-semantic-typography-control-md-letter-spacing`: `0em`
 - `--ds-semantic-typography-control-md-shorthand`: `400 1rem/1.5 var(--font-dm-sans, 'DM Sans'), sans-serif`. The CSS font shorthand. It cannot carry letter spacing: set letter-spacing too.
-- `--ds-semantic-typography-control-lg-font-size`: `1.125rem`. The text of a large control, 18px: a large select or combobox.
+- `--ds-semantic-typography-control-lg-font-size`: `1.125rem`. The value inside a large control, 18px: a large input, textarea, select or combobox.
 - `--ds-semantic-typography-control-lg-font-weight`: `400`
 - `--ds-semantic-typography-control-lg-line-height`: `1.5`
 - `--ds-semantic-typography-control-lg-font-family`: `var(--font-dm-sans, 'DM Sans'), sans-serif`
@@ -196,7 +196,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 
 ### label
 
-- `--ds-semantic-typography-label-lg-font-size`: `1rem`. The largest label, 16px: a field label beside an lg control.
+- `--ds-semantic-typography-label-lg-font-size`: `1rem`. The largest label, 16px: a field label beside an lg control, a large button, a product card's price.
 - `--ds-semantic-typography-label-lg-font-weight`: `500`
 - `--ds-semantic-typography-label-lg-line-height`: `1.5`
 - `--ds-semantic-typography-label-lg-font-family`: `var(--font-dm-sans, 'DM Sans'), sans-serif`
@@ -237,15 +237,15 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 ### gap
 
 - `--ds-semantic-spacing-gap-xs`: `4px`. The tightest gap, 4px: between an icon and its label.
-- `--ds-semantic-spacing-gap-sm`: `8px`. The small gap, 8px: between a field and its hint, between chips in a row.
-- `--ds-semantic-spacing-gap-md`: `12px`. The default gap, 12px: between form fields in a column.
-- `--ds-semantic-spacing-gap-lg`: `16px`. The roomy gap, 16px: between cards in a row, between a title and its text.
-- `--ds-semantic-spacing-gap-xl`: `24px`. The widest gap, 24px: between sections of a page and across a grid of cards.
+- `--ds-semantic-spacing-gap-sm`: `8px`. The small gap, 8px: between a field's label, control and hint, between a dialog's footer buttons, between stacked toasts.
+- `--ds-semantic-spacing-gap-md`: `12px`. The default gap, 12px: between chips in a row, between radio options in a column, between an input's icon and its text.
+- `--ds-semantic-spacing-gap-lg`: `16px`. The roomy gap, 16px: between a title and its text, between the sections of a dialog or sheet, between a tab list and its panel.
+- `--ds-semantic-spacing-gap-xl`: `24px`. The widest gap, 24px: across a grid of cards, between the fields of a form.
 
 ### section
 
 - `--ds-semantic-spacing-section-sm`: `24px`. The smallest space between sections, 24px: around an empty state.
-- `--ds-semantic-spacing-section-md`: `40px`. The space between sections, 40px: under a page hero.
+- `--ds-semantic-spacing-section-md`: `40px`. The space between sections, 40px: between the blocks of a page, above a page hero's actions.
 - `--ds-semantic-spacing-section-lg`: `64px`. The generous space between sections, 64px.
 - `--ds-semantic-spacing-section-xl`: `80px`. The widest space between sections, 80px.
 
@@ -320,17 +320,17 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 
 ### thumbnail
 
-- `--ds-semantic-size-thumbnail-sm`: `48px`. The small square placeholder, 48px: a skeleton's block, the page hero's icon circle.
+- `--ds-semantic-size-thumbnail-sm`: `48px`. The small square, 48px: a skeleton circle, the page hero's icon circle.
 - `--ds-semantic-size-thumbnail-md`: `64px`. The empty state's icon circle, 64px.
 - `--ds-semantic-size-thumbnail-lg`: `96px`. The large square placeholder, 96px.
 - `--ds-semantic-size-thumbnail-xl`: `128px`. The largest square placeholder, 128px.
 
 ### container
 
-- `--ds-semantic-size-container-sm`: `640px`. The narrowest page column, 640px: reading text on a phone.
-- `--ds-semantic-size-container-md`: `768px`. The page column, 768px: a tablet's width.
-- `--ds-semantic-size-container-lg`: `1024px`. The desktop page column, 1024px: the Page Layout pattern's maximum width.
-- `--ds-semantic-size-container-xl`: `1280px`. The widest page column, 1280px.
+- `--ds-semantic-size-container-sm`: `640px`. The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens.
+- `--ds-semantic-size-container-md`: `768px`. The reading column, 768px: the About page's text.
+- `--ds-semantic-size-container-lg`: `1024px`. The wide column, 1024px: the About page's wider sections, the Page Layout pattern's column.
+- `--ds-semantic-size-container-xl`: `1280px`. The app's page column, 1280px: the frame every page sits in (container.module.css).
 
 ### card-grid
 
@@ -393,9 +393,9 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 ### surface
 
 - `--ds-semantic-radii-surface-sm`: `4px`. The corner of small flat elements: a badge, a skeleton's block.
-- `--ds-semantic-radii-surface-md`: `8px`. The corner of flat surfaces: a card, a tooltip, a skeleton.
-- `--ds-semantic-radii-surface-lg`: `12px`. The largest flat corner, 12px: for a flat surface that rounds more than a card or a tooltip.
-- `--ds-semantic-radii-surface-full`: `9999px`. A pill-shaped flat element: a rounded badge, a skeleton's pill.
+- `--ds-semantic-radii-surface-md`: `8px`. The corner of flat surfaces: a card's image, a tooltip, a skeleton block.
+- `--ds-semantic-radii-surface-lg`: `12px`. The largest flat corner, 12px: for a flat surface that rounds more than a tooltip or a card's image, as much as a card.
+- `--ds-semantic-radii-surface-full`: `9999px`. A pill or a circle on a flat element: a pill badge, a skeleton circle.
 
 ## Border Width
 

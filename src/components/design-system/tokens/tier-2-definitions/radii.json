@@ -40,15 +40,15 @@
         },
         "md": {
           "value": "{radii.md}",
-          "comment": "The corner of flat surfaces: a card, a tooltip, a skeleton."
+          "comment": "The corner of flat surfaces: a card's image, a tooltip, a skeleton block."
         },
         "lg": {
           "value": "{radii.lg}",
-          "comment": "The largest flat corner, 12px: for a flat surface that rounds more than a card or a tooltip."
+          "comment": "The largest flat corner, 12px: for a flat surface that rounds more than a tooltip or a card's image, as much as a card."
         },
         "full": {
           "value": "{radii.full}",
-          "comment": "A pill-shaped flat element: a rounded badge, a skeleton's pill."
+          "comment": "A pill or a circle on a flat element: a pill badge, a skeleton circle."
         }
       }
     }
