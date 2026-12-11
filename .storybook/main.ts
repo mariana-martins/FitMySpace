@@ -28,7 +28,12 @@ export default defineMain({
   },
   // The app's mark is the Storybook tab icon too. Storybook links the icon by its file name, so this
   // is a copy named favicon.svg, written from src/app/icon.svg by `npm run brand:icons`.
-  staticDirs: [{ from: './favicon.svg', to: '/favicon.svg' }],
+  // llms.txt (llmstxt.org) describes the design system to LLMs at the site root; it is generated
+  // by `npm run manifest:build` and CI fails when it drifts from the sources.
+  staticDirs: [
+    { from: './favicon.svg', to: '/favicon.svg' },
+    { from: '../llms.txt', to: '/llms.txt' },
+  ],
   core: {
     disableWhatsNewNotifications: isStaticBuild,
     // project.json lists the project's dependencies for Storybook's own tooling; visitors don't need it.

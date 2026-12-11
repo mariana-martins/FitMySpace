@@ -270,6 +270,11 @@ rules below are its essentials.
   `npx storybook tools docs show --id <id>` prints the same props and examples (ids from
   `npx storybook tools docs list`), and `npx storybook tools test run --changed` runs only the
   stories your uncommitted changes affect, before the full `npm run test:storybook`.
+- **Manifest and llms.txt**: `manifest.json` (the design-system root) and `llms.txt` (the repo root;
+  `staticDirs` publishes it at the Storybook site root) index every component, pattern and foundation
+  page — summary, props, accessibility lines — generated from the stories, the types files and the
+  patterns' MDX by `npm run manifest:build`. CI fails on drift (`npm run manifest:check`):
+  regenerate after changing any JSDoc, prop, story title or pattern description.
 
 ## Code style
 
