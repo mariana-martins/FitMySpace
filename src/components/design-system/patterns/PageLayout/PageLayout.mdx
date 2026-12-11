@@ -20,7 +20,7 @@ Pages built one by one drift: a slightly wider column here, two `h1`s there, sec
 ### Anatomy
 
 - `SkipLink`, then the Site Header, then `<main id="main-content">`, then the Footer.
-- A content column capped at `semantic.size.container.lg` (1024px), centred, with `semantic.spacing.inset.lg` at the sides.
+- A content column capped at `semantic.size.container.xl` (1280px), centred, shared by the header, `<main>` and the footer. Its gutter grows with the window: `semantic.spacing.inset.lg` on a phone, `section.md` from `semantic.breakpoint.sm` and `section.xl` from `semantic.breakpoint.lg` (`src/app/container.module.css`). The story keeps the phone gutter, since inline styles cannot hold a media query.
 - Inside `<main>`: the `Breadcrumb` (on pages below the top level), one `Heading` level 1, an introduction, then `<section>`s, each named by a `Heading` level 2.
 - A page that opens on its title, as the app's home, About and Recent Arrivals do, puts the `h1` and its introduction in a `PageHero`; a page of a kind, such as this room, keeps a plain `Heading`.
 - Sections are `semantic.spacing.section.md` apart.
