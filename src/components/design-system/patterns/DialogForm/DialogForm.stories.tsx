@@ -28,32 +28,14 @@ import { formText } from '../../docs';
 
 /* ---------------------------------------------------------------
  * Dialog form (pattern)
+ *
+ * Its description is in DialogForm.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Dialog Form',
-  tags: ['autodocs'],
   parameters: {
     docs: {
-      description: {
-        component:
-          'A short form in a dialog, from the button that opens it to the confirmation after it closes: the dialog checks its own field, closes on save, gives the focus back, and only then a toast says what happened.\n\n' +
-          '### When to Use\n' +
-          '- **A quick task that belongs to the page behind it:** adding a room to the list, renaming it. One to three fields.\n' +
-          '- **Not for:** a long form (give it its own page, see Form Validation), or a question with no fields (see Delete Confirmation).\n\n' +
-          '### Anatomy\n' +
-          '- A `DialogTrigger` with a `Button` — the focus returns to it when the dialog closes.\n' +
-          '- `DialogContent` (`initialFocus="first"`), `DialogTitle`, `DialogDescription`.\n' +
-          '- A `<form>` holding `DialogBody` with the `TextField`, and `DialogFooter` with Cancel (`DialogClose`) and the submit `Button`.\n' +
-          '- A `Toast` (`success`), raised after the dialog has closed, inside one `ToastProvider` and `ToastViewport` for the whole app.\n\n' +
-          '### Accessibility\n' +
-          '- **The dialog validates its own field:** an empty name keeps it open, shows the error under the field and puts the focus back in it.\n' +
-          '- **The toast waits for the dialog to close.** While a modal dialog is open, everything outside it is hidden from assistive technology, so a toast raised during the close would be announced to nobody. `onCloseAutoFocus` runs once the dialog is gone and the focus is back on the trigger: that is when the toast goes up.\n' +
-          '- **The page changes too:** the new room shows up in the list, so the toast confirms what is already visible instead of being the only proof.\n' +
-          '- **Enter submits** because the dialog body is a real `<form>`; the submit button keeps its native behaviour.\n\n' +
-          '### In the App\n' +
-          '- The dialog holds only the draft. Saving is a TanStack Query mutation; close the dialog on success, and on a failed request keep it open with an `Alert` above the field. The toast queue lives in `src/hooks/`.',
-      },
       story: { height: '420px' },
     },
   },

@@ -11,44 +11,12 @@ import { Card } from '../../ui/Card';
 
 /* ---------------------------------------------------------------
  * Results states (pattern)
+ *
+ * Its description is in ResultsStates.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Results States',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The four things the results area can show, and how it moves between them: loading, products, no products, and a request that failed.\n\n' +
-          '### What It Solves\n' +
-          'The same spot on the page has to say very different things, and each one needs its own answer: a wait (placeholders the shape of the products), a result (the grid and how many), nothing found (what to change), and a failure (what went wrong and a way to try again). People who cannot see the grid must hear every change.\n\n' +
-          '### When to Use\n' +
-          '- **Any list that loads from the network:** search results, a category, a room.\n' +
-          '- **Not for:** a short wait inside a button (keep the button and its text), or an error in what people typed (that is a field error, see Product Search).\n\n' +
-          '### Anatomy\n' +
-          '- A `<section>` named by its `Heading`, with `aria-busy="true"` while loading.\n' +
-          '- A status line — `Text` with `role="status"` — that stays on the page in every state and says what is there now.\n' +
-          '- **Loading:** `Card`s holding `Skeleton`s, laid out like the real cards.\n' +
-          '- **Products:** the grid (the Product Card pattern).\n' +
-          '- **No products:** an `EmptyState` that says what to change, with one `Button`.\n' +
-          '- **Failed:** an `Alert` (`error`, `live="assertive"`) that says what happened and what to ' +
-          'do, with a "Try again" `Button` under it.\n\n' +
-          '### Accessibility\n' +
-          '- **One status line carries the news** ("Loading products…", "16 products", "No products match these filters"). It exists before the first change, so every change is read, and the skeletons stay silent.\n' +
-          '- **A failure is an alert, not a status:** `live="assertive"` interrupts, because waiting ' +
-          'for products that will never come is worse than being interrupted. Like the status line, ' +
-          'the `Alert` is on the page from the start and empty until it has something to say: a live ' +
-          'region inserted already filled is often not read. It holds text only, so the "Try again" ' +
-          'button sits under it and not inside it.\n' +
-          '- **The button that was pressed disappears** ("Try again", "Clear filters"), so the focus moves to the section heading, at the top of what changed.\n' +
-          '- **No layout jump:** the skeleton cards take the size of the real ones, so the page does not move when the products arrive.\n\n' +
-          '### In the App\n' +
-          '- Map TanStack Query to the states: `isPending` is loading, `isError` is failed (with `refetch` behind "Try again"), and an empty `data` is no products. Show the loading state for a first load; when filters change, keep the old products, and swap them for as many placeholder cards only if the wait passes 400ms, so a quick answer never flashes a skeleton.\n' +
-          '- The search page renders the status line inside `SearchResults`, with the data it describes, so the server HTML carries the summary; the `Alert` stays mounted above the boundary that swaps the results, carried by the error boundary the failed search reports to, so its fallback is only the "Try again" button. Every search runs inside one shared transition (`SearchPendingProvider`): React keeps the old results on screen, marked `aria-busy` from the click while the status line says "Updating results…"; after 400ms (`RESULTS_PLACEHOLDER_DELAY_MS`) `SearchResults` swaps them for the same number of placeholder cards, keeping the page links under them, and if the button that was pressed went with them the status line takes the focus. On the first load the fallback shows the same line saying "Loading products…", so nothing moves when the products arrive.',
-      },
-    },
-  },
 });
 
 type ResultsState = 'loading' | 'products' | 'empty' | 'error';

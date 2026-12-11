@@ -13,39 +13,12 @@ import type { FormEvent } from 'react';
 
 /* ---------------------------------------------------------------
  * Product search (pattern)
+ *
+ * Its description is in ProductSearch.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Product Search',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A search box above the products it finds, and what the page says after each search.\n\n' +
-          '### What It Solves\n' +
-          'A search can end three ways, and each one needs its own answer:\n' +
-          '- **Products found:** the line under the search box counts them ("1 product for wire") and the list shows them.\n' +
-          '- **Nothing found:** this is not a mistake, so there is no error. A message says what to try instead, with a button to see everything again.\n' +
-          '- **The search cannot run** (a one-letter word): this is a mistake people must fix, so the search box shows an error and takes the focus back.\n\n' +
-          '### When to Use\n' +
-          '- **A page whose main job is finding products:** the home page and the results page.\n' +
-          '- **Not for:** filtering a short list already on screen (use `Chip` filters) or picking one value from a known set (use `Select`).\n\n' +
-          '### Anatomy\n' +
-          '- `SearchField` — the search landmark, its label, the Clear and Search buttons, and the query error.\n' +
-          '- A results summary — `Text` with `role="status"`, always on the page.\n' +
-          '- The results — a `List` of products, or an `EmptyState` with one way forward (`Button`).\n' +
-          '- With suggestions (second story): a `form` with `role="search"` holding a `Combobox` and a Search `Button`, in place of the `SearchField`.\n\n' +
-          '### Accessibility\n' +
-          '- **The summary is the announcement:** it sits in a live region that exists before the search, so screen readers read "0 products for sofa" without moving focus. `EmptyState` is not a live region.\n' +
-          '- **A query error is a field error:** a one-letter query is `invalid` with a message that says how to fix it, and focus returns to the field. No matches is not an error.\n' +
-          '- **Clear returns focus to the field**, so typing can start again at once.\n' +
-          '- **Suggestions never take over the field:** the focus stays in it, the arrow keys move through the suggestions, Enter on a suggestion searches for it, and Enter with none highlighted searches for what was typed.\n\n' +
-          '### In the App\n' +
-          '- The query lives in the URL (`?query=…`): the field is controlled — it follows the URL when it changes without the field (Back, the home link) — and `onSearch` pushes the new URL; emptying the field, by hand or with Clear, clears the search. The results come from TanStack Query, never from this pattern.',
-      },
-    },
-  },
 });
 
 const PRODUCTS = ['Bamboo shower caddy', 'Oak wall shelf', 'Linen storage basket', 'Wire basket'];

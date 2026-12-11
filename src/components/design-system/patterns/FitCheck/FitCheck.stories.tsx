@@ -10,34 +10,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Fit check (pattern)
+ *
+ * Its description is in FitCheck.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Fit Check',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'Does this product fit the space people saved? The product page compares the two, gives a clear answer, and shows the numbers behind it.\n\n' +
-          '### What It Solves\n' +
-          'Product sizes are hard to compare in your head, and "it fits" is only useful with the margin: a shelf that fits with 1 cm to spare may not go in at all. The answer has three steps — fits, fits only just, does not fit — and each says which measurement decided it.\n\n' +
-          '### When to Use\n' +
-          '- **A product page, once people have saved at least one space.** With no saved space, offer to add one instead of showing an answer.\n' +
-          '- **Not for:** the product grid (a short `Badge` such as "Fits your bathroom" belongs there), or measurements people are still typing (see Form Validation).\n\n' +
-          '### Anatomy\n' +
-          '- A `Heading`, then a `SelectField` to pick the saved space.\n' +
-          '- The answer — an `Alert`: `success` (fits), `warning` (less than 2 cm to spare) or `error` (does not fit), with a title that answers and a line that names the deciding measurement.\n' +
-          '- The numbers — a description list (`<dl>`) with the product, the space and the margin for width, depth and height.\n\n' +
-          '### Accessibility\n' +
-          '- **The answer is said in words**, with the icon and the colour as extras: "Does not fit: 8 cm too wide", never a red box alone.\n' +
-          '- **Changing the space announces the new answer:** the alert is a polite live region that stays on the page, so the answer is read after the choice, without moving the focus.\n' +
-          '- **The numbers are text in a description list**, so screen readers can go through them pair by pair; a minus sign is written as a word ("8 cm short"), not left to a colour.\n\n' +
-          '### In the App\n' +
-          '- The saved spaces come from the user; the product sizes come from the store data, in centimetres. Do the comparison in a plain function in `src/lib/` with its own tests, and keep the 2 cm threshold in one place.',
-      },
-    },
-  },
 });
 
 const DIMENSIONS = ['width', 'depth', 'height'] as const;

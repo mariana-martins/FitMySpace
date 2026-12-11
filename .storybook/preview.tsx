@@ -69,6 +69,13 @@ export default definePreview({
       // 'off' - skip a11y checks entirely
       test: 'error',
     },
+
+    docs: {
+      // The patterns' MDX docs pages list their stories with `<Stories />`, which keeps the
+      // `!autodocs` ones when the file has no `autodocs` tag (and an attached MDX page forbids it).
+      // The test-only copies are also `!dev`, so this keeps them off every docs page.
+      stories: { filter: (story: { tags?: string[] }) => story.tags?.includes('dev') ?? true },
+    },
   },
   addons: [addonA11y(), addonDocs(), storybookAddonPseudoStates()],
 });

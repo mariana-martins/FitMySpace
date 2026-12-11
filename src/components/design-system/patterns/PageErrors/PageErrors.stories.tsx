@@ -8,36 +8,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Page errors (pattern)
+ *
+ * Its description is in PageErrors.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Page Errors',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The whole page when there is nothing to show: a page that does not exist, and a page that broke. Each says what happened in plain words and offers a way on.\n\n' +
-          '### What It Solves\n' +
-          'An error page is a dead end unless it gives people somewhere to go. The two cases need different words: a missing page is usually an old link (send people to search), a broken page is our fault (say their things are safe and let them try again). Neither should show a technical message.\n\n' +
-          '### When to Use\n' +
-          '- **Not Found:** a URL that matches nothing, or a product that is no longer sold.\n' +
-          '- **Something Went Wrong:** an error the page could not recover from.\n' +
-          '- **Not for:** a failed list inside a working page (see Results States), or an empty result (see Product Search).\n\n' +
-          '### Anatomy\n' +
-          '- An `EmptyState` with `headingLevel={1}`: the page has nothing else, so its title is the page heading.\n' +
-          '- Not Found: a `Button` rendered as a link to search, and a `Link` to the home page.\n' +
-          '- Something Went Wrong: a "Try again" `Button`, a `Link` home, and a `Caption` with a reference people can quote to support.\n\n' +
-          '### Accessibility\n' +
-          '- **One `h1` that says what happened**, and the browser tab says it too (the page `title`), because that is what screen readers announce first on a new page.\n' +
-          '- **Plain words, no codes in the heading:** "We could not find that page", not "404". The technical detail goes in the reference line, for support.\n' +
-          '- **Every way on is a real link or button,** with a name that says where it goes.\n\n' +
-          '### In the App\n' +
-          '- Not Found is `src/app/not-found.tsx`, and it must be served with a real 404 status: keep `loading.tsx` out of `/products/[id]`, or unknown products answer 200.\n' +
-          '- Something Went Wrong is `src/app/error.tsx`: "Try again" resets the failed queries and calls `retry`. Show `error.digest` as the reference, never `error.message`.',
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

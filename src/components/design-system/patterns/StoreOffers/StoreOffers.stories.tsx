@@ -9,36 +9,12 @@ import { Card } from '../../ui/Card';
 
 /* ---------------------------------------------------------------
  * Store offers (pattern)
+ *
+ * Its description is in StoreOffers.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Store Offers',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The same product in several stores: the price, how it gets to you, and a link to each store, cheapest first.\n\n' +
-          '### What It Solves\n' +
-          'FitMySpace does not sell anything: it sends people to a store. The choice between stores is price, delivery and stock, so each offer shows those three the same way, the best price is named in words, and every link says where it goes and that it leaves the site.\n\n' +
-          '### When to Use\n' +
-          '- **A product page, under Product Details,** when the product is sold in more than one store.\n' +
-          '- **Not for:** a single store (the "View at" button in Product Details is enough), or comparing different products.\n\n' +
-          '### Anatomy\n' +
-          '- A `Heading` level 2 ("Where to buy") and a short line that says how the list is ordered.\n' +
-          '- A list (`<ul>`), each offer an outline `Card` rendered as `<li>`.\n' +
-          '- In each card: the store as a `Heading` level 3, the price (in the `heading-md` type role, like Product Details, and in the brand sage so it stands out from the black store name), the delivery as `Caption`, a `Badge` for "Lowest price" or "Out of stock", and a standalone `Link` with `opensInNewTab`.\n\n' +
-          '### Accessibility\n' +
-          '- **Each link names its store** ("View at Kmart"), so a list of links read on its own still makes sense, and `opensInNewTab` adds the arrow and "(opens in a new tab)".\n' +
-          '- **The best price is said, not only shown:** the `Badge` holds the words "Lowest price"; the order is stated in the line above the list.\n' +
-          '- **An offer out of stock stays in the list** with its badge, so people know the store has it, and its link still works for checking back.\n' +
-          '- **Store headings** let screen readers jump from offer to offer.\n\n' +
-          '### In the App\n' +
-          '- Offers come with the product from the API. Sort them in the query (in stock first, then by price), and keep the prices in cents until they are formatted.\n' +
-          '- If more stores need comparing on more columns, this list will want a `Table` component, which the design system does not have yet.',
-      },
-    },
-  },
 });
 
 interface Offer {

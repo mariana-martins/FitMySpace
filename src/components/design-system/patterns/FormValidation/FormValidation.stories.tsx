@@ -16,37 +16,12 @@ import { Link } from '../../ui/Link';
 
 /* ---------------------------------------------------------------
  * Form validation (pattern)
+ *
+ * Its description is in FormValidation.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Form Validation',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A form long enough to need a list of what went wrong: each field says its own error, and a summary at the top lists every error with a link to its field.\n\n' +
-          '### When to Use\n' +
-          '- **A form with more than a few fields**, where an error can sit below the fold: adding a room with its measurements, a delivery address.\n' +
-          '- **Not for:** one or two fields (the field error alone is enough), or settings that apply the moment they change (see Preferences).\n\n' +
-          '### Anatomy\n' +
-          '- A line that explains the asterisk, above the first field.\n' +
-          '- The error summary — an `Alert` (`error`, `live="off"`) with a heading that counts the problems and one `Link` per error. It only exists after a failed submit.\n' +
-          '- The fields — `TextField`, `SelectField`, `RadioGroup`, `TextareaField` and `Checkbox`, each with its own `invalid` and `error`.\n' +
-          '- One submit `Button` at the end.\n' +
-          '- After a successful submit, an `Alert` (`success`) under the button says what was saved, next to where people pressed. It is in the page from the start and draws nothing until then.\n\n' +
-          '### Accessibility\n' +
-          '- **Validate on submit, not while typing:** an error that appears before people finish is noise.\n' +
-          '- **Focus moves to the summary** after a failed submit. It is not a live region: focus reads it once, and a live region on top would read it twice.\n' +
-          '- **Each link focuses its field**, and each error says the field and how to fix it ("Enter the width in centimetres, from 30 to 2000"), so the summary makes sense read on its own.\n' +
-          '- **The field errors stay** under each field, linked with `aria-describedby`, for people who reach the field by Tab instead of the link.\n' +
-          '- **The success message is announced** because its `Alert` is a live region that is always mounted and only its text changes. Rendered only after the save, it would be missed.\n' +
-          '- **Required fields** carry the asterisk in their label and `required`; the line above the form says what it means.\n\n' +
-          '### In the App\n' +
-          '- Validate with the same Zod schema the server uses, and map its issues to `{ field, message }` in field order. The order of the summary is the order of the form.',
-      },
-    },
-  },
 });
 
 /* Field ids double as the targets of the summary links. */

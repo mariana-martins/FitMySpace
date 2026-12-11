@@ -1,0 +1,31 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as ProductPageHeaderStories from './ProductPageHeader.stories';
+
+<Meta of={ProductPageHeaderStories} />
+
+<Title />
+
+The top of a product page: the trail back through the rooms and categories, then the one page heading that names the product.
+
+### When to Use
+
+- **Every page deep in the hierarchy:** a product, a category inside a room.
+- **Not for:** the home page or a page one level down, where the trail would only repeat the main navigation.
+
+### Anatomy
+
+- `Breadcrumb` — Home (with `home`), then each level, ending with the current page.
+- `Heading` level 1 — the product name, the only `h1` on the page.
+
+### Accessibility
+
+- **The trail is a landmark:** `<nav aria-label="Breadcrumb">`, so screen readers can jump to it or past it.
+- **The last step is the current page:** it carries `aria-current="page"` and repeats the heading below.
+- **Long trails wrap** instead of scrolling sideways; the example sits in a narrow column to show it.
+
+### In the App
+
+- Build the trail from the product data, and wrap Next.js `<Link>` with `asChild` on each `BreadcrumbLink`.
+
+<Stories />

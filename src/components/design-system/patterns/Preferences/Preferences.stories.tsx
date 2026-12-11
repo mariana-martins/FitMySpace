@@ -11,33 +11,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Preferences (pattern)
+ *
+ * Its description is in Preferences.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Preferences',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A settings page where each choice applies the moment it changes: no Save button, and one quiet line that confirms what was just saved.\n\n' +
-          '### When to Use\n' +
-          '- **Settings that are safe to apply one by one:** notifications, the unit for measurements, the store region.\n' +
-          '- **Not for:** choices that only make sense together, or that cost something (a delivery address, a payment). Those are a form with a submit button — see Form Validation.\n\n' +
-          '### Anatomy\n' +
-          '- A page `Heading`, then one `<section>` per topic, each with its own `Heading`.\n' +
-          '- `Switch` for on/off settings, each a row of an outline `List`; `RadioGroup` for two to five options people should see at once; `SelectField` for a longer list.\n' +
-          '- A status line — `Text` with `role="status"` — under the page heading, always on the page.\n\n' +
-          '### Accessibility\n' +
-          '- **Each control says its state itself:** a switch is announced "on" or "off", a radio "selected". The status line only adds that it was saved.\n' +
-          '- **The status line is polite and short** ("Units saved: inches"). It exists before the first change, so the first change is announced too.\n' +
-          '- **Sections are named by their headings**, so screen readers can jump between them; a `Switch` group inside a section needs no `<fieldset>` of its own when the heading already names it.\n' +
-          '- **Nothing moves the focus:** people keep their place and carry on down the page.\n\n' +
-          '### In the App\n' +
-          '- Save each change as it happens (an optimistic TanStack Query mutation). If a save fails, put the control back and say so in the status line, in words that say what to do.',
-      },
-    },
-  },
 });
 
 const sectionStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: '1rem' };

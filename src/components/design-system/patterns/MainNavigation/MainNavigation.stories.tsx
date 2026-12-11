@@ -5,32 +5,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Main navigation (pattern)
+ *
+ * Its description is in MainNavigation.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Main Navigation',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The few links to the main sections of the site, with the current one marked.\n\n' +
-          '### When to Use\n' +
-          '- **The site header:** a handful of top-level sections that stay the same on every page.\n' +
-          '- **Not for:** a long list of categories (it needs a menu), or the steps back from a deep page (use the Product Page Header trail).\n\n' +
-          '### Anatomy\n' +
-          '- `<nav aria-label="Main navigation">` — the landmark.\n' +
-          '- A list (`<ul>`) of standalone `Link`s, `size="lg"`.\n' +
-          '- `aria-current="page"` on the link to the page you are on.\n\n' +
-          '### Accessibility\n' +
-          '- **A named landmark:** screen readers list it as "Main navigation" and can jump to it; give a second `<nav>` on the page a different name.\n' +
-          '- **The current page is said and seen:** `aria-current="page"` makes screen readers say "current page", and the link keeps its underline, so the state does not rest on colour.\n' +
-          '- **The list tells the count:** "list, 3 items".\n\n' +
-          '### In the App\n' +
-          '- Wrap Next.js `<Link>` with `asChild` and compare each `href` with `usePathname()`. On a phone, the same list moves into a menu (a later pattern).',
-      },
-    },
-  },
 });
 
 const NAVIGATION_ITEMS = [

@@ -9,40 +9,14 @@ import { expect } from 'storybook/test';
 
 /* ---------------------------------------------------------------
  * Page layout (pattern)
+ *
+ * Its description is in PageLayout.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Page Layout',
-  tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    docs: {
-      description: {
-        component:
-          "The frame every page shares: the header, one main area that holds the page's own content, and the footer — with a readable width, one `h1` and the same spacing between sections everywhere.\n\n" +
-          '### What It Solves\n' +
-          'Pages built one by one drift: a slightly wider column here, two `h1`s there, sections that sit closer on one page than another. A shared frame keeps the width, the outline and the rhythm the same, and gives assistive technology the landmarks it expects.\n\n' +
-          '### When to Use\n' +
-          '- **Every page of the app.** A page only decides what goes inside `<main>`.\n' +
-          '- **Not for:** a dialog or a toast, which sit on top of the page.\n\n' +
-          '### Anatomy\n' +
-          '- `SkipLink`, then the Site Header, then `<main id="main-content">`, then the Footer.\n' +
-          '- A content column capped at `semantic.size.container.lg` (1024px), centred, with `semantic.spacing.inset.lg` at the sides.\n' +
-          '- Inside `<main>`: the `Breadcrumb` (on pages below the top level), one `Heading` level 1, an introduction, then `<section>`s, each named by a `Heading` level 2.\n' +
-          "- A page that opens on its title, as the app's home, About and Recent Arrivals do, puts the `h1` and its introduction in a `PageHero`; a page of a kind, such as this room, keeps a plain `Heading`.\n" +
-          '- Sections are `semantic.spacing.section.md` apart.\n\n' +
-          '### Accessibility\n' +
-          '- **Landmarks in order:** banner (`<header>`), navigation, main, content information (`<footer>`); screen readers list them and jump between them.\n' +
-          '- **One `h1` per page,** then `h2` for each section and `h3` inside; never a level skipped for looks — the `size` prop changes the look.\n' +
-          '- **A skip link first:** `SkipLink` is the first focusable element and lands on `<main id="main-content" tabIndex={-1}>`, so one key press passes the header. Click the page and press Tab to see it.\n' +
-          '- **Readable lines:** the column cap keeps text from running across a wide screen.\n\n' +
-          '### In the App\n' +
-          '- The app composes this frame in `src/app/layout.tsx`: the `SkipLink`, a sticky header around the `Navbar` organism, `<main id="main-content" tabIndex={-1}>` and the `Footer` organism. Every page — including the not-found and error pages — renders only its content, and the loading states fall inside the frame.\n' +
-          "- The sticky header sits on `semantic.layer.sticky`, under a dialog's scrim.\n" +
-          '- If the root layout itself fails, `src/app/global-error.tsx` takes its place, with its own document and no frame.\n' +
-          '- Keep `loading.tsx` out of `/products/[id]` so a missing product still answers 404.',
-      },
-    },
   },
 });
 
