@@ -6,7 +6,10 @@
           "value": "{colour.sage.600}",
           "comment": "The default ring colour, the same sage as border.brand. A component whose background is too close to it defines its own focus-ring token in tier 3."
         },
-        "width": { "value": "{border-width.thick}" },
+        "width": {
+          "value": "{border-width.thick}",
+          "comment": "The ring's stroke width: as thick as an interactive edge, so focus reads as that outline drawn around the element."
+        },
         "offset": {
           "value": "{border-width.thick}",
           "comment": "Stroke geometry, not layout spacing: the gap matches the ring width, so it stays off the 4px spacing scale."
