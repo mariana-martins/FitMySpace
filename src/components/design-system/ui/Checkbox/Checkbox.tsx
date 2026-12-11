@@ -48,7 +48,7 @@ import type { Ref } from 'react';
  * - **Label** — a real `<label for>` built from the Typography `Label`, scaled with the box size.
  * - **Descriptions** — `aria-describedby` points to the hint, then the error.
  * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **State** — the Radix API, as in `Select`: `checked` / `defaultChecked` take `true`, `false` or `"indeterminate"`, and `onCheckedChange` receives the new state.
  * - **Pass-through** — every other prop (`name`, `value`, `id`, `aria-*`…) goes to the Radix root; `ref` points to the `<button>`.
  *

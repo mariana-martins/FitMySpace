@@ -41,7 +41,7 @@ import type { Ref } from 'react';
  * - **Sizes** — `sm`, `md`, `lg` drive the field and the label together, so they never drift apart.
  * - **Descriptions** — `aria-describedby` points to the hint, then the error, so a screen reader reads them in that order.
  * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. The message gets an icon, a screen-reader-only "Error:" prefix, and `aria-invalid` on the field.
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **Pass-through** — every other prop (`name`, `rows`, `maxLength`, `required`, `defaultValue`…) goes to the native `<textarea>`; `ref` points to it.
  *
  * ### Patterns

@@ -41,7 +41,7 @@ import type { Ref } from 'react';
  * - **Label** — a real `<label for>` built from the Typography `Label` (powered by Radix `Label`), scaled with the field size.
  * - **Descriptions** — `aria-describedby` points to the hint, then the error, then the unit, read in that order.
  * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:". No live region, because focus moves to the field on submit.
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **Required** — `required` sets the native attribute and shows a decorative asterisk.
  * - **Pass-through** — every other prop (`name`, `type`, `onChange`, `unit`, icons…) goes to the `Input`; `ref` points to the `<input>`.
  *
