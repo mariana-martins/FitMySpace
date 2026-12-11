@@ -3,30 +3,38 @@
     "size": {
       "control": {
         "xs": {
-          "value": "{spacing.8}"
+          "value": "{spacing.8}",
+          "comment": "The shortest control height, 32px: compact buttons, chips and pagination pages."
         },
         "sm": {
-          "value": "{spacing.10}"
+          "value": "{spacing.10}",
+          "comment": "The control height, 40px: the small size of buttons, inputs and tabs."
         },
         "md": {
-          "value": "{spacing.12}"
+          "value": "{spacing.12}",
+          "comment": "The control height, 48px: buttons and inputs at their default size."
         },
         "lg": {
-          "value": "{spacing.14}"
+          "value": "{spacing.14}",
+          "comment": "The tallest control height, 56px: large buttons and inputs."
         }
       },
       "icon": {
         "xs": {
-          "value": "{font.size.12}"
+          "value": "{font.size.12}",
+          "comment": "The smallest icon box, 12px: inside a badge or a checkbox."
         },
         "sm": {
-          "value": "{font.size.16}"
+          "value": "{font.size.16}",
+          "comment": "The icon box, 16px: inline with labels and body text."
         },
         "md": {
-          "value": "{font.size.20}"
+          "value": "{font.size.20}",
+          "comment": "The icon box, 20px: the default inside buttons and controls."
         },
         "lg": {
-          "value": "{font.size.24}"
+          "value": "{font.size.24}",
+          "comment": "The largest icon box, 24px: inside a brand circle such as an empty state or a page hero."
         }
       },
       "brand-mark": {
@@ -143,30 +151,38 @@
       },
       "thumbnail": {
         "sm": {
-          "value": "{spacing.12}"
+          "value": "{spacing.12}",
+          "comment": "The small square, 48px: a skeleton circle, the page hero's icon circle."
         },
         "md": {
-          "value": "{spacing.16}"
+          "value": "{spacing.16}",
+          "comment": "The empty state's icon circle, 64px."
         },
         "lg": {
-          "value": "{spacing.24}"
+          "value": "{spacing.24}",
+          "comment": "The large square placeholder, 96px."
         },
         "xl": {
-          "value": "{spacing.32}"
+          "value": "{spacing.32}",
+          "comment": "The largest square placeholder, 128px."
         }
       },
       "container": {
         "sm": {
-          "value": "{size.640}"
+          "value": "{size.640}",
+          "comment": "The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens."
         },
         "md": {
-          "value": "{size.768}"
+          "value": "{size.768}",
+          "comment": "The reading column, 768px: the About page's text."
         },
         "lg": {
-          "value": "{size.1024}"
+          "value": "{size.1024}",
+          "comment": "The wide column, 1024px: the About page's wider sections, the Page Layout pattern's column."
         },
         "xl": {
-          "value": "{size.1280}"
+          "value": "{size.1280}",
+          "comment": "The app's page column, 1280px: the frame every page sits in (container.module.css)."
         }
       },
       "card-grid": {
@@ -177,13 +193,16 @@
       },
       "dialog": {
         "sm": {
-          "value": "{size.400}"
+          "value": "{size.400}",
+          "comment": "The narrowest dialog, 400px: a short question or confirmation."
         },
         "md": {
-          "value": "{size.560}"
+          "value": "{size.560}",
+          "comment": "The dialog, 560px: a form or a medium explanation."
         },
         "lg": {
-          "value": "{size.720}"
+          "value": "{size.720}",
+          "comment": "The widest dialog, 720px: long content that would otherwise scroll."
         }
       },
       "popover": {
@@ -192,7 +211,8 @@
           "comment": "A popover holds a few controls about one thing, so it stays narrower than the smallest dialog."
         },
         "md": {
-          "value": "{size.384}"
+          "value": "{size.384}",
+          "comment": "The wider popover: room for a list of options or a short form."
         }
       },
       "sheet": {
@@ -201,7 +221,8 @@
           "comment": "A side sheet for a menu or a short list of filters: a phone's width, so the page still shows beside it on a tablet."
         },
         "md": {
-          "value": "{size.560}"
+          "value": "{size.560}",
+          "comment": "The sheet on wider screens: more room for filters, still leaving the page beside it."
         }
       },
       "listbox": {

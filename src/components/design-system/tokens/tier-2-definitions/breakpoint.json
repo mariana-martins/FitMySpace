@@ -6,13 +6,16 @@
         "comment": "Below this width the layout is narrow (phones): dialogs and toasts span the screen. The app's layout switches at these steps too."
       },
       "md": {
-        "value": "{size.768}"
+        "value": "{size.768}",
+        "comment": "The tablet step (768px): the filter bar switches to its roomier layout here."
       },
       "lg": {
-        "value": "{size.1024}"
+        "value": "{size.1024}",
+        "comment": "The desktop step (1024px): the page column switches to its wide layout here."
       },
       "xl": {
-        "value": "{size.1280}"
+        "value": "{size.1280}",
+        "comment": "The widest step (1280px): the grid of cards gains its widest columns here."
       }
     }
   }

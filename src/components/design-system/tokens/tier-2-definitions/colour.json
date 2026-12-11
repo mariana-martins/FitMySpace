@@ -3,14 +3,32 @@
     "colour": {
       "background": {
         "default": {
-          "base": { "value": "{colour.white}" },
-          "hover": { "value": "{colour.charcoal.50}" },
-          "active": { "value": "{colour.charcoal.100}" }
+          "base": {
+            "value": "{colour.white}",
+            "comment": "The default surface: the page background, a card, an input's fill."
+          },
+          "hover": {
+            "value": "{colour.charcoal.50}",
+            "comment": "The surface under the pointer: an outline or ghost button, a list row, a pagination page. Also the fill of a read-only field and of a card image placeholder."
+          },
+          "active": {
+            "value": "{colour.charcoal.100}",
+            "comment": "The surface while pressed: an outline or ghost button, a pagination page. Also the resting block of a skeleton."
+          }
         },
         "brand": {
-          "base": { "value": "{colour.sage.700}" },
-          "hover": { "value": "{colour.sage.800}" },
-          "active": { "value": "{colour.sage.900}" },
+          "base": {
+            "value": "{colour.sage.700}",
+            "comment": "The brand fill: the primary button, the selected chip, the checked control, the current page."
+          },
+          "hover": {
+            "value": "{colour.sage.800}",
+            "comment": "The brand fill under the pointer, one step darker."
+          },
+          "active": {
+            "value": "{colour.sage.900}",
+            "comment": "The brand fill while pressed, one step darker still."
+          },
           "soft": {
             "value": "{colour.sage.100}",
             "comment": "Pale tint for quiet surfaces: a soft Badge, a Chip at rest. Pair it with the matching text colour."
@@ -29,33 +47,60 @@
             "value": "{colour.charcoal.600}",
             "comment": "Neutral dark fill (e.g. the secondary Button), not a faint surface: \"subtle\" means low-chroma, not low-contrast."
           },
-          "hover": { "value": "{colour.charcoal.700}" },
-          "active": { "value": "{colour.charcoal.800}" },
+          "hover": {
+            "value": "{colour.charcoal.700}",
+            "comment": "The neutral dark fill under the pointer: the secondary button."
+          },
+          "active": {
+            "value": "{colour.charcoal.800}",
+            "comment": "The neutral dark fill while pressed: the secondary button."
+          },
           "soft": {
             "value": "{colour.charcoal.100}",
             "comment": "Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour."
           }
         },
         "utility-error": {
-          "base": { "value": "{colour.berry.700}" },
-          "hover": { "value": "{colour.berry.800}" },
-          "active": { "value": "{colour.berry.900}" },
+          "base": {
+            "value": "{colour.berry.700}",
+            "comment": "The error fill: a fill error badge, an error button, an error alert."
+          },
+          "hover": {
+            "value": "{colour.berry.800}",
+            "comment": "The error fill under the pointer: an error button."
+          },
+          "active": {
+            "value": "{colour.berry.900}",
+            "comment": "The error fill while pressed: an error button."
+          },
           "soft": {
             "value": "{colour.berry.100}",
             "comment": "Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour."
           }
         },
         "utility-success": {
-          "base": { "value": "{colour.jade.700}" },
-          "hover": { "value": "{colour.jade.800}" },
-          "active": { "value": "{colour.jade.900}" },
+          "base": {
+            "value": "{colour.jade.700}",
+            "comment": "The success fill: a fill success badge, a success button, a success alert."
+          },
+          "hover": {
+            "value": "{colour.jade.800}",
+            "comment": "The success fill under the pointer: a success button."
+          },
+          "active": {
+            "value": "{colour.jade.900}",
+            "comment": "The success fill while pressed: a success button."
+          },
           "soft": {
             "value": "{colour.jade.100}",
             "comment": "Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour."
           }
         },
         "utility-warning": {
-          "base": { "value": "{colour.honey.400}" },
+          "base": {
+            "value": "{colour.honey.400}",
+            "comment": "The warning fill: a fill warning badge, a warning button, a warning alert."
+          },
           "hover": {
             "value": "{colour.honey.300}",
             "comment": "Lighter, not darker: the text is already the darkest honey (900), so darker hover/active backgrounds fail 4.5:1."
@@ -70,16 +115,31 @@
           }
         },
         "utility-information": {
-          "base": { "value": "{colour.ocean.700}" },
-          "hover": { "value": "{colour.ocean.800}" },
-          "active": { "value": "{colour.ocean.900}" },
+          "base": {
+            "value": "{colour.ocean.700}",
+            "comment": "The information fill: a fill information badge, an information button, an information alert."
+          },
+          "hover": {
+            "value": "{colour.ocean.800}",
+            "comment": "The information fill under the pointer: an information button."
+          },
+          "active": {
+            "value": "{colour.ocean.900}",
+            "comment": "The information fill while pressed: an information button."
+          },
           "soft": {
             "value": "{colour.ocean.100}",
             "comment": "Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour."
           }
         },
-        "transparent": { "value": "{colour.transparent}" },
-        "disabled": { "value": "{colour.charcoal.100}" },
+        "transparent": {
+          "value": "{colour.transparent}",
+          "comment": "No fill at all: a ghost button, so the page shows through."
+        },
+        "disabled": {
+          "value": "{colour.charcoal.100}",
+          "comment": "The muted fill of a disabled control: a button, an input, a chip, a checkbox."
+        },
         "inverse": {
           "value": "{colour.charcoal.800}",
           "comment": "The dark side of the palette: a surface for text.inverse, such as a tooltip."
@@ -90,94 +150,238 @@
         }
       },
       "text": {
-        "inverse": { "value": "{colour.white}" },
+        "inverse": {
+          "value": "{colour.white}",
+          "comment": "The text on dark or brand fills: a primary button's label, a tooltip's words."
+        },
         "default": {
-          "base": { "value": "{colour.charcoal.900}" },
-          "hover": { "value": "{colour.charcoal.700}" },
-          "active": { "value": "{colour.charcoal.800}" }
+          "base": {
+            "value": "{colour.charcoal.900}",
+            "comment": "The primary reading colour: headings, body copy, a product's name."
+          },
+          "hover": {
+            "value": "{colour.charcoal.700}",
+            "comment": "The label under the pointer: a secondary button's, a tab's."
+          },
+          "active": {
+            "value": "{colour.charcoal.800}",
+            "comment": "The label while pressed: a secondary button's."
+          }
         },
         "brand": {
-          "base": { "value": "{colour.sage.700}" },
-          "hover": { "value": "{colour.sage.800}" },
-          "active": { "value": "{colour.sage.900}" }
+          "base": {
+            "value": "{colour.sage.700}",
+            "comment": "The brand text: an inline link at rest, a breadcrumb link under the pointer, the required asterisk, the icon of an empty state or page hero."
+          },
+          "hover": {
+            "value": "{colour.sage.800}",
+            "comment": "The brand text under the pointer: an inline link, a primary outline or ghost button. Also a chip's label at rest."
+          },
+          "active": {
+            "value": "{colour.sage.900}",
+            "comment": "The brand text while pressed: a primary outline or ghost button. Also the highlighted option of a select or combobox."
+          }
         },
         "subtle": {
-          "base": { "value": "{colour.charcoal.600}" },
-          "hover": { "value": "{colour.charcoal.700}" },
-          "active": { "value": "{colour.charcoal.800}" },
+          "base": {
+            "value": "{colour.charcoal.600}",
+            "comment": "The secondary text: a hint, a description, a caption — readable but never first."
+          },
+          "hover": {
+            "value": "{colour.charcoal.700}",
+            "comment": "The secondary text under the pointer."
+          },
+          "active": {
+            "value": "{colour.charcoal.800}",
+            "comment": "The secondary text while pressed."
+          },
           "disabled": {
             "value": "{colour.charcoal.500}",
             "comment": "Secondary text that must stay readable on a disabled field (e.g. an Input unit)."
           }
         },
         "utility-error": {
-          "base": { "value": "{colour.berry.700}" },
-          "hover": { "value": "{colour.berry.800}" },
-          "active": { "value": "{colour.berry.900}" }
+          "base": {
+            "value": "{colour.berry.700}",
+            "comment": "The error text: a field's error message, an error alert's words, an error badge."
+          },
+          "hover": {
+            "value": "{colour.berry.800}",
+            "comment": "The error text under the pointer."
+          },
+          "active": {
+            "value": "{colour.berry.900}",
+            "comment": "The error text while pressed."
+          }
         },
         "utility-success": {
-          "base": { "value": "{colour.jade.700}" },
-          "hover": { "value": "{colour.jade.800}" },
-          "active": { "value": "{colour.jade.900}" }
+          "base": {
+            "value": "{colour.jade.700}",
+            "comment": "The success text: a success alert's words, a success badge."
+          },
+          "hover": {
+            "value": "{colour.jade.800}",
+            "comment": "The success text under the pointer."
+          },
+          "active": {
+            "value": "{colour.jade.900}",
+            "comment": "The success text while pressed."
+          }
         },
         "utility-warning": {
-          "base": { "value": "{colour.honey.900}" },
-          "hover": { "value": "{colour.honey.900}" },
-          "active": { "value": "{colour.honey.900}" }
+          "base": {
+            "value": "{colour.honey.900}",
+            "comment": "The warning text: the darkest honey, readable on the pale and the bright warning fills alike."
+          },
+          "hover": {
+            "value": "{colour.honey.900}",
+            "comment": "The warning text under the pointer."
+          },
+          "active": {
+            "value": "{colour.honey.900}",
+            "comment": "The warning text while pressed."
+          }
         },
         "utility-information": {
-          "base": { "value": "{colour.ocean.700}" },
-          "hover": { "value": "{colour.ocean.800}" },
-          "active": { "value": "{colour.ocean.900}" }
+          "base": {
+            "value": "{colour.ocean.700}",
+            "comment": "The information text: an information alert's words, an information badge."
+          },
+          "hover": {
+            "value": "{colour.ocean.800}",
+            "comment": "The information text under the pointer."
+          },
+          "active": {
+            "value": "{colour.ocean.900}",
+            "comment": "The information text while pressed."
+          }
         },
-        "placeholder": { "value": "{colour.charcoal.400}" },
-        "disabled": { "value": "{colour.charcoal.300}" }
+        "placeholder": {
+          "value": "{colour.charcoal.400}",
+          "comment": "The example text inside an empty field: it disappears when the person types."
+        },
+        "disabled": {
+          "value": "{colour.charcoal.300}",
+          "comment": "The label of a disabled control: below the contrast minimum on purpose, since WCAG exempts disabled controls."
+        }
       },
       "border": {
         "default": {
-          "base": { "value": "{colour.charcoal.400}" },
-          "hover": { "value": "{colour.charcoal.500}" },
-          "active": { "value": "{colour.charcoal.600}" }
+          "base": {
+            "value": "{colour.charcoal.400}",
+            "comment": "The quiet edge: a card, an input at rest, a dialog's frame."
+          },
+          "hover": {
+            "value": "{colour.charcoal.500}",
+            "comment": "The edge under the pointer: a secondary outline button. Also the breadcrumb separator and a pressed tab's indicator."
+          },
+          "active": {
+            "value": "{colour.charcoal.600}",
+            "comment": "The darker neutral edge: a field, checkbox, radio or switch under the pointer, a secondary outline button while pressed."
+          }
         },
         "brand": {
-          "base": { "value": "{colour.sage.600}" },
-          "hover": { "value": "{colour.sage.700}" },
-          "active": { "value": "{colour.sage.800}" }
+          "base": {
+            "value": "{colour.sage.600}",
+            "comment": "The sage edge: a primary button's border, a focused field, a chip at rest, the selected tab's indicator."
+          },
+          "hover": {
+            "value": "{colour.sage.700}",
+            "comment": "The sage edge under the pointer."
+          },
+          "active": {
+            "value": "{colour.sage.800}",
+            "comment": "The sage edge while pressed: a primary button. Also a selected chip's border."
+          }
         },
         "subtle": {
           "base": {
             "value": "{colour.charcoal.600}",
             "comment": "Darker than border.default on purpose: a neutral edge that pairs with background.subtle. For faint dividers use border.disabled."
           },
-          "hover": { "value": "{colour.charcoal.700}" },
-          "active": { "value": "{colour.charcoal.800}" }
+          "hover": {
+            "value": "{colour.charcoal.700}",
+            "comment": "The neutral edge under the pointer: the secondary button."
+          },
+          "active": {
+            "value": "{colour.charcoal.800}",
+            "comment": "The neutral edge while pressed: the secondary button."
+          }
         },
         "utility-error": {
-          "base": { "value": "{colour.berry.600}" },
-          "hover": { "value": "{colour.berry.700}" },
-          "active": { "value": "{colour.berry.800}" }
+          "base": {
+            "value": "{colour.berry.600}",
+            "comment": "The error edge: an invalid field's border, an error button."
+          },
+          "hover": {
+            "value": "{colour.berry.700}",
+            "comment": "The error edge under the pointer."
+          },
+          "active": {
+            "value": "{colour.berry.800}",
+            "comment": "The darker error edge: an error button while pressed, and the border of an error alert or toast."
+          }
         },
         "utility-success": {
-          "base": { "value": "{colour.jade.600}" },
-          "hover": { "value": "{colour.jade.700}" },
-          "active": { "value": "{colour.jade.800}" }
+          "base": {
+            "value": "{colour.jade.600}",
+            "comment": "The success edge: a success button's border."
+          },
+          "hover": {
+            "value": "{colour.jade.700}",
+            "comment": "The success edge under the pointer."
+          },
+          "active": {
+            "value": "{colour.jade.800}",
+            "comment": "The darker success edge: a success button while pressed, and the border of a success alert or toast."
+          }
         },
         "utility-warning": {
-          "base": { "value": "{colour.honey.600}" },
-          "hover": { "value": "{colour.honey.700}" },
-          "active": { "value": "{colour.honey.800}" }
+          "base": {
+            "value": "{colour.honey.600}",
+            "comment": "The warning edge: a warning button's border."
+          },
+          "hover": {
+            "value": "{colour.honey.700}",
+            "comment": "The warning edge under the pointer."
+          },
+          "active": {
+            "value": "{colour.honey.800}",
+            "comment": "The darker warning edge: a warning button while pressed, and the border of a warning alert or toast."
+          }
         },
         "utility-information": {
-          "base": { "value": "{colour.ocean.600}" },
-          "hover": { "value": "{colour.ocean.700}" },
-          "active": { "value": "{colour.ocean.800}" }
+          "base": {
+            "value": "{colour.ocean.600}",
+            "comment": "The information edge: an information button's border."
+          },
+          "hover": {
+            "value": "{colour.ocean.700}",
+            "comment": "The information edge under the pointer."
+          },
+          "active": {
+            "value": "{colour.ocean.800}",
+            "comment": "The darker information edge: an information button while pressed, and the border of an information alert or toast."
+          }
         },
-        "transparent": { "value": "{colour.transparent}" },
-        "disabled": { "value": "{colour.charcoal.200}" }
+        "transparent": {
+          "value": "{colour.transparent}",
+          "comment": "A border that takes space but draws nothing: a ghost button keeps its size."
+        },
+        "disabled": {
+          "value": "{colour.charcoal.200}",
+          "comment": "The faintest edge: a disabled control's border, a list's divider."
+        }
       },
       "halo": {
-        "brand": { "value": "{colour.sage.100}" },
-        "utility-error": { "value": "{colour.berry.100}" }
+        "brand": {
+          "value": "{colour.sage.100}",
+          "comment": "The soft sage ring around a focused field, drawn with box-shadow."
+        },
+        "utility-error": {
+          "value": "{colour.berry.100}",
+          "comment": "The soft ring around an invalid field, in place of the brand halo."
+        }
       }
     }
   }

@@ -2,21 +2,54 @@
   "semantic": {
     "radii": {
       "interactive": {
-        "sm": { "value": "{radii.sm}" },
-        "md": { "value": "{radii.md}" },
-        "lg": { "value": "{radii.lg}" },
-        "full": { "value": "{radii.full}" }
+        "sm": {
+          "value": "{radii.sm}",
+          "comment": "The corner of small interactive elements: a checkbox's box, a tab, a breadcrumb's link."
+        },
+        "md": {
+          "value": "{radii.md}",
+          "comment": "The corner of default controls: a button, a pagination page, the skip link."
+        },
+        "lg": {
+          "value": "{radii.lg}",
+          "comment": "The corner of text fields: an input, a select, a textarea."
+        },
+        "full": {
+          "value": "{radii.full}",
+          "comment": "A pill or a circle: a chip, a switch's track, a radio's circle."
+        }
       },
       "container": {
-        "sm": { "value": "{radii.md}" },
-        "md": { "value": "{radii.lg}" },
-        "lg": { "value": "{radii.xl}" }
+        "sm": {
+          "value": "{radii.md}",
+          "comment": "The corner of the smallest panel: an alert."
+        },
+        "md": {
+          "value": "{radii.lg}",
+          "comment": "The corner of content panels: a card, a list, a popover, a toast."
+        },
+        "lg": {
+          "value": "{radii.xl}",
+          "comment": "The corner of large overlays: a dialog, an alert dialog, a sheet."
+        }
       },
       "surface": {
-        "sm": { "value": "{radii.sm}" },
-        "md": { "value": "{radii.md}" },
-        "lg": { "value": "{radii.lg}" },
-        "full": { "value": "{radii.full}" }
+        "sm": {
+          "value": "{radii.sm}",
+          "comment": "The corner of small flat elements: a badge, a skeleton's block."
+        },
+        "md": {
+          "value": "{radii.md}",
+          "comment": "The corner of flat surfaces: a card's image, a tooltip, a skeleton block."
+        },
+        "lg": {
+          "value": "{radii.lg}",
+          "comment": "The largest flat corner, 12px: for a flat surface that rounds more than a tooltip or a card's image, as much as a card."
+        },
+        "full": {
+          "value": "{radii.full}",
+          "comment": "A pill or a circle on a flat element: a pill badge, a skeleton circle."
+        }
       }
     }
   }
