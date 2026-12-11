@@ -12,7 +12,7 @@ describe('Foundation tokens — query', () => {
       name: '--ds-semantic-spacing-inset-md',
       path: ['semantic', 'spacing', 'inset', 'md'],
       value: '16px',
-      comment: null,
+      comment: 'The default inner padding, 16px: a card, a dialog, an alert, a toast.',
     });
   });
 

@@ -2,29 +2,80 @@
   "semantic": {
     "spacing": {
       "inset": {
-        "xs": { "value": "{spacing.1}" },
-        "sm": { "value": "{spacing.2}" },
-        "md": { "value": "{spacing.4}" },
-        "lg": { "value": "{spacing.6}" },
-        "xl": { "value": "{spacing.8}" }
+        "xs": {
+          "value": "{spacing.1}",
+          "comment": "The tightest inner padding, 4px: a link, a breadcrumb's crumb, a small button."
+        },
+        "sm": {
+          "value": "{spacing.2}",
+          "comment": "Inner padding, 8px: a badge, a tooltip, the skip link."
+        },
+        "md": {
+          "value": "{spacing.4}",
+          "comment": "The default inner padding, 16px: a card, a dialog, an alert, a toast."
+        },
+        "lg": {
+          "value": "{spacing.6}",
+          "comment": "Roomy inner padding, 24px: a large panel such as a dialog or a sheet."
+        },
+        "xl": {
+          "value": "{spacing.8}",
+          "comment": "The roomiest inner padding, 32px: a card or a sheet with a generous frame."
+        }
       },
       "gap": {
-        "xs": { "value": "{spacing.1}" },
-        "sm": { "value": "{spacing.2}" },
-        "md": { "value": "{spacing.3}" },
-        "lg": { "value": "{spacing.4}" },
-        "xl": { "value": "{spacing.6}" }
+        "xs": {
+          "value": "{spacing.1}",
+          "comment": "The tightest gap, 4px: between an icon and its label."
+        },
+        "sm": {
+          "value": "{spacing.2}",
+          "comment": "The small gap, 8px: between a field and its hint, between chips in a row."
+        },
+        "md": {
+          "value": "{spacing.3}",
+          "comment": "The default gap, 12px: between form fields in a column."
+        },
+        "lg": {
+          "value": "{spacing.4}",
+          "comment": "The roomy gap, 16px: between cards in a row, between a title and its text."
+        },
+        "xl": {
+          "value": "{spacing.6}",
+          "comment": "The widest gap, 24px: between sections of a page and across a grid of cards."
+        }
       },
       "section": {
-        "sm": { "value": "{spacing.6}" },
-        "md": { "value": "{spacing.10}" },
-        "lg": { "value": "{spacing.16}" },
-        "xl": { "value": "{spacing.20}" }
+        "sm": {
+          "value": "{spacing.6}",
+          "comment": "The smallest space between sections, 24px: around an empty state."
+        },
+        "md": {
+          "value": "{spacing.10}",
+          "comment": "The space between sections, 40px: under a page hero."
+        },
+        "lg": {
+          "value": "{spacing.16}",
+          "comment": "The generous space between sections, 64px."
+        },
+        "xl": {
+          "value": "{spacing.20}",
+          "comment": "The widest space between sections, 80px."
+        }
       },
       "control": {
-        "sm": { "value": "{spacing.3}" },
-        "md": { "value": "{spacing.4}" },
-        "lg": { "value": "{spacing.5}" }
+        "sm": {
+          "value": "{spacing.3}",
+          "comment": "The side padding of a small control, 12px: a chip, a badge, a tab."
+        },
+        "md": {
+          "value": "{spacing.4}",
+          "comment": "The side padding of a default control, 16px: an input, a select."
+        },
+        "lg": {
+          "value": "{spacing.5}",
+          "comment": "The side padding of a large control, 20px: a large input or select."
+        }
       }
     }
   }
