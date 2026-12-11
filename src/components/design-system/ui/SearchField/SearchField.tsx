@@ -45,7 +45,7 @@ import type { SearchFieldProps } from './SearchField.types';
  * - **Controlled or uncontrolled** — `value` / `onValueChange` or `defaultValue`, through Radix `useControllableState`.
  * - **Mobile keyboards** — `type="search"` and `enterKeyHint="search"` show a Search key; Enter submits.
  * - **Errors** — the `TextField` pattern: TypeScript requires an `error` message whenever `invalid` is `true`; the field gets `aria-invalid` and the error style, and the message, prefixed with a screen-reader-only "Error:", is linked after the hint.
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **3 sizes** — `sm`, `md` and `lg`, the `Input` and `Button` heights, so the field and its button always line up.
  * - **Pass-through** — every other `<form>` prop (`action`, `method`, `onSubmit`…) goes to the `<form>`; `ref` points to the search `<input>`.
  *

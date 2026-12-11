@@ -61,7 +61,7 @@ function nextEnabledIndex(options: ComboboxOption[], from: number, step: 1 | -1)
  * - **Keyboard** — ArrowDown and ArrowUp move and wrap, skipping disabled options; Alt+ArrowDown opens without moving; Enter picks; Escape closes, then clears.
  * - **Announced** — the number of suggestions, or the empty message, through a `role="status"` line (`formatResultCount` for other words).
  * - **Positioned by Radix Popover** — in a portal on the floating layer, as wide as the field, kept on screen; a click outside closes it.
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **Pass-through** — every other `<input>` prop (`name`, `required`, `placeholder`…) goes to the input, through `TextField`; `ref` points to the `<input>`.
  *
  * ### Patterns

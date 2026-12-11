@@ -47,7 +47,7 @@ const RadioGroupSizeContext = createContext<RadioGroupSize>('md');
  * - **State** — the Radix API, as in `Select`: `value` / `defaultValue` and `onValueChange`.
  * - **Labels** — the group is named by its visible label (`aria-labelledby`); each option has a real `<label for>`, and an optional `hint` per option is linked with `aria-describedby`.
  * - **Required and errors** — `aria-required` and `aria-invalid` sit on the group, as MDN asks. TypeScript enforces the `error` message, prefixed with a screen-reader-only "Error:".
- * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : {})}`.
+ * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **Variants and sizes** — `primary` (brand) and `secondary` (neutral) checked colours, and 3 sizes, both shared with `Checkbox`.
  * - **Pass-through** — every other prop of Radix `RadioGroup.Root` (`name`, `required`, `disabled`, `defaultValue`…) goes to Radix; `ref` points to the group `<div>`.
  *
