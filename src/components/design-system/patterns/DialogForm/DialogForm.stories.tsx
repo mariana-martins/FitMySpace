@@ -85,7 +85,7 @@ function AddRoomDialog() {
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
+          gap: 'var(--ds-semantic-spacing-gap-lg)',
           width: '24rem',
           maxWidth: '100%',
         }}

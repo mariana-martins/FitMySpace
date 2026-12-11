@@ -22,7 +22,7 @@ const meta = preview.meta({
 
 const columnStyle: CSSProperties = {
   width: '100%',
-  maxWidth: 'var(--ds-semantic-size-container-lg)',
+  maxWidth: 'var(--ds-semantic-size-container-xl)',
   marginInline: 'auto',
   paddingInline: 'var(--ds-semantic-spacing-inset-lg)',
   boxSizing: 'border-box',
@@ -50,7 +50,7 @@ function RoomPage() {
 
       <main
         id="main-content"
-        style={{ ...columnStyle, paddingBlock: 'var(--ds-semantic-spacing-section-sm)' }}
+        style={{ ...columnStyle, paddingBlock: 'var(--ds-semantic-spacing-inset-xl)' }}
       >
         <div
           style={{
@@ -59,7 +59,13 @@ function RoomPage() {
             gap: 'var(--ds-semantic-spacing-section-md)',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--ds-semantic-spacing-gap-md)',
+            }}
+          >
             <Breadcrumb>
               <BreadcrumbItem>
                 <BreadcrumbLink href="#home" home>
@@ -86,7 +92,11 @@ function RoomPage() {
 
           <section
             aria-labelledby="popular-heading"
-            style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--ds-semantic-spacing-gap-lg)',
+            }}
           >
             <Heading id="popular-heading" level={2} size="md" style={{ margin: 0 }}>
               Popular in bathrooms
@@ -96,7 +106,11 @@ function RoomPage() {
 
           <section
             aria-labelledby="spaces-heading"
-            style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--ds-semantic-spacing-gap-lg)',
+            }}
           >
             <Heading id="spaces-heading" level={2} size="md" style={{ margin: 0 }}>
               Your saved spaces
@@ -127,7 +141,7 @@ function RoomPage() {
 
 /**
  * A whole room page: header, breadcrumb, one heading, two sections and the footer, in one column
- * capped at 1024px.
+ * capped at 1280px, as the app's is.
  */
 export const PageLayout = meta.story({
   name: 'Room Page (A11y)',

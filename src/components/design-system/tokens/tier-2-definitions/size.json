@@ -178,11 +178,11 @@
         },
         "lg": {
           "value": "{size.1024}",
-          "comment": "The wide column, 1024px: the About page's wider sections, the Page Layout pattern's column."
+          "comment": "The wide column, 1024px: the About page's wider sections."
         },
         "xl": {
           "value": "{size.1280}",
-          "comment": "The app's page column, 1280px: the frame every page sits in (container.module.css)."
+          "comment": "The app's page column, 1280px: the frame every page sits in (container.module.css) and the Page Layout pattern's column."
         }
       },
       "card-grid": {

@@ -132,7 +132,7 @@ function AddRoomForm() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         width: '28rem',
         maxWidth: '100%',
       }}
@@ -154,7 +154,7 @@ function AddRoomForm() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.25rem',
+              gap: 'var(--ds-semantic-spacing-gap-xs)',
               margin: 0,
               padding: 0,
               listStyle: 'none',
