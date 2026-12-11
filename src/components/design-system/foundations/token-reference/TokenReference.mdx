@@ -21,98 +21,98 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 
 ### background
 
-- `--ds-semantic-colour-background-default-base`: `#ffffff`
-- `--ds-semantic-colour-background-default-hover`: `#f5f5f4`
-- `--ds-semantic-colour-background-default-active`: `#e7e5e4`
-- `--ds-semantic-colour-background-brand-base`: `#335f3f`
-- `--ds-semantic-colour-background-brand-hover`: `#264830`
-- `--ds-semantic-colour-background-brand-active`: `#1a3322`
+- `--ds-semantic-colour-background-default-base`: `#ffffff`. The default surface: the page background, a card, an input's fill.
+- `--ds-semantic-colour-background-default-hover`: `#f5f5f4`. The surface under the pointer: an outline button's fill, a card's hover.
+- `--ds-semantic-colour-background-default-active`: `#e7e5e4`. The surface while pressed: an outline button's fill under the pointer.
+- `--ds-semantic-colour-background-brand-base`: `#335f3f`. The brand fill: the primary button, the selected chip, the checked control, the current page.
+- `--ds-semantic-colour-background-brand-hover`: `#264830`. The brand fill under the pointer, one step darker.
+- `--ds-semantic-colour-background-brand-active`: `#1a3322`. The brand fill while pressed, one step darker still.
 - `--ds-semantic-colour-background-brand-soft`: `#e3efe6`. Pale tint for quiet surfaces: a soft Badge, a Chip at rest. Pair it with the matching text colour.
 - `--ds-semantic-colour-background-brand-soft-hover`: `#c7dfcd`. The soft tint under the pointer, for a control that rests on it (a Chip).
 - `--ds-semantic-colour-background-brand-soft-active`: `#a3c9ad`. The soft tint while pressed, for a control that rests on it (a Chip).
 - `--ds-semantic-colour-background-subtle-base`: `#44403c`. Neutral dark fill (e.g. the secondary Button), not a faint surface: "subtle" means low-chroma, not low-contrast.
-- `--ds-semantic-colour-background-subtle-hover`: `#362f2b`
-- `--ds-semantic-colour-background-subtle-active`: `#292524`
+- `--ds-semantic-colour-background-subtle-hover`: `#362f2b`. The neutral dark fill under the pointer: the secondary button.
+- `--ds-semantic-colour-background-subtle-active`: `#292524`. The neutral dark fill while pressed: the secondary button.
 - `--ds-semantic-colour-background-subtle-soft`: `#e7e5e4`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
-- `--ds-semantic-colour-background-utility-error-base`: `#b91c1c`
-- `--ds-semantic-colour-background-utility-error-hover`: `#991b1b`
-- `--ds-semantic-colour-background-utility-error-active`: `#7f1d1d`
+- `--ds-semantic-colour-background-utility-error-base`: `#b91c1c`. The error fill: a fill error badge, an error button, an error alert.
+- `--ds-semantic-colour-background-utility-error-hover`: `#991b1b`. The error fill under the pointer: an error button.
+- `--ds-semantic-colour-background-utility-error-active`: `#7f1d1d`. The error fill while pressed: an error button.
 - `--ds-semantic-colour-background-utility-error-soft`: `#fee2e2`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
-- `--ds-semantic-colour-background-utility-success-base`: `#047857`
-- `--ds-semantic-colour-background-utility-success-hover`: `#065f46`
-- `--ds-semantic-colour-background-utility-success-active`: `#064e3b`
+- `--ds-semantic-colour-background-utility-success-base`: `#047857`. The success fill: a fill success badge, a success button, a success alert.
+- `--ds-semantic-colour-background-utility-success-hover`: `#065f46`. The success fill under the pointer: a success button.
+- `--ds-semantic-colour-background-utility-success-active`: `#064e3b`. The success fill while pressed: a success button.
 - `--ds-semantic-colour-background-utility-success-soft`: `#d1fae5`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
-- `--ds-semantic-colour-background-utility-warning-base`: `#fbbf24`
+- `--ds-semantic-colour-background-utility-warning-base`: `#fbbf24`. The warning fill: a fill warning badge, a warning button, a warning alert.
 - `--ds-semantic-colour-background-utility-warning-hover`: `#fcd34d`. Lighter, not darker: the text is already the darkest honey (900), so darker hover/active backgrounds fail 4.5:1.
 - `--ds-semantic-colour-background-utility-warning-active`: `#fde68a`. Lighter, not darker: the text is already the darkest honey (900), so darker hover/active backgrounds fail 4.5:1.
 - `--ds-semantic-colour-background-utility-warning-soft`: `#fef3c7`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
-- `--ds-semantic-colour-background-utility-information-base`: `#1d4ed8`
-- `--ds-semantic-colour-background-utility-information-hover`: `#1e40af`
-- `--ds-semantic-colour-background-utility-information-active`: `#1e3a8a`
+- `--ds-semantic-colour-background-utility-information-base`: `#1d4ed8`. The information fill: a fill information badge, an information button, an information alert.
+- `--ds-semantic-colour-background-utility-information-hover`: `#1e40af`. The information fill under the pointer: an information button.
+- `--ds-semantic-colour-background-utility-information-active`: `#1e3a8a`. The information fill while pressed: an information button.
 - `--ds-semantic-colour-background-utility-information-soft`: `#dbeafe`. Pale tint for quiet, non-interactive labels such as a soft Badge. Pair it with the matching text colour.
-- `--ds-semantic-colour-background-transparent`: `transparent`
-- `--ds-semantic-colour-background-disabled`: `#e7e5e4`
+- `--ds-semantic-colour-background-transparent`: `transparent`. No fill at all: a ghost button, so the page shows through.
+- `--ds-semantic-colour-background-disabled`: `#e7e5e4`. The muted fill of a disabled control: a button, an input, a chip at rest.
 - `--ds-semantic-colour-background-inverse`: `#292524`. The dark side of the palette: a surface for text.inverse, such as a tooltip.
 - `--ds-semantic-colour-background-scrim`: `rgba(28, 25, 23, 0.4)`. The veil over the page behind an open dialog. It dims whatever is underneath, so it is not a surface colour.
 
 ### text
 
-- `--ds-semantic-colour-text-inverse`: `#ffffff`
-- `--ds-semantic-colour-text-default-base`: `#1c1917`
-- `--ds-semantic-colour-text-default-hover`: `#362f2b`
-- `--ds-semantic-colour-text-default-active`: `#292524`
-- `--ds-semantic-colour-text-brand-base`: `#335f3f`
-- `--ds-semantic-colour-text-brand-hover`: `#264830`
-- `--ds-semantic-colour-text-brand-active`: `#1a3322`
-- `--ds-semantic-colour-text-subtle-base`: `#44403c`
-- `--ds-semantic-colour-text-subtle-hover`: `#362f2b`
-- `--ds-semantic-colour-text-subtle-active`: `#292524`
+- `--ds-semantic-colour-text-inverse`: `#ffffff`. The text on dark or brand fills: a primary button's label, a tooltip's words.
+- `--ds-semantic-colour-text-default-base`: `#1c1917`. The primary reading colour: headings, body copy, a product's name.
+- `--ds-semantic-colour-text-default-hover`: `#362f2b`. The label under the pointer: a secondary button's, a tab's.
+- `--ds-semantic-colour-text-default-active`: `#292524`. The label while pressed: a secondary button's.
+- `--ds-semantic-colour-text-brand-base`: `#335f3f`. The brand text: a link at rest, the current breadcrumb, the accent of an empty state or page hero.
+- `--ds-semantic-colour-text-brand-hover`: `#264830`. The brand text under the pointer: a link, a chip.
+- `--ds-semantic-colour-text-brand-active`: `#1a3322`. The brand text while pressed: a link, a selected option.
+- `--ds-semantic-colour-text-subtle-base`: `#44403c`. The secondary text: a hint, a description, a caption — readable but never first.
+- `--ds-semantic-colour-text-subtle-hover`: `#362f2b`. The secondary text under the pointer.
+- `--ds-semantic-colour-text-subtle-active`: `#292524`. The secondary text while pressed.
 - `--ds-semantic-colour-text-subtle-disabled`: `#57534e`. Secondary text that must stay readable on a disabled field (e.g. an Input unit).
-- `--ds-semantic-colour-text-utility-error-base`: `#b91c1c`
-- `--ds-semantic-colour-text-utility-error-hover`: `#991b1b`
-- `--ds-semantic-colour-text-utility-error-active`: `#7f1d1d`
-- `--ds-semantic-colour-text-utility-success-base`: `#047857`
-- `--ds-semantic-colour-text-utility-success-hover`: `#065f46`
-- `--ds-semantic-colour-text-utility-success-active`: `#064e3b`
-- `--ds-semantic-colour-text-utility-warning-base`: `#78350f`
-- `--ds-semantic-colour-text-utility-warning-hover`: `#78350f`
-- `--ds-semantic-colour-text-utility-warning-active`: `#78350f`
-- `--ds-semantic-colour-text-utility-information-base`: `#1d4ed8`
-- `--ds-semantic-colour-text-utility-information-hover`: `#1e40af`
-- `--ds-semantic-colour-text-utility-information-active`: `#1e3a8a`
-- `--ds-semantic-colour-text-placeholder`: `#78716c`
-- `--ds-semantic-colour-text-disabled`: `#a8a29e`
+- `--ds-semantic-colour-text-utility-error-base`: `#b91c1c`. The error text: a field's error message, an error alert's words, an error badge.
+- `--ds-semantic-colour-text-utility-error-hover`: `#991b1b`. The error text under the pointer.
+- `--ds-semantic-colour-text-utility-error-active`: `#7f1d1d`. The error text while pressed.
+- `--ds-semantic-colour-text-utility-success-base`: `#047857`. The success text: a success alert's words, a success badge.
+- `--ds-semantic-colour-text-utility-success-hover`: `#065f46`. The success text under the pointer.
+- `--ds-semantic-colour-text-utility-success-active`: `#064e3b`. The success text while pressed.
+- `--ds-semantic-colour-text-utility-warning-base`: `#78350f`. The warning text: the darkest honey, readable on the pale warning fills.
+- `--ds-semantic-colour-text-utility-warning-hover`: `#78350f`. The warning text under the pointer.
+- `--ds-semantic-colour-text-utility-warning-active`: `#78350f`. The warning text while pressed.
+- `--ds-semantic-colour-text-utility-information-base`: `#1d4ed8`. The information text: an information alert's words, an information badge.
+- `--ds-semantic-colour-text-utility-information-hover`: `#1e40af`. The information text under the pointer.
+- `--ds-semantic-colour-text-utility-information-active`: `#1e3a8a`. The information text while pressed.
+- `--ds-semantic-colour-text-placeholder`: `#78716c`. The example text inside an empty field: it disappears when the person types.
+- `--ds-semantic-colour-text-disabled`: `#a8a29e`. The label of a disabled control: below the contrast minimum on purpose, since WCAG exempts disabled controls.
 
 ### border
 
-- `--ds-semantic-colour-border-default-base`: `#78716c`
-- `--ds-semantic-colour-border-default-hover`: `#57534e`
-- `--ds-semantic-colour-border-default-active`: `#44403c`
-- `--ds-semantic-colour-border-brand-base`: `#437a52`
-- `--ds-semantic-colour-border-brand-hover`: `#335f3f`
-- `--ds-semantic-colour-border-brand-active`: `#264830`
+- `--ds-semantic-colour-border-default-base`: `#78716c`. The quiet edge: a card, an input at rest, a dialog's frame.
+- `--ds-semantic-colour-border-default-hover`: `#57534e`. The edge under the pointer: a breadcrumb link, a secondary button, a tab.
+- `--ds-semantic-colour-border-default-active`: `#44403c`. The edge while pressed: a control's border darkens under the pointer.
+- `--ds-semantic-colour-border-brand-base`: `#437a52`. The sage edge: an outline button's border, a focused field, a selected chip.
+- `--ds-semantic-colour-border-brand-hover`: `#335f3f`. The sage edge under the pointer.
+- `--ds-semantic-colour-border-brand-active`: `#264830`. The sage edge while pressed.
 - `--ds-semantic-colour-border-subtle-base`: `#44403c`. Darker than border.default on purpose: a neutral edge that pairs with background.subtle. For faint dividers use border.disabled.
-- `--ds-semantic-colour-border-subtle-hover`: `#362f2b`
-- `--ds-semantic-colour-border-subtle-active`: `#292524`
-- `--ds-semantic-colour-border-utility-error-base`: `#dc2626`
-- `--ds-semantic-colour-border-utility-error-hover`: `#b91c1c`
-- `--ds-semantic-colour-border-utility-error-active`: `#991b1b`
-- `--ds-semantic-colour-border-utility-success-base`: `#059669`
-- `--ds-semantic-colour-border-utility-success-hover`: `#047857`
-- `--ds-semantic-colour-border-utility-success-active`: `#065f46`
-- `--ds-semantic-colour-border-utility-warning-base`: `#d97706`
-- `--ds-semantic-colour-border-utility-warning-hover`: `#b45309`
-- `--ds-semantic-colour-border-utility-warning-active`: `#92400e`
-- `--ds-semantic-colour-border-utility-information-base`: `#2563eb`
-- `--ds-semantic-colour-border-utility-information-hover`: `#1d4ed8`
-- `--ds-semantic-colour-border-utility-information-active`: `#1e40af`
-- `--ds-semantic-colour-border-transparent`: `transparent`
-- `--ds-semantic-colour-border-disabled`: `#d6d3d1`
+- `--ds-semantic-colour-border-subtle-hover`: `#362f2b`. The neutral edge under the pointer: the secondary button.
+- `--ds-semantic-colour-border-subtle-active`: `#292524`. The neutral edge while pressed: the secondary button.
+- `--ds-semantic-colour-border-utility-error-base`: `#dc2626`. The error edge: an invalid field's border, an error button.
+- `--ds-semantic-colour-border-utility-error-hover`: `#b91c1c`. The error edge under the pointer.
+- `--ds-semantic-colour-border-utility-error-active`: `#991b1b`. The error edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-success-base`: `#059669`. The success edge: a success button's border.
+- `--ds-semantic-colour-border-utility-success-hover`: `#047857`. The success edge under the pointer.
+- `--ds-semantic-colour-border-utility-success-active`: `#065f46`. The success edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-warning-base`: `#d97706`. The warning edge: a warning button's border.
+- `--ds-semantic-colour-border-utility-warning-hover`: `#b45309`. The warning edge under the pointer.
+- `--ds-semantic-colour-border-utility-warning-active`: `#92400e`. The warning edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-utility-information-base`: `#2563eb`. The information edge: an information button's border.
+- `--ds-semantic-colour-border-utility-information-hover`: `#1d4ed8`. The information edge under the pointer.
+- `--ds-semantic-colour-border-utility-information-active`: `#1e40af`. The information edge while pressed: a button's, an alert's or a toast's.
+- `--ds-semantic-colour-border-transparent`: `transparent`. A border that takes space but draws nothing: a ghost button keeps its size.
+- `--ds-semantic-colour-border-disabled`: `#d6d3d1`. The faintest edge: a disabled control's border, a list's divider.
 
 ### halo
 
-- `--ds-semantic-colour-halo-brand`: `#e3efe6`
-- `--ds-semantic-colour-halo-utility-error`: `#fee2e2`
+- `--ds-semantic-colour-halo-brand`: `#e3efe6`. The soft sage ring around a focused field, drawn with box-shadow.
+- `--ds-semantic-colour-halo-utility-error`: `#fee2e2`. The soft ring around an invalid field, in place of the brand halo.
 
 ## Typography
 
