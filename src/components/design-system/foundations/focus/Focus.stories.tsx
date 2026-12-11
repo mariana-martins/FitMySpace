@@ -88,6 +88,11 @@ const previewByToken: Record<string, ReactNode> = {
 };
 
 /* --- Focus Ring --- */
+/**
+ * This page draws the tokens from the generated token list, so its code names none of them. Every
+ * semantic token, by name and with its value, is spelled out on the Token Reference docs page
+ * (`design-system-foundation-token-reference--docs`): read it before writing CSS.
+ */
 export const FocusRing = meta.story({
   render: () => (
     <FoundationPage
