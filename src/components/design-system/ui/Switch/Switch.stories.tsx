@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Label } from '../Typography';
 import { useState } from 'react';
@@ -13,6 +14,7 @@ const meta = preview.meta({
     variant: 'primary',
     size: 'md',
   },
+  parameters: { design: figmaDesign('58:1950') },
 });
 
 /* ---------------------------------------------------------------
@@ -214,6 +216,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('58:1434'),
     docs: {
       source: {
         code: `<Switch\n  label="Send me order updates by SMS"\n  hint="Message and data rates may apply."\n  invalid\n  error="Confirm your phone number to receive text messages."\n/>`,

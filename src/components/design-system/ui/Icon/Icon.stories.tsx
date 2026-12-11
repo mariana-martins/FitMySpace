@@ -1,5 +1,5 @@
+import { formatTokenLabel, figmaDesign } from '../../docs';
 import { Caption, Text } from '../Typography';
-import { formatTokenLabel } from '../../docs';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 import { DS_ICONS, Icon } from './';
@@ -21,6 +21,7 @@ const meta = preview.meta({
     size: 'md',
     label: '',
   },
+  parameters: { design: figmaDesign('53:471') },
 });
 
 const ICON_NAMES = Object.keys(DS_ICONS) as IconName[];

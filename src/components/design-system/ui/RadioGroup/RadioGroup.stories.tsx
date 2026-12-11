@@ -1,6 +1,7 @@
 import { expect, within } from 'storybook/test';
 import { RadioGroup, RadioGroupItem } from './';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
@@ -25,6 +26,7 @@ const meta = preview.meta({
     size: 'md',
     children: DELIVERY_OPTIONS,
   },
+  parameters: { design: figmaDesign('58:3050') },
 });
 
 /* ---------------------------------------------------------------
@@ -251,6 +253,7 @@ export const WithError = meta.story({
     </RadioGroup>
   ),
   parameters: {
+    design: figmaDesign('58:2606'),
     docs: {
       source: {
         code: `<RadioGroup\n  label="Delivery"\n  hint="Free delivery on orders over €50."\n  required\n  invalid\n  error="Choose how to receive the order."\n>\n  …\n</RadioGroup>`,

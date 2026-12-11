@@ -15,6 +15,7 @@ import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { PopoverContentProps } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Popover',
@@ -26,6 +27,7 @@ const meta = preview.meta({
     side: 'bottom',
     align: 'start',
   },
+  parameters: { design: figmaDesign('68:2453') },
 });
 
 /* The panel opens in a portal at the end of <body>, outside the story's own

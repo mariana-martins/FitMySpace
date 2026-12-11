@@ -1,5 +1,6 @@
 import { SearchField } from '../SearchField';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import { PageHero } from './';
@@ -12,6 +13,7 @@ const meta = preview.meta({
     title: 'Recent Arrivals',
     description: 'Discover the latest home organization products we have curated just for you.',
   },
+  parameters: { design: figmaDesign('68:2656') },
 });
 
 /* ---------------------------------------------------------------

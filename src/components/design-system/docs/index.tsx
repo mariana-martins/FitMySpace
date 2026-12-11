@@ -7,6 +7,7 @@ export type {
   TokenGroupProps,
   TokenRowProps,
 } from './FoundationPage';
+export { figmaDesign } from './figmaDesign';
 export { formText } from './formText';
 export { iconSizeStyle } from './iconSizeStyle';
 export { priceStyle } from './priceStyle';

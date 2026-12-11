@@ -1,7 +1,7 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { SHELF_IMAGE, figmaDesign } from '../../docs';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { SHELF_IMAGE } from '../../docs';
 import { Checkbox } from '../Checkbox';
 import { List, ListItem } from './';
 import { Switch } from '../Switch';
@@ -26,6 +26,7 @@ const meta = preview.meta({
     // Every story renders its own rows.
     children: null,
   },
+  parameters: { design: figmaDesign('45:963') },
 });
 
 const ROOMS = [

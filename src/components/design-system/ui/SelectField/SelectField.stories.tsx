@@ -2,6 +2,7 @@ import type { UserEventObject } from 'storybook/test';
 import { SelectGroup, SelectItem } from '../Select';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
 import { Button } from '../Button';
@@ -28,6 +29,7 @@ const meta = preview.meta({
     size: 'md',
     children: ROOM_OPTIONS,
   },
+  parameters: { design: figmaDesign('42:812') },
 });
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */
@@ -248,6 +250,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('42:749'),
     docs: {
       source: {
         code: `<SelectField\n  label="Room"\n  hint="Shows products made for this room."\n  placeholder="Choose a room"\n  required\n  invalid\n  error="Choose the room the product is for."\n>\n  …\n</SelectField>`,

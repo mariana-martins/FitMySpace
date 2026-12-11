@@ -1,6 +1,7 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from './';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 
 const DEFAULT_TRAIL = (
   <>
@@ -33,6 +34,7 @@ const meta = preview.meta({
     separator: 'chevron',
     children: DEFAULT_TRAIL,
   },
+  parameters: { design: figmaDesign('60:2064') },
 });
 
 /* ---------------------------------------------------------------

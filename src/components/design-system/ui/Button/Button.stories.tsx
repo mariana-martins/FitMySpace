@@ -2,6 +2,7 @@ import { Caption, Label } from '../Typography';
 import { UTILITY_VARIANTS } from '../../utils';
 import { expect, fn } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { Button } from './';
 
 const meta = preview.meta({
@@ -15,10 +16,7 @@ const meta = preview.meta({
     children: 'Button',
   },
   parameters: {
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/FitMySpace-Design-System?node-id=6-2543',
-    },
+    design: figmaDesign('6:2543'),
   },
 });
 

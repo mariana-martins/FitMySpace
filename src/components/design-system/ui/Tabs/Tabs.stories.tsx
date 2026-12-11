@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './';
 import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 
 import type { TabsListProps } from './';
@@ -13,6 +14,7 @@ const meta = preview.meta({
   args: {
     size: 'md',
   },
+  parameters: { design: figmaDesign('65:2955') },
 });
 
 /* ---------------------------------------------------------------

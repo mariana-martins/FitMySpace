@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Combobox } from './';
 
 import type { ComboboxOption, ComboboxProps } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Forms/Combobox',
@@ -15,6 +16,7 @@ const meta = preview.meta({
     size: 'md',
     options: [],
   },
+  parameters: { design: figmaDesign('65:2745') },
 });
 
 const ROOMS: ComboboxOption[] = [
@@ -277,6 +279,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('65:2625'),
     docs: {
       source: {
         code: `<Combobox

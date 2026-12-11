@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Label, Caption } from './';
 
@@ -6,6 +7,7 @@ const meta = preview.meta({
   title: 'Design System/Components/Typography/Label',
   component: Label,
   tags: ['autodocs'],
+  parameters: { design: figmaDesign('38:345') },
 });
 
 export const Default = meta.story({

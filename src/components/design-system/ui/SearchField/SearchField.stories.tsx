@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { SearchField } from './';
 
@@ -11,6 +12,7 @@ const meta = preview.meta({
     placeholder: 'Shelves, baskets, drawer organisers…',
     size: 'md',
   },
+  parameters: { design: figmaDesign('65:2303') },
 });
 
 /* ---------------------------------------------------------------
@@ -144,6 +146,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('65:2147'),
     docs: {
       source: {
         code: `<SearchField\n  label="Search products"\n  invalid\n  error="Enter at least 2 characters to search."\n/>`,

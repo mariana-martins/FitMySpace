@@ -1,7 +1,7 @@
+import { SHELF_IMAGE, figmaDesign } from '../../docs';
 import { Heading, Text } from '../../ui/Typography';
 import { Card, CardMedia } from '../../ui/Card';
 import preview from '#.storybook/preview';
-import { SHELF_IMAGE } from '../../docs';
 import { expect } from 'storybook/test';
 import { Badge } from '../../ui/Badge';
 import { Link } from '../../ui/Link';
@@ -73,6 +73,7 @@ export const ProductCard = meta.story({
     </ul>
   ),
   parameters: {
+    design: figmaDesign('79:2514'),
     docs: {
       source: {
         code: `<ul>\n  <Card asChild padding="sm">\n    <li>\n      <CardMedia aspectRatio={{ initial: 'landscape', sm: 'square' }}>\n        <Image src={product.image} alt="" fill sizes="…" />\n      </CardMedia>\n      <Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n      <Heading level={3} size="sm">\n        <Link asChild appearance="standalone" animated={false} stretched>\n          <NextLink href={\`/products/\${product.id}\`}>{product.name}</NextLink>\n        </Link>\n      </Heading>\n      <Text size="sm">{formatPrice(product.price)}</Text>\n    </li>\n  </Card>\n</ul>`,

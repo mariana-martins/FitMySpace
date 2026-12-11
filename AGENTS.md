@@ -185,6 +185,11 @@ rules below are its essentials.
     `play`. It is hidden
     from the sidebar and the docs page, and `npm run test:storybook` still runs it;
   - layouts use inline `style`, not meta decorators or shared style constants;
+  - the meta links the component's node in the Figma file with
+    `parameters: { design: figmaDesign('6:2543') }` (`docs/figmaDesign.ts`, shown in the Design
+    panel of `@storybook/addon-designs`). A story overrides it only where the file has a node that
+    shows exactly that story (an error variant; a pattern's example in the Patterns section). A
+    component missing in Figma has no link. Neither the Docs page nor the Storybook MCP reads it;
   - the global decorator in `.storybook/preview.tsx` centres every story on both axes. A
     story that should fill the width (a grid of cards) sets `width: '100%'` on its root; one
     that should stay narrow sets `width` with `maxWidth: '100%'`, not `maxWidth` alone, which

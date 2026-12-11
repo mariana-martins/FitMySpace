@@ -15,6 +15,7 @@ import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { ToastProps, ToastVariant } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Feedback/Toast',
@@ -32,6 +33,7 @@ const meta = preview.meta({
     variant: 'success',
   },
   parameters: {
+    design: figmaDesign('64:2119'),
     controls: { include: ['variant'] },
     docs: {
       // A docs page draws each story in a box with a transform, which makes the

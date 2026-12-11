@@ -1,6 +1,7 @@
 import type { CheckboxCheckedState } from './';
 import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { useRef, useState } from 'react';
 import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
@@ -16,6 +17,7 @@ const meta = preview.meta({
     variant: 'primary',
     size: 'md',
   },
+  parameters: { design: figmaDesign('57:2463') },
 });
 
 /* ---------------------------------------------------------------
@@ -227,6 +229,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('57:1608'),
     docs: {
       source: {
         code: `<Checkbox\n  label="I accept the terms of sale"\n  hint="Returns are free within 30 days."\n  required\n  invalid\n  error="Accept the terms to place the order."\n/>`,

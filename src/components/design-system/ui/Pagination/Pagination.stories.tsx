@@ -9,6 +9,7 @@ import {
 } from './';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import type { PaginationSize } from './';
 import type { MouseEvent } from 'react';
 import { useState } from 'react';
@@ -87,6 +88,7 @@ const meta = preview.meta({
     size: 'md',
     children: null,
   },
+  parameters: { design: figmaDesign('60:2224') },
 });
 
 /* ---------------------------------------------------------------
