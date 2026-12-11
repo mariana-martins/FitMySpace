@@ -69,7 +69,8 @@ function LoadingCards() {
       style={{
         display: 'grid',
         width: '100%',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))',
+        gridTemplateColumns:
+          'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
         gap: '1.5rem',
         margin: 0,
         padding: 0,
@@ -269,8 +270,9 @@ export const NoProducts = meta.story({
  * --------------------------------------------------------------- */
 
 /**
- * The request failed. The alert interrupts, says what to do and keeps the way forward inside it.
- * Press "Try again": the placeholders come back, then the products, with the focus on the heading.
+ * The request failed. The alert interrupts and says what to do; the "Try again" button sits under
+ * it, never inside, because `role="alert"` holds text only. Press "Try again": the placeholders
+ * come back, then the products, with the focus on the heading.
  */
 export const Failed = meta.story({
   name: 'Failed (A11y)',

@@ -137,7 +137,8 @@ export const LoadingCards = meta.story({
         style={{
           display: 'grid',
           width: '100%',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))',
+          gridTemplateColumns:
+            'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
           gap: '1.5rem',
           margin: 0,
           padding: 0,

@@ -315,6 +315,7 @@
   {"name":"--ds-semantic-size-container-md","path":["semantic","size","container","md"],"value":"768px","comment":null},
   {"name":"--ds-semantic-size-container-lg","path":["semantic","size","container","lg"],"value":"1024px","comment":null},
   {"name":"--ds-semantic-size-container-xl","path":["semantic","size","container","xl"],"value":"1280px","comment":null},
+  {"name":"--ds-semantic-size-card-grid-column","path":["semantic","size","card-grid","column"],"value":"240px","comment":"The narrowest column of a grid of cards, such as product results: grid-template-columns: repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr)). Narrower, a card's name and price wrap on almost every word."},
   {"name":"--ds-semantic-size-dialog-sm","path":["semantic","size","dialog","sm"],"value":"400px","comment":null},
   {"name":"--ds-semantic-size-dialog-md","path":["semantic","size","dialog","md"],"value":"560px","comment":null},
   {"name":"--ds-semantic-size-dialog-lg","path":["semantic","size","dialog","lg"],"value":"720px","comment":null},

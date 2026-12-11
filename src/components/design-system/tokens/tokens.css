@@ -319,6 +319,7 @@
   --ds-semantic-size-container-md: var(--ds-size-768);
   --ds-semantic-size-container-lg: var(--ds-size-1024);
   --ds-semantic-size-container-xl: var(--ds-size-1280);
+  --ds-semantic-size-card-grid-column: var(--ds-size-240);
   --ds-semantic-size-dialog-sm: var(--ds-size-400);
   --ds-semantic-size-dialog-md: var(--ds-size-560);
   --ds-semantic-size-dialog-lg: var(--ds-size-720);

@@ -50,7 +50,8 @@ function hasMessage(children: ReactNode): boolean {
  * - **Keep it mounted, swap the text:** A live region is only announced when its content changes, so render the `Alert` once and change what is inside it. With no message it draws nothing but stays on the page, so never hide it with `hidden`: that takes it out of the accessibility tree and the next message is missed.
  * - **Use `live="assertive"` sparingly:** `role="alert"` interrupts whatever the screen reader is saying. Reserve it for a payment that just failed or a session about to end; everything else is a status.
  * - **Fixed notes are not live:** A note that is on the page from the start, such as "Delivery dates are estimates", takes `live="off"`, so the page does not fill up with live regions.
- * - **Never put controls inside:** An alert holds text only. A message that needs a dismiss button or an action belongs to a different pattern, such as an `alertdialog`.
+ * - **Never put controls inside:** An alert holds text only. Put the way forward under it, as Results States does with "Try again"; a question that must be answered before going on is an `AlertDialog`.
+ * - **Confirm a save where the form stays:** When a form stays on screen after its submit and nothing else on the page shows the result, an `Alert` (`success`) under the submit button says what was saved, as in Form Validation. When the form closes (a `Dialog`) or the page already shows the result (a row now says "Saved"), confirm with a `Toast` instead.
  * - **Say the type in words:** The icon is decorative and colour alone is not enough, so a screen-reader-only prefix reads "Error:", "Success:" and so on. Write the message so it stands on its own too.
  * - **Fit the page outline:** Set `headingLevel` so the title sits under the heading above it.
  *

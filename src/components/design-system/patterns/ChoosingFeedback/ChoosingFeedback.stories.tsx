@@ -48,7 +48,8 @@ const meta = preview.meta({
           '| A value people typed is wrong | Field error (`TextField` `error`) | It sits under the field that needs fixing, and is read with it. |\n' +
           '| Several fields are wrong after a submit | The error summary of Form Validation | One list at the top, each line a link to its field. |\n' +
           '| Something people should know about this part of the page | `Alert`, in place | It stays until the situation changes; nothing is interrupted. |\n' +
-          '| An action finished and the page shows it, or it happened elsewhere | `Toast` | Short, out of the way, and offers Undo when there is one. |\n' +
+          '| An action finished and the page shows it, or the form closed, or it happened elsewhere | `Toast` | Short, out of the way, and offers Undo when there is one. |\n' +
+          '| A form was saved and stays on screen, and nothing else shows the result | `Alert` (`success`) under its submit button | It sits where people pressed and stays until the next change. See Form Validation. |\n' +
           '| A list came back with nothing | `EmptyState` | Not an error: it says what to change. |\n' +
           '| A list could not load | `Alert` (`error`, assertive) in its place | See Results States. |\n' +
           '| A decision before something that cannot be undone | `AlertDialog` | It stops everything and will not go away until it is answered, so keep it for what is worth stopping for. |\n' +
@@ -234,7 +235,8 @@ function FinishedAction() {
  * Press "Save the room". **Use a toast:** the row already says "Saved", so the toast only
  * confirms, out of the way, and is announced politely. **Not an alert:** it would stay on the page
  * long after the news is old. **Not a dialog:** an "OK" to press for something that went right is
- * a step for nothing.
+ * a step for nothing. When a form stays on screen and nothing else shows the save, the answer
+ * flips: an `Alert` (`success`) under its submit button, as in Form Validation.
  */
 export const FinishedToast = meta.story({
   name: 'An Action Finished: Toast',

@@ -40,6 +40,8 @@ const groupDescriptions: Record<string, string> = {
     'Square image slots for products and previews, from a list row (SM) to a featured card (XL). Images fill the slot with object-fit: cover.',
   container:
     'Maximum widths for page content, matched to common viewport widths. Centre the container and let it shrink below its maximum on smaller screens.',
+  'card-grid':
+    'The narrowest column of a grid of cards. The grid fits as many columns as the width allows and stretches them to fill the row.',
   prose: 'The longest comfortable line for running text. Wider lines make the eye lose its place.',
 };
 
@@ -175,6 +177,7 @@ const previewByGroup: Record<string, (token: DocumentedToken) => ReactNode> = {
     </div>
   ),
   container: layoutBar,
+  'card-grid': layoutBar,
   prose: layoutBar,
 };
 
