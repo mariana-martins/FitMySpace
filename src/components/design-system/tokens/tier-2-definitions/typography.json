@@ -3,14 +3,20 @@
     "typography": {
       "display": {
         "lg": {
-          "fontSize": { "value": "{font.size.48}" },
+          "fontSize": {
+            "value": "{font.size.48}",
+            "comment": "The largest display size, 48px: a title that leads a whole page."
+          },
           "fontWeight": { "value": "{font.weight.700}" },
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.tight}" }
         },
         "md": {
-          "fontSize": { "value": "{font.size.36}" },
+          "fontSize": {
+            "value": "{font.size.36}",
+            "comment": "The page h1, 36px: the hero of home, Recent and About."
+          },
           "fontWeight": { "value": "{font.weight.700}" },
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
@@ -19,21 +25,30 @@
       },
       "heading": {
         "lg": {
-          "fontSize": { "value": "{font.size.30}" },
+          "fontSize": {
+            "value": "{font.size.30}",
+            "comment": "The default section title, 30px: an h2 that opens a page's section."
+          },
           "fontWeight": { "value": "{font.weight.600}" },
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         },
         "md": {
-          "fontSize": { "value": "{font.size.24}" },
+          "fontSize": {
+            "value": "{font.size.24}",
+            "comment": "The smaller section title, 24px: a sub-section that still leads its content."
+          },
           "fontWeight": { "value": "{font.weight.600}" },
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         },
         "sm": {
-          "fontSize": { "value": "{font.size.20}" },
+          "fontSize": {
+            "value": "{font.size.20}",
+            "comment": "The card and row title, 20px: a product's name, a list item's title."
+          },
           "fontWeight": { "value": "{font.weight.600}" },
           "lineHeight": { "value": "{font.lineHeight.125}" },
           "fontFamily": { "value": "{font.family.sans}" },
@@ -52,21 +67,30 @@
       },
       "body": {
         "lg": {
-          "fontSize": { "value": "{font.size.18}" },
+          "fontSize": {
+            "value": "{font.size.18}",
+            "comment": "The lead paragraph, 18px: the line under a page h1."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.162}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         },
         "md": {
-          "fontSize": { "value": "{font.size.16}" },
+          "fontSize": {
+            "value": "{font.size.16}",
+            "comment": "The default body copy, 16px: paragraphs at the reading size."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.162}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         },
         "sm": {
-          "fontSize": { "value": "{font.size.14}" },
+          "fontSize": {
+            "value": "{font.size.14}",
+            "comment": "The small body, 14px: a card's price and description, dense reading material."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
@@ -75,14 +99,20 @@
       },
       "control": {
         "md": {
-          "fontSize": { "value": "{font.size.16}" },
+          "fontSize": {
+            "value": "{font.size.16}",
+            "comment": "The text of a default-size control, 16px: a select or combobox trigger."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.normal}" }
         },
         "lg": {
-          "fontSize": { "value": "{font.size.18}" },
+          "fontSize": {
+            "value": "{font.size.18}",
+            "comment": "The text of a large control, 18px: a large select or combobox."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
@@ -91,21 +121,30 @@
       },
       "label": {
         "lg": {
-          "fontSize": { "value": "{font.size.16}" },
+          "fontSize": {
+            "value": "{font.size.16}",
+            "comment": "The largest label, 16px: a field label beside an lg control."
+          },
           "fontWeight": { "value": "{font.weight.500}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.wide}" }
         },
         "md": {
-          "fontSize": { "value": "{font.size.14}" },
+          "fontSize": {
+            "value": "{font.size.14}",
+            "comment": "The default label, 14px: field labels, checkbox and radio labels, tabs, pagination."
+          },
           "fontWeight": { "value": "{font.weight.500}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
           "letterSpacing": { "value": "{font.letterSpacing.wide}" }
         },
         "sm": {
-          "fontSize": { "value": "{font.size.12}" },
+          "fontSize": {
+            "value": "{font.size.12}",
+            "comment": "The small label, 12px: a badge, a chip, a breadcrumb in a dense row."
+          },
           "fontWeight": { "value": "{font.weight.500}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
@@ -114,7 +153,10 @@
       },
       "caption": {
         "md": {
-          "fontSize": { "value": "{font.size.12}" },
+          "fontSize": {
+            "value": "{font.size.12}",
+            "comment": "The smallest text, 12px: a caption under a control, a note that never competes."
+          },
           "fontWeight": { "value": "{font.weight.400}" },
           "lineHeight": { "value": "{font.lineHeight.150}" },
           "fontFamily": { "value": "{font.family.sans}" },
