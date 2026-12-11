@@ -267,7 +267,7 @@
   {"name":"--ds-semantic-radii-container-lg","path":["semantic","radii","container","lg"],"value":"16px","comment":"The corner of large overlays: a dialog, an alert dialog, a sheet."},
   {"name":"--ds-semantic-radii-surface-sm","path":["semantic","radii","surface","sm"],"value":"4px","comment":"The corner of small flat elements: a badge, a skeleton's block."},
   {"name":"--ds-semantic-radii-surface-md","path":["semantic","radii","surface","md"],"value":"8px","comment":"The corner of flat surfaces: a card, a tooltip, a skeleton."},
-  {"name":"--ds-semantic-radii-surface-lg","path":["semantic","radii","surface","lg"],"value":"12px","comment":null},
+  {"name":"--ds-semantic-radii-surface-lg","path":["semantic","radii","surface","lg"],"value":"12px","comment":"The largest flat corner, 12px: for a flat surface that rounds more than a card or a tooltip."},
   {"name":"--ds-semantic-radii-surface-full","path":["semantic","radii","surface","full"],"value":"9999px","comment":"A pill-shaped flat element: a rounded badge, a skeleton's pill."},
   {"name":"--ds-semantic-shadow-raised-base","path":["semantic","shadow","raised","base"],"value":"0 4px 8px -4px rgb(28 25 23 / 0.08)","comment":"Barely-there lift so a control, such as an input, reads as a surface."},
   {"name":"--ds-semantic-shadow-raised-hover","path":["semantic","shadow","raised","hover"],"value":"0 4px 8px -4px rgb(28 25 23 / 0.08), 0 8px 16px -8px rgb(28 25 23 / 0.08)","comment":"A raised surface lifting under the pointer."},
