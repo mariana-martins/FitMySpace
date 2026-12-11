@@ -208,7 +208,8 @@ export function Combobox({ ref, ...props }: ComboboxProps & { ref?: Ref<HTMLInpu
     close();
   }
 
-  const fieldState = invalid && error ? { invalid: true as const, error } : {};
+  const fieldState =
+    invalid && error ? { invalid: true as const, error } : { invalid: false as const };
 
   return (
     <RadixPopover.Root open={isListOpen} onOpenChange={(nextOpen) => !nextOpen && close()}>
