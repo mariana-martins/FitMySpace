@@ -57,6 +57,7 @@ export default defineMain({
             'Layer',
             'Focus',
             'Motion',
+            'Token Reference',
           ],
           'Components',
           [

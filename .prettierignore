@@ -15,3 +15,4 @@ public/mockServiceWorker.js
 CHANGELOG.md
 src/components/design-system/tokens/tokens.css
 src/components/design-system/tokens/tokens.docs.json
+src/components/design-system/foundations/token-reference/TokenReference.mdx

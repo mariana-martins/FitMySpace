@@ -98,7 +98,7 @@ design-system/
 │   └── Changelog.mdx
 ├── contributing/    # Storybook page: new-component checklist and accessibility, linking to AGENTS.md
 │   └── Contributing.mdx
-├── foundations/     # One Storybook page per tier-2 token file
+├── foundations/     # One Storybook page per tier-2 token file, plus the generated Token Reference
 │   ├── aspect-ratio/AspectRatio.stories.tsx
 │   ├── border-width/BorderWidth.stories.tsx
 │   ├── colour/Colours.stories.tsx
@@ -274,7 +274,7 @@ Runs all story `play` functions and automated WCAG accessibility checks (`@story
 
 ### Style Dictionary (Token Pipeline)
 
-Style Dictionary processes the JSON token files in `tokens/` and generates two files: `tokens.css` — a single CSS file with all design tokens as CSS custom properties — and `tokens.docs.json`, one entry per token (CSS variable, JSON path, resolved value and `comment`; the tier-1 alias is left out so the pages never point consumers at tier 1) that the Storybook Foundation pages read.
+Style Dictionary processes the JSON token files in `tokens/` and generates three files: `tokens.css` — a single CSS file with all design tokens as CSS custom properties — and `tokens.docs.json`, one entry per token (CSS variable, JSON path, resolved value and `comment`; the tier-1 alias is left out so the pages never point consumers at tier 1) that the Storybook Foundation pages read; and `foundations/token-reference/TokenReference.mdx`, which spells out every semantic token with its value and comment in plain MDX: the Token Reference page, and the place the Storybook MCP (which prints an MDX page's source) gives agents the token names.
 
 **How to run:**
 
@@ -282,11 +282,11 @@ Style Dictionary processes the JSON token files in `tokens/` and generates two f
 npm run tokens:build
 ```
 
-**Where the output goes:** `src/components/design-system/tokens/tokens.css` and `tokens.docs.json`
+**Where the output goes:** `src/components/design-system/tokens/tokens.css`, `tokens.docs.json` and `foundations/token-reference/TokenReference.mdx`
 
-**When to run:** After editing **any** `.json` file inside the `tokens/` directory. `npm run tokens:check` rebuilds in memory and fails if the committed `tokens.css` or `tokens.docs.json` differs; the pre-commit hook and CI both run it. The generated `tokens.css` is committed to the repository so that downstream consumers (Storybook, CSS Modules, components) can use the tokens without needing to run the build step first.
+**When to run:** After editing **any** `.json` file inside the `tokens/` directory. `npm run tokens:check` rebuilds in memory and fails if any of the three committed outputs differs; the pre-commit hook and CI both run it. The generated `tokens.css` is committed to the repository so that downstream consumers (Storybook, CSS Modules, components) can use the tokens without needing to run the build step first.
 
-> ⚠️ **Important:** Never edit `tokens.css` or `tokens.docs.json` manually — it will be overwritten on the next build. Always edit the source `.json` files instead.
+> ⚠️ **Important:** Never edit `tokens.css`, `tokens.docs.json` or `TokenReference.mdx` manually — it will be overwritten on the next build. Always edit the source `.json` files instead.
 
 **Tier rule:** tier-2 tokens reference tier-1 literals; tier-3 tokens reference tier-2 (or other tier-3) tokens, never tier-1 directly. `tokens/tokens.tiers.test.ts` fails the build if a reference skips a tier. If a component needs a value with no semantic role yet, add the role to tier 2 first.
 
@@ -337,7 +337,7 @@ Baselines are made only on Linux, by CI (ADR 0007). When the visual job fails it
 
 ### Foundation docs helpers
 
-Each tier-2 token file has a Foundation page in `foundations/` (Colour, Typography, Spacing, Size, Aspect Ratio, Radii, Border Width, Layer, Shadow, Focus, Motion). The pages never keep their own token lists: they read `tokens.docs.json` through `docs/tokens.ts` (`getTokens('semantic', 'spacing')`, `groupTokens(tokens, 2)`, `formatTokenLabel`) and render it with `docs/FoundationPage` (`FoundationPage`, `TokenGroup`, `TokenRow`, `InlineCode`). To link from a story to another Storybook page use `StorybookLink` (a story renders in an iframe, so a plain link would open inside it); in a story's JSDoc or a `docs.description` Markdown string a plain `[text](?path=/docs/...)` link already works. A new token shows up on its page after `npm run tokens:build`; only the prose (group descriptions) is written by hand.
+Each tier-2 token file has a Foundation page in `foundations/` (Colour, Typography, Spacing, Size, Aspect Ratio, Radii, Border Width, Layer, Shadow, Focus, Motion), followed by the generated Token Reference. The pages never keep their own token lists: they read `tokens.docs.json` through `docs/tokens.ts` (`getTokens('semantic', 'spacing')`, `groupTokens(tokens, 2)`, `formatTokenLabel`) and render it with `docs/FoundationPage` (`FoundationPage`, `TokenGroup`, `TokenRow`, `InlineCode`). To link from a story to another Storybook page use `StorybookLink` (a story renders in an iframe, so a plain link would open inside it); in a story's JSDoc or a `docs.description` Markdown string a plain `[text](?path=/docs/...)` link already works. A new token shows up on its page after `npm run tokens:build`; only the prose (group descriptions) is written by hand.
 
 The Introduction page uses `docs/LinkCard` inside a `LinkCardGrid` (a list) to link to each foundation and component page. The title's link stretches over the whole card with `::after`, so the link's name stays the title; the preview is `aria-hidden` and `inert`, so real components can be rendered in it without taking focus.
 

@@ -124,7 +124,8 @@ rules below are its essentials.
   by a preprocessor in `sd.config.mjs`, not written in the JSON. In colour
   tokens `subtle` means neutral, not faint: `border.subtle` is darker than
   `border.default`. After editing JSON run `npm run tokens:build`; never edit
-  `tokens.css` or `tokens.docs.json` by hand. Never name a token key `value` inside a group (e.g.
+  `tokens.css`, `tokens.docs.json` or `foundations/token-reference/TokenReference.mdx` (every
+  semantic token by name, value and comment, in plain MDX for the Storybook MCP) by hand. Never name a token key `value` inside a group (e.g.
   `text.value`): Style Dictionary reads it as the token's value and outputs
   `[object Object]`. Use `default`. Never write braces in a token `comment` (`animated={false}`):
   Style Dictionary reads `{…}` as a reference and the build fails.
@@ -251,7 +252,9 @@ rules below are its essentials.
   first three stories, printed with the `@import` lines and each story's JSDoc; it never shows
   `parameters.docs` (`description`, `source.code`). The table merges a discriminated union into
   loose optional props (`invalid?: boolean`) and leaves out inherited native props, so the JSDoc
-  says both. Without a dev server,
+  says both. For an MDX page it prints the source, so the generated Token Reference
+  (`design-system-foundation-token-reference--docs`) is where an agent reads the token names: the
+  Foundation pages draw theirs at run time and their code names none. Without a dev server,
   `npx storybook tools docs show --id <id>` prints the same props and examples (ids from
   `npx storybook tools docs list`), and `npx storybook tools test run --changed` runs only the
   stories your uncommitted changes affect, before the full `npm run test:storybook`.
