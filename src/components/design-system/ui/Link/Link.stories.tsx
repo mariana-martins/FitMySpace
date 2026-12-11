@@ -1,5 +1,6 @@
 import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Link } from './';
 
@@ -11,6 +12,7 @@ const meta = preview.meta({
     href: '#recent',
     children: 'Recent arrivals',
   },
+  parameters: { design: figmaDesign('60:1897') },
 });
 
 /* ---------------------------------------------------------------

@@ -1,8 +1,8 @@
+import { LabelledField, figmaDesign } from '../../docs';
 import type { UserEventObject } from 'storybook/test';
 import { Select, SelectGroup, SelectItem } from './';
 import { expect, within } from 'storybook/test';
 import { Label, Text } from '../Typography';
-import { LabelledField } from '../../docs';
 import preview from '#.storybook/preview';
 
 const STORE_OPTIONS = (
@@ -23,6 +23,7 @@ const meta = preview.meta({
     size: 'md',
     children: STORE_OPTIONS,
   },
+  parameters: { design: figmaDesign('42:596') },
 });
 
 /** Opens a select and clicks an option. The list renders in a portal, outside the canvas. */

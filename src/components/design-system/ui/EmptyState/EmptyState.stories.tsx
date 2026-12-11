@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import { EmptyState } from './';
@@ -12,6 +13,7 @@ const meta = preview.meta({
     description: 'Try fewer filters or a broader search, such as basket or shelf.',
     headingLevel: 2,
   },
+  parameters: { design: figmaDesign('64:2200') },
 });
 
 /* ---------------------------------------------------------------

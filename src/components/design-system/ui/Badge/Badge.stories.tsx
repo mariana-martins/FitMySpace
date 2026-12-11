@@ -5,6 +5,7 @@ import preview from '#.storybook/preview';
 import { Badge } from './';
 
 import type { BadgeAppearance, BadgeVariant } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Display/Badge',
@@ -16,6 +17,7 @@ const meta = preview.meta({
     appearance: 'soft',
     size: 'md',
   },
+  parameters: { design: figmaDesign('57:1380') },
 });
 
 const VARIANTS: BadgeVariant[] = ['primary', 'secondary', ...UTILITY_VARIANTS];

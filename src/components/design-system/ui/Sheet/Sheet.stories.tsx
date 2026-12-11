@@ -15,6 +15,7 @@ import { Text } from '../Typography';
 import { Button } from '../Button';
 
 import type { SheetContentProps } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Sheet',
@@ -35,6 +36,7 @@ const meta = preview.meta({
     initialFocus: 'first',
     closeLabel: 'Close',
   },
+  parameters: { design: figmaDesign('68:2651') },
 });
 
 /* The sheet opens in a portal at the end of <body>, outside the story's own

@@ -6,6 +6,7 @@ import { Caption } from '../Typography';
 import { Button } from '../Button';
 
 import type { TooltipContentProps } from './';
+import { figmaDesign } from '../../docs';
 import type { IconName } from '../Icon';
 
 const meta = preview.meta({
@@ -17,6 +18,7 @@ const meta = preview.meta({
     side: 'top',
     align: 'center',
   },
+  parameters: { design: figmaDesign('64:2169') },
 });
 
 /** The bubble is portalled to the end of <body>, outside the story's own node. */

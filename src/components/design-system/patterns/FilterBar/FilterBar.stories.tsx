@@ -15,7 +15,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '../../ui/Popover';
-import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid } from '../../docs';
+import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid, figmaDesign } from '../../docs';
 import type { SampleProduct, SampleRoom } from '../../docs';
 import { expect, waitFor, within } from 'storybook/test';
 import { Select, SelectItem } from '../../ui/Select';
@@ -231,6 +231,7 @@ export const FilterBar = meta.story({
   name: 'Filter Bar (A11y)',
   render: FilterBarRecipe,
   parameters: {
+    design: figmaDesign('79:2554'),
     docs: {
       source: {
         code: `<Label id="room-filter-label" size="sm">Filter by room</Label>

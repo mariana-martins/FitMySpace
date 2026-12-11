@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import preview from '#.storybook/preview';
 
 import { Label, Text } from '../Typography';
+import { figmaDesign } from '../../docs';
 import type { IconName } from '../Icon';
 import { Button } from '../Button';
 import { useState } from 'react';
@@ -29,6 +30,7 @@ const meta = preview.meta({
     selected: false,
     size: 'md',
   },
+  parameters: { design: figmaDesign('57:1504') },
 });
 
 /* ---------------------------------------------------------------

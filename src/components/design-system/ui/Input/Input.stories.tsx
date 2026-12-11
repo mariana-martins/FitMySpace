@@ -1,4 +1,4 @@
-import { LabelledField } from '../../docs';
+import { LabelledField, figmaDesign } from '../../docs';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 import { Text } from '../Typography';
@@ -14,6 +14,7 @@ const meta = preview.meta({
     placeholder: 'e.g. Living room',
     size: 'md',
   },
+  parameters: { design: figmaDesign('41:507') },
 });
 
 /* ---------------------------------------------------------------
@@ -331,6 +332,7 @@ export const Invalid = meta.story({
       </LabelledField>
     </div>
   ),
+  parameters: { design: figmaDesign('41:435') },
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', { name: 'Room depth' });
     await expect(input).toHaveAttribute('aria-invalid', 'true');

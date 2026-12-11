@@ -16,6 +16,7 @@ import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { AlertDialogContentProps } from './';
+import { figmaDesign } from '../../docs';
 
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/AlertDialog',
@@ -35,6 +36,7 @@ const meta = preview.meta({
     size: 'sm',
     initialFocus: 'cancel',
   },
+  parameters: { design: figmaDesign('68:2500') },
 });
 
 /* The dialog opens in a portal at the end of <body>, outside the story's own

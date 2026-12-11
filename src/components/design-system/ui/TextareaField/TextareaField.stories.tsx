@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
@@ -16,6 +17,7 @@ const meta = preview.meta({
     hint: 'Shown to the assembly team.',
     size: 'md',
   },
+  parameters: { design: figmaDesign('58:3302') },
 });
 
 /* ---------------------------------------------------------------
@@ -215,6 +217,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('58:3242'),
     docs: {
       source: {
         code: `<TextareaField\n  label="Delivery instructions"\n  hint="Up to 280 characters."\n  invalid\n  error="Tell us how the courier gets in, in 280 characters or fewer."\n/>`,

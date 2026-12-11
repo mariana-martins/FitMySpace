@@ -1,6 +1,7 @@
 import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
 import { TextareaField } from '../../ui/TextareaField';
 import { SelectField } from '../../ui/SelectField';
+import { formText, figmaDesign } from '../../docs';
 import type { FormEvent, MouseEvent } from 'react';
 import { TextField } from '../../ui/TextField';
 import { Checkbox } from '../../ui/Checkbox';
@@ -11,7 +12,6 @@ import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import { expect } from 'storybook/test';
 import { Alert } from '../../ui/Alert';
-import { formText } from '../../docs';
 import { Link } from '../../ui/Link';
 
 /* ---------------------------------------------------------------
@@ -270,6 +270,7 @@ export const FormValidation = meta.story({
   name: 'Form Validation (A11y)',
   render: AddRoomForm,
   parameters: {
+    design: figmaDesign('79:2607'),
     docs: {
       source: {
         code: `{errors.length > 0 && (

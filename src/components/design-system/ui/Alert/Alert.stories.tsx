@@ -1,6 +1,7 @@
 import { expect, waitFor } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { Button } from '../Button';
 import { useState } from 'react';
 import { Alert } from './';
@@ -19,6 +20,7 @@ const meta = preview.meta({
     live: 'polite',
     children: 'The items may arrive on different days, with separate tracking.',
   },
+  parameters: { design: figmaDesign('64:1998') },
 });
 
 const EXAMPLES: Record<AlertVariant, { title: string; message: string }> = {
@@ -128,6 +130,7 @@ export const AllVariants = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('78:2457'),
     docs: {
       source: {
         code: `<Alert variant="warning" title="Two people needed">
@@ -198,6 +201,7 @@ export const WithoutTitle = meta.story({
       </Alert>
     </div>
   ),
+  parameters: { design: figmaDesign('78:2457') },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('alert')).toHaveTextContent(
       'Error: The bank did not accept this card.',

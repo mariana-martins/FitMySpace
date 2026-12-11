@@ -1,6 +1,7 @@
 import { expect, waitFor } from 'storybook/test';
 import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import type { ReactNode } from 'react';
 import { Link } from '../Link';
 import { SkipLink } from './';
@@ -18,6 +19,7 @@ const meta = preview.meta({
     children: 'Skip to content',
   },
   parameters: {
+    design: figmaDesign('60:2234'),
     docs: {
       story: { height: '120px' },
     },

@@ -15,6 +15,7 @@ import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { DialogContentProps } from './';
+import { figmaDesign } from '../../docs';
 import type { FormEvent } from 'react';
 
 const meta = preview.meta({
@@ -35,6 +36,7 @@ const meta = preview.meta({
     initialFocus: 'first',
     closeLabel: 'Close',
   },
+  parameters: { design: figmaDesign('44:796') },
 });
 
 /* The dialog opens in a portal at the end of <body>, outside the story's own

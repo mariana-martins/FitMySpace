@@ -1,4 +1,5 @@
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
 import { Text } from '../Typography';
@@ -16,6 +17,7 @@ const meta = preview.meta({
     placeholder: 'e.g. Living room',
     size: 'md',
   },
+  parameters: { design: figmaDesign('41:652') },
 });
 
 /* ---------------------------------------------------------------
@@ -223,6 +225,7 @@ export const WithError = meta.story({
     </div>
   ),
   parameters: {
+    design: figmaDesign('41:589'),
     docs: {
       source: {
         code: `<TextField\n  label="Room depth"\n  inputMode="decimal"\n  unit="cm"\n  defaultValue={-40}\n  hint="Measure wall to wall."\n  invalid\n  error="Enter a room depth above 0 cm."\n/>`,

@@ -1,5 +1,6 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import preview from '#.storybook/preview';
+import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import { Card } from '../Card';
 import { Skeleton } from './';
@@ -13,6 +14,7 @@ const meta = preview.meta({
     size: 'md',
     lines: 1,
   },
+  parameters: { design: figmaDesign('64:2187') },
 });
 
 /* ---------------------------------------------------------------

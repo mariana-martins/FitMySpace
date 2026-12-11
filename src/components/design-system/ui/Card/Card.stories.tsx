@@ -1,6 +1,6 @@
+import { SHELF_IMAGE, figmaDesign } from '../../docs';
 import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
-import { SHELF_IMAGE } from '../../docs';
 import { expect } from 'storybook/test';
 import { Card, CardMedia } from './';
 import Image from 'next/image';
@@ -15,6 +15,7 @@ const meta = preview.meta({
     appearance: 'raised',
     padding: 'md',
   },
+  parameters: { design: figmaDesign('46:977') },
 });
 
 /* ---------------------------------------------------------------
