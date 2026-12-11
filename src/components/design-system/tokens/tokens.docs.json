@@ -146,7 +146,7 @@
   {"name":"--ds-semantic-aspect-ratio-square","path":["semantic","aspect-ratio","square"],"value":"1","comment":"Product pictures in a grid of columns: every item the same size, whatever the photo."},
   {"name":"--ds-semantic-aspect-ratio-landscape","path":["semantic","aspect-ratio","landscape"],"value":"4 / 3","comment":"The default frame for a card picture, and a product picture in a one-column grid on a phone."},
   {"name":"--ds-semantic-aspect-ratio-wide","path":["semantic","aspect-ratio","wide"],"value":"16 / 9","comment":"Room scenes, banners and video."},
-  {"name":"--ds-semantic-border-width-none","path":["semantic","border-width","none"],"value":"0px","comment":null},
+  {"name":"--ds-semantic-border-width-none","path":["semantic","border-width","none"],"value":"0px","comment":"No edge at all: zero width, for a component that must not draw a border."},
   {"name":"--ds-semantic-border-width-default","path":["semantic","border-width","default"],"value":"1px","comment":"Quiet outlines and dividers: an input's edge, a card, a separator."},
   {"name":"--ds-semantic-border-width-interactive","path":["semantic","border-width","interactive"],"value":"2px","comment":"The stronger outline of buttons and other controls you press."},
   {"name":"--ds-semantic-border-width-selected","path":["semantic","border-width","selected"],"value":"2px","comment":"The outline of a selected card or option. Pair it with a colour change, never colour alone."},

@@ -1,7 +1,10 @@
 {
   "semantic": {
     "border-width": {
-      "none": { "value": "{border-width.none}" },
+      "none": {
+        "value": "{border-width.none}",
+        "comment": "No edge at all: zero width, for a component that must not draw a border."
+      },
       "default": {
         "value": "{border-width.thin}",
         "comment": "Quiet outlines and dividers: an input's edge, a card, a separator."
