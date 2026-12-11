@@ -1,0 +1,40 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as FooterStories from './Footer.stories';
+
+<Meta of={FooterStories} />
+
+<Title />
+
+The end of every page: the brand again, a sitemap of two named groups of links that are useful from anywhere, and the small print about where the prices come from.
+
+### What It Solves
+
+People who reach the bottom of a page are looking for a way on, or for the fine print. The footer gives both: every room and every page in a few named groups, as a shop's footer does, without repeating the header's navigation as it is.
+
+### When to Use
+
+- **Every page of the app,** below the main content.
+- **Only pages that exist.** A group for help, contact or the legal pages joins when those pages do; a link to nothing is worse than no link.
+- **Not for:** the main sections on their own (they are in the Site Header), or anything people need before they scroll.
+
+### Anatomy
+
+- A `<footer>` with a faint top line, the same `border.disabled` line the header draws under its bar.
+- **The brand:** the mark and the name, as the Site Header draws them, linking home, with the tagline in `Text` under them.
+- **The sitemap:** one `<nav>` per group, named by its `Heading` (`size="xs"`, one step above the links, so the title leads without outshouting them or the brand), holding a plain list of standalone `Link`s (`size="sm"`), `semantic.spacing.gap.md` apart. Not a `List`: its rows are built for an icon, a description and an action, and would spread a column of short links too far apart. "Shop by room" lists the nine rooms in two short columns; "Discover" lists the pages (All products, Recent Arrivals, About Us). No group repeats the brand's name, which already leads the footer.
+- **The small print:** a `Caption` under a second faint line, at the end.
+- **On a wide screen** the brand leads one row of three columns, the rooms twice as wide as Discover. **On a phone** everything stacks: the brand, the rooms in their two columns, then Discover.
+
+### Accessibility
+
+- **Landmarks:** `<footer>` is the page's content information, and each group is a named navigation ("Shop by room"), so the groups can be told apart from the Main Navigation.
+- **Headings at level 2,** like the sections of the page, so the footer groups appear in the outline after the content.
+- **Links say where they go** on their own ("Recent Arrivals", "Kitchen"), because a footer is often read as a list of links. The brand link is named by its text alone: the mark is decoration (`alt=""`).
+
+### In the App
+
+- `organisms/Footer` composes it; the root layout (`src/app/layout.tsx`) renders it after `<main>`, as the Page Layout pattern composes the frame; Next.js `<Link>` goes inside each `Link` with `asChild`.
+- The rooms come from `ROOM_LABELS` and link to the search filtered by each (`/?room=kitchen`), the same URL the room chips write.
+
+<Stories />

@@ -189,7 +189,7 @@ rules below are its essentials.
     story that should fill the width (a grid of cards) sets `width: '100%'` on its root; one
     that should stay narrow sets `width` with `maxWidth: '100%'`, not `maxWidth` alone, which
     collapses to its content. Full pages set `layout: 'fullscreen'` and are not centred.
-- **Patterns** (`patterns/<Name>/<Name>.stories.tsx`, sidebar
+- **Patterns** (`patterns/<Name>/<Name>.stories.tsx` and its Docs page `<Name>.mdx`, sidebar
   `Design System/Patterns/<Group>/<Name>`, folders flat as in `ui/`): recipes that compose
   several design-system components (search page, product card). Stories only: no new
   component, no CSS Module, layout in inline `style`, sample data local to the file, or shared
@@ -200,10 +200,16 @@ rules below are its essentials.
     (something people do from start to finish), **Pages** (Page Layout, the template, and
     whole pages) and **Guides** (choosing between components). Add a pattern to its group in
     `storySorts` in `.storybook/main.ts` and to its group's grid in `patterns/Overview.stories.tsx`.
-  - The meta description has the same sections: the problem, `### What It Solves` (what goes
-    wrong without it), `### When to Use` (with what it is not for), `### Anatomy`,
-    `### Accessibility` and `### In the App`. A component page links to its patterns under
-    `### Patterns`.
+  - The description lives in `<Name>.mdx`, a Docs page attached to the stories:
+    `<Meta of={NameStories} />`, `<Title />`, the description in Markdown, then `<Stories />`.
+    It has the same sections: the problem, `### What It Solves` (what goes wrong without it),
+    `### When to Use` (with what it is not for), `### Anatomy`, `### Accessibility` and
+    `### In the App`. A component page links to its patterns under `### Patterns`.
+  - Never in the meta: with CSF 4 neither the Docs page nor the Storybook MCP reads a JSDoc above
+    `preview.meta`, and the MCP ignores `parameters.docs`; it prints an attached MDX page whole,
+    under `## Docs`. The meta has no `tags: ['autodocs']` (Storybook refuses it beside an attached
+    page), and `parameters.docs.stories.filter` in `.storybook/preview.tsx` keeps the test-only
+    copies off the page. Storybook's MDX has no GFM, so no tables: write a list.
   - A pattern that needs a missing component waits for it instead of drawing its own, and
     the gap goes on the Overview's "Not in the design system yet" list.
 - **CSS Modules**: kebab-case class names (`.icon-only`, `.error-icon`), read
@@ -253,7 +259,10 @@ rules below are its essentials.
   `docs-show` returns the component's JSDoc, the props table (server docgen, on by default
   since Storybook 11), a section per entry of the meta's `subcomponents` and the code of the
   first three stories, printed with the `@import` lines and each story's JSDoc; it never shows
-  `parameters.docs` (`description`, `source.code`). The table merges a discriminated union into
+  `parameters.docs` (`description`, `source.code`). A page with no props table (a pattern) shows
+  every story, and an attached MDX page follows whole under `## Docs`. With no meta `component`,
+  Storybook picks a component whose name is in the title, so Product Card opens with `Card`'s
+  JSDoc and Dialog Form with `Dialog`'s, before the pattern's own page. The table merges a discriminated union into
   loose optional props (`invalid?: boolean`) and leaves out inherited native props, so the JSDoc
   says both. For an MDX page it prints the source, so the generated Token Reference
   (`design-system-foundation-token-reference--docs`) is where an agent reads the token names: the

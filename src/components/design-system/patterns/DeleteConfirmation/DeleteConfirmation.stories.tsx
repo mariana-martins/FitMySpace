@@ -19,35 +19,12 @@ import { useRef, useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Delete confirmation (pattern)
+ *
+ * Its description is in DeleteConfirmation.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Tasks/Delete Confirmation',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'Removing one item from a list: each item has its own Delete button, an alert dialog asks once, and after the delete the focus lands somewhere that still exists.\n\n' +
-          '### When to Use\n' +
-          '- **Deleting something people cannot get back**, or that takes other things with it: a room and the items saved in it.\n' +
-          '- **Not for:** something that can be undone in one step (delete at once and offer Undo instead), or clearing a field.\n\n' +
-          '### Anatomy\n' +
-          '- A heading and a `List`; each `ListItem` has the room\'s icon, its name, how many items it holds, and an outline `error` `Button` at the end whose name includes the room ("Delete Bedroom").\n' +
-          '- One `AlertDialog` for the whole list, opened with the item to delete: `AlertDialogContent` (`size="sm"`), an `AlertDialogTitle` that is the whole question, an `AlertDialogDescription` that says what is lost, and the two answers in `AlertDialogFooter` — `AlertDialogCancel` ("Keep room") and `AlertDialogAction` ("Delete room").\n' +
-          '- A status line — `Text` with `role="status"` — that says what was deleted.\n' +
-          '- An `EmptyState` once the list is empty.\n\n' +
-          '### Accessibility\n' +
-          '- **Every Delete button has its own name:** the visible word is "Delete", and a screen-reader-only part adds the room, so a list of buttons is not "Delete, Delete, Delete".\n' +
-          '- **The focus starts on the safe answer** ("Keep room"), so a stray Enter keeps the room. An `alertdialog` is read with its title and description wherever the focus is, so nothing is lost by starting on a button; on a phone the two answers stack, so the destructive one is never under a stray thumb.\n' +
-          '- **The dialog is owed an answer:** clicking the scrim does nothing, and Escape gives the safe one. That is what `AlertDialog` is for, and why this is not a `Dialog`.\n' +
-          "- **After a delete, the focus moves on** to the next item's Delete button (or the previous one at the end of the list, or the heading when the list is empty). The button that opened the dialog is gone, and focus left on nothing drops a keyboard reader at the top of the page.\n" +
-          '- **Cancel returns the focus** to the button that opened the dialog. One dialog serves every button, so there is no `AlertDialogTrigger` to do it: `onCloseAutoFocus` does.\n\n' +
-          '### In the App\n' +
-          '- Delete with a TanStack Query mutation and move the focus once it succeeds. `AlertDialogAction` closes the dialog after its `onClick`, so call `event.preventDefault()` there to keep it open while the mutation runs, and show an `Alert` in it if the delete fails. For a delete that can be undone, skip the dialog and use a toast with Undo.',
-      },
-    },
-  },
 });
 
 const ROOMS: { name: string; items: number; icon: IconName }[] = [

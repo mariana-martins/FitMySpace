@@ -30,39 +30,12 @@ import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
  * Filter bar (pattern)
+ *
+ * Its description is in FilterBar.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Filter Bar',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'The controls that narrow and order a list of products: a row of room filters, a sort order, and a line that counts what is left.\n\n' +
-          '### What It Solves\n' +
-          'Filters change the list without moving the reader. Each change must be heard (the count changes), must be easy to undo (Clear filters), and must not strand the keyboard focus when the button that was pressed disappears.\n\n' +
-          '### When to Use\n' +
-          '- **Narrowing a list already on the page:** search results, a category. Each filter applies at once, without a Search button.\n' +
-          '- **A filter with a longer list of options goes in a `Popover`** on a wide screen (second story): the stores are a button beside the room chips, and the page stays usable while the panel is open.\n' +
-          '- **On a phone, put the same controls in a `Sheet`** (third story): the row would push the products off the first screen.\n' +
-          '- **Not for:** a value people must type (use Product Search), or a long list of options (use `Select` instead of chips).\n\n' +
-          '### Anatomy\n' +
-          '- The room filters — a visible `Label` naming a `role="group"`, holding one `Chip` per room.\n' +
-          '- The sort order — a `Label` with `htmlFor` and a bare `Select`, which always has a value.\n' +
-          '- The store filter — a `Button` that opens a `Popover` with one `Checkbox` per store; its name counts the stores chosen ("Stores (2)").\n' +
-          '- The count — `Text` with `role="status"` ("8 products"), and a `Button` "Clear filters" while any filter is on.\n' +
-          '- The products, here through the Product Card pattern.\n\n' +
-          '### Accessibility\n' +
-          '- **A chip says its own state** ("Kitchen, toggle button, pressed"), and the count line says the result, so nobody has to look at the grid to know a filter worked.\n' +
-          '- **Clear filters gives the focus to the first chip.** The button disappears once nothing is selected; leaving the focus on it would drop it at the top of the page.\n' +
-          '- **In the popover, each store applies at once** and the count is heard while the panel is still open; Escape or "Done" gives the focus back to the Stores button.\n' +
-          '- **In the sheet, nothing changes until "Show products":** the button counts the products the choice would show, and closing the sheet any other way keeps the old filters.\n\n' +
-          '### In the App\n' +
-          '- The rooms and the sort order live in the URL (`?room=kitchen&room=bathroom&sort=price-ascending`), so a filtered list can be shared and the Back button undoes a filter. The products come from TanStack Query.',
-      },
-    },
-  },
 });
 
 const ROOM_ICONS: Record<SampleRoom, IconName> = {

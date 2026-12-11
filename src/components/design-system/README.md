@@ -110,30 +110,30 @@ design-system/
 │   ├── size/Size.stories.tsx
 │   ├── spacing/Spacing.stories.tsx
 │   └── typography/Typography.stories.tsx
-├── patterns/        # Recipes, stories only; sidebar groups Page Sections, Tasks, Pages, Guides (folders flat)
+├── patterns/        # Recipes: stories plus an attached MDX Docs page each; groups Page Sections, Tasks, Pages, Guides (folders flat)
 │   ├── Overview.stories.tsx       # Sidebar: Patterns/Overview (what a pattern is, the rules, every pattern)
-│   ├── ChoosingFeedback/ChoosingFeedback.stories.tsx
-│   ├── DeleteConfirmation/DeleteConfirmation.stories.tsx
-│   ├── DialogForm/DialogForm.stories.tsx
-│   ├── FilterBar/FilterBar.stories.tsx
-│   ├── FitCheck/FitCheck.stories.tsx
-│   ├── Footer/Footer.stories.tsx
-│   ├── FormValidation/FormValidation.stories.tsx
-│   ├── IconToolbar/IconToolbar.stories.tsx
-│   ├── MainNavigation/MainNavigation.stories.tsx
-│   ├── PageErrors/PageErrors.stories.tsx
-│   ├── PageLayout/PageLayout.stories.tsx
-│   ├── PaginatedResults/PaginatedResults.stories.tsx
-│   ├── Preferences/Preferences.stories.tsx
-│   ├── ProductCard/ProductCard.stories.tsx
-│   ├── ProductDetails/ProductDetails.stories.tsx
-│   ├── ProductPageHeader/ProductPageHeader.stories.tsx
-│   ├── ProductSearch/ProductSearch.stories.tsx
-│   ├── RemoveWithUndo/RemoveWithUndo.stories.tsx
-│   ├── ResultsStates/ResultsStates.stories.tsx
-│   ├── SearchResultsPage/SearchResultsPage.stories.tsx
-│   ├── SiteHeader/SiteHeader.stories.tsx
-│   └── StoreOffers/StoreOffers.stories.tsx
+│   ├── ChoosingFeedback/ChoosingFeedback.{mdx,stories.tsx}
+│   ├── DeleteConfirmation/DeleteConfirmation.{mdx,stories.tsx}
+│   ├── DialogForm/DialogForm.{mdx,stories.tsx}
+│   ├── FilterBar/FilterBar.{mdx,stories.tsx}
+│   ├── FitCheck/FitCheck.{mdx,stories.tsx}
+│   ├── Footer/Footer.{mdx,stories.tsx}
+│   ├── FormValidation/FormValidation.{mdx,stories.tsx}
+│   ├── IconToolbar/IconToolbar.{mdx,stories.tsx}
+│   ├── MainNavigation/MainNavigation.{mdx,stories.tsx}
+│   ├── PageErrors/PageErrors.{mdx,stories.tsx}
+│   ├── PageLayout/PageLayout.{mdx,stories.tsx}
+│   ├── PaginatedResults/PaginatedResults.{mdx,stories.tsx}
+│   ├── Preferences/Preferences.{mdx,stories.tsx}
+│   ├── ProductCard/ProductCard.{mdx,stories.tsx}
+│   ├── ProductDetails/ProductDetails.{mdx,stories.tsx}
+│   ├── ProductPageHeader/ProductPageHeader.{mdx,stories.tsx}
+│   ├── ProductSearch/ProductSearch.{mdx,stories.tsx}
+│   ├── RemoveWithUndo/RemoveWithUndo.{mdx,stories.tsx}
+│   ├── ResultsStates/ResultsStates.{mdx,stories.tsx}
+│   ├── SearchResultsPage/SearchResultsPage.{mdx,stories.tsx}
+│   ├── SiteHeader/SiteHeader.{mdx,stories.tsx}
+│   └── StoreOffers/StoreOffers.{mdx,stories.tsx}
 ├── ui/              # Components only (colocated with stories)
 │   ├── Alert/       # Sidebar: Components/Feedback/Alert (live region: role="status", "alert" or none, set by live)
 │   │   └── … (same files as Button)

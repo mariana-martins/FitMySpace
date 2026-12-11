@@ -1,0 +1,42 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as ProductSearchStories from './ProductSearch.stories';
+
+<Meta of={ProductSearchStories} />
+
+<Title />
+
+A search box above the products it finds, and what the page says after each search.
+
+### What It Solves
+
+A search can end three ways, and each one needs its own answer:
+
+- **Products found:** the line under the search box counts them ("1 product for wire") and the list shows them.
+- **Nothing found:** this is not a mistake, so there is no error. A message says what to try instead, with a button to see everything again.
+- **The search cannot run** (a one-letter word): this is a mistake people must fix, so the search box shows an error and takes the focus back.
+
+### When to Use
+
+- **A page whose main job is finding products:** the home page and the results page.
+- **Not for:** filtering a short list already on screen (use `Chip` filters) or picking one value from a known set (use `Select`).
+
+### Anatomy
+
+- `SearchField` — the search landmark, its label, the Clear and Search buttons, and the query error.
+- A results summary — `Text` with `role="status"`, always on the page.
+- The results — a `List` of products, or an `EmptyState` with one way forward (`Button`).
+- With suggestions (second story): a `form` with `role="search"` holding a `Combobox` and a Search `Button`, in place of the `SearchField`.
+
+### Accessibility
+
+- **The summary is the announcement:** it sits in a live region that exists before the search, so screen readers read "0 products for sofa" without moving focus. `EmptyState` is not a live region.
+- **A query error is a field error:** a one-letter query is `invalid` with a message that says how to fix it, and focus returns to the field. No matches is not an error.
+- **Clear returns focus to the field**, so typing can start again at once.
+- **Suggestions never take over the field:** the focus stays in it, the arrow keys move through the suggestions, Enter on a suggestion searches for it, and Enter with none highlighted searches for what was typed.
+
+### In the App
+
+- The query lives in the URL (`?query=…`): the field is controlled — it follows the URL when it changes without the field (Back, the home link) — and `onSearch` pushes the new URL; emptying the field, by hand or with Clear, clears the search. The results come from TanStack Query, never from this pattern.
+
+<Stories />

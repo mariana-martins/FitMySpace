@@ -1,0 +1,33 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as PreferencesStories from './Preferences.stories';
+
+<Meta of={PreferencesStories} />
+
+<Title />
+
+A settings page where each choice applies the moment it changes: no Save button, and one quiet line that confirms what was just saved.
+
+### When to Use
+
+- **Settings that are safe to apply one by one:** notifications, the unit for measurements, the store region.
+- **Not for:** choices that only make sense together, or that cost something (a delivery address, a payment). Those are a form with a submit button — see Form Validation.
+
+### Anatomy
+
+- A page `Heading`, then one `<section>` per topic, each with its own `Heading`.
+- `Switch` for on/off settings, each a row of an outline `List`; `RadioGroup` for two to five options people should see at once; `SelectField` for a longer list.
+- A status line — `Text` with `role="status"` — under the page heading, always on the page.
+
+### Accessibility
+
+- **Each control says its state itself:** a switch is announced "on" or "off", a radio "selected". The status line only adds that it was saved.
+- **The status line is polite and short** ("Units saved: inches"). It exists before the first change, so the first change is announced too.
+- **Sections are named by their headings**, so screen readers can jump between them; a `Switch` group inside a section needs no `<fieldset>` of its own when the heading already names it.
+- **Nothing moves the focus:** people keep their place and carry on down the page.
+
+### In the App
+
+- Save each change as it happens (an optimistic TanStack Query mutation). If a save fails, put the control back and say so in the status line, in words that say what to do.
+
+<Stories />

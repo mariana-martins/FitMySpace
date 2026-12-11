@@ -23,48 +23,14 @@ import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
  * Search results page (pattern)
+ *
+ * Its description is in SearchResultsPage.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Pages/Search Results Page',
-  tags: ['autodocs'],
   parameters: {
     layout: 'padded',
-    docs: {
-      description: {
-        component:
-          'The whole results page, put together from the other search patterns: the search box, the filters and sort order, the line that sums up the results, the products, and the pages.\n\n' +
-          '### What It Solves\n' +
-          'Each part works on its own; this page shows how they share one state and one summary. A search, a filter, a sort and a page change all update the same line ("3 products for “shelf” in Bedroom"), so there is one place to look and one thing to hear, whatever was changed.\n\n' +
-          '### When to Use\n' +
-          '- **The results page of the app**, and any page that lists products people narrow down.\n' +
-          '- **Build it from the parts:** see Product Search, Filter Bar, Results States and Paginated Results for each piece and its reasons.\n\n' +
-          '### Anatomy\n' +
-          '- `PageHero`: the page `h1`, a line under it, and the `SearchField` as its child, spanning its column.\n' +
-          '- The filters — the Filter Bar chips and sort order.\n' +
-          '- A results `<section>` named by its `Heading` level 2, with one status line under it.\n' +
-          '- The products (Product Card grid), or an `EmptyState` that clears the search and the filters.\n' +
-          '- `Pagination`, when there is more than one page.\n\n' +
-          '### Accessibility\n' +
-          '- **One summary for every change.** The status line says the count, the search, the rooms and the range shown; any change rewrites it, so it is announced whatever caused it.\n' +
-          '- **The focus only moves when its button disappears or the page changes:** a page link sends it to the results heading, and "Clear search and filters" sends it to the search box. Searching, filtering and sorting leave it where it is.\n' +
-          '- **Any change goes back to page 1**, so a filter never leaves people on a page that no longer exists.\n' +
-          '- **Headings give the outline:** the page `h1`, the results `h2`, one `h3` per product.\n\n' +
-          '### In the App\n' +
-          '- Everything here is URL state, read with `useSearchParams` and validated with Zod; the ' +
-          'products come from TanStack Query, with the loading and error states from Results States.\n' +
-          "- The app's parameters are `?query=shelf&room=bedroom&page=2`: the search word is " +
-          '`query`, and there is no sort order yet. `useSearch` writes them and drops `page` with ' +
-          'any change, so a filter never leaves people on a page that no longer exists; ' +
-          '`parseSearchFilters` validates them before anything reads them. Its empty state offers ' +
-          '"Clear search and filters" as one navigation back to the plain URL, or "Clear filters" ' +
-          'when only a room or a store is set.\n' +
-          '- There is one status line and one alert for the whole page: the line is rendered inside ' +
-          'the results, with the data it describes, and the alert is kept mounted above the boundary ' +
-          'that swaps them; a page change moves the focus to that status line rather than to the ' +
-          'heading: the line is what changed.',
-      },
-    },
   },
 });
 

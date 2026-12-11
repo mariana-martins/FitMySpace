@@ -8,35 +8,12 @@ import { useRef, useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Icon toolbar (pattern)
+ *
+ * Its description is in IconToolbar.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Icon Toolbar',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A row of icon-only buttons that act on the same thing — the results — with a tooltip that names each one, and one stop in the tab order for the whole row.\n\n' +
-          '### What It Solves\n' +
-          'Icon buttons save room, but an icon alone is a guess and ten of them are ten Tab stops. A toolbar fixes both: every button has a name and a tooltip, and the row is entered with Tab and walked with the arrow keys, as the W3C toolbar pattern describes.\n\n' +
-          '### When to Use\n' +
-          '- **A few frequent actions on one object,** where words would not fit: tools above the results, controls on a product picture.\n' +
-          '- **Not for:** actions people need to understand before using (give them words), or a single icon button (no toolbar needed, see Tooltip).\n\n' +
-          '### Anatomy\n' +
-          '- A `role="toolbar"` with an `aria-label` that names what it acts on.\n' +
-          '- Icon-only `Button`s, each with an `aria-label` and a `Tooltip` that shows the same words, and more if useful.\n' +
-          '- A toggle among them carries `aria-pressed` and keeps its name.\n\n' +
-          '### Accessibility\n' +
-          '- **One Tab stop:** only one button is in the tab order at a time (roving `tabIndex`). The arrow keys move along the row, Home and End jump to the ends, and the row remembers where you were.\n' +
-          '- **Names and tooltips agree:** the tooltip shows the `aria-label`, so what is seen and what is heard are the same words.\n' +
-          '- **A toggle says its state:** "Show only what fits, toggle button, pressed".\n' +
-          '- **Target size:** `md` buttons are 48px, well above the 24px minimum of WCAG 2.5.8.\n\n' +
-          '### In the App\n' +
-          '- Each button calls the same handler as its worded version elsewhere (the sort, the filters); the pressed state lives in the URL with the other filters.',
-      },
-    },
-  },
 });
 
 interface Tool {

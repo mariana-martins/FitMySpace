@@ -1,0 +1,43 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as ProductDetailsStories from './ProductDetails.stories';
+
+<Meta of={ProductDetailsStories} />
+
+<Title />
+
+The top of a product page: where it sits in the catalogue, what it is, what it costs, its measurements, and the two things people do next — go to the store, or save it for later.
+
+### What It Solves
+
+People land here from a search to decide. Everything that decides — the price, the size, which store — has to be readable at a glance and in a sensible order for a screen reader, and the one action that leaves the site has to say so before it is used.
+
+### When to Use
+
+- **Every product page,** above the Fit Check and the Store Offers.
+- **Not for:** the product grid (see Product Card), or comparing several products side by side.
+
+### Anatomy
+
+- The Product Page Header — `Breadcrumb` and the `h1` with the product name.
+- The picture — a `CardMedia` on its own, with no frame: its soft background sets a white product photo off the page.
+- `Badge`s for the room and the store, and the price. The price is a paragraph in the `heading-md` type role (larger and bold, through its generated shorthand), not a heading.
+- The actions — a `Button` rendered as a link to the store (`asChild`), and a "Save" `Button` that toggles. They sit under the price, above the tabs, so they never move when a panel of another height opens.
+- `Tabs` (`size="sm"`) with two panels: **Details**, the short description, and **Measurements**, a description list (`<dl>`) of width, depth, height and weight.
+
+### Accessibility
+
+- **One `h1`, then the facts in reading order:** name, labels, price, actions, the tabs.
+- **The tabs are named** ("Product information"), the arrow keys move between them, and the next Tab goes into the open panel, so the measurements are one key away from the description.
+- **The store link says it opens a new tab** with screen-reader-only text and the arrow icon, before anyone follows it.
+- **A long store name wraps** inside the button ("View at The Container Store") instead of pushing the page sideways on a phone.
+- **"Save" is a toggle:** `aria-pressed` says whether it is saved, and its words stay the same, because a label that changes ("Save" → "Saved") would make the pressed state say the opposite.
+- **The image is decorative** (`alt=""`): the heading names the product. Describe it only when the picture shows something the text does not.
+
+### In the App
+
+- The product page is a server component: it reads the product by id (`getProduct`, wrapped in React `cache` so the metadata and the page share one lookup) and answers 404 for an unknown id.
+- `organisms/ProductDetail`, a server component, composes this pattern. Beside the store link it adds a "Continue Shopping" action back to the search. A product without measurements shows its description alone, with no tabs.
+- There is no Save yet. When it comes, the saved state is a mutation, optimistic, rolled back with an `Alert` if it fails.
+
+<Stories />

@@ -1,0 +1,32 @@
+import { Meta, Stories, Title } from '@storybook/addon-docs/blocks';
+
+import * as MainNavigationStories from './MainNavigation.stories';
+
+<Meta of={MainNavigationStories} />
+
+<Title />
+
+The few links to the main sections of the site, with the current one marked.
+
+### When to Use
+
+- **The site header:** a handful of top-level sections that stay the same on every page.
+- **Not for:** a long list of categories (it needs a menu), or the steps back from a deep page (use the Product Page Header trail).
+
+### Anatomy
+
+- `<nav aria-label="Main navigation">` — the landmark.
+- A list (`<ul>`) of standalone `Link`s, `size="lg"`.
+- `aria-current="page"` on the link to the page you are on.
+
+### Accessibility
+
+- **A named landmark:** screen readers list it as "Main navigation" and can jump to it; give a second `<nav>` on the page a different name.
+- **The current page is said and seen:** `aria-current="page"` makes screen readers say "current page", and the link keeps its underline, so the state does not rest on colour.
+- **The list tells the count:** "list, 3 items".
+
+### In the App
+
+- Wrap Next.js `<Link>` with `asChild` and compare each `href` with `usePathname()`. On a phone, the same list moves into a menu (a later pattern).
+
+<Stories />

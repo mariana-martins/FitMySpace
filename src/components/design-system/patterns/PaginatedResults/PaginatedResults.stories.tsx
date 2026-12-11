@@ -15,35 +15,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Paginated results (pattern)
+ *
+ * Its description is in PaginatedResults.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Paginated Results',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A list too long for one screen, split into pages: a line that says which products are on screen, the products, and the page links underneath.\n\n' +
-          '### What It Solves\n' +
-          'When people click "Next", three things must happen together: the list changes, the line above it changes ("Showing 13–24 of 47"), and the reader is taken back to the top of the new page — not left at the bottom, next to the links, with no clue that anything changed.\n\n' +
-          '### When to Use\n' +
-          '- **More products than one page holds**, where people may want to come back to a page or share it: search results, a category.\n' +
-          '- **Not for:** a feed people read top to bottom once (load more on scroll), or a list that fits on one page (leave the links out).\n\n' +
-          '### Anatomy\n' +
-          '- A `<section>` named by the summary line (`aria-labelledby`).\n' +
-          '- The summary — `Text` with `tabIndex={-1}`: "Showing 13–24 of 47 storage products".\n' +
-          '- The products on this page.\n' +
-          '- `Pagination` — Previous, the page numbers from `getPaginationRange`, Next.\n\n' +
-          '### Accessibility\n' +
-          '- **After a page change, the focus moves to the summary line.** Screen readers read the new range at once, and keyboard users carry on from the top of the new page.\n' +
-          '- **Every page is a real link** (`?q=shelf&page=2`): it opens in a new tab, survives a reload and can be shared.\n' +
-          '- **The current page** carries `aria-current="page"`, so it is announced as the current page, not only shown in green.\n\n' +
-          '### In the App\n' +
-          '- The page number lives in the URL next to the query. Wrap Next.js `<Link>` with `asChild` on each page link, and leave `Pagination` out when there is only one page.',
-      },
-    },
-  },
 });
 
 const PRODUCT_COUNT = 47;

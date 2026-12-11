@@ -9,35 +9,12 @@ import Image from 'next/image';
 
 /* ---------------------------------------------------------------
  * Product card (pattern)
+ *
+ * Its description is in ProductCard.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Page Sections/Product Card',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'One product in a grid of results: its picture, the room and store it belongs to, its name and its price, with the whole card leading to the product page.\n\n' +
-          '### When to Use\n' +
-          '- **Any grid or list of products:** search results, a room, recently viewed.\n' +
-          '- **Not for:** the product page itself, or a card that needs two actions (a stretched link leaves no room for a second one).\n\n' +
-          '### Anatomy\n' +
-          '- A list (`<ul>`), each product a `Card` rendered as `<li>` with `asChild`.\n' +
-          '- `CardMedia` — the picture, cropped to a square.\n' +
-          '- Two `Badge` — the room (`primary`) and the store (`secondary`, `rounded`).\n' +
-          '- `Heading` with a `stretched` `Link` — the name, and the click area of the whole card. `animated={false}`, because a name can wrap: the underline then shows under every line.\n' +
-          '- `Text` — the price.\n\n' +
-          '### Accessibility\n' +
-          '- **One link per product**, named by its title: a screen reader lists "Oak wall shelf", not "image, link, Bathroom, IKEA…".\n' +
-          '- **The image is decorative** (`alt=""`) because the title already names the product; describe it only when the picture adds something the text does not say.\n' +
-          '- **The list tells the size of the grid**: screen readers announce "list, 2 items".\n\n' +
-          '### In the App\n' +
-          '- Wrap Next.js `<Link>` with `asChild` inside the title, and use Next.js `<Image fill>` with `sizes` matching the grid column.\n' +
-          "- On a phone the grid has one column: `aspectRatio={{ initial: 'landscape', sm: 'square' }}` keeps a full-width picture from filling the screen.",
-      },
-    },
-  },
 });
 
 /* ---------------------------------------------------------------

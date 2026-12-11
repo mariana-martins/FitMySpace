@@ -30,40 +30,12 @@ import { useState } from 'react';
 
 /* ---------------------------------------------------------------
  * Choosing feedback (pattern)
+ *
+ * Its description is in ChoosingFeedback.mdx, the Docs page the Storybook MCP prints.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Patterns/Guides/Choosing Feedback',
-  tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'Which way to tell people something: a field error, an alert, a toast, an empty state or an alert dialog. Each one interrupts a different amount and lives in a different place.\n\n' +
-          '### What It Solves\n' +
-          'The same news shown the wrong way fails people: a toast for a form error disappears from beside the field that needs fixing, a dialog for a saved setting stops everything for nothing, an alert for an empty search looks like something broke. Pick by two questions: **where is the thing people need to act on?** and **must they stop?**\n\n' +
-          '### When to Use Which\n' +
-          '| Situation | Use | Why |\n' +
-          '| --- | --- | --- |\n' +
-          '| A value people typed is wrong | Field error (`TextField` `error`) | It sits under the field that needs fixing, and is read with it. |\n' +
-          '| Several fields are wrong after a submit | The error summary of Form Validation | One list at the top, each line a link to its field. |\n' +
-          '| Something people should know about this part of the page | `Alert`, in place | It stays until the situation changes; nothing is interrupted. |\n' +
-          '| An action finished and the page shows it, or the form closed, or it happened elsewhere | `Toast` | Short, out of the way, and offers Undo when there is one. |\n' +
-          '| A form was saved and stays on screen, and nothing else shows the result | `Alert` (`success`) under its submit button | It sits where people pressed and stays until the next change. See Form Validation. |\n' +
-          '| A list came back with nothing | `EmptyState` | Not an error: it says what to change. |\n' +
-          '| A list could not load | `Alert` (`error`, assertive) in its place | See Results States. |\n' +
-          '| A decision before something that cannot be undone | `AlertDialog` | It stops everything and will not go away until it is answered, so keep it for what is worth stopping for. |\n' +
-          '| The whole page cannot show | Page Errors | The page itself becomes the message. |\n\n' +
-          'Each story below is one situation from FitMySpace, shown in its place, with the feedback it needs and why the tempting alternative would fail.\n\n' +
-          '### Accessibility\n' +
-          '- **Loudness follows urgency:** field errors are read when the field is reached; alerts and toasts are polite unless something failed; only a dialog takes the focus.\n' +
-          '- **Never colour alone:** each one has words, and an icon where it helps.\n' +
-          '- **Never a toast for something people must act on later:** it closes, and the instruction goes with it.\n\n' +
-          '### In the App\n' +
-          '- Field errors and summaries come from Zod; alerts and empty states from the TanStack Query state of the list; toasts from the toast queue in `src/hooks/`; dialogs from a local `open` state.',
-      },
-    },
-  },
 });
 
 /** The frame of each situation: what is going on, then the screen it happens on. */
