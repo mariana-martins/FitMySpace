@@ -205,6 +205,7 @@ design-system/
 │   ├── Tooltip/     # Sidebar: Components/Overlays/Tooltip (Radix Tooltip: TooltipProvider, Tooltip, TooltipTrigger, TooltipContent)
 │   │   └── … (same files as Button)
 │   ├── VisuallyHidden/ # Sidebar: Components/Utilities/VisuallyHidden (docs only: the Radix component, not wrapped)
+│   │   ├── VisuallyHidden.docs.tsx    # Radix's component under a local name, for the page's JSDoc
 │   │   └── VisuallyHidden.stories.tsx
 │   └── Typography/  # Sidebar: Components/Typography/{Heading,Text,Label,Caption}
 │       ├── index.tsx

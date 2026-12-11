@@ -105,7 +105,10 @@ rules below are its essentials.
   `@radix-ui/react-visually-hidden` (e.g. the "Error: " prefix, a `role="status"`
   announcement). Never add a local `.visually-hidden` class or inline style. The design
   system does not wrap it: `ui/VisuallyHidden/` holds only its Storybook page
-  (Components/Utilities), which explains when to use it.
+  (Components/Utilities), which explains when to use it, and `VisuallyHidden.docs.tsx`, Radix's
+  component under a local name that carries the page's JSDoc and its `@import` from Radix (a meta
+  `component` from `node_modules` makes the MCP import every example component from that package).
+  Never export it from the entry point.
 - **MDN check**: for every new component, verify the ARIA attributes and DOM
   typings against MDN before writing the API.
 - **Never use tier-1 tokens** (`--ds-colour-*`, `--ds-radii-*`, `--ds-font-*`…,

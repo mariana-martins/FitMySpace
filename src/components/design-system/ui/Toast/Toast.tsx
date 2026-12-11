@@ -93,6 +93,7 @@ export function ToastViewport({
  *
  * ### Best Practices
  * - **A toast is for something that already happened:** the save, the upload, the sync. A message the reader has to act on where they are standing — a form that failed, a limit they hit — is an `Alert` in the page, next to the thing it describes.
+ * - **After a form, it depends on where the form goes:** a toast confirms the save when the form closes (a `Dialog`, as in Dialog Form) or the page already shows the result (a row now says "Saved"). When the form stays on screen and nothing else changes, an `Alert` (`success`) under its submit button says it, as in Form Validation.
  * - **Never put an `Alert` inside a toast, and never a toast inside a `Dialog`:** the card floats over everything and pulls the reader out of the thing they are doing. A dialog shows its own errors in its own body.
  * - **Leave the timer off unless you must:** the default is no auto-dismiss, because a card that vanishes mid-sentence is a card nobody read. Count down only for a low-importance confirmation, and give it 6–8 seconds — the timer pauses while the pointer is over the card or focus is inside it.
  * - **Say what the action does in `altText`:** the reader hears the announcement long before they can reach the button, and the button is reached by pressing it, which also closes the card.

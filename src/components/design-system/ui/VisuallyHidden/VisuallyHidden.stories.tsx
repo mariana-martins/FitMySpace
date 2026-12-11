@@ -1,4 +1,4 @@
-import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { VisuallyHidden } from './VisuallyHidden.docs';
 import preview from '#.storybook/preview';
 import { TextField } from '../TextField';
 import { expect } from 'storybook/test';
@@ -12,39 +12,14 @@ import { Link } from '../Link';
  *
  * The design system does not wrap this one: components and apps use
  * Radix's `VisuallyHidden` from `@radix-ui/react-visually-hidden`
- * directly. This page explains when and how.
+ * directly. This page explains when and how; its description lives
+ * in the JSDoc of `VisuallyHidden.docs.tsx`.
  * --------------------------------------------------------------- */
 
 const meta = preview.meta({
   title: 'Design System/Components/Utilities/VisuallyHidden',
   component: VisuallyHidden,
   tags: ['autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        component:
-          "`VisuallyHidden` holds words that screen readers read and that nobody sees: the part of a message that sighted people get from the layout, the colour or the icon. The design system does not wrap it. Use Radix's own, from `@radix-ui/react-visually-hidden`: `import { VisuallyHidden } from '@radix-ui/react-visually-hidden'`.\n\n" +
-          '### Best Practices\n' +
-          '- **Add what the eye already gets:** "Error: " before a field error that is red with an icon, " Oak wall shelf" after a "Remove" button in a list row, " (opens in a new tab)" after a link with an arrow.\n' +
-          '- **Keep the visible words first:** add to a name, never replace it, so voice users can still say what they see (WCAG 2.5.3, Label in Name).\n' +
-          '- **Announce changes with it:** a `VisuallyHidden` with `role="status"` that is always on the page reads out "Loading products…" or "3 products" without showing a second copy.\n' +
-          '- **Never put anything focusable in it:** a link or button nobody can see, but the keyboard can reach, is a trap.\n' +
-          '- **Never a local `.visually-hidden` class or inline style:** one implementation, everywhere (AGENTS.md).\n\n' +
-          '### Which One Hides What\n' +
-          '| Tool | Seen | Heard | Use it for |\n' +
-          '| --- | --- | --- | --- |\n' +
-          '| `VisuallyHidden` | No | Yes | Words that only assistive technology needs |\n' +
-          '| `aria-hidden="true"` | Yes | No | Decoration that would be read twice, such as an icon beside its word |\n' +
-          '| `hidden` or `display: none` | No | No | Content that is not there for anyone yet, such as a closed panel |\n' +
-          '| `aria-label` | — | Replaces the content | Naming an element that has no visible words, such as an icon-only button |\n\n' +
-          '### Key Features\n' +
-          '- **Out of sight, not out of the tree** — Radix clips it to a single invisible pixel, so it takes no room and stays in the accessibility tree; it is never `display: none`.\n' +
-          '- **A `<span>` by default** — it sits inside text and inline controls; `asChild` puts the hiding styles on your own element.\n' +
-          '- **Server-safe** — no state, no effects.\n' +
-          '- **Already inside the design system** — the "Error:" prefix of every field, the variant prefix of `Alert` and `Toast`, "(opens in a new tab)" in `Link`, "Page" in `Pagination`, and the loading status of `Skeleton` recipes.',
-      },
-    },
-  },
 });
 
 /** What is seen above, what a screen reader hears below. */

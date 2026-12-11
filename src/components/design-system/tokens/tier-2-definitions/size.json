@@ -169,6 +169,12 @@
           "value": "{size.1280}"
         }
       },
+      "card-grid": {
+        "column": {
+          "value": "{size.240}",
+          "comment": "The narrowest column of a grid of cards, such as product results: grid-template-columns: repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr)). Narrower, a card's name and price wrap on almost every word."
+        }
+      },
       "dialog": {
         "sm": {
           "value": "{size.400}"

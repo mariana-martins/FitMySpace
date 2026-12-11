@@ -76,7 +76,8 @@ export function SampleProductGrid({ products, headingLevel = 3 }: SampleProductG
       style={{
         display: 'grid',
         width: '100%',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))',
+        gridTemplateColumns:
+          'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
         gap: '1.5rem',
         margin: 0,
         padding: 0,
@@ -87,7 +88,7 @@ export function SampleProductGrid({ products, headingLevel = 3 }: SampleProductG
         <Card key={product.id} asChild padding="sm">
           <li>
             <CardMedia aspectRatio="square">
-              <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="12rem" />
+              <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="15rem" />
             </CardMedia>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               <Badge variant="primary" appearance="soft" size="sm">
