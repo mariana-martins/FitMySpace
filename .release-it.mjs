@@ -33,6 +33,13 @@ export default {
   npm: {
     publish: false,
   },
+  hooks: {
+    // One adoption data point per version, committed with the release (docs/adoption.md).
+    'after:bump': [
+      'node scripts/adoption-report.mjs --record ${version}',
+      'npx prettier --write docs/adoption.md',
+    ],
+  },
   plugins: {
     '@release-it/conventional-changelog': {
       preset: 'angular',
