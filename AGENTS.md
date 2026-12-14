@@ -322,8 +322,9 @@ Run what applies before saying a change is done, and report failures honestly:
 - `npm run manifest:check` — `manifest.json` and `llms.txt` match the stories, types and MDX pages
   (run `npm run manifest:build` if they do not).
 - `npm run test:e2e` — Playwright journeys through the app (search, filters,
-  pagination, the product 404, a new page opening at its top, and the keyboard path, the last
-  also in WebKit, plus
+  pagination, a search the server fails to answer and its "Try again", the product page and its
+  404, Recent Arrivals, the header's main navigation, a new page opening at its top, and the
+  keyboard path, the last also in WebKit, plus
   the phone layout on a Pixel 7 viewport and the design system's tokens and font checked on the
   About page),
   against a production build. Find things by role and accessible name only, so a

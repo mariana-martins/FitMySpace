@@ -10,7 +10,13 @@ import { expect, type Locator, type Page } from '@playwright/test';
 /** Products on one results page: `ITEMS_PER_PAGE` in `src/lib/constants.ts`. */
 export const PRODUCTS_PER_PAGE = 12;
 
-type ApiProduct = { id: string; name: string };
+/** The fields of a product (`ProductSchema` in `src/lib/schemas.ts`) that the journeys read. */
+export type ApiProduct = {
+  id: string;
+  name: string;
+  store: { name: string; url?: string };
+  dimensions?: { length?: number; width?: number; height?: number; unit: string };
+};
 
 type ProductSearchBody = {
   products: ApiProduct[];
