@@ -244,8 +244,8 @@ The system is in very good shape, and the gap the last inspection worried about 
     - `SelectField` examples print `import { SelectItem } from '../Select'`;
     - Form Validation prints `'../../ui/Alert'`, `'../../ui/RadioGroup'` and others.
     - An agent copying them into the app would break the entry-point rule. The test agent only found `SelectItem` in the entry point through the Select page's Subcomponents section.
-  - [verified] **The manifest has no sub-parts and no Typography accessibility.**
-    - `SelectItem`, `RadioGroupItem`, `DialogContent` and the other compound parts have no entry.
+  - [verified] **The parts are hard to find, and Typography has no accessibility lines.**
+    - The manifest does list every compound part, nested under its component's `parts` (`Select` → `SelectItem`, `SelectGroup`). `llms.txt` does not name them, and the `SelectField` page never says where its `SelectItem` children come from, so the test agent looked for `SelectItem` at the top level and missed it. _(Corrected on 2026-12-14: the first version of this report said the manifest had no parts.)_
     - `Caption`, `Heading`, `Label` and `Text` have no `accessibility` key, which broke the agent's first script.
     - Inherited props (`name`, `placeholder`, `onValueChange`) appear only in the CLI's props table, not in the manifest.
   - [verified] Guidance gaps the agent had to guess:
@@ -256,7 +256,7 @@ The system is in very good shape, and the gap the last inspection worried about 
   - [verified] The rules worked where they were written as rules. Switch's "immediate settings only, use `Checkbox` in a submitted form" made the agent flag that the brief itself was off-pattern.
 - **Not inspected:** a test through the Storybook MCP itself (server down; the CLI prints the same content).
 - **Deviations noted:** none.
-- **First move:** make story examples import every design-system component from `@/components/design-system` (or have `docs show` rewrite them). Then add the compound parts and the Typography accessibility lines to `manifest.json`.
+- **First move:** make story examples import every design-system component from `@/components/design-system` (or have `docs show` rewrite them). Then name the compound parts in `llms.txt` and on the field pages, and add the Typography accessibility lines.
 
 ### Station 10 — Agent access: GREEN (8/10)
 
@@ -317,7 +317,7 @@ Work order of 2026-11-18:
 New lights: none red. New small findings:
 
 - the story examples' relative imports;
-- the manifest's missing sub-parts;
+- the compound parts that are hard to find from `llms.txt`;
 - the icon-prop naming;
 - the doc counts;
 - visual coverage at 11 of 33.

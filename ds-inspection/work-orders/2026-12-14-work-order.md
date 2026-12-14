@@ -38,11 +38,11 @@ None. No station is red.
 - **Done when:** the next inspection reads at least two dated adoption points.
 - **Effort:** S · **Suggested timing:** at the next release
 
-### 5. Complete the manifest
+### 5. Make the parts findable, and complete Typography
 
-- **Station:** 9 · **Evidence:** [verified] `manifest.json` has no compound parts (`SelectItem`, `RadioGroupItem`, `DialogContent`…), and `Caption`, `Heading`, `Label` and `Text` have no `accessibility` lines.
-- **First move:** have `manifest:build` emit an entry (or a `parts` list) per `subcomponents` member, and give the Typography parts an accessibility line in their JSDoc.
-- **Done when:** every exported component and part is in the manifest with an `accessibility` field.
+- **Station:** 9 · **Evidence:** [verified] the manifest nests every compound part under `parts`, but `llms.txt` does not name them and `SelectField` never says where `SelectItem` comes from; `Caption`, `Heading`, `Label` and `Text` have no `accessibility` lines. _(Corrected: the first version said the manifest had no parts.)_
+- **First move:** name each component's parts in its `llms.txt` line, say on the field pages which parts their children are, and give the Typography parts an accessibility line in their JSDoc.
+- **Done when:** an agent reading only `llms.txt` finds every part, and every component has an `accessibility` field.
 - **Effort:** S · **Suggested timing:** with item 1
 
 ### 6. Widen the visual net to the app's components

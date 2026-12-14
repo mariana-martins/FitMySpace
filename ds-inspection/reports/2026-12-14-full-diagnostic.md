@@ -23,7 +23,7 @@ The system has moved from **"well built but unused"** to **"well built and in us
 - all 5 CI checks gate `main`;
 - every component reaches the top documentation rung.
 
-The six audits found no critical or high finding, and no drift in the app: no hard-coded colours, no native controls rebuilt outside the system, and the only inline styles are in the share-image route, where they are required. The one cross-skill pattern is a mild **AI-readiness gap**: the components are excellent, but the layer that agents copy from — printed story examples and the manifest — still shows relative imports, omits compound parts and leaves a few layout choices unguided. **First action: make every printed example import from `@/components/design-system`, then add the compound parts to the manifest.** It is a small change, and it fixes the one place where the system quietly teaches agents the wrong thing.
+The six audits found no critical or high finding, and no drift in the app: no hard-coded colours, no native controls rebuilt outside the system, and the only inline styles are in the share-image route, where they are required. The one cross-skill pattern is a mild **AI-readiness gap**: the components are excellent, but the layer that agents copy from — printed story examples and the manifest — still shows relative imports, hides compound parts from `llms.txt` and leaves a few layout choices unguided. **First action: make every printed example import from `@/components/design-system`, then name the compound parts in `llms.txt`.** It is a small change, and it fixes the one place where the system quietly teaches agents the wrong thing.
 
 ---
 
@@ -76,12 +76,12 @@ Walking the decision tree:
 
 - **Evidence across skills:**
   - Docs coverage: every component is "guided", but the examples an agent copies carry `import { SelectItem } from '../Select'` and `'../../ui/Alert'`.
-  - Naming: the manifest counts 37 entries, the README counts 33, and no compound parts are listed, so `SelectItem`, `RadioGroupItem` and `DialogContent` are invisible to an agent reading the manifest alone.
+  - Naming: the manifest counts 37 entries and the README 33. The manifest nests the compound parts under `parts`, but `llms.txt` never names them, so `SelectItem` and `RadioGroupItem` are easy to miss for an agent reading the index. _(Corrected: the first version said the manifest listed no parts.)_
   - Component audit: the high fan-in `Typography` parts have no `accessibility` lines in the manifest.
   - Health: the same-day generation test passed, but its agent stumbled on exactly these points, plus four guidance gaps (form column width, spacing between form blocks, focus timing after a failed submit, Select reset).
 - **The single recommended response:** one "agent layer" PR:
   - examples import from the entry point (or the generator rewrites them);
-  - `manifest:build` lists compound parts;
+  - `llms.txt` names each component's parts;
   - Typography gets its accessibility lines;
   - a sentence each for the four guidance gaps;
   - then re-run the same generation brief.
@@ -95,7 +95,7 @@ No other pattern is present. With no Critical or High findings, the individual-s
 
 **Immediate (next 4 weeks)**
 
-1. **Fix the agent layer** (Pattern 5): entry-point imports in printed examples, compound parts and Typography accessibility in `manifest.json`, the four guidance sentences, then a generation-test re-run.
+1. **Fix the agent layer** (Pattern 5): entry-point imports in printed examples, compound parts named in `llms.txt`, Typography accessibility in `manifest.json`, the four guidance sentences, then a generation-test re-run.
 2. **Write the screen-reader test plan.** It has been open since 2026-11-18 (inspection work order, item 2), and it is the one accessibility safeguard still missing.
 3. **Bring the Figma drift check into the repo.** Move `figma-token-drift.sh` to `scripts/` with the last-synced commit, and add a "Figma updated / deferred" line to the PR template. Today, parity depends on a file outside the repo.
 
@@ -184,7 +184,7 @@ No other pattern is present. With no Critical or High findings, the individual-s
 - **Staleness:** for the 8 components sampled (Button, Combobox, Dialog, Select, Tabs, SearchField, Card, Pagination), the stories are as new as or newer than the component file. The JSDoc lives in the component file, so code and description move together.
 - **Gaps that coverage numbers miss** (from the generation test):
   - relative imports in printed examples;
-  - no compound parts in the manifest;
+  - compound parts nested in the manifest but not named in `llms.txt`;
   - inline `28rem` / `22rem` widths in form stories with no matching token;
   - unguided focus timing and Select reset;
   - a stray `style={{ margin: 0 }}` on Heading/Text in stories, which `reset.css` makes unnecessary.
