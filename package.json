@@ -36,6 +36,7 @@
     "tokens:check": "node src/components/design-system/tokens/sd.config.mjs --check",
     "manifest:build": "node scripts/generate-ds-manifest.mjs",
     "manifest:check": "node scripts/generate-ds-manifest.mjs --check",
+    "figma:drift": "sh scripts/figma-token-drift.sh",
     "release": "release-it"
   },
   "dependencies": {

@@ -406,6 +406,11 @@ with a new one instead of rewriting it.
   running them so a blocked call loses nothing.
 - Code Connect needs an Organization plan and is not available.
 
+- `npm run figma:drift` (no Figma call) lists the token declarations that changed since the
+  variables were last synced to Figma (`LAST_SYNCED` in `scripts/figma-token-drift.sh`). After
+  syncing them, set `LAST_SYNCED` to that commit in the same pull request. The pull request
+  template asks whether a change reached Figma.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
