@@ -37,9 +37,8 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
 
 ## Design system (`src/components/design-system/`)
 
-Read `src/PLANNING.md` and the design system README before any design-system
-work. PLANNING.md is git-ignored and exists only on Mariana's machine; the
-rules below are its essentials.
+Read `src/PLANNING.md` (the design system's plan and status) and the design system README before
+any design-system work; the rules below are its essentials.
 
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
