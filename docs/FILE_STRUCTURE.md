@@ -1,7 +1,7 @@
 # FitMySpace file structure
 
-The app follows Atomic Design and is moving onto the in-repo design system, one legacy component
-per PR ([migration plan](migration-plan.md)). This page lists folders and the files that explain
+The app is built on the in-repo design system; the migration from the legacy components, one per
+PR, is complete ([migration plan](migration-plan.md)). This page lists folders and the files that explain
 them, not every component: `npm run adoption` lists which legacy and design-system components the
 app still imports.
 
@@ -53,9 +53,9 @@ FitMySpace/
 │   │   └── api/products/             # Route handlers: search, [id], recent
 │   │
 │   ├── components/
-│   │   ├── organisms/,               # Smart organisms (Atomic Design) made of design-system
-│   │   │                             #   components; the migration order is complete and
-│   │   │                             #   atoms/, molecules/ and templates/ are gone
+│   │   ├── app/                      # The app's smart components (data, URL state), made of
+│   │   │                             #   design-system components (ADR 0010, 0012); the
+│   │   │                             #   legacy atoms/, molecules/ and templates/ are gone
 │   │   └── design-system/            # See its README.md
 │   │       ├── ui/                   # One folder per component (Name.tsx, .types.ts, .module.css,
 │   │       │                         #   .test.tsx, .stories.tsx, index.tsx)

@@ -1,5 +1,5 @@
 /**
- * Accessibility (a11y) tests for organism components
+ * Accessibility (a11y) tests for the app components in src/components/app
  */
 
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -8,9 +8,9 @@ import { render } from '@/__tests__/utils';
 
 expect.extend(toHaveNoViolations);
 
-import { ProductGrid } from '@/components/organisms/ProductGrid';
-import { ProductCard } from '@/components/organisms/ProductCard';
-import { Footer } from '@/components/organisms/Footer';
+import { ProductGrid } from '@/components/app/ProductGrid';
+import { ProductCard } from '@/components/app/ProductCard';
+import { Footer } from '@/components/app/Footer';
 
 // Mock Next.js Image
 jest.mock('next/image', () => ({
@@ -41,7 +41,7 @@ const mockProducts: Product[] = [
   { ...mockProduct, id: '3', name: 'Office Drawer Organizer', room: Room.OFFICE },
 ];
 
-describe('Organisms Accessibility', () => {
+describe('App Components Accessibility', () => {
   describe('Footer', () => {
     it('should have no accessibility violations', async () => {
       const { container } = render(<Footer />);

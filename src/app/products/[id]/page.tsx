@@ -1,4 +1,4 @@
-import { ProductDetail } from '@/components/organisms/ProductDetail';
+import { ProductDetail } from '@/components/app/ProductDetail';
 import container from '@/app/container.module.css';
 import { getProduct } from '@/lib/products';
 import { notFound } from 'next/navigation';

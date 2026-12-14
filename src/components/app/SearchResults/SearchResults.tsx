@@ -16,9 +16,9 @@ import { hasStatusFocusRequest, requestStatusFocus, takeStatusFocusRequest } fro
 import { buildPageUrl, usePagination, type SearchParamsObject } from '@/hooks/usePagination';
 import { parseSearchFilters, type ParsedSearchFilters } from '@/lib/parseSearchFilters';
 import { ITEMS_PER_PAGE, RESULTS_PLACEHOLDER_DELAY_MS } from '@/lib/constants';
-import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { useSuspenseSearchProducts } from '@/hooks/useProducts';
 import { useSearchPending } from '@/hooks/useSearchPending';
+import { ProductGrid } from '@/components/app/ProductGrid';
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useDelayedFlag } from '@/hooks/useDelayedFlag';

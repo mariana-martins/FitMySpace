@@ -1,4 +1,4 @@
-import { ProductCard } from '@/components/organisms/ProductCard';
+import { ProductCard } from '@/components/app/ProductCard';
 import { render, screen } from '@/__tests__/utils';
 import { Room, type Product } from '@/types';
 

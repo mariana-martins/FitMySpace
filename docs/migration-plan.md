@@ -657,7 +657,8 @@ The component set is finished and the app is fully on it: `npm run adoption` rep
 component left. The smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps are not
 legacy —
 `ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar`,
-`FilterBar` and `SearchLink` — they hold app state and are made of design-system components. `atoms/`,
+`FilterBar` and `SearchLink` — they hold app state and are made of design-system components, and
+live in `src/components/app/` (`organisms/` until [ADR 0012](adr/0012-app-components-folder.md)). `atoms/`,
 `molecules/` and `templates/` are gone, the `/design-system` check page went with the last step,
 and `lucide-react` is imported only by the design system's icon registry.
 

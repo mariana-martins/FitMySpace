@@ -2,13 +2,13 @@ import {
   SearchResults,
   SearchResultsErrorBoundary,
   SearchResultsLoading,
-} from '@/components/organisms/SearchResults';
+} from '@/components/app/SearchResults';
 import { type ParsedSearchFilters, parseSearchFilters } from '@/lib/parseSearchFilters';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { SearchBar } from '@/components/organisms/SearchBar';
-import { FilterBar } from '@/components/organisms/FilterBar';
 import { getStores, searchProducts } from '@/lib/products';
+import { SearchBar } from '@/components/app/SearchBar';
+import { FilterBar } from '@/components/app/FilterBar';
 import { PageHero } from '@/components/design-system';
 import container from '@/app/container.module.css';
 import { getQueryClient } from '@/lib/react-query';

@@ -1,5 +1,5 @@
 import { Card, CardMedia, EmptyState, Skeleton, type IconName } from '@/components/design-system';
-import { PRODUCT_IMAGE_RATIO, ProductCard } from '@/components/organisms/ProductCard';
+import { PRODUCT_IMAGE_RATIO, ProductCard } from '@/components/app/ProductCard';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { ITEMS_PER_PAGE } from '@/lib/constants';
 import styles from './ProductGrid.module.css';

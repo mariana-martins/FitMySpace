@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@/__tests__/utils';
-import { Navbar } from '@/components/organisms/Navbar';
 import userEvent from '@testing-library/user-event';
 import { growScreen } from '@/__tests__/screenSize';
+import { Navbar } from '@/components/app/Navbar';
 
 let mockPathname = '/';
 

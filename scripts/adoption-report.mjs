@@ -5,8 +5,9 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
  * Design-system adoption in the app (docs/migration-plan.md): which design-system components the
  * app's production code imports, and which legacy components it still does. It counts files, not
  * renders, and leaves out tests, stories and the design system itself, so the numbers move only
- * when the app changes. `organisms/` is not a legacy tier: the components there are the app's smart
- * components, made of design-system ones (docs/adr/0010-smart-organisms-stay.md).
+ * when the app changes. `components/app/` (once `organisms/`) is not a legacy tier: the components
+ * there are the app's smart components, made of design-system ones (docs/adr/0010-smart-organisms-stay.md,
+ * docs/adr/0012-app-components-folder.md).
  *
  *   npm run adoption            Markdown, also appended to the GitHub job summary in CI
  *   npm run adoption -- --json  the same numbers as JSON

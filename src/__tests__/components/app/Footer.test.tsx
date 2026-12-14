@@ -1,5 +1,5 @@
 import { render, screen, within } from '@/__tests__/utils';
-import { Footer } from '@/components/organisms/Footer';
+import { Footer } from '@/components/app/Footer';
 import { ROOM_LABELS } from '@/lib/constants';
 
 function getGroup(name: string) {

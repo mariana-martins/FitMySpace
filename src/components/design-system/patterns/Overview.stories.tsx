@@ -467,10 +467,9 @@ export const Overview = meta.story({
           </li>
           <li>
             <Text as="span" size="sm">
-              <strong>The groups below follow Atomic Design loosely.</strong> Page Sections are its
-              organisms; Pages are its templates (Page Layout) and pages (the rest). Tasks and
-              Guides have no Atomic Design name: they are about what people do and which part to
-              pick, not about size.
+              <strong>Four groups.</strong> Page Sections are pieces of a page; Pages are the frame
+              (Page Layout) and whole pages; Tasks follow something people do from start to finish;
+              Guides help you pick between components.
             </Text>
           </li>
         </ul>
@@ -513,10 +512,7 @@ export const Overview = meta.story({
         </ul>
       </TokenGroup>
 
-      <TokenGroup
-        title="Page Sections"
-        description="Pieces of a page made of several components — what Atomic Design calls organisms."
-      >
+      <TokenGroup title="Page Sections" description="Pieces of a page made of several components.">
         <PageSectionsGrid />
       </TokenGroup>
 

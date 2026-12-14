@@ -1,4 +1,4 @@
-import { SearchResults, SearchResultsLoading } from '@/components/organisms/SearchResults';
+import { SearchResults, SearchResultsLoading } from '@/components/app/SearchResults';
 import { type SearchParamsObject } from '@/hooks/usePagination';
 import { act, render, screen, within } from '@/__tests__/utils';
 import { RESULTS_PLACEHOLDER_DELAY_MS } from '@/lib/constants';

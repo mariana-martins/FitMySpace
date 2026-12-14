@@ -1,5 +1,5 @@
 import { SearchPendingProvider, useSearchPending } from '@/hooks/useSearchPending';
-import { SearchLink } from '@/components/organisms/SearchLink';
+import { SearchLink } from '@/components/app/SearchLink';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@/__tests__/utils';
 

@@ -1,4 +1,4 @@
-import { ProductGrid } from '@/components/organisms/ProductGrid';
+import { ProductGrid } from '@/components/app/ProductGrid';
 import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
 import container from '@/app/container.module.css';
 

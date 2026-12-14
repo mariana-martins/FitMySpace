@@ -34,7 +34,7 @@ People who reach the bottom of a page are looking for a way on, or for the fine 
 
 ### In the App
 
-- `organisms/Footer` composes it; the root layout (`src/app/layout.tsx`) renders it after `<main>`, as the Page Layout pattern composes the frame; Next.js `<Link>` goes inside each `Link` with `asChild`.
+- `src/components/app/Footer` composes it; the root layout (`src/app/layout.tsx`) renders it after `<main>`, as the Page Layout pattern composes the frame; Next.js `<Link>` goes inside each `Link` with `asChild`.
 - The rooms come from `ROOM_LABELS` and link to the search filtered by each (`/?room=kitchen`), the same URL the room chips write.
 
 <Stories />

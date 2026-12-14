@@ -1,6 +1,7 @@
 # 0010. Smart organisms keep their folder once the design system owns their look
 
-- **Status:** Accepted
+- **Status:** Accepted; its folder renamed to `src/components/app/` by
+  [0012](0012-app-components-folder.md)
 - **Date:** 2026-12-04
 - **Supersedes:** the deletion rule of [0006](0006-migration-order.md), for organisms that hold app
   state

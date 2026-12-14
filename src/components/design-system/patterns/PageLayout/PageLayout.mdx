@@ -34,7 +34,7 @@ Pages built one by one drift: a slightly wider column here, two `h1`s there, sec
 
 ### In the App
 
-- The app composes this frame in `src/app/layout.tsx`: the `SkipLink`, a sticky header around the `Navbar` organism, `<main id="main-content" tabIndex={-1}>` and the `Footer` organism. Every page — including the not-found and error pages — renders only its content, and the loading states fall inside the frame.
+- The app composes this frame in `src/app/layout.tsx`: the `SkipLink`, a sticky header around the app's `Navbar`, `<main id="main-content" tabIndex={-1}>` and the app's `Footer` (both in `src/components/app/`). Every page — including the not-found and error pages — renders only its content, and the loading states fall inside the frame.
 - The sticky header sits on `semantic.layer.sticky`, under a dialog's scrim.
 - If the root layout itself fails, `src/app/global-error.tsx` takes its place, with its own document and no frame.
 - Keep `loading.tsx` out of `/products/[id]` so a missing product still answers 404.

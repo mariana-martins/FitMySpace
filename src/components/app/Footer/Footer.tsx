@@ -1,5 +1,5 @@
 import { Caption, Heading, Link, Text } from '@/components/design-system';
-import { SearchLink } from '@/components/organisms/SearchLink';
+import { SearchLink } from '@/components/app/SearchLink';
 import Image, { type StaticImageData } from 'next/image';
 import container from '@/app/container.module.css';
 import { ROOM_LABELS } from '@/lib/constants';

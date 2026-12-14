@@ -18,8 +18,9 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
 
 ## Architecture
 
-- **App (`src/app/`, `src/components/organisms`)**:
-  atomic design. Smart components (data, state, business rules) live here. The page frame
+- **App (`src/app/`, `src/components/app/`)**: the routes in `src/app/`, and the app's own
+  components in `src/components/app/`, one folder each. Smart components (data, state, business
+  rules) live here. The page frame
   (SkipLink, header, `main#main-content`, Footer) is composed in `src/app/layout.tsx`, as the
   Page Layout pattern says, and pages render only their content.
   App tests live in `src/__tests__/`, mirroring the source folders.
@@ -49,10 +50,11 @@ any design-system work; the rules below are its essentials.
   complete: `PageLayout` was the last legacy component (the `templates/` folder is gone) and the
   `about/page.tsx` markup step — the last one — landed with the deletion of the `/design-system`
   check page, whose token and font guard lives on the About page.
-  An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
-  once the design system owns its look it stays in `organisms/` as a smart component
+  An app component that holds URL or query state, or reads the app's data or routes, is not deleted:
+  once the design system owns its look it stays in `src/components/app/` as a smart component
   (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
-  (`docs/adr/0010-smart-organisms-stay.md`).
+  (`docs/adr/0010-smart-organisms-stay.md`; the folder was `organisms/` until
+  `docs/adr/0012-app-components-folder.md`).
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
   designed.
 - **Folders**: components in `ui/`, Foundation pages in `foundations/`, the
@@ -208,7 +210,7 @@ any design-system work; the rules below are its essentials.
   from `docs/` when several patterns use it (`docs/sampleImages.ts`, `docs/sampleProducts.tsx`,
   `docs/sampleSite.tsx`), no fetch. The app owns the state (URL, queries), and the pattern says
   where it goes.
-  - Groups: **Page Sections** (a piece of a page, Atomic Design's organisms), **Tasks**
+  - Groups: **Page Sections** (a piece of a page made of several components), **Tasks**
     (something people do from start to finish), **Pages** (Page Layout, the template, and
     whole pages) and **Guides** (choosing between components). Add a pattern to its group in
     `storySorts` in `.storybook/main.ts` and to its group's grid in `patterns/Overview.stories.tsx`.
@@ -232,7 +234,7 @@ any design-system work; the rules below are its essentials.
 - **No inline styles** outside stories: put styling in a CSS Module with design
   tokens, in the app as well as in the design system. The app's layout is CSS Modules
   too: the page column is `src/app/container.module.css` (`.container`, `.page`), and
-  a page or organism keeps its margins, gaps and grids in its own module, each a token. ESLint rejects the `style`
+  a page or app component keeps its margins, gaps and grids in its own module, each a token. ESLint rejects the `style`
   prop everywhere else; the only exceptions are the Storybook-only helpers in
   `docs/` and a value known only at run time (`Skeleton`'s width and height).
 - **Focus**: new components draw the ring with `semantic.focus.ring.colour`,
