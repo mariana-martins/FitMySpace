@@ -52,7 +52,7 @@
         },
         "gap": {
           "value": "{semantic.spacing.gap.sm}",
-          "comment": "Space between the track and the label, so the label can be clicked as part of the control."
+          "comment": "Deprecated since v0.11.0, removed in the next minor release: nothing reads it. The space between the track and the label comes from component.switch.size.sm, md and lg gap, one per size."
         }
       },
       "thumb": {

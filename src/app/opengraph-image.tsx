@@ -1,3 +1,4 @@
+import { SHARE_IMAGE_COLOURS } from './share-image-colours';
 import { readFile } from 'node:fs/promises';
 import { ImageResponse } from 'next/og';
 import { join } from 'node:path';
@@ -5,7 +6,7 @@ import { join } from 'node:path';
 /*
  * The picture a chat or a social network shows beside a shared link to any page: the mark, the
  * name and what the site does, on the brand's palest green. Built once, at build time.
- * An image cannot read CSS variables, so the colours are written out, each named after its token.
+ * An image cannot read CSS variables, so the colours are written out in share-image-colours.ts.
  */
 
 const NAME = 'Fit My Space';
@@ -14,13 +15,6 @@ const TAGLINE = 'Discover the perfect home organization products across multiple
 export const alt = `${NAME}. ${TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-
-const COLOURS = {
-  canvas: '#f4f8f5', // sage 50, the palest step of the brand
-  name: '#1c1917', // semantic.colour.text.default.base
-  tagline: '#44403c', // semantic.colour.text.subtle.base
-  rule: '#335f3f', // semantic.colour.background.brand.base, the colour of the mark
-};
 
 /**
  * DM Sans, the site's font (docs/adr/0002), only for the letters drawn here. next/font fetches it
@@ -50,14 +44,21 @@ export default async function OpenGraphImage() {
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '0 96px',
-        backgroundColor: COLOURS.canvas,
-        borderBottom: `16px solid ${COLOURS.rule}`,
+        backgroundColor: SHARE_IMAGE_COLOURS.canvas.hex,
+        borderBottom: `16px solid ${SHARE_IMAGE_COLOURS.rule.hex}`,
         fontFamily: 'DM Sans',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 40 }}>
         <img src={`data:image/svg+xml;base64,${mark}`} alt="" width={160} height={160} />
-        <div style={{ fontSize: 96, fontWeight: 600, color: COLOURS.name, letterSpacing: -2 }}>
+        <div
+          style={{
+            fontSize: 96,
+            fontWeight: 600,
+            color: SHARE_IMAGE_COLOURS.name.hex,
+            letterSpacing: -2,
+          }}
+        >
           {NAME}
         </div>
       </div>
@@ -68,7 +69,7 @@ export default async function OpenGraphImage() {
           fontSize: 44,
           fontWeight: 400,
           lineHeight: 1.3,
-          color: COLOURS.tagline,
+          color: SHARE_IMAGE_COLOURS.tagline.hex,
         }}
       >
         {TAGLINE}

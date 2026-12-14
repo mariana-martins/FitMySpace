@@ -40,6 +40,10 @@
           "soft-active": {
             "value": "{colour.sage.300}",
             "comment": "The soft tint while pressed, for a control that rests on it (a Chip)."
+          },
+          "wash": {
+            "value": "{colour.sage.50}",
+            "comment": "The palest brand tint, a wash behind a whole picture: the canvas of the share image (src/app/share-image-colours.ts), which copies it as hex because an image cannot read CSS variables."
           }
         },
         "subtle": {

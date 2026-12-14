@@ -170,7 +170,7 @@
       "container": {
         "sm": {
           "value": "{size.640}",
-          "comment": "The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens."
+          "comment": "The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens, and is the widest a one-column form gets on a page."
         },
         "md": {
           "value": "{size.768}",

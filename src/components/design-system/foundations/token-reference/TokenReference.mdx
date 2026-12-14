@@ -30,6 +30,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 - `--ds-semantic-colour-background-brand-soft`: `#e3efe6`. Pale tint for quiet surfaces: a soft Badge, a Chip at rest. Pair it with the matching text colour.
 - `--ds-semantic-colour-background-brand-soft-hover`: `#c7dfcd`. The soft tint under the pointer, for a control that rests on it (a Chip).
 - `--ds-semantic-colour-background-brand-soft-active`: `#a3c9ad`. The soft tint while pressed, for a control that rests on it (a Chip).
+- `--ds-semantic-colour-background-brand-wash`: `#f4f8f5`. The palest brand tint, a wash behind a whole picture: the canvas of the share image (src/app/share-image-colours.ts), which copies it as hex because an image cannot read CSS variables.
 - `--ds-semantic-colour-background-subtle-base`: `#44403c`. Neutral dark fill (e.g. the secondary Button), not a faint surface: "subtle" means low-chroma, not low-contrast.
 - `--ds-semantic-colour-background-subtle-hover`: `#362f2b`. The neutral dark fill under the pointer: the secondary button.
 - `--ds-semantic-colour-background-subtle-active`: `#292524`. The neutral dark fill while pressed: the secondary button.
@@ -327,7 +328,7 @@ from this page. A name that is not here does not exist, and Stylelint rejects it
 
 ### container
 
-- `--ds-semantic-size-container-sm`: `640px`. The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens.
+- `--ds-semantic-size-container-sm`: `640px`. The narrowest column, 640px: keeps the filter bar's chips to two rows on wider screens, and is the widest a one-column form gets on a page.
 - `--ds-semantic-size-container-md`: `768px`. The reading column, 768px: the About page's text.
 - `--ds-semantic-size-container-lg`: `1024px`. The wide column, 1024px: the About page's wider sections.
 - `--ds-semantic-size-container-xl`: `1280px`. The app's page column, 1280px: the frame every page sits in (container.module.css) and the Page Layout pattern's column.
