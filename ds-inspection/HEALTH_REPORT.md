@@ -1,35 +1,59 @@
 # Design system health report (How healthy is my design system?)
 
-Your system has grown from one component into a real design system in three and a half months, and the craft held up: tokens, components and docs are strong and CI enforces them. The risk has moved — it is no longer _what's built_ but _who uses it_: the app imports nothing from it, the Figma library covers two of 27 components, and nothing yet says how or when that changes. Here's the dimension-by-dimension picture.
+Nothing here should worry you: in four weeks the system went from well built but unused to well built and used, with no legacy left, every component in Figma and every CI check binding on `main`. What is left is follow-through. The fixes from today's inspection sit on an unpushed branch, the screen-reader plan is still unwritten, and Adoption and Platform maturity can only reach Strong once a second consumer exists. Here's the dimension-by-dimension picture.
 
-**Date:** 2026-11-18
-**Assessment type:** Direct inspection (repo, Storybook dev server and its MCP endpoint, GitHub via `gh`, one Figma MCP call)
-**Library type:** Design system — three-tier tokens, 27 components, a documentation site with patterns, versioned releases and a changelog
-**Previous assessment:** 2026-08-04 · Companion report: `ds-inspection/reports/2026-11-18-inspection.md` (10-station inspection, same day)
+**Date:** 2026-12-14
+**Assessment type:** Direct inspection of the repo on branch `chore/inspection-2026-12-14` (head `e4e5984`): scripts run fresh today (`npm run adoption`, `npm run figma:drift`, token counts). Today's companion reports were reused where they overlap. No Figma MCP call was made (Starter budget).
+**Library type:** Design system: three-tier tokens, 33 components, 22 patterns, a documentation site, versioned releases, ADRs and a changelog
+**Previous assessment:** 2026-11-18 · Companion reports: `ds-inspection/reports/2026-12-14-inspection.md` (10-station inspection) and `ds-inspection/reports/2026-12-14-full-diagnostic.md` (six chained audits), both from the same day
 
-> Note: no numeric scores are used below — status labels (🟢 Strong / 🟡 Functional / 🟠 Weak / 🔴 Absent) instead. Numeric scores invite false precision that this assessment can't actually back up.
+> Note: no numeric scores are used below. Instead, each dimension gets a status label: 🟢 Strong / 🟡 Functional / 🟠 Weak / 🔴 Absent. Numeric scores invite false precision that this assessment can't actually back up.
+
+> Branch note: several findings below describe fixes committed on `chore/inspection-2026-12-14`. They are not on `main` yet, and the published Storybook still shows the old examples until that branch merges.
 
 ---
 
 ## Overall health
 
-| Dimension         | Status        | Key finding                                                                                                     |
-| ----------------- | ------------- | --------------------------------------------------------------------------------------------------------------- |
-| Tokens            | 🟢 Strong     | Three tiers enforced by tests, role-based names, one source checked in CI; only breakpoints escape the tokens   |
-| Components        | 🟢 Strong     | 27 components on one API contract with typed props and full state coverage; breadth gaps remain (table, tabs…)  |
-| Documentation     | 🟢 Strong     | Every component and pattern documented in one structure; contribution and a11y guidance live only in AGENTS.md  |
-| Adoption          | 🔴 Absent     | The app imports nothing from the system; legacy components run in parallel; Figma has 2 of 27 components        |
-| Governance        | 🟡 Functional | PRs, CI, commitlint and release-it are real; no deprecation policy, no branch protection, decisions unrecorded  |
-| AI readiness      | 🟡 Functional | AGENTS.md, typed APIs and token JSON are good material; the Storybook MCP serves story code with a wrong import |
-| Platform maturity | 🟠 Weak       | Semver tags and a changelog exist, but no package, no version pinning and one breaking change with no migration |
+| Dimension         | Status        | Key finding                                                                                                                   |
+| ----------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Tokens            | 🟢 Strong     | Three tiers enforced by tests and lint, role-named and commented, one source. Figma is one token behind (`brand.wash`)        |
+| Components        | 🟢 Strong     | 33 components on one API contract with all states covered. A written in/out rule and no duplication; gaps wait for a screen   |
+| Documentation     | 🟢 Strong     | 33 of 33 components and 22 of 22 patterns guided; generated surfaces checked in CI; a Contributing & Accessibility page       |
+| Adoption          | 🟡 Functional | The app uses 19 of 33 components and no legacy is left; a dated history now exists. One consumer, 14 components not yet used  |
+| Governance        | 🟢 Strong     | A ruleset with 5 required checks, 12 ADRs, a breaking-change and deprecation policy in use, the plan tracked in the repo      |
+| AI readiness      | 🟢 Strong     | Manifest, `llms.txt`, Token Reference, MCP and CLI. Agent-layer gaps fixed on the branch; the generation test not re-run yet  |
+| Platform maturity | 🟡 Functional | Semver through release-it at phase boundaries, with a migration-note and deprecation policy; no package or pinning, by choice |
 
-**Maturity stage:** Systematic (early) — the three-tier token architecture is enforced, components follow one API contract, docs follow a standard format and releases are versioned; the contribution and deprecation processes are not yet written down. To reach **Measured**, the system needs adoption tracked (even a script counting imports), recurring reviews on a cadence (this is the second, so the habit is forming) and decisions recorded somewhere shared.
+**Maturity stage: Measured (early).**
+
+- Adoption is measured in CI and now recorded per release (`docs/adoption.md`).
+- Reviews recur: this is the third, after 2026-08-04 and 2026-11-18.
+- Decisions are recorded as ADRs.
+- Quality gates block merges.
+
+To reach **Optimised**, the system needs two things:
+
+- **Trends, not only snapshots.** Adoption has started a history; drift and docs coverage have none yet.
+- **A second consumer** to test the platform contract.
 
 ---
 
 ## Summary
 
-The building blocks are in better shape than most systems this size: the August gaps in components, CI and agent context have all closed, and every gate (lint, tokens, a11y, contrast, tests, build) runs on every PR. What hasn't moved is adoption — still absent, by your own deliberate choice to finish components before migrating — and that choice now needs an end date and an order, because each new component makes the eventual migration bigger. The second thing to watch is that the design library and the code have become two different systems.
+Every Weak or Absent dimension from November has moved up.
+
+- **Adoption** went from absent to in use: the migration finished on 2026-12-09.
+- **Governance** became binding: a ruleset, ADRs and a breaking-change policy.
+- **AI readiness** went from a promising rules file to a full agent layer that passed a cold generation test.
+
+The work now is closing loops rather than building:
+
+- merge the branch that fixes the agent layer and records adoption;
+- re-run the generation test to prove those fixes;
+- write the screen-reader plan, which has been open since November.
+
+The two Functional dimensions are bounded by having one consumer. That is not a fault to fix, so don't chase it.
 
 ---
 
@@ -37,110 +61,153 @@ The building blocks are in better shape than most systems this size: the August 
 
 ### 🟢 Tokens
 
-- 1,284 tokens across 9 tier-1, 10 tier-2 and 23 tier-3 files, built by Style Dictionary into `tokens.css` and `tokens.docs.json`. `tokens:check` fails CI if the generated files drift from the JSON, and `tokens.tiers.test.ts` fails if tier 3 references tier 1.
-- Semantic tokens are named by role (`semantic.colour.text.brand.base`, `semantic.layer.toast`), and Stylelint rejects any unknown or tier-1 token in component CSS. No hex values were found in component stylesheets.
-- The one escape: breakpoints are raw pixels (`639px` / `640px` in Dialog and Toast) — there are no breakpoint tokens.
-- **Action:** add breakpoint tokens before the next responsive component (Sheet) multiplies the raw values.
+- **Count:** 1,478 tokens (144 primitive, 293 semantic, 1,041 component) across 10 tier-1, 12 tier-2 and 29 tier-3 files.
+- **Growth:** up 15% since November, in step with the new components (Sheet, Tabs, Popover, AlertDialog, Combobox) and the new value kinds (aspect ratio, breakpoints).
+- **Enforcement:**
+  - `tokens.tiers.test.ts` checks tier 3 → tier 2.
+  - `tokens.usage.test.ts` and Stylelint reject tier-1 tokens outside `tokens/`.
+  - `tokens.breakpoints.test.ts` closes November's one escape: breakpoints are now tokens, written out in `@media` with their names.
+- **Since this morning, on the branch:**
+  - `semantic.colour.background.brand.wash` gives the share image a role instead of a tier-1 colour.
+  - The image's hex copies now have a test that fails when a token changes and its copy doesn't.
+  - `component.switch.track.gap` (never read) is marked deprecated, to go in the next minor release.
+- **Figma:** `npm run figma:drift` reports one declaration Figma lacks, `--ds-semantic-colour-background-brand-wash`. It is expected after this morning's change and is small, but it is the first drift since the 770ab2d sync.
+- **Action:** sync `brand.wash` to Figma in the next budgeted pass, then move `LAST_SYNCED`.
 
 ### 🟢 Components
 
-- 27 components in `ui/`, mostly foundational (Button, Input, Checkbox, Link…), with field wrappers (TextField, SelectField, TextareaField) and overlays (Dialog, Tooltip, Toast) as the compound layer. Feature-level composition lives in 22 stories-only patterns rather than components — a healthy split.
-- The boundary is documented (presentational only, data in through props, events out through callbacks), and every API is typed; accessibility rules are encoded as discriminated unions (`error` required when `invalid`).
-- States are covered in code and docs (pseudo-state stories for hover, active, focus and disabled), and every interactive component has keyboard tests.
-- Inconsistency: `Button`, `Badge` and `Chip` require `size`, `variant` and `appearance`, while the other 17 sized components default `size` to `md`.
-- Breadth gaps against comparable systems: table, tabs, accordion, avatar, menu, popover, combobox, sheet, alert dialog, date picker, and a loading state on Button. The Patterns overview already tracks six of them.
-- **Action:** rank the gaps by what the app renders today — Table, Tabs, Sheet and Popover cover the store comparison, product page, phone menu and desktop filters.
+- **Inventory:** 33 components in 8 categories.
+  - Most are foundational.
+  - Field wrappers and overlays form the compound layer.
+  - Feature compositions live in 22 stories-only patterns.
+- **No duplication:** `Dialog`, `AlertDialog` and `Sheet` share Radix Dialog under separate, documented contracts.
+- **In/out rule:** stated in `AGENTS.md` and ADR 0010. The design system is presentational only. Smart components stay in the app, now in `src/components/app/` after ADR 0012 dropped the Atomic Design folder name.
+- **November's API inconsistency is resolved:**
+  - The icon-prop shapes are now a documented rule: `icon` + `iconPosition` when the icon can sit on either side, `iconStart` / `iconEnd` for form controls.
+  - The reference implementation no longer has a one-letter variable.
+- **Benchmark gaps:** Table, Menu, Accordion, Avatar, Stepper, DatePicker and a Button loading state. No drift sits behind any of them, so by the system's own rule (build when a screen asks) they wait.
+- **Action:** none now. Build Button loading first when a screen asks.
 
 ### 🟢 Documentation
 
-- Every component has a Storybook page with Best Practices, Key Features, a story per variant and recipes; every pattern has What It Solves, When to Use (including what it's _not_ for), Anatomy, Accessibility and In the App. A new reader can navigate by Introduction → Foundation → Components → Patterns.
-- Docs change in the same PR as the code (the convention in `AGENTS.md`), and the Changelog page renders the generated `CHANGELOG.md`.
-- The contribution process, the accessibility guidance and the house rules exist only in `AGENTS.md` — written for agents, not visible in Storybook where a product engineer would look.
-- Some guidance is copied between `AGENTS.md`, the design-system README and story descriptions, kept in step by hand.
-- No process for flagging documentation gaps (the GitHub issue tracker is unused).
-- **Action:** add a short "Contributing and accessibility" page to Storybook that links to `AGENTS.md` instead of copying it.
+- **Coverage:** every component reaches the top rung (Best Practices, Key Features, Patterns and a `@summary`), and so does every pattern (What It Solves, When to Use, Anatomy, Accessibility, In the App). Nothing is undocumented or orphaned, and `manifest:check` fails CI if that changes.
+- **Contribution process:** the Contributing & Accessibility page carries it in Storybook and links to `AGENTS.md` instead of copying it. This closes November's main gap.
+- **Plan:** `src/PLANNING.md` is tracked now. The READMEs were brought up to date today.
+- **Still copied by hand:** some guidance between `AGENTS.md`, the READMEs and `src/PLANNING.md`. Today's refresh needed three files changed for one folder rename.
+- **Action:** when a rule changes, update `AGENTS.md` first and let the others link to it rather than restate it.
 
-### 🔴 Adoption
+### 🟡 Adoption
 
-- No file in the app imports from `src/components/design-system` (coverage exists; use does not).
-- Parallel solutions: legacy `atoms/` Badge, Button, Input, Select, Skeleton and SkipLink, and legacy EmptyState, Pagination, Breadcrumbs, FilterBar, ProductCard, Footer and Navbar all render the live app.
-- Design-side adoption is thin: the Figma library has pages for `Button` and `Icons` only.
-- This is an intentional deviation (`AGENTS.md`: no migration until the component set is finished), and the patterns already map each legacy organism to its replacement. The gap is that "finished" has no definition and the migration has no order or date.
-- **Action:** write the migration plan — the bar that starts it, the order (SkipLink and Pagination are drop-in), and how legacy components are retired rather than left beside their replacements.
+- **Use, not just coverage:** the app imports 19 of 33 components in 16 files (Button and Typography in 8 each), and no legacy component is left (`npm run adoption`).
+- **History:** `docs/adoption.md` now holds a dated row per release, from v0.7.0 (0 of 32) to v0.10.0 (19 of 33). release-it appends the next row on its own, which answers November's ask for tracking.
+- **The 14 unused components** are mostly form and overlay pieces (TextField, Checkbox, Dialog, Toast, Combobox…). The app has no form, account or settings screen yet, so this is a fit question for the next screens, not a sign the app routes around them.
+- **No drift:**
+  - no hard-coded colours in the app;
+  - no native controls rebuilt outside the system;
+  - inline styles only in the share-image route, where the renderer needs them.
+- **Design side:** the Figma file covers 33 of 33 components (it covered 2 in November).
+- **Why Functional:** there is one consumer and one maintainer, so "teams adopting" cannot be measured beyond this app. Reaching Strong needs a second consumer, not more work here.
+- **Action:** when a planned screen will use an unused component, note it in that screen's issue or PR.
 
-### 🟡 Governance
+### 🟢 Governance
 
-- One clear owner. Every change in the last week went through a PR, with CI, commitlint and the pre-commit hook; release-it produces semver tags and a changelog that now includes documentation.
-- `main` has no branch protection and no rulesets: the CI exists but nothing requires it to pass before a merge.
-- No deprecation policy, and one breaking change (icon props became names in v0.5.0) shipped without a `BREAKING CHANGE` note — accepted with no consumer, but there is no rule for when there is one.
-- Decisions are not recorded where anyone else can read them: the design-system roadmap lives in `src/PLANNING.md`, which is git-ignored, and `docs/ROADMAP.md` covers the app only.
-- For a solo maintainer a full governance framework would be overhead; the gaps that matter are the gate on `main` and the breaking-change rule.
-- **Action:** protect `main` (require a PR and the three CI jobs), and add a breaking-change and deprecation rule to `AGENTS.md`.
+- **Binding gates:** `main` is protected by a ruleset with 5 required CI checks. In November nothing made CI binding.
+- **ADRs:** 12 of them in `docs/adr/`, amended rather than rewritten (ADR 0012 amends 0010 today).
+- **Breaking changes:**
+  - the breaking-change and deprecation policy is in `AGENTS.md`;
+  - the PR template asks "Breaking?" and, since today, whether Figma was updated;
+  - the policy is in use: `switch.track.gap` is deprecated for one minor version before it is removed.
+- **The roadmap:** `src/PLANNING.md` is readable by anyone with the repo. This was flagged twice before.
+- **Calibration:** with one owner, this is the right weight. Nothing here would become overhead.
+- **Action:** keep it as is; add an ADR per lasting decision.
 
-### 🟡 AI readiness
+### 🟢 AI readiness
 
-- `AGENTS.md` is a strong rules file: tiers, layers, focus, icons, patterns and testing, with anti-patterns stated as rules. Inside this repo, agents produce on-system work — this week's 22 patterns pass every lint and token gate.
-- Token files are machine-readable (JSON, CSS custom properties, `tokens.docs.json`), but intent descriptions cover 65 of 252 semantic tokens and 46 of 892 component tokens.
-- `@storybook/addon-mcp` is live on the dev server (8 tools; `docs-list` returns every page), but it is not registered in Claude Code, it serves story code without the component description or props, and its examples import from `'fitmyspace'` — not an importable path.
-- No component manifest with purpose, anti-patterns and composition rules as data, and no `llms.txt`; component descriptions do not follow the six-section format. Figma descriptions cannot be in sync with code while the Figma file has two components.
-- **Action:** register the Storybook MCP and fix its import path, then generate a manifest (purpose, when not to use, key props) from stories and types so an agent with only the MCP can pick and configure components.
+- **Agent layer:** `manifest.json` and `llms.txt` are generated from the stories, types and pattern MDX and checked in CI. The generated Token Reference gives every semantic token's name, value and comment. The Storybook MCP is registered in `.mcp.json`, and `storybook tools docs show` works without a server.
+- **Generation test:** the third test (2026-12-11) passed. An agent with only the MCP built a working screen, but stumbled on relative imports in printed examples, compound parts it couldn't find, and four unguided layout choices.
+- **Fixed on the branch** (commit `1dc3595`):
+  - stories and patterns import other components from `@/components/design-system`;
+  - `llms.txt` names each component's parts;
+  - SelectField says where `SelectItem` comes from;
+  - the Typography parts gained Best Practices with accessibility notes;
+  - the four guidance gaps got a sentence each.
+- **Not yet proven:** the generation test has not been re-run against these fixes.
+- **Action:** after the merge, re-run the same generation brief and record whether the agent still guesses.
 
-### 🟠 Platform maturity
+### 🟡 Platform maturity
 
-- Semantic versioning with tags (v0.1.0 → v0.6.0) and a generated changelog; releases are frequent (six in eight days) rather than on a plannable cadence.
-- The system is a folder inside the app, not a package: consumers cannot pin a version, and nothing yet treats it as infrastructure.
-- The last breaking change shipped with no migration path or blast-radius note.
-- No support expectations — reasonable for one maintainer and one consumer.
-- At this stage, platform investment would be premature; the item worth doing now is the breaking-change rule (see Governance), so the habit exists before the first migration.
-- **Action:** revisit packaging and version pinning only when a second consumer appears.
+- **Releases:** semantic versioning through release-it (v0.1.0 → v0.10.0), now at phase boundaries rather than per component, so the cadence is plannable.
+- **Migration notes:** the breaking-change policy requires one in the same PR, with before and after.
+- **Not a package:** the system is a folder inside the app, so no consumer can pin a version. That is a deliberate choice while there is one consumer.
+- **Support:** no response-time expectations, which is reasonable for one maintainer.
+- **Why Functional:** the contract exists on paper and is in use for deprecations, but no outside consumer tests it.
+- **Action:** revisit packaging, pinning and support terms when a second consumer appears.
 
 ---
 
 ## Health trend
 
-| Dimension         | 2026-08-04    | 2026-11-18    | Direction                                           |
-| ----------------- | ------------- | ------------- | --------------------------------------------------- |
-| Tokens            | 🟢 Strong     | 🟢 Strong     | Steady                                              |
-| Components        | 🟡 Functional | 🟢 Strong     | Improved — 1 → 27 components on the same bar        |
-| Documentation     | 🟢 Strong     | 🟢 Strong     | Steady — now with patterns and a changelog page     |
-| Adoption          | 🔴 Absent     | 🔴 Absent     | Steady — still deferred by design                   |
-| Governance        | 🟡 Functional | 🟡 Functional | Steady — CI arrived; branch protection still absent |
-| AI readiness      | 🟠 Weak       | 🟡 Functional | Improved — AGENTS.md exists; MCP live but unwired   |
-| Platform maturity | 🟠 Weak       | 🟠 Weak       | Steady                                              |
+| Dimension         | 2026-08-04    | 2026-11-18    | 2026-12-14    | Direction since November                                    |
+| ----------------- | ------------- | ------------- | ------------- | ----------------------------------------------------------- |
+| Tokens            | 🟢 Strong     | 🟢 Strong     | 🟢 Strong     | Steady: breakpoints became tokens; one token awaits Figma   |
+| Components        | 🟡 Functional | 🟢 Strong     | 🟢 Strong     | Steady: 27 → 33 components; icon-prop rule written          |
+| Documentation     | 🟢 Strong     | 🟢 Strong     | 🟢 Strong     | Steady: contribution page added; plan now tracked           |
+| Adoption          | 🔴 Absent     | 🔴 Absent     | 🟡 Functional | Improved: migration done, 19 of 33 used, history recorded   |
+| Governance        | 🟡 Functional | 🟡 Functional | 🟢 Strong     | Improved: ruleset, ADRs, breaking-change policy             |
+| AI readiness      | 🟠 Weak       | 🟡 Functional | 🟢 Strong     | Improved: manifest, `llms.txt`, MCP, generation test passed |
+| Platform maturity | 🟠 Weak       | 🟠 Weak       | 🟡 Functional | Improved: release cadence and migration-note policy         |
 
-System health is improving since 2026-08-04: two dimensions moved up, none regressed. Maturity moved from Managed to early Systematic.
+System health has improved since 2026-11-18: four dimensions moved up and none regressed. The maturity stage moved from early Systematic to early Measured.
 
 ---
 
 ## Prioritised action list
 
+Done since the diagnostic this morning, on `chore/inspection-2026-12-14`:
+
+- the agent layer (entry-point imports, parts in `llms.txt`, Typography guidance, the four gaps);
+- the Figma drift check moved into `scripts/`, plus the PR-template question;
+- the dated adoption history;
+- the naming tidy-ups;
+- the `brand.wash` role and the share-image colour test;
+- the plan tracked in the repo;
+- the `src/components/app/` rename (ADR 0012).
+
 **Immediate (next 4 weeks)**
 
-1. Protect `main`: require a PR and the three CI jobs — the gates exist, but nothing makes them binding.
-2. Write the migration plan for the app: the "finished" bar, the order, the first two candidates, and a date.
-3. Decide the role of the Figma library: catch up in a set order, or record "code is the source of truth" as a deliberate choice.
-4. Register the Storybook MCP in Claude Code and fix the import path it reports.
+1. **Open the PR for `chore/inspection-2026-12-14` and merge it.** Until then, `main` and the published Storybook still teach agents relative imports, and the adoption history isn't recorded on release.
+2. **Re-run the generation test** with the same brief after the merge. It is the only proof that the agent-layer fixes work.
+3. **Write the screen-reader test plan** (open since 2026-11-18). Start with Combobox, the Dialog family, Tabs, Select and Toast, then do one VoiceOver + Safari run before v0.11.0. The run itself is human work.
 
 **Near-term (next quarter)**
 
-5. Add a breaking-change and deprecation rule to `AGENTS.md`, plus a PR template that asks "Breaking?".
-6. Generate a component manifest (purpose, when not to use, key props, a11y contract) and an `llms.txt` from stories and types; add intent comments to the remaining semantic tokens.
-7. Build the top staple gaps for the app: Table, Tabs, Sheet, Popover.
-8. Add visual regression on a short list of stories, and breakpoint tokens.
-9. Add a Storybook page for contributing and accessibility that links to `AGENTS.md`.
+4. **Widen visual regression** to the components the app uses without a screenshot. Today 11 of 33 are covered; add Card, Badge, Chip and Pagination first, then accept the CI baseline.
+5. **Spend the Figma budget once** in the February pass:
+   - sync `brand.wash` and move `LAST_SYNCED`;
+   - check for orphaned or unscoped variables in the file.
+6. **Remove `component.switch.track.gap`** in the minor release after the one that ships its deprecation, with the `BREAKING CHANGE:` footer. At the same time, confirm or prune the four unread semantic candidates: `colour.text.subtle.hover/active`, `border-width.indicator`, `size.target-comfortable` and `shadow.raised-hover`.
 
 **Longer-term (6+ months)**
 
-10. Run the migration: replace legacy components and delete them, tracking adoption with a script that counts design-system imports in CI.
-11. Record decisions where they can be read (ADRs in the repo or GitHub issues) instead of a git-ignored planning file.
-12. Package and version the system once a second consumer exists.
+7. **Build components only as screens ask** (Fase 8), Button loading first, and let each new screen take up the unused form and overlay pieces.
+8. **Revisit packaging, version pinning, a tracker and support terms** when a second consumer or contributor appears. That is the only thing that moves Adoption and Platform maturity to Strong.
 
 ---
 
 ## Scope
 
-- **Inspected:** `src/components/design-system/` (components, types, CSS, tests, stories, tokens), `.storybook/`, `.github/workflows/`, `AGENTS.md`, `CHANGELOG.md`, `.release-it.mjs`, imports across `src/`, the Storybook MCP endpoint, GitHub branch protection, rulesets and PRs, and the Figma file's page list.
-- **Not inspected:** inside the Figma pages (structure, variables, descriptions); `src/PLANNING.md` contents; npm download data (not published).
-- **Assumptions:** one maintainer and one consumer, as confirmed for the inspection on the same day; the 10-station inspection's findings were reused where they overlap.
+- **Inspected:**
+  - `src/components/design-system/` (components, types, CSS, tokens, stories, manifest);
+  - the app's production code, through `npm run adoption` and the drift scan;
+  - `docs/adoption.md`, `docs/adr/`, `AGENTS.md`, `src/PLANNING.md` and the PR template;
+  - `e2e/visual/covered-components.ts` and `npm run figma:drift`;
+  - git history on this branch;
+  - both same-day companion reports.
+- **Not inspected:**
+  - the Figma file live (no call this pass);
+  - the Storybook MCP itself (the dev server was down; the CLI stands in);
+  - real screen-reader behaviour;
+  - the ruleset and CI were not re-queried since this morning's diagnostic.
+- **Assumptions:** one maintainer and one consumer, as recorded in `GARAGE.md`; the branch's commits are judged as they stand, ahead of their review and merge.
 
 > **A note on context:** This assessment sees your system's artefacts — it does not see the history, constraints, or trade-offs behind them. Some findings may flag gaps your team has already considered and accepted. If any finding describes an intentional decision or a known limitation, let me know — I'll calibrate future assessments to your system's actual priorities rather than a generic ideal. The goal is to surface blind spots, not to question choices you've already made deliberately.
