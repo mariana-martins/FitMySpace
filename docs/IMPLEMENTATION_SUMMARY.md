@@ -53,8 +53,9 @@ for the move onto the design system see [migration-plan.md](migration-plan.md).
 - ✅ Accessibility tests using `jest-axe` for key components and pages
 - ✅ Test utilities and custom render functions
 - ✅ MSW server setup for tests
-- ✅ Playwright journeys (`e2e/app/`) against a production build: search, filters, pagination, the
-  product 404, a new page opening at its top and the keyboard path, the last also in WebKit, plus
+- ✅ Playwright journeys (`e2e/app/`) against a production build: search, filters, pagination, a
+  failed search and its "Try again", the product page and its 404, Recent Arrivals, the header's
+  main navigation, a new page opening at its top and the keyboard path, the last also in WebKit, plus
   the phone layout and the design system's tokens and font on the About page
 
 ### Phase 7: Polish & Optimization

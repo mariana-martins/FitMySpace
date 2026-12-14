@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import {
   expectedCardsOnFirstPage,
@@ -9,6 +9,33 @@ import {
   searchFor,
   searchThroughApi,
 } from './support';
+
+/**
+ * Makes the server's answer to a search lose its results: the products arrive in the server render
+ * of the navigation (the request Next.js marks with an `rsc` header) as one row of their own, and
+ * without it the stream closes with the results still pending, which is how a failed search reaches
+ * the page. Only requests for `term` are touched. Returns how many rows it took out.
+ */
+async function dropSearchResultsFromServer(page: Page, term: string): Promise<() => number> {
+  let droppedRows = 0;
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    if (!request.headers()['rsc'] || !request.url().includes(`query=${term}`)) {
+      return route.fallback();
+    }
+
+    const response = await route.fetch();
+    const body = await response.text();
+    const resultsAt = body.indexOf('"products":[');
+    if (resultsAt === -1) return route.fulfill({ response, body });
+
+    droppedRows += 1;
+    const rowStart = body.lastIndexOf('\n', resultsAt) + 1;
+    const rowEnd = body.indexOf('\n', resultsAt) + 1;
+    await route.fulfill({ response, body: body.slice(0, rowStart) + body.slice(rowEnd) });
+  });
+  return () => droppedRows;
+}
 
 test.describe('search', () => {
   test('a search narrows the results and puts the term in the URL', async ({ page }) => {
@@ -74,6 +101,35 @@ test.describe('search', () => {
 
     await expect(page).not.toHaveURL(/query=/);
     await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(everything.total));
+  });
+
+  // The failure stays inside the results: the alert says what happened, the search is still in the
+  // field, and "Try again" asks the API from the browser and hands the focus to the status line.
+  test('a search the server fails to answer says so, keeps the search and recovers', async ({
+    page,
+  }) => {
+    await openHomePage(page);
+    const droppedRows = await dropSearchResultsFromServer(page, 'basket');
+
+    await searchFor(page, 'basket');
+
+    const results = page.getByRole('region', { name: 'Search results' });
+    await expect(results.getByRole('alert')).toContainText("We couldn't load the products");
+    expect(droppedRows(), 'the server answer carried the results').toBeGreaterThan(0);
+    await expect(page).toHaveURL(/query=basket/);
+    await expect(searchField(page)).toHaveValue('basket');
+    await expect(productGrid(page)).toHaveCount(0);
+
+    await page.unroute('**/*');
+    const matches = await searchThroughApi(page, { query: 'basket' });
+    await results.getByRole('button', { name: 'Try again' }).click();
+
+    await expect(productCards(page)).toHaveCount(expectedCardsOnFirstPage(matches.total));
+    await expect(results.getByRole('alert')).toBeEmpty();
+    await expect(results.getByRole('status')).toBeFocused();
+    await expect(results.getByRole('status')).toHaveText(
+      new RegExp(`^Showing 1(–\\d+)? of ${matches.total} product`),
+    );
   });
 
   test('clearing the search brings the rest of the catalogue back', async ({ page }) => {

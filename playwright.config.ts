@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /*
- * App journeys (docs/adr/0008-e2e-before-migration.md): search, filter, pagination, the product
- * 404 and the keyboard path. They use roles and accessible names only, so they keep passing when
+ * App journeys (docs/adr/0008-e2e-before-migration.md): search and its failure, filter,
+ * pagination, the product page and its 404, Recent Arrivals, the main navigation and the keyboard
+ * path. They use roles and accessible names only, so they keep passing when
  * a legacy component is swapped for a design-system one — which is exactly what they are here to
  * watch over.
  *
