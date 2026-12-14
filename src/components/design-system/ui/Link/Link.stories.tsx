@@ -1,4 +1,4 @@
-import { Heading, Text } from '../Typography';
+import { Heading, Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
@@ -111,7 +111,7 @@ export const AllAppearances = meta.story({
         maxWidth: '100%',
       }}
     >
-      <Text style={{ margin: 0 }}>
+      <Text>
         Need a hand? Read our <Link href="#returns">returns policy</Link> or{' '}
         <Link href="#contact">contact the team</Link> before you order.
       </Text>
@@ -271,7 +271,7 @@ export const WithIcon = meta.story({
   name: 'Opens in a New Tab',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <Text style={{ margin: 0 }}>
+      <Text>
         Sold by{' '}
         <Link href="https://www.ikea.com" opensInNewTab>
           IKEA
@@ -329,7 +329,7 @@ export const PseudoStates = meta.story({
           Current page
         </Link>
       </div>
-      <Text style={{ margin: 0 }}>
+      <Text>
         Inline: <Link href="#inline-default">default</Link>,{' '}
         <Link href="#inline-hover" className="pseudo-hover">
           hover

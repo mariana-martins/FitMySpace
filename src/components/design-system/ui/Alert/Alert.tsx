@@ -47,7 +47,7 @@ function hasMessage(children: ReactNode): boolean {
  * The `Alert` component is a status message in one of the four utility colours, with an icon, an optional title and the message itself. By default it is a **live region**: `role="status"` (`live="polite"`), `role="alert"` with `live="assertive"`, and no role with `live="off"` for a fixed note.
  *
  * ### Best Practices
- * - **Keep it mounted, swap the text:** A live region is only announced when its content changes, so render the `Alert` once and change what is inside it. With no message it draws nothing but stays on the page, so never hide it with `hidden`: that takes it out of the accessibility tree and the next message is missed.
+ * - **Keep it mounted, swap the text:** A live region is only announced when its content changes, so render the `Alert` once and change what is inside it. With no message (empty `children`) it draws nothing, even when `title` is set, but stays on the page, so never hide it with `hidden`: that takes it out of the accessibility tree and the next message is missed.
  * - **Use `live="assertive"` sparingly:** `role="alert"` interrupts whatever the screen reader is saying. Reserve it for a payment that just failed or a session about to end; everything else is a status.
  * - **Fixed notes are not live:** A note that is on the page from the start, such as "Delivery dates are estimates", takes `live="off"`, so the page does not fill up with live regions.
  * - **Never put controls inside:** An alert holds text only. Put the way forward under it, as Results States does with "Try again"; a question that must be answered before going on is an `AlertDialog`.

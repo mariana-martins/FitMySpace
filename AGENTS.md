@@ -74,7 +74,10 @@ rules below are its essentials.
 - **Entry point**: the app imports the design system from `@/components/design-system`
   only. ESLint rejects any deeper path outside the folder, alias or relative, except
   `tokens/tokens.css`. Inside the design system, components import each other relatively
-  (`../Icon`), never through the entry point.
+  (`../Icon`), never through the entry point. Stories and patterns are the exception: they import
+  every other design-system component from `@/components/design-system`, as the app does, because
+  the Storybook MCP and `storybook tools docs show` print a story's imports as the example an agent
+  copies. Only the story's own component (`./`), the `docs/` helpers and `utils/` stay relative.
 - **Storybook-only helpers** (used by the Foundation pages, not public API) live
   in `docs/`, not `ui/`. Reuse them instead of copying markup between stories:
   `CopyTokenButton` copies a token's `var(--…)` reference, with an icon and a

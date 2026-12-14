@@ -1,11 +1,10 @@
+import { Button, Label, Text } from '@/components/design-system';
+import type { IconName } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import type { ComponentProps } from 'react';
 import preview from '#.storybook/preview';
 
-import { Label, Text } from '../Typography';
 import { figmaDesign } from '../../docs';
-import type { IconName } from '../Icon';
-import { Button } from '../Button';
 import { useState } from 'react';
 import { Chip } from './';
 
@@ -311,7 +310,7 @@ function RoomFilter() {
         ))}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+        <Text as="p" size="sm" role="status">
           {matchingProducts} products
         </Text>
         {selectedRooms.length > 0 && (

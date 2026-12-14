@@ -1,11 +1,8 @@
-import { Caption, Heading, Text } from '../../ui/Typography';
+import { Badge, Caption, Card, Heading, Link, Text } from '@/components/design-system';
 import { formatPrice, priceStyle } from '../../docs';
 import { expect, within } from 'storybook/test';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
-import { Badge } from '../../ui/Badge';
-import { Link } from '../../ui/Link';
-import { Card } from '../../ui/Card';
 
 /* ---------------------------------------------------------------
  * Store offers (pattern)
@@ -95,10 +92,10 @@ function StoreOffersRecipe() {
           gap: 'var(--ds-semantic-spacing-gap-xs)',
         }}
       >
-        <Heading id="offers-heading" level={2} size="sm" style={{ margin: 0 }}>
+        <Heading id="offers-heading" level={2} size="sm">
           Where to buy
         </Heading>
-        <Text as="p" size="sm" style={{ margin: 0 }}>
+        <Text as="p" size="sm">
           {offers.length} stores, in stock first, cheapest first.
         </Text>
       </div>
@@ -108,7 +105,6 @@ function StoreOffersRecipe() {
           display: 'flex',
           flexDirection: 'column',
           gap: 'var(--ds-semantic-spacing-gap-md)',
-          margin: 0,
           padding: 0,
           listStyle: 'none',
         }}
@@ -138,7 +134,7 @@ function StoreOffersRecipe() {
                     gap: 'var(--ds-semantic-spacing-gap-sm)',
                   }}
                 >
-                  <Heading level={3} size="sm" style={{ margin: 0 }}>
+                  <Heading level={3} size="sm">
                     {offer.store}
                   </Heading>
                   {offer.inStock && offer.priceInCents === lowestPrice && (

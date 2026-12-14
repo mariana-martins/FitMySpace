@@ -1,9 +1,8 @@
+import { Button, Text } from '@/components/design-system';
+import { expect, waitFor } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
-import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 import { useState } from 'react';
 import { TextField } from './';
 
@@ -346,7 +345,11 @@ function RoomDimensionsForm() {
 
     const firstInvalid = ROOM_DIMENSIONS.find((dimension) => nextErrors[dimension.name]);
     if (firstInvalid) {
-      form.querySelector<HTMLInputElement>(`[name="${firstInvalid.name}"]`)?.focus();
+      // The field renders with its error first; focus it on the next frame, so a screen reader
+      // reads the error with the field (as in the Form Validation pattern).
+      requestAnimationFrame(() =>
+        form.querySelector<HTMLInputElement>(`[name="${firstInvalid.name}"]`)?.focus(),
+      );
     }
   };
 
@@ -358,14 +361,12 @@ function RoomDimensionsForm() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1.5rem',
+        gap: 'var(--ds-semantic-spacing-gap-xl)',
         width: '22rem',
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       {ROOM_DIMENSIONS.map((dimension) => {
         const errorMessage = errors[dimension.name];
         return (
@@ -425,7 +426,8 @@ export const FormExampleInteraction = FormExample.extend({
     await userEvent.type(canvas.getByRole('textbox', { name: 'Width' }), '320');
     await userEvent.click(canvas.getByRole('button', { name: 'Save room' }));
     const depth = canvas.getByRole('textbox', { name: 'Depth' });
-    await expect(depth).toHaveFocus();
+    // Focus moves on the next frame, once the field has rendered with its error.
+    await waitFor(() => expect(depth).toHaveFocus());
     await expect(depth).toHaveAttribute('aria-invalid', 'true');
     await expect(canvas.getByRole('textbox', { name: 'Width' })).not.toHaveAttribute(
       'aria-invalid',

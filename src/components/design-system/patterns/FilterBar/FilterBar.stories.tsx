@@ -1,4 +1,16 @@
 import {
+  Button,
+  Checkbox,
+  Chip,
+  Label,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverFooter,
+  PopoverTitle,
+  PopoverTrigger,
+  Select,
+  SelectItem,
   Sheet,
   SheetBody,
   SheetContent,
@@ -6,27 +18,15 @@ import {
   SheetFooter,
   SheetTitle,
   SheetTrigger,
-} from '../../ui/Sheet';
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverFooter,
-  PopoverTitle,
-  PopoverTrigger,
-} from '../../ui/Popover';
+  Text,
+} from '@/components/design-system';
 import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid, figmaDesign } from '../../docs';
 import type { SampleProduct, SampleRoom } from '../../docs';
+import type { IconName } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
-import { Select, SelectItem } from '../../ui/Select';
-import { Label, Text } from '../../ui/Typography';
 import type { CSSProperties, Ref } from 'react';
-import type { IconName } from '../../ui/Icon';
-import { Checkbox } from '../../ui/Checkbox';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
-import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
  * Filter bar (pattern)
@@ -208,7 +208,7 @@ function FilterBarRecipe() {
           minBlockSize: '2rem',
         }}
       >
-        <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+        <Text as="p" size="sm" role="status">
           {countProducts(products.length)}
         </Text>
         {selectedRooms.length > 0 && (
@@ -397,7 +397,7 @@ function StorePopoverRecipe() {
         </Popover>
       </div>
 
-      <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+      <Text as="p" size="sm" role="status">
         {countProducts(products.length)}
       </Text>
 
@@ -513,7 +513,7 @@ function FilterSheetRecipe() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+        <Text as="p" size="sm" role="status">
           {countProducts(products.length)}
         </Text>
 

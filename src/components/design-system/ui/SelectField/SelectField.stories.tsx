@@ -1,11 +1,9 @@
+import { Button, SelectGroup, SelectItem, Text } from '@/components/design-system';
 import type { UserEventObject } from 'storybook/test';
-import { SelectGroup, SelectItem } from '../Select';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import type { FormEvent } from 'react';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 import { useState } from 'react';
 import { SelectField } from './';
 
@@ -399,9 +397,7 @@ function SaveSearchForm() {
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       <SelectField
         id="room-select"
         name="room"

@@ -627,7 +627,7 @@
       ],
       "accessibility": [
         "Visible label: Use SelectField for form fields. Use the bare Select only for layouts it does not cover, such as an inline \"Sort by\", and still tie it to visible text: a <Label as=\"label\" htmlFor> or aria-labelledby pointing at a visible heading. Never rely on aria-label or the placeholder alone: the placeholder disappears once an option is chosen.",
-        "Radix Select — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native <select> submits the value inside a <form>.",
+        "Radix Select — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native <select> submits the value inside a <form> and follows form reset (back to defaultValue, or the placeholder). A controlled select returns to its placeholder when value is \"\".",
         "Same box as Input — border, focus halo, sizes (40/48/56px) and colours match Input, so the two line up in a form.",
         "Decorative icons — the chevron and iconStart are hidden from screen readers.",
         "Pass-through — state props (value, onValueChange, name, required…) go to the Radix root and the rest (id, aria-*…) to the trigger; ref points to the trigger <button>."
@@ -1565,7 +1565,7 @@
         }
       ],
       "accessibility": [
-        "Keep it mounted, swap the text: A live region is only announced when its content changes, so render the Alert once and change what is inside it. With no message it draws nothing but stays on the page, so never hide it with hidden: that takes it out of the accessibility tree and the next message is missed.",
+        "Keep it mounted, swap the text: A live region is only announced when its content changes, so render the Alert once and change what is inside it. With no message (empty children) it draws nothing, even when title is set, but stays on the page, so never hide it with hidden: that takes it out of the accessibility tree and the next message is missed.",
         "Use live=\"assertive\" sparingly: role=\"alert\" interrupts whatever the screen reader is saying. Reserve it for a payment that just failed or a session about to end; everything else is a status.",
         "Fixed notes are not live: A note that is on the page from the start, such as \"Delivery dates are estimates\", takes live=\"off\", so the page does not fill up with live regions.",
         "Say the type in words: The icon is decorative and colour alone is not enough, so a screen-reader-only prefix reads \"Error:\", \"Success:\" and so on. Write the message so it stands on its own too.",
@@ -1972,6 +1972,9 @@
           "required": false,
           "description": "Rendered HTML element."
         }
+      ],
+      "accessibility": [
+        "Never the only cue: what a person needs in order to act (a required field, an error, a limit) goes in a field's hint or error, which are linked to the control with aria-describedby, not in a caption beside it."
       ]
     },
     {
@@ -2000,6 +2003,9 @@
           "required": false,
           "description": "When set, uses the larger display scale instead of heading scale."
         }
+      ],
+      "accessibility": [
+        "Follow the outline: one h1 per page, then levels in order without skipping one. Screen-reader users move through a page by its headings, so level follows the structure and size the look."
       ]
     },
     {
@@ -2037,6 +2043,9 @@
           "required": true,
           "description": "Associates this label with a form input. Required when `as=\"label\"`."
         }
+      ],
+      "accessibility": [
+        "The name a screen reader announces: a label is the control's accessible name, so it says what the control is (\"Room name\"), never an instruction or a placeholder."
       ]
     },
     {
@@ -2059,6 +2068,9 @@
           "required": false,
           "description": "Typography scale variant."
         }
+      ],
+      "accessibility": [
+        "Real paragraphs: keep the <p> for paragraphs, so screen-reader users can move through the text paragraph by paragraph; use as=\"span\" inside a button, link, badge or label."
       ]
     },
     {

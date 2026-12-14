@@ -1,8 +1,14 @@
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  Heading,
+  List,
+  ListItem,
+  SkipLink,
+  Text,
+} from '@/components/design-system';
 import { SAMPLE_PRODUCTS, SampleFooter, SampleProductGrid, SampleSiteHeader } from '../../docs';
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import { Heading, Text } from '../../ui/Typography';
-import { List, ListItem } from '../../ui/List';
-import { SkipLink } from '../../ui/SkipLink';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
@@ -81,10 +87,10 @@ function RoomPage() {
                 </BreadcrumbLink>
               </BreadcrumbItem>
             </Breadcrumb>
-            <Heading level={1} size="lg" style={{ margin: 0 }}>
+            <Heading level={1} size="lg">
               Bathroom storage
             </Heading>
-            <Text as="p" size="md" style={{ margin: 0, maxWidth: '40rem' }}>
+            <Text as="p" size="md" style={{ maxWidth: '40rem' }}>
               Shelves, caddies and drawers for small, damp rooms, checked against the spaces you
               saved.
             </Text>
@@ -98,7 +104,7 @@ function RoomPage() {
               gap: 'var(--ds-semantic-spacing-gap-lg)',
             }}
           >
-            <Heading id="popular-heading" level={2} size="md" style={{ margin: 0 }}>
+            <Heading id="popular-heading" level={2} size="md">
               Popular in bathrooms
             </Heading>
             <SampleProductGrid products={bathroomProducts} headingLevel={3} />
@@ -112,7 +118,7 @@ function RoomPage() {
               gap: 'var(--ds-semantic-spacing-gap-lg)',
             }}
           >
-            <Heading id="spaces-heading" level={2} size="md" style={{ margin: 0 }}>
+            <Heading id="spaces-heading" level={2} size="md">
               Your saved spaces
             </Heading>
             <div style={{ width: '28rem', maxWidth: '100%' }}>

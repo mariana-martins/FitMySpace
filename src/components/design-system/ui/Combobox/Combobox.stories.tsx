@@ -1,6 +1,6 @@
 import { expect, waitFor, within } from 'storybook/test';
+import { Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
-import { Text } from '../Typography';
 import { useState } from 'react';
 import { Combobox } from './';
 
@@ -371,7 +371,7 @@ function RoomSearchRecipe() {
         onOptionSelect={(room) => setPicked(`Showing ${room.label}.`)}
         emptyMessage="No rooms match"
       />
-      <Text as="p" size="sm" style={{ margin: 0, minBlockSize: '1lh' }}>
+      <Text as="p" size="sm" style={{ minBlockSize: '1lh' }}>
         {picked}
       </Text>
     </div>

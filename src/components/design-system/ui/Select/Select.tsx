@@ -38,7 +38,7 @@ function sizeClass(size: SelectProps['size']) {
  * - **No multiple:** For several choices, use Checkboxes or Chips; `multiple` is not supported.
  *
  * ### Key Features
- * - **Radix Select** — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native `<select>` submits the value inside a `<form>`.
+ * - **Radix Select** — arrows, Home/End, type-ahead and Escape work in the list; focus returns to the trigger, and a hidden native `<select>` submits the value inside a `<form>` and follows form reset (back to `defaultValue`, or the placeholder). A controlled select returns to its placeholder when `value` is `""`.
  * - **Styled list** — the list opens below the trigger, as wide as it, with a check mark on the chosen option and a pale brand highlight.
  * - **Same box as Input** — border, focus halo, sizes (40/48/56px) and colours match `Input`, so the two line up in a form.
  * - **Width from its parent** — like a native `<select>`, it has no width of its own: a field column or a grid cell that stretches its children makes it fill the space, and anywhere else it is as wide as its value. Give it a width (a class, or the column it sits in) when its options differ in length, so it does not change size on each choice (see Width in a Layout).

@@ -1,4 +1,4 @@
-import { Caption, Label } from '../Typography';
+import { Caption, Label } from '@/components/design-system';
 import { UTILITY_VARIANTS } from '../../utils';
 import { expect, fn } from 'storybook/test';
 import preview from '#.storybook/preview';

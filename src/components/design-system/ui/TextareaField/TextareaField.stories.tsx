@@ -1,9 +1,8 @@
+import { Button, Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 import { TextareaField } from './';
 import { useState } from 'react';
 import { useRef } from 'react';
@@ -164,9 +163,7 @@ export const Required = meta.story({
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       <TextareaField
         label="Delivery instructions"
         hint="The courier reads this on the way."
@@ -341,9 +338,7 @@ function RoomOrderForm() {
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       <TextareaField
         ref={notesRef}
         name="notes"

@@ -1,4 +1,5 @@
 import {
+  Button,
   Dialog,
   DialogBody,
   DialogClose,
@@ -7,21 +8,19 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
-} from '../../ui/Dialog';
-import {
+  Heading,
+  List,
+  ListItem,
+  TextField,
   Toast,
   ToastClose,
   ToastDescription,
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from '../../ui/Toast';
+} from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
-import { TextField } from '../../ui/TextField';
-import { List, ListItem } from '../../ui/List';
-import { Heading } from '../../ui/Typography';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { formText } from '../../docs';
@@ -90,7 +89,7 @@ function AddRoomDialog() {
           maxWidth: '100%',
         }}
       >
-        <Heading level={2} size="sm" style={{ margin: 0 }}>
+        <Heading level={2} size="sm">
           Your rooms
         </Heading>
         <List size="sm" aria-label="Your rooms">

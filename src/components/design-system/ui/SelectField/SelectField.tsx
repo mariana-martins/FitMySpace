@@ -33,6 +33,7 @@ import type { Ref } from 'react';
  * - **Hints:** Use them for context ("Shows products made for this room"), not to repeat the label.
  * - **Errors:** Whenever `invalid` is `true`, pass an `error` that says how to fix it ("Choose the room the product is for"). Validate on submit and move focus to the first invalid field.
  * - **Groups:** Use `SelectGroup label` to split a long list into named sections.
+ * - **Options:** The children are `SelectItem` rows (and `SelectGroup` sections), the parts of `Select`, imported from `@/components/design-system` with the field.
  *
  * ### Key Features
  * - **Label** — a real `<label for>` built from the Typography `Label`, scaled with the field size.
@@ -40,6 +41,7 @@ import type { Ref } from 'react';
  * - **Errors** — TypeScript enforces a required `error` message whenever `invalid` is `true`. Sets `aria-invalid` and prefixes the message with a screen-reader-only "Error:".
  * - **Passing an error** — `invalid` and `error` go together or not at all: a plain `boolean` does not type-check. With a message that may be empty, spread them: `{...(error ? { invalid: true, error } : { invalid: false })}`.
  * - **Required** — `required` sets `aria-required`, shows a decorative asterisk and, inside a form, makes the hidden native select validate the value.
+ * - **Form reset** — uncontrolled, the field goes back to its `defaultValue` (or the placeholder) when its form resets. Controlled, the app clears it by setting `value` to `""`, which shows the placeholder again.
  * - **Pass-through** — every other prop (`name`, `value`, `onValueChange`, the `SelectItem` children…) goes to the `Select`; `ref` points to the trigger `<button>`.
  *
  * ### Patterns

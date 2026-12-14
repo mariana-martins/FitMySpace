@@ -1,11 +1,16 @@
-import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import { Heading, Text } from '../../ui/Typography';
-import { SelectField } from '../../ui/SelectField';
-import { List, ListItem } from '../../ui/List';
-import { SelectItem } from '../../ui/Select';
+import {
+  Heading,
+  List,
+  ListItem,
+  RadioGroup,
+  RadioGroupItem,
+  SelectField,
+  SelectItem,
+  Switch,
+  Text,
+} from '@/components/design-system';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
-import { Switch } from '../../ui/Switch';
 import { expect } from 'storybook/test';
 import { useState } from 'react';
 
@@ -64,16 +69,16 @@ function PreferencesPage() {
           gap: 'var(--ds-semantic-spacing-gap-sm)',
         }}
       >
-        <Heading level={2} size="md" style={{ margin: 0 }}>
+        <Heading level={2} size="md">
           Preferences
         </Heading>
-        <Text as="p" size="sm" role="status" style={{ margin: 0, minBlockSize: '1lh' }}>
+        <Text as="p" size="sm" role="status" style={{ minBlockSize: '1lh' }}>
           {lastSaved}
         </Text>
       </div>
 
       <section aria-labelledby="notifications-heading" style={sectionStyle}>
-        <Heading id="notifications-heading" level={3} size="sm" style={{ margin: 0 }}>
+        <Heading id="notifications-heading" level={3} size="sm">
           Notifications
         </Heading>
         <List appearance="outline">
@@ -103,7 +108,7 @@ function PreferencesPage() {
       </section>
 
       <section aria-labelledby="measurements-heading" style={sectionStyle}>
-        <Heading id="measurements-heading" level={3} size="sm" style={{ margin: 0 }}>
+        <Heading id="measurements-heading" level={3} size="sm">
           Measurements
         </Heading>
         <RadioGroup
@@ -121,7 +126,7 @@ function PreferencesPage() {
       </section>
 
       <section aria-labelledby="stores-heading" style={sectionStyle}>
-        <Heading id="stores-heading" level={3} size="sm" style={{ margin: 0 }}>
+        <Heading id="stores-heading" level={3} size="sm">
           Stores
         </Heading>
         <SelectField

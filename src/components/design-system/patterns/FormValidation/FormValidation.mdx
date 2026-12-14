@@ -19,7 +19,8 @@ A form long enough to need a list of what went wrong: each field says its own er
 - The error summary — an `Alert` (`error`, `live="off"`) with a heading that counts the problems and one `Link` per error. It only exists after a failed submit.
 - The fields — `TextField`, `SelectField`, `RadioGroup`, `TextareaField` and `Checkbox`, each with its own `invalid` and `error`.
 - One submit `Button` at the end.
-- After a successful submit, an `Alert` (`success`) under the button says what was saved, next to where people pressed. It is in the page from the start and draws nothing until then.
+- After a successful submit, an `Alert` (`success`) under the button says what was saved, next to where people pressed. It is in the page from the start and draws nothing until then: its `title` alone does not count, the message is its `children`.
+- The layout — one column of fields with `semantic.spacing.gap.xl` between them, the buttons in a row with `semantic.spacing.gap.sm`. Fields have no width of their own and fill the column: on a page the form is never wider than `semantic.size.container.sm` (640px); inside a `Dialog` or a `Sheet` it takes their width.
 
 ### Accessibility
 

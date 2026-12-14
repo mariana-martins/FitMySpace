@@ -962,9 +962,7 @@ const ComponentGrid = () => (
         preview={
           <Card padding="sm" style={{ width: '120px' }}>
             <Skeleton shape="rectangle" height="40px" />
-            <Text size="sm" style={{ margin: 0 }}>
-              Oak shelf
-            </Text>
+            <Text size="sm">Oak shelf</Text>
           </Card>
         }
       />
@@ -1009,12 +1007,10 @@ const ComponentGrid = () => (
           <div
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}
           >
-            <Heading level={5} size="sm" style={{ margin: 0 }}>
+            <Heading level={5} size="sm">
               Recent Arrivals
             </Heading>
-            <Text size="sm" style={{ margin: 0 }}>
-              The latest finds, every week.
-            </Text>
+            <Text size="sm">The latest finds, every week.</Text>
           </div>
         }
       />

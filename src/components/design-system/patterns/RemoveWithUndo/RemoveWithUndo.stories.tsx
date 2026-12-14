@@ -1,4 +1,9 @@
 import {
+  Button,
+  EmptyState,
+  Heading,
+  List,
+  ListItem,
   Toast,
   ToastAction,
   ToastClose,
@@ -6,14 +11,10 @@ import {
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from '../../ui/Toast';
+} from '@/components/design-system';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { expect, waitFor, within } from 'storybook/test';
-import { EmptyState } from '../../ui/EmptyState';
-import { List, ListItem } from '../../ui/List';
-import { Heading } from '../../ui/Typography';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -87,7 +88,7 @@ function SavedList() {
           maxWidth: '100%',
         }}
       >
-        <Heading ref={headingRef} tabIndex={-1} level={2} size="sm" style={{ margin: 0 }}>
+        <Heading ref={headingRef} tabIndex={-1} level={2} size="sm">
           Your saved products
         </Heading>
 

@@ -1,8 +1,8 @@
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { Card } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
-import { Card } from '../Card';
 import { Skeleton } from './';
 
 const meta = preview.meta({
@@ -142,7 +142,6 @@ export const LoadingCards = meta.story({
           gridTemplateColumns:
             'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
           gap: '1.5rem',
-          margin: 0,
           padding: 0,
           listStyle: 'none',
         }}

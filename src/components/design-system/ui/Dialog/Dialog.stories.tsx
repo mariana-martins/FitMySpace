@@ -8,10 +8,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from './';
+import { Button, TextField } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { TextField } from '../TextField';
-import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { DialogContentProps } from './';
@@ -314,7 +313,7 @@ export const LongContent = meta.story({
 
         <DialogBody>
           {/* list-style is off in the app's global reset, so a list has to ask for its markers back. */}
-          <ul style={{ margin: 0, paddingInlineStart: '1.25rem', listStyleType: 'revert' }}>
+          <ul style={{ paddingInlineStart: '1.25rem', listStyleType: 'revert' }}>
             {MEASUREMENTS.map((measurement) => (
               <li key={measurement} style={{ marginBottom: '0.5rem' }}>
                 {measurement}
@@ -385,7 +384,7 @@ function SaveRoomForm() {
         maxWidth: '100%',
       }}
     >
-      {savedRoom && <p style={{ margin: 0 }}>Room added: {savedRoom}</p>}
+      {savedRoom && <p>Room added: {savedRoom}</p>}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>

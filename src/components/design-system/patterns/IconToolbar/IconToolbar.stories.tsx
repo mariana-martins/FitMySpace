@@ -1,9 +1,14 @@
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../ui/Tooltip';
+import {
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/design-system';
+import type { IconName } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
-import type { IconName } from '../../ui/Icon';
 import type { KeyboardEvent } from 'react';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
 /* ---------------------------------------------------------------

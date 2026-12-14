@@ -1,8 +1,8 @@
+import { Button } from '@/components/design-system';
 import { expect, waitFor } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
-import { Button } from '../Button';
 import { useState } from 'react';
 import { Alert } from './';
 

@@ -8,11 +8,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from './';
+import { Button, Checkbox, Text } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Checkbox } from '../Checkbox';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 
 import type { SheetContentProps } from './';
 import { figmaDesign } from '../../docs';
