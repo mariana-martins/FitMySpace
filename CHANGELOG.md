@@ -1,5 +1,41 @@
 # Changelog
 
+# [0.10.0](https://github.com/mariana-martins/FitMySpace/compare/v0.9.0...v0.10.0) (2026-12-14)
+
+### Bug Fixes
+
+* **design-system:** correct what the Storybook MCP tells agents about four components ([fde096c](https://github.com/mariana-martins/FitMySpace/commit/fde096cf02e3ddb2a4c6a0a426e233b96ac5a7ff))
+* **design-system:** keep the Form Validation success alert mounted so the save is announced ([fd7b9db](https://github.com/mariana-martins/FitMySpace/commit/fd7b9db9c306fbc8f84aa2abfd6363a17051a7c5))
+* **design-system:** link every llms.txt page where Storybook serves it ([9cc6072](https://github.com/mariana-martins/FitMySpace/commit/9cc607209a247bee8d6e40beec7569cf95648454))
+* **design-system:** list the card-grid size token in the Token Reference page ([f2e1ec0](https://github.com/mariana-martins/FitMySpace/commit/f2e1ec075b052b3224949f8a542adf599e26bbcb)), closes [#68](https://github.com/mariana-martins/FitMySpace/issues/68) [#67](https://github.com/mariana-martins/FitMySpace/issues/67)
+
+### Documentation
+
+* **design-system:** document compound component parts for the Storybook MCP ([d645710](https://github.com/mariana-martins/FitMySpace/commit/d645710fa735fe521921f20bba8918bc7fa546a2))
+* **design-system:** generate a Token Reference page for the Storybook MCP ([a0da472](https://github.com/mariana-martins/FitMySpace/commit/a0da4728e605a96ac450774d89f22504de5a3665))
+* **design-system:** move component descriptions into JSDoc for the Storybook MCP ([3ffa6b5](https://github.com/mariana-martins/FitMySpace/commit/3ffa6b58bc7cf6ac2e45da903d3a9738c62bdfb7))
+* **design-system:** move pattern descriptions into attached MDX pages for the Storybook MCP ([7248b56](https://github.com/mariana-martins/FitMySpace/commit/7248b563e7971fe4791bf9c8675a8cd92967ee2e))
+* **design-system:** move story descriptions into JSDoc for the Storybook MCP ([be2455a](https://github.com/mariana-martins/FitMySpace/commit/be2455aef957f550bc86646506ec545a3a0098b5))
+* **design-system:** pass story recipes to render by reference for the Storybook MCP ([af0941e](https://github.com/mariana-martins/FitMySpace/commit/af0941ef3c852adbf65f6515d24815954e4fff97))
+* **design-system:** teach the error spread that type-checks in eight field components ([fddf986](https://github.com/mariana-martins/FitMySpace/commit/fddf98689382090471b617f3cc1f85b3ef51cf9b))
+* **patterns:** match Page Layout's column to the app and read spacing tokens in form recipes ([d063fb6](https://github.com/mariana-martins/FitMySpace/commit/d063fb6de4a386f62e849bf92fcbe76013dcb2d0))
+* **patterns:** read spacing tokens instead of rem and px literals in every pattern story ([8324327](https://github.com/mariana-martins/FitMySpace/commit/83243278526645a4c6878579aeb593c05e445f3e)), closes [#75](https://github.com/mariana-martins/FitMySpace/issues/75)
+* **tokens:** correct the semantic token comments that misname where a token is used ([d1f4c4e](https://github.com/mariana-martins/FitMySpace/commit/d1f4c4ea2dae7c5d7e01ede53c75f5b509625e9a))
+* **tokens:** intent comment for the radii surface lg token ([770ab2d](https://github.com/mariana-martins/FitMySpace/commit/770ab2d207113bccbda1d0ede883ff6f975ec74b))
+* **tokens:** intent comments for the semantic border-width tokens ([3077b7a](https://github.com/mariana-martins/FitMySpace/commit/3077b7a7e1df1a45f8e6e7fc5150b9216a06dd52))
+* **tokens:** intent comments for the semantic breakpoint tokens ([10e0bfe](https://github.com/mariana-martins/FitMySpace/commit/10e0bfe74bc1e66d7b6abe43db419d0d9461b705))
+* **tokens:** intent comments for the semantic colour tokens ([e2d2f73](https://github.com/mariana-martins/FitMySpace/commit/e2d2f731e1873f28f41982b6a09033ddc1726bcc))
+* **tokens:** intent comments for the semantic focus tokens ([f243ad7](https://github.com/mariana-martins/FitMySpace/commit/f243ad7dcc4f50b60e0dd4bb748125bc2d8de391))
+* **tokens:** intent comments for the semantic radii tokens ([78d542a](https://github.com/mariana-martins/FitMySpace/commit/78d542aa895a2c7cc4c4b9f436029345433529c9))
+* **tokens:** intent comments for the semantic size tokens ([78eb38d](https://github.com/mariana-martins/FitMySpace/commit/78eb38d89a80425eb96f33a65e9f0a77927204d1))
+* **tokens:** intent comments for the semantic spacing tokens ([3621396](https://github.com/mariana-martins/FitMySpace/commit/3621396486a1148a8c2104a6b00b77050531e6ca))
+* **tokens:** intent comments for the semantic typography tokens ([2b3c6b6](https://github.com/mariana-martins/FitMySpace/commit/2b3c6b6f4630fa721e58e84b727347cbd7af4e1a))
+
+### Features
+
+* **design-system:** generate a component manifest and llms.txt from the stories and types ([49faa30](https://github.com/mariana-martins/FitMySpace/commit/49faa308f794824ec8d8bb40b950c8d79693515f))
+* **design-system:** link each component story to its Figma node ([dd59adc](https://github.com/mariana-martins/FitMySpace/commit/dd59adcf51165496ba63bc83c49ccc5c91051829))
+
 # [0.9.0](https://github.com/mariana-martins/FitMySpace/compare/v0.8.0...v0.9.0) (2026-12-10)
 
 ### Bug Fixes
