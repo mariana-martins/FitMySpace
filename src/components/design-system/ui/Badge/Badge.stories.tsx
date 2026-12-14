@@ -1,6 +1,6 @@
+import { Heading, Text } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
-import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { Badge } from './';
 
@@ -303,9 +303,7 @@ export const ProductCardLabels = meta.story({
       <Heading level={3} size="sm" id="badge-recipe-title">
         Bamboo shower caddy
       </Heading>
-      <Text size="sm" style={{ margin: 0 }}>
-        Three shelves that hold shampoo, soap and a razor.
-      </Text>
+      <Text size="sm">Three shelves that hold shampoo, soap and a razor.</Text>
       <div>
         <Badge variant="success" appearance="soft" size="md" icon="package-check">
           In stock

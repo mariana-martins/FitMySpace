@@ -18,8 +18,9 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
 
 ## Architecture
 
-- **App (`src/app/`, `src/components/organisms`)**:
-  atomic design. Smart components (data, state, business rules) live here. The page frame
+- **App (`src/app/`, `src/components/app/`)**: the routes in `src/app/`, and the app's own
+  components in `src/components/app/`, one folder each. Smart components (data, state, business
+  rules) live here. The page frame
   (SkipLink, header, `main#main-content`, Footer) is composed in `src/app/layout.tsx`, as the
   Page Layout pattern says, and pages render only their content.
   App tests live in `src/__tests__/`, mirroring the source folders.
@@ -37,9 +38,8 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
 
 ## Design system (`src/components/design-system/`)
 
-Read `src/PLANNING.md` and the design system README before any design-system
-work. PLANNING.md is git-ignored and exists only on Mariana's machine; the
-rules below are its essentials.
+Read `src/PLANNING.md` (the design system's plan and status) and the design system README before
+any design-system work; the rules below are its essentials.
 
 - **Strict boundary**: presentational components only. No app state, business
   logic, API calls or data fetching. Data comes in through props, events go out
@@ -50,10 +50,11 @@ rules below are its essentials.
   complete: `PageLayout` was the last legacy component (the `templates/` folder is gone) and the
   `about/page.tsx` markup step — the last one — landed with the deletion of the `/design-system`
   check page, whose token and font guard lives on the About page.
-  An organism that holds URL or query state, or reads the app's data or routes, is not deleted:
-  once the design system owns its look it stays in `organisms/` as a smart component
+  An app component that holds URL or query state, or reads the app's data or routes, is not deleted:
+  once the design system owns its look it stays in `src/components/app/` as a smart component
   (`ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`). The migration is the composition, not the folder
-  (`docs/adr/0010-smart-organisms-stay.md`).
+  (`docs/adr/0010-smart-organisms-stay.md`; the folder was `organisms/` until
+  `docs/adr/0012-app-components-folder.md`).
 - **Look**: modern, luxurious, serene. Do not copy how the legacy component was
   designed.
 - **Folders**: components in `ui/`, Foundation pages in `foundations/`, the
@@ -74,7 +75,10 @@ rules below are its essentials.
 - **Entry point**: the app imports the design system from `@/components/design-system`
   only. ESLint rejects any deeper path outside the folder, alias or relative, except
   `tokens/tokens.css`. Inside the design system, components import each other relatively
-  (`../Icon`), never through the entry point.
+  (`../Icon`), never through the entry point. Stories and patterns are the exception: they import
+  every other design-system component from `@/components/design-system`, as the app does, because
+  the Storybook MCP and `storybook tools docs show` print a story's imports as the example an agent
+  copies. Only the story's own component (`./`), the `docs/` helpers and `utils/` stay relative.
 - **Storybook-only helpers** (used by the Foundation pages, not public API) live
   in `docs/`, not `ui/`. Reuse them instead of copying markup between stories:
   `CopyTokenButton` copies a token's `var(--…)` reference, with an icon and a
@@ -94,6 +98,11 @@ rules below are its essentials.
   `useId` works on the server, and rendering a client component such as Radix
   `VisuallyHidden` does not make a component client: `Textarea`, `TextareaField`,
   `Breadcrumb` and `Skeleton` stay server components.
+- **Icon props**: a component with one icon that may sit on either side of its text takes `icon`
+  and `iconPosition` (`Button`). A form control names the icon by its end, `iconStart` and
+  `iconEnd`, because its own parts already hold fixed places (the `Select` chevron at the end, so
+  `Select` and `SelectField` take `iconStart` only; `Input` can hold one at each end). Choose by
+  that, not by taste.
 - **Icons**: every icon is drawn through `Icon` with an entry from `DS_ICONS`
   (`ui/Icon/icons.tsx`), the only file that imports `lucide-react`; ESLint
   rejects the import anywhere else in the design system. An `icon` prop takes a
@@ -201,7 +210,7 @@ rules below are its essentials.
   from `docs/` when several patterns use it (`docs/sampleImages.ts`, `docs/sampleProducts.tsx`,
   `docs/sampleSite.tsx`), no fetch. The app owns the state (URL, queries), and the pattern says
   where it goes.
-  - Groups: **Page Sections** (a piece of a page, Atomic Design's organisms), **Tasks**
+  - Groups: **Page Sections** (a piece of a page made of several components), **Tasks**
     (something people do from start to finish), **Pages** (Page Layout, the template, and
     whole pages) and **Guides** (choosing between components). Add a pattern to its group in
     `storySorts` in `.storybook/main.ts` and to its group's grid in `patterns/Overview.stories.tsx`.
@@ -225,7 +234,7 @@ rules below are its essentials.
 - **No inline styles** outside stories: put styling in a CSS Module with design
   tokens, in the app as well as in the design system. The app's layout is CSS Modules
   too: the page column is `src/app/container.module.css` (`.container`, `.page`), and
-  a page or organism keeps its margins, gaps and grids in its own module, each a token. ESLint rejects the `style`
+  a page or app component keeps its margins, gaps and grids in its own module, each a token. ESLint rejects the `style`
   prop everywhere else; the only exceptions are the Storybook-only helpers in
   `docs/` and a value known only at run time (`Skeleton`'s width and height).
 - **Focus**: new components draw the ring with `semantic.focus.ring.colour`,
@@ -398,6 +407,10 @@ with a new one instead of rewriting it.
 - The design-system file is `2vgKu1CEc6b79vwFHLYcFM`. The account is on the
   free Starter plan and the Figma MCP allows very few calls before it blocks
   until the reset. Upgrading is not an option.
+- `npm run figma:drift` (no Figma call) lists the token declarations that changed since the
+  variables were last synced to Figma (`LAST_SYNCED` in `scripts/figma-token-drift.sh`). After
+  syncing them, set `LAST_SYNCED` to that commit in the same pull request. The pull request
+  template asks whether a change reached Figma.
 - Plan the whole job first, combine reading, editing and the screenshot into as
   few `use_figma` calls as possible, and save long scripts to a file before
   running them so a blocked call loses nothing.

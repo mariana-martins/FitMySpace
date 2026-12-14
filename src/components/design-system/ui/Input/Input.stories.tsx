@@ -1,8 +1,7 @@
+import { Button, Text } from '@/components/design-system';
 import { LabelledField, figmaDesign } from '../../docs';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 import { useState } from 'react';
 import { Input } from './';
 
@@ -323,7 +322,7 @@ export const Invalid = meta.story({
               as="p"
               size="sm"
               id={`${fieldId}-error`}
-              style={{ margin: 0, color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
+              style={{ color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
             >
               Error: Enter a depth of at least 1 cm.
             </Text>

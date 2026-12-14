@@ -13,7 +13,7 @@ and the order below matters more than the calendar.
 ## What "finished" means for the component set
 
 The set is finished when every step below has a design-system component or pattern to move onto.
-That is true today: 32 components and 22 patterns. `Table` is not part of it. Store Offers is laid
+That is true today: 33 components and 22 patterns. `Table` is not part of it. Store Offers is laid
 out with `List` until a page needs columns, and `Table` waits for that page.
 
 ## Before the first PR
@@ -657,7 +657,8 @@ The component set is finished and the app is fully on it: `npm run adoption` rep
 component left. The smart organisms [ADR 0010](adr/0010-smart-organisms-stay.md) keeps are not
 legacy —
 `ProductCard`, `ProductGrid`, `SearchResults`, `Navbar`, `Footer`, `ProductDetail`, `SearchBar`,
-`FilterBar` and `SearchLink` — they hold app state and are made of design-system components. `atoms/`,
+`FilterBar` and `SearchLink` — they hold app state and are made of design-system components, and
+live in `src/components/app/` (`organisms/` until [ADR 0012](adr/0012-app-components-folder.md)). `atoms/`,
 `molecules/` and `templates/` are gone, the `/design-system` check page went with the last step,
 and `lucide-react` is imported only by the design system's icon registry.
 

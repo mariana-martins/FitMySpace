@@ -1,14 +1,10 @@
+import { Badge, Button, Checkbox, Link, Switch } from '@/components/design-system';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 import { SHELF_IMAGE, figmaDesign } from '../../docs';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Checkbox } from '../Checkbox';
 import { List, ListItem } from './';
-import { Switch } from '../Switch';
-import { Button } from '../Button';
-import { Badge } from '../Badge';
 import Image from 'next/image';
-import { Link } from '../Link';
 
 /* ---------------------------------------------------------------
  * List

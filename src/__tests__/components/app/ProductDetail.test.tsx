@@ -1,4 +1,4 @@
-import { ProductDetail } from '@/components/organisms/ProductDetail';
+import { ProductDetail } from '@/components/app/ProductDetail';
 import { render, screen, within } from '@/__tests__/utils';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';

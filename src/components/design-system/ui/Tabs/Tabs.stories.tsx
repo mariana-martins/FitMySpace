@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './';
-import { Label, Text } from '../Typography';
+import { Label, Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
@@ -37,7 +37,7 @@ function ProductTabs(listProps: TabsListProps) {
       </TabsList>
 
       <TabsContent value="details">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Three open shelves in oiled bamboo for bottles and towels. Water drains through the slats,
           and the feet keep it off a wet floor.
         </Text>
@@ -48,7 +48,6 @@ function ProductTabs(listProps: TabsListProps) {
             display: 'grid',
             gridTemplateColumns: 'auto 1fr',
             gap: '0.5rem 1.5rem',
-            margin: 0,
           }}
         >
           {MEASUREMENTS.map((measurement) => (
@@ -56,7 +55,7 @@ function ProductTabs(listProps: TabsListProps) {
               <dt>
                 <Label size="sm">{measurement.label}</Label>
               </dt>
-              <dd style={{ margin: 0 }}>
+              <dd>
                 <Text as="span" size="sm">
                   {measurement.value}
                 </Text>
@@ -66,7 +65,7 @@ function ProductTabs(listProps: TabsListProps) {
         </dl>
       </TabsContent>
       <TabsContent value="stores">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Sold by The Container Store and Tok&Stok.
         </Text>
       </TabsContent>
@@ -173,17 +172,17 @@ export const AllSizes = meta.story({
             <TabsTrigger value="stores">Stores</TabsTrigger>
           </TabsList>
           <TabsContent value="details">
-            <Text as="p" size="sm" style={{ margin: 0 }}>
+            <Text as="p" size="sm">
               Size {size}: {size === 'sm' ? '40px' : '48px'} tall.
             </Text>
           </TabsContent>
           <TabsContent value="measurements">
-            <Text as="p" size="sm" style={{ margin: 0 }}>
+            <Text as="p" size="sm">
               48 × 26 × 70 cm.
             </Text>
           </TabsContent>
           <TabsContent value="stores">
-            <Text as="p" size="sm" style={{ margin: 0 }}>
+            <Text as="p" size="sm">
               Two stores.
             </Text>
           </TabsContent>
@@ -229,17 +228,17 @@ export const WithIcon = meta.story({
         </TabsTrigger>
       </TabsList>
       <TabsContent value="details">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Three open shelves in oiled bamboo.
         </Text>
       </TabsContent>
       <TabsContent value="measurements">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           48 × 26 × 70 cm.
         </Text>
       </TabsContent>
       <TabsContent value="stores">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Sold by The Container Store and Tok&Stok.
         </Text>
       </TabsContent>
@@ -276,17 +275,17 @@ export const Disabled = meta.story({
         </TabsTrigger>
       </TabsList>
       <TabsContent value="details">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Store prices are being checked; the Stores tab opens when they are back.
         </Text>
       </TabsContent>
       <TabsContent value="measurements">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           48 × 26 × 70 cm.
         </Text>
       </TabsContent>
       <TabsContent value="stores">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           Sold by The Container Store.
         </Text>
       </TabsContent>
@@ -334,17 +333,17 @@ export const Vertical = meta.story({
         </TabsTrigger>
       </TabsList>
       <TabsContent value="bathroom">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           4 saved products, R$ 312 in total.
         </Text>
       </TabsContent>
       <TabsContent value="bedroom">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           12 saved products, R$ 1.480 in total.
         </Text>
       </TabsContent>
       <TabsContent value="kitchen">
-        <Text as="p" size="md" style={{ margin: 0 }}>
+        <Text as="p" size="md">
           7 saved products, R$ 655 in total.
         </Text>
       </TabsContent>
@@ -406,7 +405,7 @@ export const PseudoStates = meta.story({
         </TabsTrigger>
       </TabsList>
       <TabsContent value="selected">
-        <Text as="p" size="sm" style={{ margin: 0 }}>
+        <Text as="p" size="sm">
           The panel of the selected tab.
         </Text>
       </TabsContent>
@@ -454,7 +453,7 @@ export const ScrollingList = meta.story({
       </TabsList>
       {ROOMS.map((room) => (
         <TabsContent key={room.id} value={room.id}>
-          <Text as="p" size="sm" style={{ margin: 0 }}>
+          <Text as="p" size="sm">
             Products saved for the {room.name.toLowerCase()}.
           </Text>
         </TabsContent>

@@ -1,13 +1,22 @@
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/Tabs';
+import {
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  Button,
+  CardMedia,
+  Heading,
+  Label,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Text,
+} from '@/components/design-system';
 import { formatPrice, priceStyle, SHELF_IMAGE } from '../../docs';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
-import { Heading, Label, Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
-import { CardMedia } from '../../ui/Card';
-import { Button } from '../../ui/Button';
 import { expect } from 'storybook/test';
-import { Badge } from '../../ui/Badge';
 import { useState } from 'react';
 import Image from 'next/image';
 
@@ -71,7 +80,7 @@ function ProductDetailsRecipe() {
             </BreadcrumbLink>
           </BreadcrumbItem>
         </Breadcrumb>
-        <Heading level={1} size="lg" style={{ margin: 0 }}>
+        <Heading level={1} size="lg">
           {PRODUCT.name}
         </Heading>
       </div>
@@ -148,7 +157,7 @@ function ProductDetailsRecipe() {
             </TabsList>
 
             <TabsContent value="details">
-              <Text as="p" size="md" style={{ margin: 0 }}>
+              <Text as="p" size="md">
                 {PRODUCT.description}
               </Text>
             </TabsContent>
@@ -159,7 +168,6 @@ function ProductDetailsRecipe() {
                   display: 'grid',
                   gridTemplateColumns: 'auto 1fr',
                   gap: 'var(--ds-semantic-spacing-gap-sm) var(--ds-semantic-spacing-gap-xl)',
-                  margin: 0,
                 }}
               >
                 {PRODUCT.measurements.map((measurement) => (
@@ -167,7 +175,7 @@ function ProductDetailsRecipe() {
                     <dt>
                       <Label size="sm">{measurement.label}</Label>
                     </dt>
-                    <dd style={{ margin: 0 }}>
+                    <dd>
                       <Text as="span" size="sm">
                         {measurement.value}
                       </Text>

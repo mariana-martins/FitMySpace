@@ -169,6 +169,7 @@
   --ds-semantic-colour-background-brand-soft: var(--ds-colour-sage-100);
   --ds-semantic-colour-background-brand-soft-hover: var(--ds-colour-sage-200);
   --ds-semantic-colour-background-brand-soft-active: var(--ds-colour-sage-300);
+  --ds-semantic-colour-background-brand-wash: var(--ds-colour-sage-50);
   --ds-semantic-colour-background-subtle-base: var(--ds-colour-charcoal-600);
   --ds-semantic-colour-background-subtle-hover: var(--ds-colour-charcoal-700);
   --ds-semantic-colour-background-subtle-active: var(--ds-colour-charcoal-800);

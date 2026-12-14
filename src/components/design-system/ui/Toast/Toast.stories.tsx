@@ -8,10 +8,10 @@ import {
   ToastViewport,
 } from './';
 import type { StoryContext } from '@storybook/nextjs-vite';
+import { Button } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
 import { UTILITY_VARIANTS } from '../../utils';
 import preview from '#.storybook/preview';
-import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { ToastProps, ToastVariant } from './';

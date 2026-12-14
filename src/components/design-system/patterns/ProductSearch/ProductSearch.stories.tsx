@@ -1,14 +1,17 @@
-import { SearchField } from '../../ui/SearchField';
-import { EmptyState } from '../../ui/EmptyState';
+import {
+  Button,
+  Combobox,
+  EmptyState,
+  List,
+  ListItem,
+  SearchField,
+  Text,
+} from '@/components/design-system';
+import type { ComboboxOption } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
-import { List, ListItem } from '../../ui/List';
-import { Combobox } from '../../ui/Combobox';
-import { Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
-import type { ComboboxOption } from '../../ui/Combobox';
 import type { FormEvent } from 'react';
 
 /* ---------------------------------------------------------------
@@ -73,7 +76,7 @@ function ProductSearchRecipe() {
         onClear={showAllProducts}
         {...(queryError ? { invalid: true, error: queryError } : { invalid: false })}
       />
-      <Text as="p" role="status" style={{ margin: 0 }}>
+      <Text as="p" role="status">
         {query ? `${countProducts(matches.length)} for “${query}”` : countProducts(PRODUCTS.length)}
       </Text>
       {matches.length > 0 ? (
@@ -213,7 +216,7 @@ function SuggestionsRecipe() {
           Search
         </Button>
       </form>
-      <Text as="p" role="status" style={{ margin: 0 }}>
+      <Text as="p" role="status">
         {query ? `${countProducts(matches.length)} for “${query}”` : countProducts(PRODUCTS.length)}
       </Text>
       {matches.length > 0 && (

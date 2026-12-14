@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/design-system';
 import { useCloseOnWideScreen } from '@/hooks/useCloseOnWideScreen';
-import { SearchLink } from '@/components/organisms/SearchLink';
+import { SearchLink } from '@/components/app/SearchLink';
 import Image, { type StaticImageData } from 'next/image';
 import container from '@/app/container.module.css';
 import { usePathname } from 'next/navigation';

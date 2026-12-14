@@ -1,10 +1,7 @@
+import { Badge, Card, CardMedia, Heading, Link, Text } from '@/components/design-system';
 import { SHELF_IMAGE, figmaDesign } from '../../docs';
-import { Heading, Text } from '../../ui/Typography';
-import { Card, CardMedia } from '../../ui/Card';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
-import { Badge } from '../../ui/Badge';
-import { Link } from '../../ui/Link';
 import Image from 'next/image';
 
 /* ---------------------------------------------------------------
@@ -35,7 +32,6 @@ export const ProductCard = meta.story({
         gridTemplateColumns:
           'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
         gap: 'var(--ds-semantic-spacing-gap-xl)',
-        margin: 0,
         padding: 0,
         listStyle: 'none',
       }}
@@ -64,9 +60,7 @@ export const ProductCard = meta.story({
                 {productName}
               </Link>
             </Heading>
-            <Text size="sm" style={{ margin: 0 }}>
-              €24.99
-            </Text>
+            <Text size="sm">€24.99</Text>
           </li>
         </Card>
       ))}

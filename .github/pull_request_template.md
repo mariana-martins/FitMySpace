@@ -6,6 +6,12 @@
 
 <!-- Before and after: test output, a screenshot for visual changes. -->
 
+## Figma
+
+<!-- Changes a component's API or look, or a token? Say what happened in the Figma file
+     (2vgKu1CEc6b79vwFHLYcFM): updated, or deferred and why. `npm run figma:drift` lists the token
+     declarations Figma's variables no longer match. Otherwise: "No design change". -->
+
 ## Breaking?
 
 - [ ] No

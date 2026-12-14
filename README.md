@@ -14,7 +14,7 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 - **Recent Arrivals:** Stay updated with the latest organizational products.
 - **Accessible by Design:** Built on Radix UI Primitives and following WCAG 2.2 AA (keyboard navigation, screen readers, visible focus, reduced motion and forced colours).
 - **Calm, Modern Look:** Sage green on warm neutrals, DM Sans, generous white space and quiet micro-interactions.
-- **Design System:** 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression.
+- **Design System:** 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression, plus a generated `manifest.json` and [`llms.txt`](llms.txt) so AI agents can build with it.
 - **High Performance:** Powered by Next.js 16 (SSR/ISR/SSG) and TanStack Query.
 
 ## 🛠️ The Tech Stack
@@ -55,7 +55,7 @@ We maintain a rigorous testing standard with over 1,200 tests covering unit, int
 # Run all tests
 npm test
 
-# Run accessibility tests
+# Run the app's page and app-component accessibility tests (jest-axe)
 npm test -- --testPathPatterns="a11y"
 
 # Design-system stories: play and accessibility tests
@@ -74,7 +74,7 @@ npm run test:visual:ui   # the same screenshots in UI Mode, with the diffs
 To browse the design system locally, run `npm run storybook` and open
 [http://localhost:6006](http://localhost:6006).
 
-GitHub Actions (`.github/workflows/ci.yml`) runs formatting, lint (ESLint and Stylelint), types, the token check, Jest, the Storybook tests, a production build, the app journeys and the visual regression on every pull request. A change that alters the look fails until its new baseline is committed: see `npm run visual:baseline` in the design-system README.
+GitHub Actions (`.github/workflows/ci.yml`) runs formatting, lint (ESLint and Stylelint), types, the token and manifest checks, Jest, the Storybook tests, a production build, the app journeys and the visual regression on every pull request, and writes the design-system adoption numbers (`npm run adoption`) to the job summary. A change that alters the look fails until its new baseline is committed: see `npm run visual:baseline` in the design-system README.
 
 ## 📂 Documentation
 
@@ -85,7 +85,9 @@ For deeper architectural details, check out the `docs/` folder:
 - [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Design System](src/components/design-system/README.md)
+- [Design-System Plan](src/PLANNING.md): the design system's plan, status and what is left
 - [Migration Plan](docs/migration-plan.md): how the app moved onto the design system, and off Tailwind
+- [Adoption](docs/adoption.md): how much of the design system the app uses, one row per release
 - [Architecture Decision Records](docs/adr/README.md)
 
 ---

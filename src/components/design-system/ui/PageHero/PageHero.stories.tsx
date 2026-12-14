@@ -1,8 +1,7 @@
-import { SearchField } from '../SearchField';
+import { Button, SearchField } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
-import { Button } from '../Button';
 import { PageHero } from './';
 
 const meta = preview.meta({

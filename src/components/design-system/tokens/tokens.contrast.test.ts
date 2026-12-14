@@ -953,3 +953,18 @@ describe('Toast tokens — contrast', () => {
     ).toBeGreaterThanOrEqual(TEXT_MINIMUM);
   });
 });
+
+/* ===============================================================
+ * SHARE IMAGE (src/app/share-image-colours.ts)
+ * =============================================================== */
+
+describe('Share image tokens — contrast', () => {
+  it.each([
+    ['the name', 'semantic.colour.text.default.base'],
+    ['the tagline', 'semantic.colour.text.subtle.base'],
+  ])('%s is readable on the brand wash', (_description, textToken) => {
+    expect(
+      contrastRatio(textToken, 'semantic.colour.background.brand.wash'),
+    ).toBeGreaterThanOrEqual(TEXT_MINIMUM);
+  });
+});

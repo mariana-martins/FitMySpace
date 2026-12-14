@@ -1,10 +1,10 @@
-import { ProductGrid } from '@/components/organisms/ProductGrid';
+import { ProductGrid } from '@/components/app/ProductGrid';
 import { render, screen } from '@/__tests__/utils';
 import { Room, type Product } from '@/types';
 
 // Mock ProductCard to isolate ProductGrid testing. The real card is a <li> (a Card
 // rendered as one), so the mock renders a <li> too, to keep the list structure true.
-jest.mock('@/components/organisms/ProductCard', () => ({
+jest.mock('@/components/app/ProductCard', () => ({
   PRODUCT_IMAGE_RATIO: { initial: 'landscape', sm: 'square' },
   ProductCard: ({ product }: { product: Product }) => (
     <li data-testid={`product-card-${product.id}`}>{product.name}</li>

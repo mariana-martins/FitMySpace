@@ -1,6 +1,6 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, PageHero } from '@/components/design-system';
-import { ProductGrid } from '@/components/organisms/ProductGrid';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import { ProductGrid } from '@/components/app/ProductGrid';
 import { RECENT_PRODUCTS_COUNT } from '@/lib/constants';
 import container from '@/app/container.module.css';
 import { getRecentProducts } from '@/lib/products';

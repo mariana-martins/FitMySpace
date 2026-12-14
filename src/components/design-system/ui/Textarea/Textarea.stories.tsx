@@ -1,7 +1,7 @@
 import { LabelledField, figmaDesign } from '../../docs';
+import { Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
-import { Text } from '../Typography';
 import { Textarea } from './';
 
 const meta = preview.meta({
@@ -267,7 +267,7 @@ export const Invalid = meta.story({
               as="p"
               size="sm"
               id={`${fieldId}-error`}
-              style={{ margin: 0, color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
+              style={{ color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
             >
               Error: Add the gate code, such as 4821.
             </Text>

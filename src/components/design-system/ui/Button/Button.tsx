@@ -70,13 +70,13 @@ export function Button({ ref, ...props }: ButtonProps & { ref?: Ref<HTMLButtonEl
 
   const iconElement = icon ? <Icon className={styles.icon}>{DS_ICONS[icon].icon}</Icon> : null;
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     if (disabled) {
-      e.preventDefault();
+      event.preventDefault();
       return;
     }
     if (onClick) {
-      onClick(e);
+      onClick(event);
     }
   };
 

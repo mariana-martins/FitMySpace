@@ -1,11 +1,8 @@
+import { Badge, Button, Caption, Link, Text } from '@/components/design-system';
 import { formatTokenLabel, figmaDesign } from '../../docs';
-import { Caption, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 import { DS_ICONS, Icon } from './';
-import { Button } from '../Button';
-import { Badge } from '../Badge';
-import { Link } from '../Link';
 
 import type { IconName, IconSize } from './';
 
@@ -149,7 +146,6 @@ export const UsedInTheDesignSystem = meta.story({
       <ul
         style={{
           listStyle: 'none',
-          margin: 0,
           padding: 0,
           display: 'grid',
           width: '100%',

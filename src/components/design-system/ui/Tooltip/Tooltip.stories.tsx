@@ -1,13 +1,12 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './';
+import { Button, Caption } from '@/components/design-system';
+import type { IconName } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import type { UserEventObject } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Caption } from '../Typography';
-import { Button } from '../Button';
 
 import type { TooltipContentProps } from './';
 import { figmaDesign } from '../../docs';
-import type { IconName } from '../Icon';
 
 const meta = preview.meta({
   title: 'Design System/Components/Overlays/Tooltip',

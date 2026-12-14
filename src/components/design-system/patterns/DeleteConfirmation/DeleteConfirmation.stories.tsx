@@ -6,15 +6,17 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogTitle,
-} from '../../ui/AlertDialog';
+  Button,
+  EmptyState,
+  Heading,
+  List,
+  ListItem,
+  Text,
+} from '@/components/design-system';
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
+import type { IconName } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
-import { Heading, Text } from '../../ui/Typography';
-import { EmptyState } from '../../ui/EmptyState';
-import { List, ListItem } from '../../ui/List';
-import type { IconName } from '../../ui/Icon';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -79,7 +81,7 @@ function RoomList() {
         maxWidth: '100%',
       }}
     >
-      <Heading ref={headingRef} tabIndex={-1} level={2} size="sm" style={{ margin: 0 }}>
+      <Heading ref={headingRef} tabIndex={-1} level={2} size="sm">
         Your rooms
       </Heading>
 
@@ -120,7 +122,7 @@ function RoomList() {
         />
       )}
 
-      <Text as="p" size="sm" role="status" style={{ margin: 0, minBlockSize: '1lh' }}>
+      <Text as="p" size="sm" role="status" style={{ minBlockSize: '1lh' }}>
         {lastDeleted}
       </Text>
 

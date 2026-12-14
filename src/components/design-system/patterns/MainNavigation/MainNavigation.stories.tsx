@@ -1,6 +1,6 @@
+import { Link } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Link } from '../../ui/Link';
 import { useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -28,7 +28,6 @@ function MainNavigationRecipe() {
         style={{
           display: 'flex',
           gap: 'var(--ds-semantic-spacing-gap-xl)',
-          margin: 0,
           padding: 0,
           listStyle: 'none',
         }}

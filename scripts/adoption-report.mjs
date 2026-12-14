@@ -1,15 +1,19 @@
-import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
 /*
  * Design-system adoption in the app (docs/migration-plan.md): which design-system components the
  * app's production code imports, and which legacy components it still does. It counts files, not
  * renders, and leaves out tests, stories and the design system itself, so the numbers move only
- * when the app changes. `organisms/` is not a legacy tier: the components there are the app's smart
- * components, made of design-system ones (docs/adr/0010-smart-organisms-stay.md).
+ * when the app changes. `components/app/` (once `organisms/`) is not a legacy tier: the components
+ * there are the app's smart components, made of design-system ones (docs/adr/0010-smart-organisms-stay.md,
+ * docs/adr/0012-app-components-folder.md).
  *
  *   npm run adoption            Markdown, also appended to the GitHub job summary in CI
  *   npm run adoption -- --json  the same numbers as JSON
+ *   npm run adoption -- --record <version>
+ *                               appends one dated row to docs/adoption.md; `npm run release`
+ *                               runs it (.release-it.mjs), so every version leaves a data point
  *
  * It never fails a build: it is a measurement. The migration plan reads it.
  */
@@ -207,9 +211,35 @@ function toMarkdown(summary) {
   return `${lines.join('\n')}\n`;
 }
 
-const summary = summarise(measureAdoption());
+const ADOPTION_HISTORY_PATH = resolve('docs', 'adoption.md');
 
-if (process.argv.includes('--json')) {
+/** One row of the history table in docs/adoption.md, for the version being released. */
+function toHistoryRow(summary, version) {
+  const { designSystem, legacy } = summary;
+  const today = new Date().toISOString().slice(0, 10);
+  const notYetUsed = designSystem.componentsAvailable - designSystem.componentsInUse;
+  return `| ${version} | ${today} | ${designSystem.componentsInUse} of ${designSystem.componentsAvailable} | ${designSystem.importingFiles} | ${notYetUsed} | ${legacy.componentsInUse} of ${legacy.componentsTotal} |`;
+}
+
+// The table is the end of the file, so a new row goes after the last line.
+function recordInHistory(summary, version) {
+  const history = readFileSync(ADOPTION_HISTORY_PATH, 'utf8').trimEnd();
+  if (history.includes(`| ${version} |`)) {
+    console.log(`docs/adoption.md already has a row for ${version}.`);
+    return;
+  }
+  writeFileSync(ADOPTION_HISTORY_PATH, `${history}\n${toHistoryRow(summary, version)}\n`);
+  console.log(`Recorded ${version} in docs/adoption.md.`);
+}
+
+const summary = summarise(measureAdoption());
+const recordIndex = process.argv.indexOf('--record');
+
+if (recordIndex !== -1) {
+  const version = process.argv[recordIndex + 1];
+  if (!version) throw new Error('usage: npm run adoption -- --record <version>');
+  recordInHistory(summary, version.startsWith('v') ? version : `v${version}`);
+} else if (process.argv.includes('--json')) {
   console.log(JSON.stringify(summary, null, 2));
 } else {
   const markdown = toMarkdown(summary);

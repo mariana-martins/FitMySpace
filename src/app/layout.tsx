@@ -1,8 +1,8 @@
 // The design system's tokens come first: globals.css and every component read them.
-import { Navbar } from '@/components/organisms/Navbar';
-import { Footer } from '@/components/organisms/Footer';
 import '@/components/design-system/tokens/tokens.css';
 import { SkipLink } from '@/components/design-system';
+import { Navbar } from '@/components/app/Navbar';
+import { Footer } from '@/components/app/Footer';
 import styles from './layout.module.css';
 import { Providers } from './providers';
 import type { Metadata } from 'next';

@@ -1,4 +1,4 @@
-import { SearchBar } from '@/components/organisms/SearchBar';
+import { SearchBar } from '@/components/app/SearchBar';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@/__tests__/utils';
 import { axe, toHaveNoViolations } from 'jest-axe';

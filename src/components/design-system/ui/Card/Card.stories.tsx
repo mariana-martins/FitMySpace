@@ -1,10 +1,9 @@
+import { Heading, Link, Text } from '@/components/design-system';
 import { SHELF_IMAGE, figmaDesign } from '../../docs';
-import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 import { Card, CardMedia } from './';
 import Image from 'next/image';
-import { Link } from '../Link';
 
 const meta = preview.meta({
   title: 'Design System/Components/Display/Card',
@@ -52,9 +51,7 @@ export const Default = meta.story({
         <Heading level={3} size="sm">
           Bathroom
         </Heading>
-        <Text size="sm" style={{ margin: 0 }}>
-          Shelves, caddies and baskets that keep a small bathroom tidy.
-        </Text>
+        <Text size="sm">Shelves, caddies and baskets that keep a small bathroom tidy.</Text>
       </Card>
     </div>
   ),
@@ -80,17 +77,13 @@ export const AllAppearances = meta.story({
         <Heading level={3} size="sm">
           Raised
         </Heading>
-        <Text size="sm" style={{ margin: 0 }}>
-          A soft shadow lifts the card off the page.
-        </Text>
+        <Text size="sm">A soft shadow lifts the card off the page.</Text>
       </Card>
       <Card appearance="outline" style={{ width: '14rem' }}>
         <Heading level={3} size="sm">
           Outline
         </Heading>
-        <Text size="sm" style={{ margin: 0 }}>
-          A 1px border keeps the card flat.
-        </Text>
+        <Text size="sm">A 1px border keeps the card flat.</Text>
       </Card>
     </div>
   ),
@@ -120,9 +113,7 @@ export const AllSizes = meta.story({
           <Heading level={3} size="sm">
             Padding {padding}
           </Heading>
-          <Text size="sm" style={{ margin: 0 }}>
-            The gap between children grows with the padding.
-          </Text>
+          <Text size="sm">The gap between children grows with the padding.</Text>
         </Card>
       ))}
     </div>
@@ -153,9 +144,7 @@ export const WithMedia = meta.story({
           <CardMedia aspectRatio={aspectRatio}>
             <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="15rem" />
           </CardMedia>
-          <Text size="sm" style={{ margin: 0 }}>
-            {aspectRatio}
-          </Text>
+          <Text size="sm">{aspectRatio}</Text>
         </Card>
       ))}
     </div>
@@ -190,9 +179,7 @@ export const ResponsiveMedia = meta.story({
       >
         <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="20rem" />
       </CardMedia>
-      <Text size="sm" style={{ margin: 0 }}>
-        Landscape on a phone, square from 640px up.
-      </Text>
+      <Text size="sm">Landscape on a phone, square from 640px up.</Text>
     </Card>
   ),
   parameters: {
@@ -223,9 +210,7 @@ function LinkedCard({ title, className }: { title: string; className?: string })
             {title}
           </Link>
         </Heading>
-        <Text size="sm" style={{ margin: 0 }}>
-          The whole card opens the link.
-        </Text>
+        <Text size="sm">The whole card opens the link.</Text>
       </article>
     </Card>
   );

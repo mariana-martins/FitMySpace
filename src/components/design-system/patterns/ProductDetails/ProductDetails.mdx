@@ -37,7 +37,7 @@ People land here from a search to decide. Everything that decides — the price,
 ### In the App
 
 - The product page is a server component: it reads the product by id (`getProduct`, wrapped in React `cache` so the metadata and the page share one lookup) and answers 404 for an unknown id.
-- `organisms/ProductDetail`, a server component, composes this pattern. Beside the store link it adds a "Continue Shopping" action back to the search. A product without measurements shows its description alone, with no tabs.
+- `src/components/app/ProductDetail`, a server component, composes this pattern. Beside the store link it adds a "Continue Shopping" action back to the search. A product without measurements shows its description alone, with no tabs.
 - There is no Save yet. When it comes, the saved state is a mutation, optimistic, rolled back with an `Alert` if it fails.
 
 <Stories />

@@ -1,13 +1,16 @@
+import {
+  Alert,
+  Button,
+  Card,
+  EmptyState,
+  Heading,
+  Skeleton,
+  Text,
+} from '@/components/design-system';
 import { SAMPLE_PRODUCTS, SampleProductGrid } from '../../docs';
-import { Heading, Text } from '../../ui/Typography';
 import { useEffect, useRef, useState } from 'react';
-import { EmptyState } from '../../ui/EmptyState';
 import { expect, waitFor } from 'storybook/test';
-import { Skeleton } from '../../ui/Skeleton';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
-import { Alert } from '../../ui/Alert';
-import { Card } from '../../ui/Card';
 
 /* ---------------------------------------------------------------
  * Results states (pattern)
@@ -40,7 +43,6 @@ function LoadingCards() {
         gridTemplateColumns:
           'repeat(auto-fill, minmax(var(--ds-semantic-size-card-grid-column), 1fr))',
         gap: 'var(--ds-semantic-spacing-gap-xl)',
-        margin: 0,
         padding: 0,
         listStyle: 'none',
       }}
@@ -87,17 +89,10 @@ function ResultsArea({ initialState }: { initialState: ResultsState }) {
         width: '100%',
       }}
     >
-      <Heading
-        ref={headingRef}
-        id="results-heading"
-        tabIndex={-1}
-        level={2}
-        size="sm"
-        style={{ margin: 0 }}
-      >
+      <Heading ref={headingRef} id="results-heading" tabIndex={-1} level={2} size="sm">
         Storage products
       </Heading>
-      <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+      <Text as="p" size="sm" role="status">
         {STATUS_TEXT[state]}
       </Text>
 

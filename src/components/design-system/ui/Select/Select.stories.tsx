@@ -1,8 +1,8 @@
+import { Label, Text } from '@/components/design-system';
 import { LabelledField, figmaDesign } from '../../docs';
 import type { UserEventObject } from 'storybook/test';
 import { Select, SelectGroup, SelectItem } from './';
 import { expect, within } from 'storybook/test';
-import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
 
 const STORE_OPTIONS = (
@@ -245,7 +245,7 @@ export const Disabled = meta.story({
               as="p"
               size="sm"
               id={`${fieldId}-error`}
-              style={{ margin: 0, color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
+              style={{ color: 'var(--ds-semantic-colour-text-utility-error-base)' }}
             >
               Error: Choose the store where you will collect the order.
             </Text>

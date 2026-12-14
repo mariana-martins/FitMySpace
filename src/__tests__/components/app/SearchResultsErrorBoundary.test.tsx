@@ -1,4 +1,4 @@
-import { SearchResultsErrorBoundary } from '@/components/organisms/SearchResults';
+import { SearchResultsErrorBoundary } from '@/components/app/SearchResults';
 import { render, screen, waitFor, within } from '@/__tests__/utils';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';

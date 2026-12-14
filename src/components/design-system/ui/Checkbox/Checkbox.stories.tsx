@@ -1,11 +1,10 @@
+import { Button, Label, Text } from '@/components/design-system';
 import type { CheckboxCheckedState } from './';
-import { Label, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { useRef, useState } from 'react';
 import { expect } from 'storybook/test';
 import type { FormEvent } from 'react';
-import { Button } from '../Button';
 import { Checkbox } from './';
 
 const meta = preview.meta({
@@ -340,7 +339,6 @@ function FeatureFilter() {
         display: 'flex',
         flexDirection: 'column',
         gap: '0.75rem',
-        margin: 0,
         padding: 0,
         border: 0,
       }}
@@ -444,9 +442,7 @@ function CheckoutConsentForm() {
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       <Checkbox name="newsletter" value="subscribed" label="Email me new storage ideas" />
       <Checkbox
         ref={termsRef}

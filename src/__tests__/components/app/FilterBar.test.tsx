@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@/__tests__/utils';
 import { parseSearchFilters } from '@/lib/parseSearchFilters';
-import { FilterBar } from '@/components/organisms/FilterBar';
 import { type ProductSearchResponse, Room } from '@/types';
+import { FilterBar } from '@/components/app/FilterBar';
 import userEvent from '@testing-library/user-event';
 import { growScreen } from '@/__tests__/screenSize';
 import { productKeys } from '@/lib/query-keys';

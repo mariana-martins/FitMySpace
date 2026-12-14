@@ -1,9 +1,8 @@
+import { Heading, Link, Text } from '@/components/design-system';
 import { expect, waitFor } from 'storybook/test';
-import { Heading, Text } from '../Typography';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import type { ReactNode } from 'react';
-import { Link } from '../Link';
 import { SkipLink } from './';
 
 /* ---------------------------------------------------------------
@@ -58,10 +57,10 @@ function SamplePage({
       </nav>
       {/* A div, not <main>: the docs page shows several of these at once. */}
       <div id={targetId} tabIndex={-1}>
-        <Heading level={2} size="sm" style={{ margin: 0 }}>
+        <Heading level={2} size="sm">
           Bathroom storage
         </Heading>
-        <Text as="p" size="sm" style={{ margin: 0 }}>
+        <Text as="p" size="sm">
           Click in this frame, then press Tab: the skip link slides in before the navigation.
         </Text>
       </div>

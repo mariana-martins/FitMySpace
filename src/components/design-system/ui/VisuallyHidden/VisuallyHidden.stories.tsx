@@ -1,11 +1,8 @@
+import { Button, Caption, Link, TextField } from '@/components/design-system';
 import { VisuallyHidden } from './VisuallyHidden.docs';
 import preview from '#.storybook/preview';
-import { TextField } from '../TextField';
 import { expect } from 'storybook/test';
-import { Caption } from '../Typography';
 import type { ReactNode } from 'react';
-import { Button } from '../Button';
-import { Link } from '../Link';
 
 /* ---------------------------------------------------------------
  * VisuallyHidden (documentation only)

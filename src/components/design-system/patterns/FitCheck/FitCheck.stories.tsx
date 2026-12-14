@@ -1,11 +1,8 @@
-import { Heading, Label, Text } from '../../ui/Typography';
-import { SelectField } from '../../ui/SelectField';
-import type { AlertVariant } from '../../ui/Alert';
+import { Alert, Heading, Label, SelectField, SelectItem, Text } from '@/components/design-system';
+import type { AlertVariant } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
-import { SelectItem } from '../../ui/Select';
 import type { CSSProperties } from 'react';
 import preview from '#.storybook/preview';
-import { Alert } from '../../ui/Alert';
 import { useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -97,7 +94,6 @@ const rowStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '6rem 1fr',
   gap: 'var(--ds-semantic-spacing-gap-xs) var(--ds-semantic-spacing-gap-lg)',
-  margin: 0,
 };
 
 function FitCheckRecipe() {
@@ -116,7 +112,7 @@ function FitCheckRecipe() {
         maxWidth: '100%',
       }}
     >
-      <Heading id="fit-check-heading" level={2} size="sm" style={{ margin: 0 }}>
+      <Heading id="fit-check-heading" level={2} size="sm">
         Will it fit?
       </Heading>
       <SelectField
@@ -141,7 +137,6 @@ function FitCheckRecipe() {
           display: 'flex',
           flexDirection: 'column',
           gap: 'var(--ds-semantic-spacing-gap-md)',
-          margin: 0,
         }}
       >
         {DIMENSIONS.map((dimension) => {
@@ -151,7 +146,7 @@ function FitCheckRecipe() {
               <dt>
                 <Label size="sm">{DIMENSION_LABELS[dimension]}</Label>
               </dt>
-              <dd style={{ margin: 0 }}>
+              <dd>
                 <Text as="span" size="sm">
                   Product {PRODUCT.size[dimension]} cm · space {space.size[dimension]} cm ·{' '}
                   {describeMargin(margin)}

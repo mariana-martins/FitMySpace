@@ -1,4 +1,5 @@
 import {
+  Alert,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -7,24 +8,23 @@ import {
   AlertDialogFooter,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '../../ui/AlertDialog';
-import {
+  Button,
+  EmptyState,
+  Heading,
+  List,
+  ListItem,
+  Text,
+  TextField,
   Toast,
   ToastClose,
   ToastDescription,
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from '../../ui/Toast';
+} from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
-import { Heading, Text } from '../../ui/Typography';
 import type { FormEvent, ReactNode } from 'react';
-import { EmptyState } from '../../ui/EmptyState';
-import { TextField } from '../../ui/TextField';
-import { List, ListItem } from '../../ui/List';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
-import { Alert } from '../../ui/Alert';
 import { formText } from '../../docs';
 import { useState } from 'react';
 
@@ -50,7 +50,7 @@ function Situation({ context, children }: { context: string; children: ReactNode
         maxWidth: '100%',
       }}
     >
-      <Text as="p" size="sm" style={{ margin: 0 }}>
+      <Text as="p" size="sm">
         {context}
       </Text>
       {children}
@@ -150,7 +150,7 @@ export const InlineAlert = meta.story({
           gap: 'var(--ds-semantic-spacing-gap-md)',
         }}
       >
-        <Heading level={3} size="md" style={{ margin: 0 }}>
+        <Heading level={3} size="md">
           Two-door oak wardrobe
         </Heading>
         <Alert variant="warning" title="Pickup only">

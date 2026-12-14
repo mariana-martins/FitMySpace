@@ -6,12 +6,9 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from './';
+import { Button, Checkbox, Switch, Text } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Checkbox } from '../Checkbox';
-import { Text } from '../Typography';
-import { Switch } from '../Switch';
-import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { PopoverContentProps } from './';
@@ -208,7 +205,7 @@ export const AllSizes = meta.story({
           </PopoverTrigger>
           <PopoverContent size={size}>
             <PopoverTitle>{size === 'sm' ? 'Small popover' : 'Medium popover'}</PopoverTitle>
-            <Text as="p" size="sm" style={{ margin: 0 }}>
+            <Text as="p" size="sm">
               {size === 'sm'
                 ? '288px: a list of options, one per line.'
                 : '384px: options with a line of help each, or two short columns.'}
@@ -355,7 +352,7 @@ function StoreFilterRecipe() {
         </PopoverContent>
       </Popover>
 
-      <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+      <Text as="p" size="sm" role="status">
         {productCount} products
       </Text>
     </div>

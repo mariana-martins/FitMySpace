@@ -1,6 +1,6 @@
 # FitMySpace Design System
 
-> The design system of FitMySpace, a search engine for home organisation products: 37 components, 22 recipes and 11 foundation pages, each documented with its purpose, props, accessibility notes and usage guidance.
+> The design system of FitMySpace, a search engine for home organisation products: 33 components on 37 component pages, 22 recipes and 11 foundation pages, each documented with its purpose, props, accessibility notes and usage guidance. Every component and part is imported from `@/components/design-system`.
 
 The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json
 
@@ -17,33 +17,33 @@ The machine-readable manifest — every component's props and accessibility note
 - [Checkbox](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-checkbox--docs): One independent on/off choice in a form, with label, hint and error.
 - [Combobox](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-combobox--docs): Text field that suggests options while you type (ARIA editable combobox).
 - [Input](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-input--docs): Bare text input with no label of its own; in forms use TextField.
-- [RadioGroup](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-radiogroup--docs): One question with a few mutually exclusive answers, with label, hint, error.
+- [RadioGroup](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-radiogroup--docs): One question with a few mutually exclusive answers, with label, hint, error. Parts: RadioGroupItem.
 - [SearchField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-searchfield--docs): Complete search form: label, input with Clear, Search button, search landmark.
-- [Select](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-select--docs): Bare single-choice dropdown with no label of its own; in forms use SelectField.
+- [Select](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-select--docs): Bare single-choice dropdown with no label of its own; in forms use SelectField. Parts: SelectItem, SelectGroup.
 - [SelectField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-selectfield--docs): Single-choice form field: label, Select, hint and error, all linked.
 - [Switch](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-switch--docs): One setting that takes effect the moment it is flipped.
 - [Textarea](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textarea--docs): Bare multi-line text input with no label of its own; in forms use TextareaField.
 - [TextareaField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textareafield--docs): Multi-line form field: label, Textarea, hint and error, all linked.
 - [TextField](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-forms-textfield--docs): Default text form field: label, Input, hint and error, all linked.
-- [Breadcrumb](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-breadcrumb--docs): Links back to every ancestor page, inside a nav landmark.
+- [Breadcrumb](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-breadcrumb--docs): Links back to every ancestor page, inside a nav landmark. Parts: BreadcrumbItem, BreadcrumbLink.
 - [Link](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-link--docs): Takes people to another page: a native a, or your router link through asChild.
-- [Pagination](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-pagination--docs): Page links for a long list, each page with its own URL.
+- [Pagination](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-pagination--docs): Page links for a long list, each page with its own URL. Parts: PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis.
 - [SkipLink](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-skiplink--docs): First focusable link on a page; jumps past the header to the main content.
-- [Tabs](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-tabs--docs): A few views of one subject, of the same weight, shown one at a time.
+- [Tabs](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-navigation-tabs--docs): A few views of one subject, of the same weight, shown one at a time. Parts: Tabs, TabsTrigger, TabsContent.
 - [Badge](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-badge--docs): Short static label for a status or category. Never interactive.
-- [Card](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-card--docs): Surface for content about one thing; compose CardMedia, Heading and Text inside.
+- [Card](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-card--docs): Surface for content about one thing; compose CardMedia, Heading and Text inside. Parts: CardMedia.
 - [EmptyState](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-emptystate--docs): Fills an empty list or page: what happened and what to do next.
 - [Icon](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-icon--docs): Box that sizes a registry icon and decides whether assistive technology sees it.
-- [List](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-list--docs): Rows about one kind of thing, each a ListItem with start, title, description, end.
+- [List](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-list--docs): Rows about one kind of thing, each a ListItem with start, title, description, end. Parts: ListItem.
 - [PageHero](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-pagehero--docs): Opens a page: its h1, a line about the page and its first action.
 - [Skeleton](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-display-skeleton--docs): Pulsing placeholder that holds the shape of content while it loads.
 - [Alert](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-alert--docs): Status message in a utility colour; a polite live region by default.
-- [Toast](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-toast--docs): Brief notice of something that happened elsewhere, such as a finished save.
-- [AlertDialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-alertdialog--docs): Modal question that must be answered before going back, such as a delete.
-- [Dialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-dialog--docs): Modal window for a form, a confirmation or a long explanation.
-- [Popover](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-popover--docs): Non-modal panel of controls that belongs to the button that opened it.
-- [Sheet](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-sheet--docs): Modal dialog that slides in from an edge: phone menu, filters, side details.
-- [Tooltip](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-tooltip--docs): One short hint about a control, shown while it is hovered or focused.
+- [Toast](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-feedback-toast--docs): Brief notice of something that happened elsewhere, such as a finished save. Parts: ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastAction, ToastClose.
+- [AlertDialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-alertdialog--docs): Modal question that must be answered before going back, such as a delete. Parts: AlertDialog, AlertDialogTrigger, AlertDialogTitle, AlertDialogDescription, AlertDialogBody, AlertDialogFooter, AlertDialogCancel, AlertDialogAction.
+- [Dialog](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-dialog--docs): Modal window for a form, a confirmation or a long explanation. Parts: Dialog, DialogTrigger, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose.
+- [Popover](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-popover--docs): Non-modal panel of controls that belongs to the button that opened it. Parts: Popover, PopoverTrigger, PopoverTitle, PopoverFooter, PopoverClose.
+- [Sheet](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-sheet--docs): Modal dialog that slides in from an edge: phone menu, filters, side details. Parts: Sheet, SheetTrigger, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose.
+- [Tooltip](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-overlays-tooltip--docs): One short hint about a control, shown while it is hovered or focused. Parts: TooltipProvider, Tooltip, TooltipTrigger.
 - [Caption](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-caption--docs): Small supplementary text that adds context without competing for attention.
 - [Heading](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-heading--docs): Section title whose visual size is independent of its heading level.
 - [Label](https://mariana-martins.github.io/FitMySpace/?path=/docs/design-system-components-typography-label--docs): Label text; with `as="label"` it labels a form control and requires htmlFor.

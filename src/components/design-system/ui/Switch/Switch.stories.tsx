@@ -1,7 +1,7 @@
+import { Label } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { expect } from 'storybook/test';
-import { Label } from '../Typography';
 import { useState } from 'react';
 import { Switch } from './';
 
@@ -321,7 +321,6 @@ function NotificationSettings() {
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
-        margin: 0,
         padding: 0,
         border: 0,
       }}

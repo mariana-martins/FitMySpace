@@ -9,10 +9,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './';
+import { Button, Text } from '@/components/design-system';
 import { expect, waitFor, within } from 'storybook/test';
 import preview from '#.storybook/preview';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 import { useState } from 'react';
 
 import type { AlertDialogContentProps } from './';
@@ -363,7 +362,7 @@ export const LongBody = meta.story({
 
         <AlertDialogBody>
           {/* list-style is off in the app's global reset, so a list has to ask for its markers back. */}
-          <ul style={{ margin: 0, paddingInlineStart: '1.25rem', listStyleType: 'revert' }}>
+          <ul style={{ paddingInlineStart: '1.25rem', listStyleType: 'revert' }}>
             {AFFECTED_ITEMS.map((item) => (
               <li key={item} style={{ marginBottom: '0.5rem' }}>
                 {item}
@@ -435,7 +434,7 @@ function ExpiredSessionDialog() {
         Expire my session
       </Button>
 
-      <Text as="p" size="sm" role="status" style={{ margin: 0, minBlockSize: '1lh' }}>
+      <Text as="p" size="sm" role="status" style={{ minBlockSize: '1lh' }}>
         {signedInAt}
       </Text>
 

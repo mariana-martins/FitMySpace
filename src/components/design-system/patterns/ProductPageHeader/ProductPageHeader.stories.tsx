@@ -1,5 +1,4 @@
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink } from '../../ui/Breadcrumb';
-import { Heading } from '../../ui/Typography';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, Heading } from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 
@@ -53,7 +52,7 @@ export const ProductPageHeader = meta.story({
           </BreadcrumbLink>
         </BreadcrumbItem>
       </Breadcrumb>
-      <Heading level={1} size="lg" style={{ margin: 0 }}>
+      <Heading level={1} size="lg">
         Bamboo shower caddy
       </Heading>
     </div>

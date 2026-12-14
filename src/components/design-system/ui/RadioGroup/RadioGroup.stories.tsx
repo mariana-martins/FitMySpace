@@ -1,11 +1,10 @@
+import { Button, Text } from '@/components/design-system';
 import { expect, within } from 'storybook/test';
 import { RadioGroup, RadioGroupItem } from './';
 import preview from '#.storybook/preview';
 import { figmaDesign } from '../../docs';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Text } from '../Typography';
-import { Button } from '../Button';
 
 const DELIVERY_OPTIONS = (
   <>
@@ -373,9 +372,7 @@ function DeliveryForm() {
         maxWidth: '100%',
       }}
     >
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
       <RadioGroup
         name="delivery"
         label="Delivery"

@@ -6,8 +6,8 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '../../ui/Pagination';
-import { Text } from '../../ui/Typography';
+  Text,
+} from '@/components/design-system';
 import preview from '#.storybook/preview';
 import { expect } from 'storybook/test';
 import type { MouseEvent } from 'react';
@@ -57,7 +57,7 @@ function PaginatedResultsRecipe() {
         maxWidth: '100%',
       }}
     >
-      <Text as="p" id="results-summary" tabIndex={-1} style={{ margin: 0 }}>
+      <Text as="p" id="results-summary" tabIndex={-1}>
         Showing {firstShown}–{lastShown} of {PRODUCT_COUNT} storage products
       </Text>
       <ul
@@ -66,7 +66,6 @@ function PaginatedResultsRecipe() {
           width: '100%',
           gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))',
           gap: 'var(--ds-semantic-spacing-gap-sm) var(--ds-semantic-spacing-gap-xl)',
-          margin: 0,
           padding: 0,
           listStyle: 'none',
         }}

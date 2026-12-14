@@ -1,25 +1,28 @@
 import {
+  Button,
+  Chip,
+  EmptyState,
   getPaginationRange,
+  Heading,
+  Label,
+  PageHero,
   Pagination,
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '../../ui/Pagination';
+  SearchField,
+  Select,
+  SelectItem,
+  Text,
+} from '@/components/design-system';
 import { SAMPLE_PRODUCTS, SAMPLE_ROOMS, SampleProductGrid } from '../../docs';
-import { Heading, Label, Text } from '../../ui/Typography';
 import type { CSSProperties, MouseEvent } from 'react';
-import { Select, SelectItem } from '../../ui/Select';
-import { SearchField } from '../../ui/SearchField';
-import { EmptyState } from '../../ui/EmptyState';
-import { PageHero } from '../../ui/PageHero';
 import type { SampleRoom } from '../../docs';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import { expect } from 'storybook/test';
-import { Chip } from '../../ui/Chip';
 
 /* ---------------------------------------------------------------
  * Search results page (pattern)
@@ -224,11 +227,10 @@ function SearchResultsPageRecipe() {
           tabIndex={-1}
           level={2}
           size="sm"
-          style={{ margin: 0 }}
         >
           Results
         </Heading>
-        <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+        <Text as="p" size="sm" role="status">
           {describeResults(products.length, query, rooms, firstShown, lastShown)}
         </Text>
 

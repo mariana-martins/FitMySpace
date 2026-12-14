@@ -3,11 +3,11 @@ import RootLayout from '@/app/layout';
 
 // Mock the navbar, footer and providers to isolate the frame. The SkipLink stays real: it is a
 // plain link with no behaviour of its own, and its own suite covers it.
-jest.mock('@/components/organisms/Navbar', () => ({
+jest.mock('@/components/app/Navbar', () => ({
   Navbar: () => <nav data-testid="navbar">Navbar</nav>,
 }));
 
-jest.mock('@/components/organisms/Footer', () => ({
+jest.mock('@/components/app/Footer', () => ({
   Footer: () => <footer data-testid="footer">Footer</footer>,
 }));
 

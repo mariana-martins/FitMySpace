@@ -1,9 +1,6 @@
-import { Caption, Text } from '../../ui/Typography';
-import { EmptyState } from '../../ui/EmptyState';
+import { Button, Caption, EmptyState, Link, Text } from '@/components/design-system';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { expect } from 'storybook/test';
-import { Link } from '../../ui/Link';
 import { useState } from 'react';
 
 /* ---------------------------------------------------------------
@@ -105,7 +102,7 @@ function SomethingWentWrong() {
           flexBasis: '100%',
         }}
       >
-        <Text as="p" size="sm" role="status" style={{ margin: 0 }}>
+        <Text as="p" size="sm" role="status">
           {attempts > 0 ? 'Still not working. Wait a few minutes before you try again.' : ''}
         </Text>
         <Caption>Reference for support: {ERROR_REFERENCE}</Caption>

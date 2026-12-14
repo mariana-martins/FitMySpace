@@ -1,18 +1,21 @@
-import { RadioGroup, RadioGroupItem } from '../../ui/RadioGroup';
-import { TextareaField } from '../../ui/TextareaField';
-import { SelectField } from '../../ui/SelectField';
+import {
+  Alert,
+  Button,
+  Checkbox,
+  Link,
+  RadioGroup,
+  RadioGroupItem,
+  SelectField,
+  SelectItem,
+  Text,
+  TextareaField,
+  TextField,
+} from '@/components/design-system';
 import { formText, figmaDesign } from '../../docs';
 import type { FormEvent, MouseEvent } from 'react';
-import { TextField } from '../../ui/TextField';
-import { Checkbox } from '../../ui/Checkbox';
-import { SelectItem } from '../../ui/Select';
-import { Text } from '../../ui/Typography';
 import preview from '#.storybook/preview';
-import { Button } from '../../ui/Button';
 import { useRef, useState } from 'react';
 import { expect } from 'storybook/test';
-import { Alert } from '../../ui/Alert';
-import { Link } from '../../ui/Link';
 
 /* ---------------------------------------------------------------
  * Form validation (pattern)
@@ -133,7 +136,7 @@ function AddRoomForm() {
         display: 'flex',
         flexDirection: 'column',
         gap: 'var(--ds-semantic-spacing-gap-xl)',
-        width: '28rem',
+        width: 'var(--ds-semantic-size-container-sm)',
         maxWidth: '100%',
       }}
     >
@@ -155,7 +158,6 @@ function AddRoomForm() {
               display: 'flex',
               flexDirection: 'column',
               gap: 'var(--ds-semantic-spacing-gap-xs)',
-              margin: 0,
               padding: 0,
               listStyle: 'none',
             }}
@@ -171,9 +173,7 @@ function AddRoomForm() {
         </Alert>
       )}
 
-      <Text size="sm" style={{ margin: 0 }}>
-        Fields marked with an asterisk (*) are required.
-      </Text>
+      <Text size="sm">Fields marked with an asterisk (*) are required.</Text>
 
       <TextField
         id={FIELD_IDS.name}

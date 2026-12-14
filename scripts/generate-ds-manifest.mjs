@@ -535,11 +535,25 @@ function buildManifest() {
   };
 }
 
+// The components the app can import: one `export *` line per component folder in the entry point.
+// The manifest lists more pages than that, because Typography documents each of its four parts on
+// a page of its own and VisuallyHidden documents Radix's component.
+function countEntryPointComponents() {
+  const entryPoint = readFileSync(join(DESIGN_SYSTEM_ROOT, 'index.ts'), 'utf8');
+  return entryPoint.match(/^export \* from '\.\/ui\//gm)?.length ?? 0;
+}
+
+// A compound component's parts, named in its line so an agent reading only llms.txt finds them.
+function partsNote(component) {
+  if (component.parts === undefined) return '';
+  return ` Parts: ${component.parts.map((part) => part.name).join(', ')}.`;
+}
+
 function buildLlmsTxt(manifest) {
   const lines = [
     '# FitMySpace Design System',
     '',
-    `> The design system of FitMySpace, a search engine for home organisation products: ${manifest.components.length} components, ${manifest.patterns.length} recipes and ${manifest.foundations.length} foundation pages, each documented with its purpose, props, accessibility notes and usage guidance.`,
+    `> The design system of FitMySpace, a search engine for home organisation products: ${countEntryPointComponents()} components on ${manifest.components.length} component pages, ${manifest.patterns.length} recipes and ${manifest.foundations.length} foundation pages, each documented with its purpose, props, accessibility notes and usage guidance. Every component and part is imported from \`@/components/design-system\`.`,
     '',
     "The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json",
     '',
@@ -552,7 +566,7 @@ function buildLlmsTxt(manifest) {
   ];
   for (const component of manifest.components) {
     const note = component.summary === undefined ? '' : `: ${component.summary}`;
-    lines.push(`- [${component.name}](${component.url})${note}`);
+    lines.push(`- [${component.name}](${component.url})${note}${partsNote(component)}`);
   }
   lines.push('', '## Patterns', '');
   for (const pattern of manifest.patterns) {
