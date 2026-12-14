@@ -97,6 +97,11 @@ rules below are its essentials.
   `useId` works on the server, and rendering a client component such as Radix
   `VisuallyHidden` does not make a component client: `Textarea`, `TextareaField`,
   `Breadcrumb` and `Skeleton` stay server components.
+- **Icon props**: a component with one icon that may sit on either side of its text takes `icon`
+  and `iconPosition` (`Button`). A form control names the icon by its end, `iconStart` and
+  `iconEnd`, because its own parts already hold fixed places (the `Select` chevron at the end, so
+  `Select` and `SelectField` take `iconStart` only; `Input` can hold one at each end). Choose by
+  that, not by taste.
 - **Icons**: every icon is drawn through `Icon` with an entry from `DS_ICONS`
   (`ui/Icon/icons.tsx`), the only file that imports `lucide-react`; ESLint
   rejects the import anywhere else in the design system. An `icon` prop takes a
@@ -401,15 +406,14 @@ with a new one instead of rewriting it.
 - The design-system file is `2vgKu1CEc6b79vwFHLYcFM`. The account is on the
   free Starter plan and the Figma MCP allows very few calls before it blocks
   until the reset. Upgrading is not an option.
-- Plan the whole job first, combine reading, editing and the screenshot into as
-  few `use_figma` calls as possible, and save long scripts to a file before
-  running them so a blocked call loses nothing.
-- Code Connect needs an Organization plan and is not available.
-
 - `npm run figma:drift` (no Figma call) lists the token declarations that changed since the
   variables were last synced to Figma (`LAST_SYNCED` in `scripts/figma-token-drift.sh`). After
   syncing them, set `LAST_SYNCED` to that commit in the same pull request. The pull request
   template asks whether a change reached Figma.
+- Plan the whole job first, combine reading, editing and the screenshot into as
+  few `use_figma` calls as possible, and save long scripts to a file before
+  running them so a blocked call loses nothing.
+- Code Connect needs an Organization plan and is not available.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

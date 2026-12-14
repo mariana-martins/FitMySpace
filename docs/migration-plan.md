@@ -13,7 +13,7 @@ and the order below matters more than the calendar.
 ## What "finished" means for the component set
 
 The set is finished when every step below has a design-system component or pattern to move onto.
-That is true today: 32 components and 22 patterns. `Table` is not part of it. Store Offers is laid
+That is true today: 33 components and 22 patterns. `Table` is not part of it. Store Offers is laid
 out with `List` until a page needs columns, and `Table` waits for that page.
 
 ## Before the first PR
