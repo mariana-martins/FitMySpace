@@ -5,7 +5,7 @@ _Previous check-ins: 2026-11-18 and 2026-08-04 (their profiles live on in git hi
 
 ## Vehicle
 
-- System: FitMySpace Design System, serving the FitMySpace app (a search engine for home organisation products across stores)
+- System: Nook UI (named FitMySpace Design System until 2026-12-16, ADR 0013), serving the FitMySpace app (a search engine for home organisation products across stores)
 - Team: Solo — one maintainer (Mariana), design and engineering, with AI agents doing much of the build under `AGENTS.md` · Consumers: 1 product (the FitMySpace app), which now runs on the design system: the migration finished on 2026-12-09 and no legacy component is left
 - Age: ~5.5 months (v0.1.0 on 2026-06-30); v0.10.0 on 2026-12-14
 - Reason for service: re-inspection after the continuity plan's Fases 0–7 (migration, visual regression, agent context, Figma catch-up), ahead of the scheduled 2027-02-18 pass at the maintainer's request
