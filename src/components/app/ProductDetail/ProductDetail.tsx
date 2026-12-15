@@ -104,14 +104,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
 
       <div className={styles.content}>
         <CardMedia aspectRatio="square">
-          <Image
-            src={product.image}
-            alt=""
-            fill
-            fetchPriority="high"
-            sizes={PICTURE_SIZES}
-            unoptimized={product.image.startsWith('data:')}
-          />
+          <Image src={product.image} alt="" fill fetchPriority="high" sizes={PICTURE_SIZES} />
         </CardMedia>
 
         <div className={styles.facts}>

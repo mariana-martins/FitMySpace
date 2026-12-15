@@ -29,13 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <Card asChild padding="sm">
       <li>
         <CardMedia aspectRatio={PRODUCT_IMAGE_RATIO}>
-          <Image
-            src={product.image}
-            alt=""
-            fill
-            sizes={IMAGE_SIZES}
-            unoptimized={product.image.startsWith('data:')}
-          />
+          <Image src={product.image} alt="" fill sizes={IMAGE_SIZES} />
         </CardMedia>
         <div className={styles.badges}>
           <Badge variant="primary" size="sm">
