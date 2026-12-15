@@ -1,59 +1,98 @@
-/* The About page, in design tokens: the column of sections, the mission block's brand tint, the
-   two grids and the quiet lines. */
+/* The About page, in design tokens. One centred axis: every section opens with the same centred
+   header, and its content sits on one of two grids of the wide column, three or four columns with
+   the same gutter, so their edges line up from section to section. White space, not rules, keeps the
+   sections apart; the closing band holds the page's one brand tint. */
 
-/* The breadcrumb lines up with the mission block, the narrowest column under it. */
 .breadcrumb {
-  max-inline-size: var(--ds-semantic-size-container-md);
+  max-inline-size: var(--ds-semantic-size-container-lg);
   margin-inline: auto;
   margin-block-end: var(--ds-semantic-spacing-section-sm);
 }
 
 .hero {
-  margin-block-end: var(--ds-semantic-spacing-section-lg);
+  margin-block-end: var(--ds-semantic-spacing-section-xl);
+}
+
+.subtle {
+  color: var(--ds-semantic-colour-text-subtle-base);
 }
 
 .section {
-  max-inline-size: var(--ds-semantic-size-container-md);
-  margin-inline: auto;
-  margin-block-end: var(--ds-semantic-spacing-section-lg);
-}
-
-.section-title {
-  text-align: center;
-}
-
-/* The features take a wider column than the text, for three cards in a row. */
-.features {
   display: flex;
   flex-direction: column;
   gap: var(--ds-semantic-spacing-section-md);
   max-inline-size: var(--ds-semantic-size-container-lg);
   margin-inline: auto;
-  margin-block-end: var(--ds-semantic-spacing-section-lg);
+  margin-block-end: var(--ds-semantic-spacing-section-xl);
 }
 
-/* One card a row on a phone, two from 640px, three from 1024px. */
-.feature-grid {
+/* The heading and its paragraph keep to a reading measure, centred over the grid. */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-semantic-spacing-gap-md);
+  max-inline-size: var(--ds-semantic-size-container-sm);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* --- The two grids: the same gutter, so their outer edges and the four-column ones line up --- */
+
+.grid {
   display: grid;
+  gap: var(--ds-semantic-spacing-section-md) var(--ds-semantic-spacing-gap-xl);
+}
+
+/* One a row on a phone, two from 640px, three from 1024px. */
+.grid-three {
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--ds-semantic-spacing-gap-xl);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+}
+
+/* Short facts (the stack) pair up on a phone instead. */
+.grid-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Two a row until 1024px, then four. */
+.grid-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* semantic.breakpoint.sm */
 @media (width >= 640px) {
-  .feature-grid {
+  .grid-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* semantic.breakpoint.lg */
 @media (width >= 1024px) {
-  .feature-grid {
+  .grid-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .grid-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Cards sit closer together than plain items: their own padding already holds them apart. */
+.grid-cards {
+  gap: var(--ds-semantic-spacing-gap-xl);
+}
+
+/* --- Grid items --- */
+
+/* A card's content on the page's axis: the Card lays it out in a column, this centres it. */
+.centred {
+  align-items: center;
+  text-align: center;
 }
 
 /* The brand-tinted circle a feature's decorative icon sits in, as the page hero draws its own. */
@@ -68,54 +107,48 @@
   color: var(--ds-semantic-colour-text-brand-base);
 }
 
-.tech {
+/* The label comes first in the markup, so a screen reader says "Components, 33"; the figure is
+   drawn above it, in the brand colour and no larger than a section heading. */
+.stat-value {
+  order: -1;
+  font: var(--ds-semantic-typography-heading-lg-shorthand);
+  letter-spacing: var(--ds-semantic-typography-heading-lg-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-semantic-colour-text-brand-base);
+}
+
+.fact {
   display: flex;
   flex-direction: column;
-  gap: var(--ds-semantic-spacing-section-md);
-  max-inline-size: var(--ds-semantic-size-container-md);
-  margin-inline: auto;
+  gap: var(--ds-semantic-spacing-gap-xs);
 }
 
-/* Two tiles a row on a phone, three from 640px. */
-.tech-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ds-semantic-spacing-gap-lg);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-semantic-spacing-gap-sm);
 }
 
-/* semantic.breakpoint.sm */
-@media (width >= 640px) {
-  .tech-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* --- Closing band --- */
 
-/* The mission block: a tinted surface rests on the pale brand tint, as the Chip does at rest. */
-.mission {
+.closing {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--ds-semantic-spacing-gap-lg);
-  padding: var(--ds-semantic-spacing-inset-xl);
+  max-inline-size: var(--ds-semantic-size-container-lg);
+  margin-inline: auto;
+  padding: var(--ds-semantic-spacing-section-lg) var(--ds-semantic-spacing-inset-lg);
   border-radius: var(--ds-semantic-radii-container-lg);
   background-color: var(--ds-semantic-colour-background-brand-soft);
   text-align: center;
 }
 
-/* The brand text over the brand tint, as the Chip's label rests. */
-.mission-title {
-  color: var(--ds-semantic-colour-text-brand-base);
-}
-
-/* The feature descriptions and the tech categories: the quiet text, as the product card's is. */
-.subtle {
-  color: var(--ds-semantic-colour-text-subtle-base);
-}
-
-/* The tech tiles are short facts under a centred heading, so their two lines centre too. */
-.tech-tile {
-  text-align: center;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-semantic-spacing-gap-xl);
+  margin-block-start: var(--ds-semantic-spacing-gap-sm);
 }
