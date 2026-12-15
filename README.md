@@ -6,13 +6,17 @@
 
 Inspired by the clean and aesthetic approach of _The Home Edit_, this project combines a calm, minimalist design with powerful filtering capabilities, allowing users to organize their homes room by room with ease. Every screen is built from its own in-repo design system, documented in a public [Storybook](https://mariana-martins.github.io/FitMySpace/).
 
+> **A portfolio project, not a real store.** The catalogue is sample data: nothing is for sale,
+> nothing can be ordered, the store names only label the listings, and every product image is
+> AI-generated. It is a showcase of product design and front-end engineering.
+
 ## ✨ Key Features
 
-- **Smart Search:** Find organizers across multiple stores (IKEA, Target, The Container Store, etc.) in one place.
+- **Smart Search:** Find organizers across multiple stores in one place (the sample listings are labelled IKEA, Target, The Container Store and others).
 - **Advanced Filtering:** Filter by room (Kitchen, Pantry, Bathroom, etc.) and store to find exactly what you need.
-- **Product Details:** Detailed product views with dimensions and direct links to purchase.
+- **Product Details:** Detailed product views with dimensions, room and a link to the store.
 - **Recent Arrivals:** Stay updated with the latest organizational products.
-- **Accessible by Design:** Built on Radix UI Primitives and following WCAG 2.2 AA (keyboard navigation, screen readers, visible focus, reduced motion and forced colours).
+- **Accessible by Design:** Following WCAG 2.2 AA (keyboard navigation, screen readers, visible focus, reduced motion and forced colours), with Radix UI primitives under the components whose behaviour is hardest (dialogs, menus, selects, tooltips).
 - **Calm, Modern Look:** Sage green on warm neutrals, DM Sans, generous white space and quiet micro-interactions.
 - **Design System:** 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression, plus a generated `manifest.json` and [`llms.txt`](llms.txt) so AI agents can build with it.
 - **High Performance:** Powered by Next.js 16 (SSR/ISR/SSG) and TanStack Query.
@@ -22,12 +26,21 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 - **Framework:** Next.js 16 (App Router), React 19
 - **Language:** TypeScript
 - **Styling:** CSS Modules on the design system's Style Dictionary tokens (no Tailwind: [ADR 0011](docs/adr/0011-css-modules-only.md))
-- **Components:** the in-repo design system (`src/components/design-system/`), on Radix UI Primitives & Lucide Icons
+- **Components:** the in-repo design system (`src/components/design-system/`), with Radix UI primitives where behaviour is hard, and Lucide icons
 - **Documentation:** Storybook, published to GitHub Pages
 - **Data Fetching:** TanStack Query (React Query)
 - **Validation:** Zod (runtime API validation)
 - **State Management:** URL-based state (search params)
 - **Testing:** Jest, React Testing Library, MSW, `jest-axe`, Storybook with Vitest, Playwright (app journeys and visual regression)
+
+## 🖼️ AI-Generated Product Imagery
+
+The catalogue holds no real products: every product image is generated with AI, locally, with
+`FLUX.2 [klein] 4B — mflux 4-bit quantized`, served through MLX-Serve on the machine itself —
+nothing leaves it. The workflow runs in the terminal with the Claude Code harness: each product
+carries its own prompt in [`docs/image-prompts.md`](docs/image-prompts.md), and the images are
+generated, reviewed and converted to 512×512 WebP in `public/images/products/`. The About page
+tells the same story, with four of the images.
 
 ## 🚀 Getting Started
 
