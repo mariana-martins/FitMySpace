@@ -2,10 +2,41 @@ import { CURRENT_STORY_WAS_SET } from 'storybook/internal/core-events';
 import { create } from 'storybook/theming/create';
 import { addons } from 'storybook/manager-api';
 
-// The sidebar names the design system, not the app it was first built for. The link is relative so
-// it opens the Storybook root under the GitHub Pages sub-path too.
+import tokens from '../src/components/design-system/tokens/tokens.docs.json';
+
+/*
+ * Storybook's own frame wears Nook UI: its logo heads the sidebar, and the frame takes its colours
+ * from the semantic tokens (the manager page loads no tokens.css, so it reads the generated values).
+ * The logo and the link are relative, so they resolve under the GitHub Pages sub-path too.
+ */
+function token(role: string): string {
+  const name = `--ds-semantic-colour-${role}`;
+  const found = tokens.find((entry) => entry.name === name);
+  if (found === undefined) throw new Error(`Storybook theme: no token named ${name}`);
+  return found.value;
+}
+
 addons.setConfig({
-  theme: create({ base: 'light', brandTitle: 'Nook UI', brandUrl: './', brandTarget: '_self' }),
+  theme: create({
+    base: 'light',
+    brandTitle: 'Nook UI',
+    brandImage: './nook-ui-logo.svg',
+    brandUrl: './',
+    brandTarget: '_self',
+    colorPrimary: token('background-brand-base'),
+    colorSecondary: token('background-brand-base'),
+    appBg: token('background-brand-wash'),
+    appContentBg: token('background-default-base'),
+    appPreviewBg: token('background-default-base'),
+    appBorderColor: token('border-disabled'),
+    textColor: token('text-default-base'),
+    textMutedColor: token('text-subtle-base'),
+    barBg: token('background-default-base'),
+    barTextColor: token('text-subtle-base'),
+    barSelectedColor: token('text-brand-base'),
+    barHoverColor: token('text-brand-hover'),
+    inputBorder: token('border-default-base'),
+  }),
 });
 
 /*

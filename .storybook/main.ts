@@ -26,12 +26,14 @@ export default defineMain({
     // Keeps the app's public/ folder out of Storybook (see vite.config.mts beside this file).
     options: { builder: { viteConfigPath: '.storybook/vite.config.mts' } },
   },
-  // The app's mark is the Storybook tab icon too. Storybook links the icon by its file name, so this
-  // is a copy named favicon.svg, written from src/app/icon.svg by `npm run brand:icons`.
+  // Nook UI's mark is the tab icon (Storybook links it by the name favicon.svg), its logo heads the
+  // sidebar (manager.ts) and the mark heads the Introduction.
   // llms.txt (llmstxt.org) describes the design system to LLMs at the site root; it is generated
   // by `npm run manifest:build` and CI fails when it drifts from the sources.
   staticDirs: [
-    { from: './favicon.svg', to: '/favicon.svg' },
+    { from: './brand/nook-ui-mark.svg', to: '/favicon.svg' },
+    { from: './brand/nook-ui-mark.svg', to: '/nook-ui-mark.svg' },
+    { from: './brand/nook-ui-logo.svg', to: '/nook-ui-logo.svg' },
     { from: '../llms.txt', to: '/llms.txt' },
   ],
   core: {

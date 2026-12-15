@@ -19,7 +19,7 @@ The header is the one thing on every page, so it must be quick to pass and easy 
 
 ### Anatomy
 
-- A `<header>`: the brand, a standalone `Link` to the home page holding the site's mark (`semantic.size.brand-mark`, decorative, `alt=""`) and its name in the `heading.sm` type. It takes `animated={false}`, so the hover underline sits under the name and not under the mark.
+- A `<header>`: the brand, a standalone `Link` to the home page holding the site's mark (`semantic.size.brand-mark`, decorative: an image with `alt=""`, or, in the stories, the `home` icon in a circle) and its name in the `heading.sm` type. It takes `animated={false}`, so the hover underline sits under the name and not under the mark.
 - The Main Navigation: a `<nav>` with a list of standalone `Link`s, the current one with `aria-current="page"`.
 - On a phone: an icon-only `Button` ("Open the menu") opens a `Sheet` from the end edge, the side the button sits on, whose body is the same `<nav>`, as a `List` of rows, each a stretched `Link` with an icon.
 

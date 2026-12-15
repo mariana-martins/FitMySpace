@@ -10,6 +10,7 @@ import {
 } from '../ui/Sheet';
 import { Caption, Heading, Text } from '../ui/Typography';
 import { List, ListItem } from '../ui/List';
+import { DS_ICONS, Icon } from '../ui/Icon';
 import type { MouseEvent } from 'react';
 import { Button } from '../ui/Button';
 import { Link } from '../ui/Link';
@@ -43,12 +44,6 @@ const headerStyle = {
     'var(--ds-semantic-border-width-default) solid var(--ds-semantic-colour-border-disabled)',
 } as const;
 
-/*
- * The app's mark, the drawing of its favicon. Storybook serves it at favicon.svg (see
- * .storybook/main.ts); the path is relative so it also resolves under the GitHub Pages sub-path.
- */
-const BRAND_MARK_URL = 'favicon.svg';
-
 /**
  * The brand: the mark beside the name, in the heading type the link takes from this wrapper. No
  * sliding underline, which would run under the mark: the hover underline sits under the name.
@@ -63,20 +58,23 @@ function Brand() {
       }}
     >
       <Link href="#home" appearance="standalone" animated={false}>
-        {/* A plain img: next/image wants a path from the root, which breaks under the Pages
-            sub-path, and its loading work means nothing in a Storybook sample. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={BRAND_MARK_URL}
-          alt=""
+        {/* A made-up site, so a generic mark: the home icon in a circle, decorative like any mark. */}
+        <span
           style={{
-            display: 'inline-block',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             width: 'var(--ds-semantic-size-brand-mark)',
             height: 'var(--ds-semantic-size-brand-mark)',
             marginInlineEnd: 'var(--ds-semantic-spacing-gap-md)',
             verticalAlign: 'middle',
+            borderRadius: 'var(--ds-semantic-radii-surface-full)',
+            backgroundColor: 'var(--ds-semantic-colour-background-brand-soft)',
+            color: 'var(--ds-semantic-colour-text-brand-base)',
           }}
-        />
+        >
+          <Icon size="sm">{DS_ICONS.home.icon}</Icon>
+        </span>
         Fit My Space
       </Link>
     </span>

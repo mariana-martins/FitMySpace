@@ -33,7 +33,7 @@ export const WideScreen = meta.story({
         code: `<header>
   <span className={styles.brand}>
     <Link asChild appearance="standalone" animated={false}>
-      <NextLink href="/"><Image src={brandMark} alt="" className={styles['brand-mark']} />Fit My Space</NextLink>
+      <NextLink href="/"><span className={styles['brand-mark']}><Icon size="sm">{DS_ICONS.home.icon}</Icon></span>Fit My Space</NextLink>
     </Link>
   </span>
 
@@ -84,7 +84,7 @@ export const OnAPhone = meta.story({
         code: `<header>
   <span className={styles.brand}>
     <Link asChild appearance="standalone" animated={false}>
-      <NextLink href="/"><Image src={brandMark} alt="" className={styles['brand-mark']} />Fit My Space</NextLink>
+      <NextLink href="/"><span className={styles['brand-mark']}><Icon size="sm">{DS_ICONS.home.icon}</Icon></span>Fit My Space</NextLink>
     </Link>
   </span>
 

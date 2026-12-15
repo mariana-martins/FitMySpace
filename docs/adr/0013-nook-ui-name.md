@@ -16,6 +16,12 @@ present and grow on its own.
 - The design system is named **Nook UI**. FitMySpace is the first app built on it.
 - The README, the Introduction page, the Storybook sidebar, `llms.txt` and the Figma link say
   Nook UI.
+- Nook UI has an identity of its own, apart from the app's: a mark (the "n" of nook on sage 900,
+  with a honey dot that answers the dot of its "i") and a logo that sets "nook ui" in the same
+  round strokes. Both live in `.storybook/brand/`; they are Storybook's tab icon, its sidebar logo
+  and the Introduction's mark, and Storybook's frame takes its colours from the semantic tokens.
+  The sample site in the patterns stops borrowing the app's mark: it shows a generic one, the
+  `home` icon in a circle.
 - What is already generic stays: the `src/components/design-system/` folder, the
   `@/components/design-system` import, the `--ds-` token prefix and the `Design System/…` story
   titles. Renaming them would break imports, links and story ids for no gain while the system lives

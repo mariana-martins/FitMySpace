@@ -3,7 +3,6 @@
  *   src/app/favicon.ico      16, 32 and 48px, for browsers without SVG favicons
  *   src/app/apple-icon.png   180px, square: iOS rounds the corners itself
  *   public/icons/*.png       192 and 512px for the web manifest, plus a 512px maskable one
- *   .storybook/favicon.svg   a copy: Storybook links its tab icon by the file's own name
  * Run `npm run brand:icons` after changing the mark, and commit what it writes.
  * sharp comes with Next.js, which uses it to optimise images.
  */
@@ -67,7 +66,5 @@ mkdirSync(manifestIcons, { recursive: true });
 writeFileSync(path.join(manifestIcons, 'icon-192.png'), await render(mark, 192));
 writeFileSync(path.join(manifestIcons, 'icon-512.png'), await render(mark, 512));
 writeFileSync(path.join(manifestIcons, 'icon-maskable-512.png'), await render(maskableMark, 512));
-
-writeFileSync(path.join(root, '.storybook/favicon.svg'), mark);
 
 console.log('Brand icons written from src/app/icon.svg.');
