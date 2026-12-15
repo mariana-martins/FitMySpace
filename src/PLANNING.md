@@ -45,20 +45,19 @@ request template, the adoption history, and the naming tidy-ups.
    interactive component — what is announced, in what order — run with VoiceOver + Safari and
    NVDA + Firefox before each minor release. It also settles decision D5: whether the hand-written
    `Combobox` holds up or a library is worth it.
-2. **Widen the visual net** (work order item 6). `e2e/visual/covered-components.ts` lists 11 of 33
-   components; Card, Badge, Chip and Pagination come next, then the rest the app imports
-   (Breadcrumb, Select, EmptyState, Link, Typography), each accepted with `npm run visual:baseline`.
-3. **Sync the `brand.wash` token to Figma.** `npm run figma:drift` lists it; one call within the
-   Starter plan's budget, then move `LAST_SYNCED` in `scripts/figma-token-drift.sh`.
-4. **Remove `component.switch.track.gap`** in v0.12.0, with a `BREAKING CHANGE:` footer: v0.11.0
+2. **Widen the visual net** (work order item 6). `e2e/visual/covered-components.ts` lists 15 of 33
+   components (Card, Badge, Chip and Pagination joined on 2026-12-16); the rest the app imports come
+   next (Breadcrumb, Select, EmptyState, Link, Typography), each accepted with
+   `npm run visual:baseline`.
+3. **Remove `component.switch.track.gap`** in v0.12.0, with a `BREAKING CHANGE:` footer: v0.11.0
    ships it deprecated, and nothing reads it.
-5. **Toast queue.** Left out of the design system on purpose: how many cards, in what order, what
+4. **Toast queue.** Left out of the design system on purpose: how many cards, in what order, what
    happens to older ones is app state, so it goes in `src/hooks/` when the app adopts `Toast`.
-6. **When the app asks** (not blocking anything): a loading state on `Button` first, then `Menu`
+5. **When the app asks** (not blocking anything): a loading state on `Button` first, then `Menu`
    (Radix DropdownMenu), `Accordion`, `Avatar`, `Stepper` and `DatePicker`, each only when a screen
    needs it; `Table` stays a nice-to-have. The Figma catch-up is optional (`docs/adr/0001`), and an
    npm package waits for a second consumer.
-7. **Housekeeping.** Move the decisions worth keeping into ADRs in `docs/adr/`.
+6. **Housekeeping.** Move the decisions worth keeping into ADRs in `docs/adr/`.
 
 ### Recurring: service the system
 
@@ -216,7 +215,7 @@ To maintain a scalable and modular architecture, we will use a strict colocation
 - Write foundational unit tests using Jest and React Testing Library to prevent future UI regressions.
 - **In place:** a `Name.test.tsx` per component (`describe('Name — area')` blocks under `/* === AREA === */` banners, queries by role and name, a `jest-axe` check); play tests in the stories, run by `npm run test:storybook`; Storybook a11y at `test: 'error'`, so any WCAG violation fails the run; `tokens/tokens.contrast.test.ts`, which resolves tokens to hex and asserts 4.5:1 for text and 3:1 for UI, borders and focus; `tokens/tokens.tiers.test.ts` (tier 3 never points at tier 1) and `tokens/tokens.usage.test.ts` (every `--ds-*` name used exists). All of it runs in CI on every pull request.
 - **Known limit:** `storybook-addon-pseudo-states` only rewrites CSS on dev-server channel events, so axe never sees `:hover`, `:active` or `:focus` in the Vitest runner. Contrast in those states is enforced at token level instead, and the visual result is checked in a browser.
-- **Since the 2026-11-18 service:** visual regression is in place — `npm run test:visual` screenshots every story of the components in `e2e/visual/covered-components.ts` (11 of 33) against a Linux baseline CI draws (ADR 0007) — and the keyboard path also runs in WebKit.
+- **Since the 2026-11-18 service:** visual regression is in place — `npm run test:visual` screenshots every story of the components in `e2e/visual/covered-components.ts` (15 of 33) against a Linux baseline CI draws (ADR 0007) — and the keyboard path also runs in WebKit.
 - **Pending:** the screen-reader test plan — one checklist per interactive component (what is announced, in what order), run with VoiceOver + Safari and NVDA + Firefox before each minor release — and screenshots for the components the app uses that have none yet (see Current Status).
 
 ### Step 6: Documentation (Completed)

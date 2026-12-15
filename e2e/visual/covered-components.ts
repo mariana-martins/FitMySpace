@@ -1,7 +1,7 @@
 /*
- * The stories the visual run screenshots: the components the app is about to adopt, plus the ones a
- * token change reaches through a shared role (`semantic.size.control.*` heights, the focus ring, the
- * overlay layers). Every story of these components is captured, including the `Pseudo States` ones,
+ * The stories the visual run screenshots: the components the app uses, plus the ones a token change
+ * reaches through a shared role (`semantic.size.control.*` heights, the focus ring, the overlay
+ * layers). Every story of these components is captured, including the `Pseudo States` ones,
  * so a colour token that shifts fails the run before a migration PR builds on it.
  *
  * A name here that no longer matches a Storybook page fails the run: coverage must not shrink in
@@ -19,6 +19,10 @@ export const VISUAL_COMPONENT_NAMES = [
   'Sheet',
   'Combobox',
   'PageHero',
+  'Card',
+  'Badge',
+  'Chip',
+  'Pagination',
 ];
 
 /*
