@@ -8,7 +8,7 @@ describe('figmaDesign — links', () => {
   it('links to the node of the design-system Figma file', () => {
     expect(figmaDesign('6:2543')).toEqual({
       type: 'figma',
-      url: 'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/FitMySpace-Design-System?node-id=6-2543',
+      url: 'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/Nook-UI?node-id=6-2543',
     });
   });
 

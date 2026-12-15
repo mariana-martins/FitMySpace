@@ -8,8 +8,7 @@
 
 import type { Config } from '@storybook/addon-designs';
 
-const FIGMA_FILE_URL =
-  'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/FitMySpace-Design-System';
+const FIGMA_FILE_URL = 'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/Nook-UI';
 
 /**
  * A Figma link for the node `nodeId`, written as Figma shows it in the file (`6:2543`). Node ids

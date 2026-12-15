@@ -18,6 +18,7 @@ A decision that changes gets a new record that supersedes the old one; the old o
 | [0010](0010-smart-organisms-stay.md)              | Smart organisms keep their folder once migrated            | Accepted, folder renamed by 0012                               |
 | [0011](0011-css-modules-only.md)                  | Styling is CSS Modules in tokens; Tailwind is gone         | Accepted                                                       |
 | [0012](0012-app-components-folder.md)             | The app's components live in `src/components/app/`         | Accepted                                                       |
+| [0013](0013-nook-ui-name.md)                      | The design system is named Nook UI                         | Accepted                                                       |
 
 New record: copy the shape of an existing one (Status, Context, Decision, Consequences) and add
 it to the table.

@@ -551,9 +551,9 @@ function partsNote(component) {
 
 function buildLlmsTxt(manifest) {
   const lines = [
-    '# FitMySpace Design System',
+    '# Nook UI',
     '',
-    `> The design system of FitMySpace, a search engine for home organisation products: ${countEntryPointComponents()} components on ${manifest.components.length} component pages, ${manifest.patterns.length} recipes and ${manifest.foundations.length} foundation pages, each documented with its purpose, props, accessibility notes and usage guidance. Every component and part is imported from \`@/components/design-system\`.`,
+    `> Nook UI, a design system for calm, accessible interfaces, first built for FitMySpace, a search engine for home organisation products: ${countEntryPointComponents()} components on ${manifest.components.length} component pages, ${manifest.patterns.length} recipes and ${manifest.foundations.length} foundation pages, each documented with its purpose, props, accessibility notes and usage guidance. Every component and part is imported from \`@/components/design-system\`.`,
     '',
     "The machine-readable manifest — every component's props and accessibility notes — is `src/components/design-system/manifest.json` in the repository: https://github.com/mariana-martins/FitMySpace/blob/main/src/components/design-system/manifest.json",
     '',

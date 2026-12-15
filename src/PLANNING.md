@@ -1,6 +1,6 @@
-# FitMySpace: Design System Architecture Plan
+# Nook UI: Design System Architecture Plan
 
-This document outlines the step-by-step execution plan for building the foundational Design System for the FitMySpace project. The goal is to create a highly scalable, accessible, and well-documented component library living within the main Next.js repository.
+This document outlines the step-by-step execution plan for building Nook UI, the design system FitMySpace was first built on (named in `docs/adr/0013-nook-ui-name.md`). The goal is to create a highly scalable, accessible, and well-documented component library living within the main Next.js repository.
 
 ## Current Status (2026-12-14)
 

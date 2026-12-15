@@ -2,7 +2,7 @@
 
 FitMySpace is a search engine for home organisation products across stores:
 Next.js 16 (App Router), React 19, TypeScript, TanStack Query and Zod, styled
-with CSS Modules on the Style Dictionary tokens of an in-repo design system (no
+with CSS Modules on the Style Dictionary tokens of Nook UI, the in-repo design system (no
 Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for the architecture.
 
 ## Working with Mariana
@@ -37,6 +37,9 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
   `.storybook/favicon.svg`. Never edit those by hand.
 
 ## Design system (`src/components/design-system/`)
+
+The design system is **Nook UI** (`docs/adr/0013-nook-ui-name.md`), not tied to FitMySpace:
+FitMySpace is the first app built on it.
 
 Read `src/PLANNING.md` (the design system's plan and status) and the design system README before
 any design-system work; the rules below are its essentials.
