@@ -50,7 +50,13 @@ export const WideScreen = meta.story({
     </nav>
     {/* … Discover, the same way */}
   </div>
-  <Caption as="p">© 2026 Fit My Space. Prices and stock come from each store and can change.</Caption>
+  <div className={styles['small-print']}>
+    <Caption as="p" className={styles.disclaimer}>
+      A portfolio project, not a real store: the products are not for sale, nothing can be
+      ordered, and every product image is AI-generated.
+    </Caption>
+    <Caption as="p">© 2026 Fit My Space. A design and engineering showcase.</Caption>
+  </div>
 </footer>`,
       },
     },

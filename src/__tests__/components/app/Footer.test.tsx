@@ -55,11 +55,17 @@ describe('Footer', () => {
     );
   });
 
+  it('states the portfolio disclaimer above the copyright', () => {
+    render(<Footer />);
+    expect(screen.getByText(/portfolio project, not a real store/i)).toBeInTheDocument();
+    expect(screen.getByText(/every product image is AI-generated/i)).toBeInTheDocument();
+  });
+
   it('ends with the small print for this year', () => {
     render(<Footer />);
     expect(
       screen.getByText(
-        `© ${new Date().getFullYear()} Fit My Space. Prices and stock come from each store and can change.`,
+        `© ${new Date().getFullYear()} Fit My Space. A design and engineering showcase.`,
       ),
     ).toBeInTheDocument();
   });

@@ -64,7 +64,7 @@
 }
 
 .tagline,
-.small-print {
+.small-print p {
   color: var(--ds-semantic-colour-text-subtle-base);
 }
 
@@ -99,4 +99,9 @@
   padding-block-start: var(--ds-semantic-spacing-section-sm);
   border-block-start: var(--ds-semantic-border-width-default) solid
     var(--ds-semantic-colour-border-disabled);
+}
+
+/* The disclaimer sits above the copyright line inside the same small print band. */
+.disclaimer {
+  margin-block-end: var(--ds-semantic-spacing-gap-sm);
 }

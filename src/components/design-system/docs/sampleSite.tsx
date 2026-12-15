@@ -277,9 +277,11 @@ export function SampleFooter({ layout = 'wide' }: SampleFooterProps) {
           </nav>
         ))}
       </div>
-      <Caption
-        as="p"
+      <div
         style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--ds-semantic-spacing-gap-sm)',
           marginBlockStart: 'var(--ds-semantic-spacing-section-md)',
           paddingBlockStart: 'var(--ds-semantic-spacing-section-sm)',
           borderBlockStart:
@@ -287,8 +289,12 @@ export function SampleFooter({ layout = 'wide' }: SampleFooterProps) {
           color: 'var(--ds-semantic-colour-text-subtle-base)',
         }}
       >
-        © 2026 Fit My Space. Prices and stock come from each store and can change.
-      </Caption>
+        <Caption as="p">
+          A portfolio project, not a real store: the products are not for sale, nothing can be
+          ordered, and every product image is AI-generated.
+        </Caption>
+        <Caption as="p">© 2026 Fit My Space. A design and engineering showcase.</Caption>
+      </div>
     </footer>
   );
 }
