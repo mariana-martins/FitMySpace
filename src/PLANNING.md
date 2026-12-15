@@ -45,10 +45,10 @@ request template, the adoption history, and the naming tidy-ups.
    interactive component — what is announced, in what order — run with VoiceOver + Safari and
    NVDA + Firefox before each minor release. It also settles decision D5: whether the hand-written
    `Combobox` holds up or a library is worth it.
-2. **Widen the visual net** (work order item 6). `e2e/visual/covered-components.ts` lists 20 of 33
-   components (Card, Badge, Chip and Pagination joined on 2026-12-16, then Breadcrumb, Select,
-   EmptyState, Link and Typography); the rest the app imports come next (Alert, Icon, SearchField,
-   Skeleton, SkipLink), each accepted with `npm run visual:baseline`.
+2. **Widen the visual net** (work order item 6). `e2e/visual/covered-components.ts` lists 25 of 33
+   components, every one the app imports (the last ten joined on 2026-12-16). The form controls
+   the app does not use yet come next (Checkbox, RadioGroup, Switch, Textarea, TextField,
+   TextareaField, SelectField) and Tooltip, each accepted with `npm run visual:baseline`.
 3. **Remove `component.switch.track.gap`** in v0.12.0, with a `BREAKING CHANGE:` footer: v0.11.0
    ships it deprecated, and nothing reads it.
 4. **Toast queue.** Left out of the design system on purpose: how many cards, in what order, what
@@ -215,7 +215,7 @@ To maintain a scalable and modular architecture, we will use a strict colocation
 - Write foundational unit tests using Jest and React Testing Library to prevent future UI regressions.
 - **In place:** a `Name.test.tsx` per component (`describe('Name — area')` blocks under `/* === AREA === */` banners, queries by role and name, a `jest-axe` check); play tests in the stories, run by `npm run test:storybook`; Storybook a11y at `test: 'error'`, so any WCAG violation fails the run; `tokens/tokens.contrast.test.ts`, which resolves tokens to hex and asserts 4.5:1 for text and 3:1 for UI, borders and focus; `tokens/tokens.tiers.test.ts` (tier 3 never points at tier 1) and `tokens/tokens.usage.test.ts` (every `--ds-*` name used exists). All of it runs in CI on every pull request.
 - **Known limit:** `storybook-addon-pseudo-states` only rewrites CSS on dev-server channel events, so axe never sees `:hover`, `:active` or `:focus` in the Vitest runner. Contrast in those states is enforced at token level instead, and the visual result is checked in a browser.
-- **Since the 2026-11-18 service:** visual regression is in place — `npm run test:visual` screenshots every story of the components in `e2e/visual/covered-components.ts` (20 of 33) against a Linux baseline CI draws (ADR 0007) — and the keyboard path also runs in WebKit.
+- **Since the 2026-11-18 service:** visual regression is in place — `npm run test:visual` screenshots every story of the components in `e2e/visual/covered-components.ts` (25 of 33) against a Linux baseline CI draws (ADR 0007) — and the keyboard path also runs in WebKit.
 - **Pending:** the screen-reader test plan — one checklist per interactive component (what is announced, in what order), run with VoiceOver + Safari and NVDA + Firefox before each minor release — and screenshots for the components the app uses that have none yet (see Current Status).
 
 ### Step 6: Documentation (Completed)

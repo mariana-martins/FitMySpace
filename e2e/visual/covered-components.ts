@@ -32,6 +32,11 @@ export const VISUAL_COMPONENT_NAMES = [
   'Text',
   'Caption',
   'Label',
+  'Alert',
+  'Icon',
+  'SearchField',
+  'Skeleton',
+  'SkipLink',
 ];
 
 /*
