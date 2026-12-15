@@ -38,8 +38,10 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
 
 ## Design system (`src/components/design-system/`)
 
-The design system is **Nook UI** (`docs/adr/0013-nook-ui-name.md`), not tied to FitMySpace:
-FitMySpace is the first app built on it.
+The design system is **Nook UI** (`docs/adr/0013-nook-ui-name.md`), not tied to FitMySpace: its
+components, stories and examples never name the app (the sample site is Tidy Home, a made-up one).
+Only the README, the Introduction and a pattern's **In the App** section mention FitMySpace, as the
+first app built on it.
 
 Read `src/PLANNING.md` (the design system's plan and status) and the design system README before
 any design-system work; the rules below are its essentials.

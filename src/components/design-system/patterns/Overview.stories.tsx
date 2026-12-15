@@ -59,7 +59,7 @@ const PageSectionsGrid = () => (
           }}
         >
           <Text size="sm" as="span">
-            <strong>Fit My Space</strong>
+            <strong>Tidy Home</strong>
           </Text>
           <Button variant="secondary" appearance="ghost" size="xs" icon="menu" aria-label="Menu" />
         </div>
@@ -446,7 +446,7 @@ export const Overview = meta.story({
   render: () => (
     <FoundationPage
       title="Patterns"
-      introduction="A pattern is a recipe: components that already exist, put together to solve a problem that keeps coming back, such as a search page or a product grid. It adds no component and no styles of its own. It shows the FitMySpace way to assemble the parts, why they go together that way, and the code to copy."
+      introduction="A pattern is a recipe: components that already exist, put together to solve a problem that keeps coming back, such as a search page or a product grid. It adds no component and no styles of its own. It shows the Nook UI way to assemble the parts, why they go together that way, and the code to copy."
     >
       <TokenGroup
         title="Patterns or component examples"

@@ -22,6 +22,8 @@ present and grow on its own.
   and the Introduction's mark, and Storybook's frame takes its colours from the semantic tokens.
   The sample site in the patterns stops borrowing the app's mark: it shows a generic one, the
   `home` icon in a circle.
+- The examples stop naming FitMySpace: the sample site in the patterns is Tidy Home, a made-up
+  site, and the patterns' **In the App** sections keep FitMySpace as the app they describe.
 - What is already generic stays: the `src/components/design-system/` folder, the
   `@/components/design-system` import, the `--ds-` token prefix and the `Design System/…` story
   titles. Renaming them would break imports, links and story ids for no gain while the system lives

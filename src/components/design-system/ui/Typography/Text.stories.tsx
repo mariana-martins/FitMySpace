@@ -13,7 +13,7 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     children:
-      'Organising your space should feel natural, not overwhelming. FitMySpace helps you find the right place for everything — one room at a time.',
+      'Organising your space should feel natural, not overwhelming. Tidy Home helps you find the right place for everything — one room at a time.',
     as: 'p',
     size: 'md',
   },

@@ -50,7 +50,7 @@ describe('SampleFooter — sitemap', () => {
   it('repeats the brand and lists every room', () => {
     render(<SampleFooter />);
 
-    expect(screen.getByRole('link', { name: 'Fit My Space' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tidy Home' })).toBeInTheDocument();
     const rooms = screen.getByRole('navigation', { name: 'Shop by room' });
     expect(within(rooms).getAllByRole('link')).toHaveLength(9);
   });

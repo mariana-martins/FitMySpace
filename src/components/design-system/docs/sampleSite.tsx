@@ -19,9 +19,9 @@ import { useState } from 'react';
 /* ---------------------------------------------------------------
  * Sample site (Storybook docs helper)
  *
- * The header and the footer of FitMySpace, as the Site Header and
- * Footer patterns build them and the app's Navbar and Footer draw
- * them, so the Page Layout pattern can show a whole page without
+ * The header and the footer of Tidy Home, the made-up site the
+ * patterns are shown on, built as the Site Header and Footer patterns
+ * build them, so the Page Layout pattern can show a whole page without
  * copying them. Links point at fragments and only
  * change which page is current. Not part of the public design system
  * API.
@@ -75,7 +75,7 @@ function Brand() {
         >
           <Icon size="sm">{DS_ICONS.home.icon}</Icon>
         </span>
-        Fit My Space
+        Tidy Home
       </Link>
     </span>
   );
@@ -139,7 +139,7 @@ export function SampleSiteHeader({ layout }: SampleSiteHeaderProps) {
         </SheetTrigger>
         <SheetContent side="end" size="sm" initialFocus="title" closeLabel="Close the menu">
           <SheetTitle>Menu</SheetTitle>
-          <SheetDescription>Where to go on Fit My Space.</SheetDescription>
+          <SheetDescription>Where to go on Tidy Home.</SheetDescription>
           <SheetBody>
             <nav aria-label="Main navigation">
               <List size="sm">
@@ -291,7 +291,7 @@ export function SampleFooter({ layout = 'wide' }: SampleFooterProps) {
           A portfolio project, not a real store: the products are not for sale, nothing can be
           ordered, and every product image is AI-generated.
         </Caption>
-        <Caption as="p">© 2026 Fit My Space. A design and engineering showcase.</Caption>
+        <Caption as="p">© 2026 Tidy Home. A design and engineering showcase.</Caption>
       </div>
     </footer>
   );
