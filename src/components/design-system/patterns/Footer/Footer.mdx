@@ -6,7 +6,7 @@ import * as FooterStories from './Footer.stories';
 
 <Title />
 
-The end of every page: the brand again, a sitemap of two named groups of links that are useful from anywhere, and the small print about where the prices come from.
+The end of every page: the brand again, a sitemap of two named groups of links that are useful from anywhere, and the small print: what the site is, then the copyright.
 
 ### What It Solves
 
@@ -23,7 +23,7 @@ People who reach the bottom of a page are looking for a way on, or for the fine 
 - A `<footer>` with a faint top line, the same `border.disabled` line the header draws under its bar.
 - **The brand:** the mark and the name, as the Site Header draws them, linking home, with the tagline in `Text` under them.
 - **The sitemap:** one `<nav>` per group, named by its `Heading` (`size="xs"`, one step above the links, so the title leads without outshouting them or the brand), holding a plain list of standalone `Link`s (`size="sm"`), `semantic.spacing.gap.md` apart. Not a `List`: its rows are built for an icon, a description and an action, and would spread a column of short links too far apart. "Shop by room" lists the nine rooms in two short columns; "Discover" lists the pages (All products, Recent Arrivals, About Us). No group repeats the brand's name, which already leads the footer.
-- **The small print:** a `Caption` under a second faint line, at the end.
+- **The small print:** two `Caption`s under a second faint line, at the end: what the site is (here, a portfolio project whose products are not for sale), then the copyright.
 - **On a wide screen** the brand leads one row of three columns, the rooms twice as wide as Discover. **On a phone** everything stacks: the brand, the rooms in their two columns, then Discover.
 
 ### Accessibility

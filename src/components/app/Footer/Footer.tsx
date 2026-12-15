@@ -103,10 +103,15 @@ export function Footer() {
           <FooterGroupNav group={ROOMS_GROUP} twoColumns />
           <FooterGroupNav group={DISCOVER_GROUP} />
         </div>
-        <Caption as="p" className={styles['small-print']}>
-          © {new Date().getFullYear()} Fit My Space. Prices and stock come from each store and can
-          change.
-        </Caption>
+        <div className={styles['small-print']}>
+          <Caption as="p" className={styles.disclaimer}>
+            A portfolio project, not a real store: the products are not for sale, nothing can be
+            ordered, and every product image is AI-generated.
+          </Caption>
+          <Caption as="p">
+            © {new Date().getFullYear()} Fit My Space. A design and engineering showcase.
+          </Caption>
+        </div>
       </div>
     </footer>
   );

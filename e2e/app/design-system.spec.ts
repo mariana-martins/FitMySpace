@@ -5,12 +5,12 @@ import { expect, test } from '@playwright/test';
  * (docs/migration-plan.md). If tokens.css stops loading, the text loses its colour and the
  * brand tint loses its sage; if the font stops loading, the text falls back to another face.
  * Either fails here before anyone else notices. The guard lives on the About page: it renders
- * design-system components (Heading, Text, Card, Icon) on a real route, since the dedicated
+ * design-system components (Heading, Text, Icon, Button) on a real route, since the dedicated
  * check page went with the last migration step.
  */
 
-/** Sage 700, which `semantic.colour.text.brand.base` resolves to. */
-const BRAND_TEXT = 'rgb(51, 95, 63)';
+/** Sage 100, which `semantic.colour.background.brand.soft` resolves to. */
+const BRAND_TINT = 'rgb(227, 239, 230)';
 /** Charcoal 900, which `semantic.colour.text.default.base` resolves to. */
 const DEFAULT_TEXT = 'rgb(28, 25, 23)';
 
@@ -23,9 +23,9 @@ test.describe('design system in the app', () => {
     await expect(heading).toBeVisible();
     await expect(heading).toHaveCSS('color', DEFAULT_TEXT);
 
-    // The mission heading rests in the brand text colour over the brand tint.
-    const missionTitle = page.getByRole('heading', { level: 2, name: 'Our Mission' });
-    await expect(missionTitle).toHaveCSS('color', BRAND_TEXT);
+    // The closing band rests on the brand tint.
+    const closing = page.getByRole('region', { name: 'Find What Fits' });
+    await expect(closing).toHaveCSS('background-color', BRAND_TINT);
 
     // The Heading sets its own font-family from its typography token, so this checks the font
     // reaches a design-system component, not only the body's style in globals.css.
