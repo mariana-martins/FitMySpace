@@ -1,5 +1,12 @@
 import { CURRENT_STORY_WAS_SET } from 'storybook/internal/core-events';
+import { create } from 'storybook/theming/create';
 import { addons } from 'storybook/manager-api';
+
+// The sidebar names the design system, not the app it was first built for. The link is relative so
+// it opens the Storybook root under the GitHub Pages sub-path too.
+addons.setConfig({
+  theme: create({ base: 'light', brandTitle: 'Nook UI', brandUrl: './', brandTarget: '_self' }),
+});
 
 /*
  * The Introduction, the Foundation pages and the Patterns overview are reading pages:
@@ -16,13 +23,13 @@ const READING_PAGE_PREFIXES = [
   'design-system-foundation-',
   'design-system-patterns-overview--',
 ];
-const HIDDEN_ON_READING_PAGE_KEY = 'fitmyspace/panel-hidden-on-reading-page';
+const HIDDEN_ON_READING_PAGE_KEY = 'nook-ui/panel-hidden-on-reading-page';
 
 function isReadingPage(storyId: string | undefined): boolean {
   return READING_PAGE_PREFIXES.some((prefix) => storyId?.startsWith(prefix));
 }
 
-addons.register('fitmyspace/reading-page-panel', (api) => {
+addons.register('nook-ui/reading-page-panel', (api) => {
   function syncPanelWithStory({ storyId }: { storyId?: string }) {
     const wasHiddenHere = sessionStorage.getItem(HIDDEN_ON_READING_PAGE_KEY) === 'true';
 

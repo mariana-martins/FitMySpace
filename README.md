@@ -4,7 +4,7 @@
 
 **FitMySpace** is a modern search engine designed to help users find the perfect home organization products across various e-commerce platforms.
 
-Inspired by the clean and aesthetic approach of _The Home Edit_, this project combines a calm, minimalist design with powerful filtering capabilities, allowing users to organize their homes room by room with ease. Every screen is built from its own in-repo design system, documented in a public [Storybook](https://mariana-martins.github.io/FitMySpace/).
+Inspired by the clean and aesthetic approach of _The Home Edit_, this project combines a calm, minimalist design with powerful filtering capabilities, allowing users to organize their homes room by room with ease. Every screen is built from **Nook UI**, the in-repo design system, documented in a public [Storybook](https://mariana-martins.github.io/FitMySpace/).
 
 > **A portfolio project, not a real store.** The catalogue is sample data: nothing is for sale,
 > nothing can be ordered, the store names only label the listings, and every product image is
@@ -18,7 +18,7 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 - **Recent Arrivals:** Stay updated with the latest organizational products.
 - **Accessible by Design:** Following WCAG 2.2 AA (keyboard navigation, screen readers, visible focus, reduced motion and forced colours), with Radix UI primitives under the components whose behaviour is hardest (dialogs, menus, selects, tooltips).
 - **Calm, Modern Look:** Sage green on warm neutrals, DM Sans, generous white space and quiet micro-interactions.
-- **Design System:** 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression, plus a generated `manifest.json` and [`llms.txt`](llms.txt) so AI agents can build with it.
+- **Design System:** Nook UI, 33 components and 22 patterns on three tiers of design tokens, each with stories, interaction and accessibility tests, and visual regression, plus a generated `manifest.json` and [`llms.txt`](llms.txt) so AI agents can build with it.
 - **High Performance:** Powered by Next.js 16 (SSR/ISR/SSG) and TanStack Query.
 
 ## 🛠️ The Tech Stack
@@ -26,7 +26,7 @@ Inspired by the clean and aesthetic approach of _The Home Edit_, this project co
 - **Framework:** Next.js 16 (App Router), React 19
 - **Language:** TypeScript
 - **Styling:** CSS Modules on the design system's Style Dictionary tokens (no Tailwind: [ADR 0011](docs/adr/0011-css-modules-only.md))
-- **Components:** the in-repo design system (`src/components/design-system/`), with Radix UI primitives where behaviour is hard, and Lucide icons
+- **Components:** Nook UI, the in-repo design system (`src/components/design-system/`), with Radix UI primitives where behaviour is hard, and Lucide icons
 - **Documentation:** Storybook, published to GitHub Pages
 - **Data Fetching:** TanStack Query (React Query)
 - **Validation:** Zod (runtime API validation)
@@ -97,7 +97,7 @@ For deeper architectural details, check out the `docs/` folder:
 - [Requirements](docs/REQUIREMENTS.md)
 - [Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Design System](src/components/design-system/README.md)
+- [Nook UI, the design system](src/components/design-system/README.md)
 - [Design-System Plan](src/PLANNING.md): the design system's plan, status and what is left
 - [Migration Plan](docs/migration-plan.md): how the app moved onto the design system, and off Tailwind
 - [Adoption](docs/adoption.md): how much of the design system the app uses, one row per release

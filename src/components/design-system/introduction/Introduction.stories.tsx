@@ -85,7 +85,7 @@ const Hero = () => (
         textWrap: 'balance',
       }}
     >
-      FitMySpace Design System
+      Nook UI
     </Heading>
 
     <Text
@@ -98,8 +98,10 @@ const Hero = () => (
       }}
     >
       A shared language of colour, spacing, typography, and shape, and the accessible components
-      built from it, that keeps every FitMySpace interface consistent and easy to evolve. This guide
-      explains how the design tokens work and where to find each foundation and component.
+      built from it, that keeps every interface built on it calm, consistent and easy to evolve.
+      FitMySpace, a search engine for home organisation products, is the first app built on Nook UI.
+      This guide explains how the design tokens work and where to find each foundation and
+      component.
     </Text>
 
     <Text

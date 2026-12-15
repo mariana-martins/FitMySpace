@@ -252,8 +252,8 @@ export default function AboutPage() {
 
       <section aria-labelledby="design-system" className={aboutStyles.section}>
         <SectionHeader id="design-system" title="Design System">
-          Every button, card, field and dialog here comes from an in-house design system, documented
-          in a public Storybook and indexed for coding agents in llms.txt.
+          Every button, card, field and dialog here comes from Nook UI, an in-house design system
+          documented in a public Storybook and indexed for coding agents in llms.txt.
         </SectionHeader>
         <dl
           aria-label="The design system in numbers"
