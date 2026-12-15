@@ -55,7 +55,7 @@ export const WideScreen = meta.story({
       A portfolio project, not a real store: the products are not for sale, nothing can be
       ordered, and every product image is AI-generated.
     </Caption>
-    <Caption as="p">© 2026 Fit My Space. A design and engineering showcase.</Caption>
+    <Caption as="p">© 2026 Tidy Home. A design and engineering showcase.</Caption>
   </div>
 </footer>`,
       },
@@ -67,7 +67,7 @@ export const WideScreen = meta.story({
     const rooms = canvas.getByRole('navigation', { name: 'Shop by room' });
     await expect(within(rooms).getAllByRole('link')).toHaveLength(9);
     await expect(canvas.getByRole('link', { name: 'Recent Arrivals' })).toBeVisible();
-    await expect(canvas.getByRole('link', { name: 'Fit My Space' })).toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Tidy Home' })).toBeVisible();
   },
 });
 

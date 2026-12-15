@@ -26,7 +26,7 @@ describe('PageHero — content', () => {
   });
 
   it('draws no icon unless one is given', () => {
-    const { container } = render(<PageHero title="About FitMySpace" />);
+    const { container } = render(<PageHero title="About Tidy Home" />);
     expect(container.querySelector('svg')).toBeNull();
   });
 

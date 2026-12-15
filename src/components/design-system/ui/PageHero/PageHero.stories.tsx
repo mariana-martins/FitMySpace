@@ -75,7 +75,7 @@ export const WithIcon = meta.story({
         description="Discover the latest home organization products we have curated just for you."
       />
       <PageHero
-        title="About FitMySpace"
+        title="About Tidy Home"
         description="A search engine that helps you find the right storage for every room, across stores."
       />
     </div>
@@ -84,7 +84,7 @@ export const WithIcon = meta.story({
     docs: {
       source: {
         code: `<PageHero title="Recent Arrivals" icon="clock" description="…" />
-<PageHero title="About FitMySpace" description="…" />`,
+<PageHero title="About Tidy Home" description="…" />`,
       },
     },
   },

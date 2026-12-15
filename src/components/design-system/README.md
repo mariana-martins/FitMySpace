@@ -3,8 +3,9 @@
 Nook UI is a design system for calm, accessible interfaces: design tokens on three tiers, the
 components built from them, and the patterns that compose those components into page sections,
 tasks and pages. It is not tied to one product. FitMySpace, the search engine in this repository,
-is the first app built on it. The system lives in this directory, as an in-repo package with a
-strict boundary: the app imports it from `@/components/design-system` only.
+is the first app built on it; the patterns show their recipes on Tidy Home, a made-up site. The
+system lives in this directory, as an in-repo package with a strict boundary: the app imports it
+from `@/components/design-system` only.
 
 ## Structure
 
