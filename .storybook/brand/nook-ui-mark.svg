@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Nook UI mark: the "n" of nook, drawn as in the logo, with a honey dot that answers the dot
+       of its "i". The Storybook tab icon and the Introduction's mark.
+       Colours: brand active (sage 900), brand soft (sage 100), honey 300. -->
+  <rect width="32" height="32" rx="8" fill="#1a3322"/>
+  <path d="M8.5 24v-7a6 6 0 0 1 12 0v7" fill="none" stroke="#e3efe6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="9.5" r="2.75" fill="#fcd34d"/>
+</svg>

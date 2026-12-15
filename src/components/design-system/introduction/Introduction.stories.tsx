@@ -65,16 +65,18 @@ const Hero = () => (
       position: 'relative',
     }}
   >
-    {/* Brand accent bar */}
-    <div
+    {/* Nook UI's mark (.storybook/brand/). A plain img with a relative path, so it resolves under
+        the GitHub Pages sub-path; next/image wants a path from the root. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src="nook-ui-mark.svg"
+      alt=""
       style={{
-        width: '48px',
-        height: '4px',
-        borderRadius: 'var(--ds-radii-full)',
-        backgroundColor: 'var(--ds-semantic-colour-background-brand-base)',
+        display: 'block',
+        width: 'var(--ds-semantic-size-thumbnail-sm)',
+        height: 'var(--ds-semantic-size-thumbnail-sm)',
         marginBottom: '24px',
       }}
-      aria-hidden="true"
     />
 
     <Heading

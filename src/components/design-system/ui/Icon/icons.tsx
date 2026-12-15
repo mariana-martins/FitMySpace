@@ -148,7 +148,7 @@ export const DS_ICONS = {
   home: {
     icon: <House focusable="false" />,
     usedIn:
-      "Breadcrumb home step, the Brand Mark row of the Size Foundation page, the app's About page (feature cards)",
+      "Breadcrumb home step, the Brand Mark row of the Size Foundation page, the sample site's mark in the patterns, the app's About page (feature cards)",
   },
   image: { icon: <ImageIcon focusable="false" />, usedIn: 'Foundation Size stories (example)' },
   info: {

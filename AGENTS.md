@@ -30,11 +30,11 @@ Tailwind: `docs/adr/0011-css-modules-only.md`). See README.md and `docs/` for th
   React state.
 - Do not add a `loading.tsx` above `/products/[id]`: it makes unknown products
   return 200 instead of 404.
-- **Brand mark**: `src/app/icon.svg` is the one drawing of the mark (the SVG favicon, the header's
-  brand, the shared-link picture in `src/app/opengraph-image.tsx`, Storybook's tab icon and the
-  Site Header pattern). After changing it, run `npm run brand:icons`: it redraws
-  `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icons/*.png` and the copy in
-  `.storybook/favicon.svg`. Never edit those by hand.
+- **Brand mark**: `src/app/icon.svg` is the one drawing of the app's mark (the SVG favicon, the
+  header's brand and the shared-link picture in `src/app/opengraph-image.tsx`). After changing it,
+  run `npm run brand:icons`: it redraws `src/app/favicon.ico`, `src/app/apple-icon.png` and
+  `public/icons/*.png`. Never edit those by hand. Nook UI, the design system, has its own mark and
+  logo in `.storybook/brand/`: Storybook's tab icon, sidebar logo and Introduction.
 
 ## Design system (`src/components/design-system/`)
 
