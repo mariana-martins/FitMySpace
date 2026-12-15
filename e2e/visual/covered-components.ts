@@ -23,6 +23,15 @@ export const VISUAL_COMPONENT_NAMES = [
   'Badge',
   'Chip',
   'Pagination',
+  'Breadcrumb',
+  'Select',
+  'EmptyState',
+  'Link',
+  // Typography is one component with four Storybook pages, one per part.
+  'Heading',
+  'Text',
+  'Caption',
+  'Label',
 ];
 
 /*
