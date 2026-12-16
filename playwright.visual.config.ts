@@ -26,7 +26,7 @@ export default defineConfig({
     // A full-page screenshot of a long story needs more than the 5s a plain assertion gets.
     timeout: 20_000,
     toHaveScreenshot: {
-      // Font smoothing on the same runner image is stable; this only absorbs the odd stray pixel.
+      // Rendering in the pinned container is stable; this only absorbs the odd stray pixel.
       // A colour or size change moves whole areas, orders of magnitude above it.
       maxDiffPixels: 100,
       // Per-pixel colour tolerance. The default (0.2) let Sage 700 move from #335f3f to #2f6b3f
@@ -47,6 +47,15 @@ export default defineConfig({
     baseURL,
     ...devices['Desktop Chrome'],
     trace: 'off',
+    launchOptions: {
+      /*
+       * Skia picks its rasterising code by the CPU it finds (SSE, AVX2, AVX-512), so the same
+       * image and the same Chromium drew text edges a few pixels apart on different runner
+       * machines and failed runs that changed nothing on screen. This switch, made for
+       * Chromium's own layout tests, keeps Skia on its baseline code on every machine.
+       */
+      args: ['--disable-skia-runtime-opts'],
+    },
   },
   webServer: {
     command: `node e2e/support/serve-static.mjs storybook-static ${PORT}`,
