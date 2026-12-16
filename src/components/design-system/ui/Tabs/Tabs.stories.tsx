@@ -66,7 +66,7 @@ function ProductTabs(listProps: TabsListProps) {
       </TabsContent>
       <TabsContent value="stores">
         <Text as="p" size="md">
-          Sold by The Container Store and Tok&Stok.
+          Sold by The Storage Workshop and Casa&Co.
         </Text>
       </TabsContent>
     </Tabs>
@@ -239,7 +239,7 @@ export const WithIcon = meta.story({
       </TabsContent>
       <TabsContent value="stores">
         <Text as="p" size="md">
-          Sold by The Container Store and Tok&Stok.
+          Sold by The Storage Workshop and Casa&Co.
         </Text>
       </TabsContent>
     </Tabs>
@@ -286,7 +286,7 @@ export const Disabled = meta.story({
       </TabsContent>
       <TabsContent value="stores">
         <Text as="p" size="md">
-          Sold by The Container Store.
+          Sold by The Storage Workshop.
         </Text>
       </TabsContent>
     </Tabs>

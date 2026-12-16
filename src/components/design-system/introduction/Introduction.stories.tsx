@@ -953,7 +953,7 @@ const ComponentGrid = () => (
               In stock
             </Badge>
             <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">
-              IKEA
+              Nordhem
             </Badge>
           </div>
         }
@@ -1152,7 +1152,7 @@ const ComponentGrid = () => (
               Stores
             </Heading>
             <Text as="p" size="sm">
-              IKEA, Kmart, Etna
+              Nordhem, Thrifton, Lumo
             </Text>
           </div>
         }

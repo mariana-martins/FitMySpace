@@ -7,9 +7,9 @@ import preview from '#.storybook/preview';
 
 const STORE_OPTIONS = (
   <>
-    <SelectItem value="ikea">IKEA</SelectItem>
-    <SelectItem value="muji">Muji</SelectItem>
-    <SelectItem value="the-container-store">The Container Store</SelectItem>
+    <SelectItem value="nordhem">Nordhem</SelectItem>
+    <SelectItem value="plainwell">Plainwell</SelectItem>
+    <SelectItem value="the-storage-workshop">The Storage Workshop</SelectItem>
   </>
 );
 
@@ -110,8 +110,8 @@ export const DefaultInteraction = Default.extend({
   play: async ({ canvas, canvasElement, userEvent }) => {
     const select = canvas.getByRole('combobox', { name: 'Store' });
     await expect(select).toHaveTextContent('Choose a store');
-    await chooseOption(userEvent, canvasElement, select, 'Muji');
-    await expect(select).toHaveTextContent('Muji');
+    await chooseOption(userEvent, canvasElement, select, 'Plainwell');
+    await expect(select).toHaveTextContent('Plainwell');
   },
 });
 
@@ -195,7 +195,7 @@ export const WithIcon = meta.story({
   parameters: {
     docs: {
       source: {
-        code: `<Label as="label" htmlFor="store">Store</Label>\n<Select id="store" placeholder="Choose a store" iconStart="store">\n  <SelectItem value="ikea">IKEA</SelectItem>\n  …\n</Select>`,
+        code: `<Label as="label" htmlFor="store">Store</Label>\n<Select id="store" placeholder="Choose a store" iconStart="store">\n  <SelectItem value="nordhem">Nordhem</SelectItem>\n  …\n</Select>`,
       },
     },
   },
@@ -225,7 +225,7 @@ export const Disabled = meta.story({
     >
       <LabelledField label="Delivery store">
         {(fieldId) => (
-          <Select id={fieldId} defaultValue="ikea" disabled>
+          <Select id={fieldId} defaultValue="nordhem" disabled>
             {STORE_OPTIONS}
           </Select>
         )}
@@ -300,7 +300,7 @@ export const WidthInLayout = meta.story({
         <Label as="label" htmlFor="width-start" size="sm">
           Aligned to the start
         </Label>
-        <Select id="width-start" size="sm" defaultValue="ikea">
+        <Select id="width-start" size="sm" defaultValue="nordhem">
           {STORE_OPTIONS}
         </Select>
       </div>
@@ -316,7 +316,7 @@ export const WidthInLayout = meta.story({
         <Label as="label" htmlFor="width-stretch" size="sm">
           Stretched by its column
         </Label>
-        <Select id="width-stretch" size="sm" defaultValue="ikea">
+        <Select id="width-stretch" size="sm" defaultValue="nordhem">
           {STORE_OPTIONS}
         </Select>
       </div>
@@ -325,7 +325,7 @@ export const WidthInLayout = meta.story({
   parameters: {
     docs: {
       source: {
-        code: `<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>\n  <Label as="label" htmlFor="store" size="sm">Store</Label>\n  <Select id="store" size="sm" defaultValue="ikea">…</Select>\n</div>`,
+        code: `<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>\n  <Label as="label" htmlFor="store" size="sm">Store</Label>\n  <Select id="store" size="sm" defaultValue="nordhem">…</Select>\n</div>`,
       },
     },
   },

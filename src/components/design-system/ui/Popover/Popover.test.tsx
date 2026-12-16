@@ -38,8 +38,8 @@ function StoreFilter({ rootProps, contentProps, contentRef, withTitle = true }: 
 
         <PopoverContent ref={contentRef} {...contentProps}>
           {withTitle && <PopoverTitle>Stores</PopoverTitle>}
-          <Checkbox size="md" label="The Container Store" />
-          <Checkbox size="md" label="Tok&Stok" />
+          <Checkbox size="md" label="The Storage Workshop" />
+          <Checkbox size="md" label="Casa&Co" />
           <PopoverFooter>
             <PopoverClose asChild>
               <Button variant="primary" appearance="fill" size="sm">
@@ -132,7 +132,7 @@ describe('Popover — opening and closing', () => {
 
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('checkbox', { name: 'The Container Store' })).toHaveFocus();
+    expect(screen.getByRole('checkbox', { name: 'The Storage Workshop' })).toHaveFocus();
 
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
@@ -160,7 +160,7 @@ describe('Popover — opening and closing', () => {
   it('keeps the controls inside working while it is open', async () => {
     const user = userEvent.setup();
     render(<StoreFilter rootProps={{ defaultOpen: true }} />);
-    const store = screen.getByRole('checkbox', { name: 'Tok&Stok' });
+    const store = screen.getByRole('checkbox', { name: 'Casa&Co' });
 
     await user.click(store);
     expect(store).toBeChecked();

@@ -330,7 +330,7 @@ export const LongLabel = meta.story({
         icon="arrow-up-right"
         iconPosition="end"
       >
-        View at Howards Storage World
+        View at Beaumont Storage Gallery
       </Button>
       <Button variant="secondary" appearance="outline" size="md">
         Save
@@ -338,7 +338,7 @@ export const LongLabel = meta.story({
     </div>
   ),
   play: async ({ canvas }) => {
-    const longButton = canvas.getByRole('button', { name: 'View at Howards Storage World' });
+    const longButton = canvas.getByRole('button', { name: 'View at Beaumont Storage Gallery' });
     const shortButton = canvas.getByRole('button', { name: 'Save' });
     // The long label wraps, so its button is taller; neither is wider than the column.
     await expect(longButton.offsetHeight).toBeGreaterThan(shortButton.offsetHeight);

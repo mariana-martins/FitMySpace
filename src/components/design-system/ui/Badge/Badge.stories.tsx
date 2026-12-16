@@ -297,7 +297,7 @@ export const ProductCardLabels = meta.story({
           Bathroom
         </Badge>
         <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">
-          IKEA
+          Nordhem
         </Badge>
       </div>
       <Heading level={3} size="sm" id="badge-recipe-title">
@@ -314,7 +314,7 @@ export const ProductCardLabels = meta.story({
   parameters: {
     docs: {
       source: {
-        code: `<Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n<Badge variant="secondary" appearance="soft" size="sm" shape="rounded">IKEA</Badge>\n<Heading level={3} size="sm">Bamboo shower caddy</Heading>\n<Badge variant="success" appearance="soft" size="md" icon="package-check">In stock</Badge>`,
+        code: `<Badge variant="primary" appearance="soft" size="sm">Bathroom</Badge>\n<Badge variant="secondary" appearance="soft" size="sm" shape="rounded">Nordhem</Badge>\n<Heading level={3} size="sm">Bamboo shower caddy</Heading>\n<Badge variant="success" appearance="soft" size="md" icon="package-check">In stock</Badge>`,
       },
     },
   },

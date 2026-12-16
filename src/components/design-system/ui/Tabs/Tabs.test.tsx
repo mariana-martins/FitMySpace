@@ -34,7 +34,7 @@ function ProductTabs({ rootProps, listProps, triggerRef, storesDisabled }: Fixtu
 
       <TabsContent value="details">Three open shelves in oiled bamboo.</TabsContent>
       <TabsContent value="measurements">48 cm wide, 26 cm deep, 70 cm high.</TabsContent>
-      <TabsContent value="stores">The Container Store, R$ 249.</TabsContent>
+      <TabsContent value="stores">The Storage Workshop, R$ 249.</TabsContent>
     </Tabs>
   );
 }

@@ -54,10 +54,10 @@ describe('Badge — rendering', () => {
   it('passes native attributes and merges the class name', () => {
     render(
       <Badge variant="primary" appearance="fill" size="sm" className="custom" title="Store">
-        IKEA
+        Nordhem
       </Badge>,
     );
-    const badge = screen.getByText('IKEA');
+    const badge = screen.getByText('Nordhem');
     expect(badge).toHaveClass('custom');
     expect(badge).toHaveAttribute('title', 'Store');
   });
