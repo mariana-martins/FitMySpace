@@ -10,7 +10,7 @@
 # No output but the last line = Figma's variables still match the code. Otherwise "<" lines are
 # what Figma has and ">" lines what the code has now: sync the variables, then set LAST_SYNCED to
 # the commit they were synced from, in the same pull request.
-LAST_SYNCED="${1:-68064d0}"
+LAST_SYNCED="${1:-b5b6c87}"
 TOKENS=src/components/design-system/tokens/tokens.css
 cd "$(git rev-parse --show-toplevel)" || exit 1
 declarations() { sed 's#/\*.*\*/##' | grep -E '^[[:space:]]*--ds-' | sed 's/[[:space:]]\{1,\}/ /g' | sort; }
