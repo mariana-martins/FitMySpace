@@ -1,5 +1,20 @@
 # Changelog
 
+# [0.11.0](https://github.com/mariana-martins/FitMySpace/compare/v0.10.0...v0.11.0) (2026-12-16)
+
+### Documentation
+
+* bring the READMEs and the design-system plan up to date ([e4e5984](https://github.com/mariana-martins/FitMySpace/commit/e4e5984728ffb54e761893086183e63c83a99404))
+* **design-system:** name the design system Nook UI ([f5c9542](https://github.com/mariana-martins/FitMySpace/commit/f5c9542230d09dc41484f161db7c7d9eef58cbf8))
+* **design-system:** show agents entry-point imports and fill the guidance gaps ([1dc3595](https://github.com/mariana-martins/FitMySpace/commit/1dc3595fa8476799ed2fd7176c04de30d77e1ed1))
+* **patterns:** show the recipes on Tidy Home, a made-up site ([eab039b](https://github.com/mariana-martins/FitMySpace/commit/eab039b1bc2889de199b60af160d6187866197c9))
+
+### Features
+
+* **footer:** state the portfolio disclaimer in the small print ([18a547a](https://github.com/mariana-martins/FitMySpace/commit/18a547a96fc61bfdc200dccd20bdca0007b22107))
+* **storybook:** give Nook UI its own mark, logo and themed frame ([e9eef2c](https://github.com/mariana-martins/FitMySpace/commit/e9eef2cc4162c7b9a5579dcb235c62c1b8cf5da6))
+* **tokens:** add the brand wash role and guard the share image colours ([af0461f](https://github.com/mariana-martins/FitMySpace/commit/af0461f93d7dcf7a58ee54e27c72871c8a423881))
+
 # [0.10.0](https://github.com/mariana-martins/FitMySpace/compare/v0.9.0...v0.10.0) (2026-12-14)
 
 ### Bug Fixes
