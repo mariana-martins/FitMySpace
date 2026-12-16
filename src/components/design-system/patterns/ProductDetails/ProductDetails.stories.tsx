@@ -33,7 +33,7 @@ const meta = preview.meta({
 const PRODUCT = {
   name: 'Bamboo shower caddy',
   room: 'Bathroom',
-  store: 'The Container Store',
+  store: 'The Storage Workshop',
   priceInCents: 2499,
   description:
     'Three open shelves in oiled bamboo for bottles and towels. Water drains through the slats, and the feet keep it off a wet floor.',
@@ -130,7 +130,7 @@ function ProductDetailsRecipe() {
               iconPosition="end"
             >
               <a
-                href="#the-container-store-bamboo-shower-caddy"
+                href="#the-storage-workshop-bamboo-shower-caddy"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -197,7 +197,7 @@ function ProductDetailsRecipe() {
 
 /**
  * Press "Measurements" to see the sizes in place of the description. Press "Save": the button
- * fills in and is announced as pressed, with the same word. "View at The Container Store" says,
+ * fills in and is announced as pressed, with the same word. "View at The Storage Workshop" says,
  * before you follow it, that it opens a new tab; on a narrow screen its label wraps onto two lines
  * instead of pushing the page sideways.
  */
@@ -258,7 +258,7 @@ export const ProductDetails = meta.story({
       'Bamboo shower caddy',
     );
     await expect(
-      canvas.getByRole('link', { name: 'View at The Container Store (opens in a new tab)' }),
+      canvas.getByRole('link', { name: 'View at The Storage Workshop (opens in a new tab)' }),
     ).toHaveAttribute('target', '_blank');
     await expect(canvas.getByRole('button', { name: 'Save' })).toHaveAttribute(
       'aria-pressed',

@@ -273,26 +273,26 @@ export const WithIcon = meta.story({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Text>
         Sold by{' '}
-        <Link href="https://www.ikea.com" opensInNewTab>
-          IKEA
+        <Link href="https://nordhem.example" opensInNewTab>
+          Nordhem
         </Link>
         .
       </Text>
-      <Link href="https://www.muji.com" appearance="standalone" opensInNewTab>
-        Visit the Muji store
+      <Link href="https://plainwell.example" appearance="standalone" opensInNewTab>
+        Visit the Plainwell store
       </Link>
     </div>
   ),
   parameters: {
     docs: {
       source: {
-        code: `<Link href="https://www.ikea.com" opensInNewTab>IKEA</Link>`,
+        code: `<Link href="https://nordhem.example" opensInNewTab>Nordhem</Link>`,
       },
     },
   },
   play: async ({ canvas }) => {
-    const ikea = canvas.getByRole('link', { name: 'IKEA (opens in a new tab)' });
-    await expect(ikea).toHaveAttribute('target', '_blank');
+    const nordhem = canvas.getByRole('link', { name: 'Nordhem (opens in a new tab)' });
+    await expect(nordhem).toHaveAttribute('target', '_blank');
   },
 });
 

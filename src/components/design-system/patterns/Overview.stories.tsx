@@ -126,7 +126,7 @@ const PageSectionsGrid = () => (
             icon="arrow-up-right"
             iconPosition="end"
           >
-            View at IKEA
+            View at Nordhem
           </Button>
           <Button variant="secondary" appearance="outline" size="xs" icon="star">
             Save
@@ -166,7 +166,7 @@ const PageSectionsGrid = () => (
           }}
         >
           <Text size="sm" as="span">
-            Kmart · $22.00
+            Thrifton · $22.00
           </Text>
           <Badge variant="success" appearance="soft" size="sm">
             Lowest price

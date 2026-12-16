@@ -183,12 +183,12 @@ export const WithIcon = meta.story({
     <div style={{ width: '22rem', maxWidth: '100%' }}>
       <SelectField label="Store" placeholder="Choose a store" iconStart="store">
         <SelectGroup label="Furniture">
-          <SelectItem value="ikea">IKEA</SelectItem>
-          <SelectItem value="habitat">Habitat</SelectItem>
+          <SelectItem value="nordhem">Nordhem</SelectItem>
+          <SelectItem value="willow-lane">Willow Lane</SelectItem>
         </SelectGroup>
         <SelectGroup label="Storage">
-          <SelectItem value="muji">Muji</SelectItem>
-          <SelectItem value="the-container-store">The Container Store</SelectItem>
+          <SelectItem value="plainwell">Plainwell</SelectItem>
+          <SelectItem value="the-storage-workshop">The Storage Workshop</SelectItem>
         </SelectGroup>
       </SelectField>
     </div>
@@ -196,7 +196,7 @@ export const WithIcon = meta.story({
   parameters: {
     docs: {
       source: {
-        code: `<SelectField label="Store" placeholder="Choose a store" iconStart="store">\n  <SelectGroup label="Furniture">\n    <SelectItem value="ikea">IKEA</SelectItem>\n  </SelectGroup>\n  <SelectGroup label="Storage">\n    <SelectItem value="muji">Muji</SelectItem>\n  </SelectGroup>\n</SelectField>`,
+        code: `<SelectField label="Store" placeholder="Choose a store" iconStart="store">\n  <SelectGroup label="Furniture">\n    <SelectItem value="nordhem">Nordhem</SelectItem>\n  </SelectGroup>\n  <SelectGroup label="Storage">\n    <SelectItem value="plainwell">Plainwell</SelectItem>\n  </SelectGroup>\n</SelectField>`,
       },
     },
   },
@@ -416,8 +416,8 @@ function SaveSearchForm() {
         required
         {...(errors.store ? { invalid: true, error: errors.store } : { invalid: false })}
       >
-        <SelectItem value="ikea">IKEA</SelectItem>
-        <SelectItem value="muji">Muji</SelectItem>
+        <SelectItem value="nordhem">Nordhem</SelectItem>
+        <SelectItem value="plainwell">Plainwell</SelectItem>
       </SelectField>
       <div>
         <Button variant="primary" appearance="fill" size="lg" type="submit">

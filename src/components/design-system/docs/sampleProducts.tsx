@@ -44,7 +44,7 @@ const PRODUCT_NAMES: Record<SampleRoom, string[]> = {
   'Living room': ['Oak wall shelf', 'Woven basket', 'Media console tray', 'Magazine rack'],
 };
 
-const STORES = ['IKEA', 'Kmart', 'Bunnings', 'Howards Storage World'];
+const STORES = ['Nordhem', 'Thrifton', 'Oakbridge', 'Beaumont Storage Gallery'];
 
 /** Sixteen products, four per room, with prices spread so every sort order differs. */
 export const SAMPLE_PRODUCTS: SampleProduct[] = SAMPLE_ROOMS.flatMap((room, roomIndex) =>

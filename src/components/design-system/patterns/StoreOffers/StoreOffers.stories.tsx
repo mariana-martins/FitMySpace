@@ -24,32 +24,32 @@ interface Offer {
 
 const OFFERS: Offer[] = [
   {
-    store: 'Kmart',
+    store: 'Thrifton',
     priceInCents: 2200,
     delivery: 'Click and collect today',
     inStock: true,
-    href: '#kmart',
+    href: '#thrifton',
   },
   {
-    store: 'IKEA',
+    store: 'Nordhem',
     priceInCents: 2499,
     delivery: 'Delivered in 3–5 days',
     inStock: true,
-    href: '#ikea',
+    href: '#nordhem',
   },
   {
-    store: 'Bunnings',
+    store: 'Oakbridge',
     priceInCents: 2698,
     delivery: 'Delivered in 2–4 days',
     inStock: true,
-    href: '#bunnings',
+    href: '#oakbridge',
   },
   {
-    store: 'Howards Storage World',
+    store: 'Beaumont Storage Gallery',
     priceInCents: 3495,
     delivery: 'Back in stock in 2 weeks',
     inStock: false,
-    href: '#howards',
+    href: '#beaumont',
   },
 ];
 
@@ -167,8 +167,8 @@ function StoreOffersRecipe() {
  * --------------------------------------------------------------- */
 
 /**
- * Four stores for the same shower caddy. Kmart is cheapest and says so in words; Howards Storage
- * World is out of stock, so it goes last, but stays listed.
+ * Four stores for the same shower caddy. Thrifton is cheapest and says so in words; Beaumont Storage
+ * Gallery is out of stock, so it goes last, but stays listed.
  */
 export const StoreOffers = meta.story({
   name: 'Store Offers (A11y)',
@@ -205,11 +205,13 @@ export const StoreOffers = meta.story({
   play: async ({ canvas }) => {
     const offers = canvas.getAllByRole('listitem');
     await expect(offers).toHaveLength(4);
-    await expect(within(offers[0]).getByRole('heading', { level: 3 })).toHaveTextContent('Kmart');
+    await expect(within(offers[0]).getByRole('heading', { level: 3 })).toHaveTextContent(
+      'Thrifton',
+    );
     await expect(within(offers[0]).getByText('Lowest price')).toBeVisible();
     await expect(within(offers[3]).getByText('Out of stock')).toBeVisible();
     await expect(
-      canvas.getByRole('link', { name: 'View at Kmart (opens in a new tab)' }),
+      canvas.getByRole('link', { name: 'View at Thrifton (opens in a new tab)' }),
     ).toHaveAttribute('target', '_blank');
   },
 });

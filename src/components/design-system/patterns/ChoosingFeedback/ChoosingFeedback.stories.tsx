@@ -158,7 +158,7 @@ export const InlineAlert = meta.story({
         </Alert>
         <div>
           <Button variant="primary" appearance="fill" size="md">
-            View at IKEA
+            View at Nordhem
           </Button>
         </div>
       </div>

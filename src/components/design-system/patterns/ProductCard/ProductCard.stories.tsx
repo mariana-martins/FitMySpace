@@ -47,7 +47,7 @@ export const ProductCard = meta.story({
                 Bathroom
               </Badge>
               <Badge variant="secondary" appearance="soft" size="sm" shape="rounded">
-                IKEA
+                Nordhem
               </Badge>
             </div>
             <Heading level={3} size="sm">

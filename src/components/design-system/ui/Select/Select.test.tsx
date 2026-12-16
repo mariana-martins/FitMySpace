@@ -15,14 +15,14 @@ beforeAll(() => {
 });
 
 const STORE_ITEMS = [
-  <SelectItem key="ikea" value="ikea">
-    IKEA
+  <SelectItem key="nordhem" value="nordhem">
+    Nordhem
   </SelectItem>,
-  <SelectItem key="muji" value="muji">
-    Muji
+  <SelectItem key="plainwell" value="plainwell">
+    Plainwell
   </SelectItem>,
-  <SelectItem key="the-container-store" value="the-container-store" disabled>
-    The Container Store
+  <SelectItem key="the-storage-workshop" value="the-storage-workshop" disabled>
+    The Storage Workshop
   </SelectItem>,
 ];
 
@@ -70,11 +70,11 @@ describe('Select — rendering', () => {
 
   it('shows the chosen option in the trigger', () => {
     render(
-      <Select aria-label="Store" defaultValue="muji">
+      <Select aria-label="Store" defaultValue="plainwell">
         {STORE_ITEMS}
       </Select>,
     );
-    expect(screen.getByRole('combobox')).toHaveTextContent('Muji');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Plainwell');
   });
 
   it('hides the start icon and the chevron from assistive technology', () => {
@@ -107,8 +107,8 @@ describe('Select — choosing', () => {
     expect(screen.getByRole('listbox')).toBeInTheDocument();
 
     await user.keyboard('{ArrowDown}{Enter}');
-    expect(handleValueChange).toHaveBeenCalledWith('muji');
-    expect(screen.getByRole('combobox')).toHaveTextContent('Muji');
+    expect(handleValueChange).toHaveBeenCalledWith('plainwell');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Plainwell');
     expect(screen.getByRole('combobox')).toHaveFocus();
   });
 
@@ -120,28 +120,34 @@ describe('Select — choosing', () => {
       </Select>,
     );
     await user.click(screen.getByRole('combobox'));
-    await user.click(screen.getByRole('option', { name: 'IKEA' }));
-    expect(screen.getByRole('combobox')).toHaveTextContent('IKEA');
+    await user.click(screen.getByRole('option', { name: 'Nordhem' }));
+    expect(screen.getByRole('combobox')).toHaveTextContent('Nordhem');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
   it('marks the chosen option as selected', async () => {
     const user = userEvent.setup();
     render(
-      <Select aria-label="Store" defaultValue="muji">
+      <Select aria-label="Store" defaultValue="plainwell">
         {STORE_ITEMS}
       </Select>,
     );
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByRole('option', { name: 'Muji' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('option', { name: 'IKEA' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('option', { name: 'Plainwell' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByRole('option', { name: 'Nordhem' })).toHaveAttribute(
+      'aria-selected',
+      'false',
+    );
   });
 
   it('keeps disabled options out of reach', async () => {
     const user = userEvent.setup();
     render(<Select aria-label="Store">{STORE_ITEMS}</Select>);
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByRole('option', { name: 'The Container Store' })).toHaveAttribute(
+    expect(screen.getByRole('option', { name: 'The Storage Workshop' })).toHaveAttribute(
       'aria-disabled',
       'true',
     );
@@ -152,7 +158,7 @@ describe('Select — choosing', () => {
     render(
       <Select aria-label="Store">
         <SelectGroup label="Furniture">
-          <SelectItem value="ikea">IKEA</SelectItem>
+          <SelectItem value="nordhem">Nordhem</SelectItem>
         </SelectGroup>
       </Select>,
     );
@@ -192,13 +198,13 @@ describe('Select — states and forms', () => {
   it('submits the chosen value with its name inside a form', () => {
     render(
       <form aria-label="Filters">
-        <Select aria-label="Store" name="store" defaultValue="muji">
+        <Select aria-label="Store" name="store" defaultValue="plainwell">
           {STORE_ITEMS}
         </Select>
       </form>,
     );
     const formData = new FormData(screen.getByRole<HTMLFormElement>('form'));
-    expect(formData.get('store')).toBe('muji');
+    expect(formData.get('store')).toBe('plainwell');
   });
 });
 
@@ -213,7 +219,7 @@ describe('Select — accessibility', () => {
         <Select aria-label="Store" placeholder="Choose a store" iconStart="store">
           {STORE_ITEMS}
         </Select>
-        <Select aria-label="Pickup store" defaultValue="muji" invalid>
+        <Select aria-label="Pickup store" defaultValue="plainwell" invalid>
           {STORE_ITEMS}
         </Select>
         <Select aria-label="Delivery store" disabled>

@@ -33,7 +33,7 @@ function page() {
   return within(document.body);
 }
 
-const STORES = ['The Container Store', 'Tok&Stok', 'Etna', 'Leroy Merlin'];
+const STORES = ['The Storage Workshop', 'Casa&Co', 'Lumo', 'Hartley Hardware'];
 
 /* ---------------------------------------------------------------
  * Default (with controls)
@@ -136,8 +136,8 @@ export const Default = meta.story({
 
   <PopoverContent size="sm" side="bottom" align="start">
     <PopoverTitle>Stores</PopoverTitle>
-    <Checkbox size="md" label="The Container Store" />
-    <Checkbox size="md" label="Tok&Stok" />
+    <Checkbox size="md" label="The Storage Workshop" />
+    <Checkbox size="md" label="Casa&Co" />
     <PopoverFooter>
       <PopoverClose asChild>
         <Button variant="primary" appearance="fill" size="sm">Done</Button>
@@ -173,10 +173,10 @@ export const DefaultInteraction = Default.extend({
     await userEvent.click(trigger);
 
     const panel = await page().findByRole('dialog', { name: 'Stores' });
-    await expect(page().getByRole('checkbox', { name: 'The Container Store' })).toHaveFocus();
+    await expect(page().getByRole('checkbox', { name: 'The Storage Workshop' })).toHaveFocus();
 
-    await userEvent.click(page().getByRole('checkbox', { name: 'Etna' }));
-    await expect(page().getByRole('checkbox', { name: 'Etna' })).toBeChecked();
+    await userEvent.click(page().getByRole('checkbox', { name: 'Lumo' }));
+    await expect(page().getByRole('checkbox', { name: 'Lumo' })).toBeChecked();
     await expect(panel).toBeInTheDocument();
 
     await userEvent.keyboard('{Escape}');
@@ -411,8 +411,8 @@ export const StoreFilterInteraction = StoreFilter.extend({
   tags: ['!dev', '!autodocs'],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Stores' }));
-    await userEvent.click(await page().findByRole('checkbox', { name: 'Tok&Stok' }));
-    await userEvent.click(page().getByRole('checkbox', { name: 'Etna' }));
+    await userEvent.click(await page().findByRole('checkbox', { name: 'Casa&Co' }));
+    await userEvent.click(page().getByRole('checkbox', { name: 'Lumo' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('10 products');
 
     await userEvent.click(page().getByRole('button', { name: 'Done' }));

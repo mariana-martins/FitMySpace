@@ -113,9 +113,9 @@ export const ErrorPrefix = meta.story({
 export const NewTab = meta.story({
   name: 'What the Arrow Means',
   render: () => (
-    <SeenAndHeard heard="“View at IKEA (opens in a new tab), link”">
-      <Link href="#ikea" opensInNewTab>
-        View at IKEA
+    <SeenAndHeard heard="“View at Nordhem (opens in a new tab), link”">
+      <Link href="#nordhem" opensInNewTab>
+        View at Nordhem
       </Link>
     </SeenAndHeard>
   ),
@@ -129,7 +129,7 @@ export const NewTab = meta.story({
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('link', { name: 'View at IKEA (opens in a new tab)' }),
+      canvas.getByRole('link', { name: 'View at Nordhem (opens in a new tab)' }),
     ).toBeVisible();
   },
 });

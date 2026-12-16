@@ -193,12 +193,12 @@ export const AllSizes = meta.story({
  * --------------------------------------------------------------- */
 
 const STORES: ComboboxOption[] = [
-  { value: 'ikea', label: 'IKEA', icon: 'store', description: '214 products' },
-  { value: 'kmart', label: 'Kmart', icon: 'store', description: '96 products' },
-  { value: 'bunnings', label: 'Bunnings', icon: 'store', description: '58 products' },
+  { value: 'nordhem', label: 'Nordhem', icon: 'store', description: '214 products' },
+  { value: 'thrifton', label: 'Thrifton', icon: 'store', description: '96 products' },
+  { value: 'oakbridge', label: 'Oakbridge', icon: 'store', description: '58 products' },
   {
-    value: 'howards',
-    label: 'Howards Storage World',
+    value: 'beaumont',
+    label: 'Beaumont Storage Gallery',
     icon: 'store',
     description: 'Not delivering to your area',
     disabled: true,
@@ -216,7 +216,7 @@ export const WithIcon = meta.story({
     <FilteredCombobox
       label="Store"
       iconStart="search"
-      placeholder="e.g. IKEA"
+      placeholder="e.g. Nordhem"
       allOptions={STORES}
       defaultInputValue=""
     />
@@ -228,8 +228,8 @@ export const WithIcon = meta.story({
   label="Store"
   iconStart="search"
   options={[
-    { value: 'ikea', label: 'IKEA', icon: 'store', description: '214 products' },
-    { value: 'howards', label: 'Howards Storage World', icon: 'store',
+    { value: 'nordhem', label: 'Nordhem', icon: 'store', description: '214 products' },
+    { value: 'beaumont', label: 'Beaumont Storage Gallery', icon: 'store',
       description: 'Not delivering to your area', disabled: true },
   ]}
   …

@@ -169,11 +169,11 @@ describe('Link — appearance', () => {
 describe('Link — new tab and stretched', () => {
   it('opens in a new tab safely and says so to screen readers', () => {
     const { container } = render(
-      <Link href="https://www.ikea.com" opensInNewTab rel="external">
-        IKEA
+      <Link href="https://nordhem.example" opensInNewTab rel="external">
+        Nordhem
       </Link>,
     );
-    const link = screen.getByRole('link', { name: 'IKEA (opens in a new tab)' });
+    const link = screen.getByRole('link', { name: 'Nordhem (opens in a new tab)' });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer external');
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
@@ -210,8 +210,8 @@ describe('Link — accessibility', () => {
         <Link href="/recent" appearance="standalone" aria-current="page">
           Recent arrivals
         </Link>
-        <Link href="https://www.ikea.com" appearance="standalone" opensInNewTab>
-          IKEA
+        <Link href="https://nordhem.example" appearance="standalone" opensInNewTab>
+          Nordhem
         </Link>
       </nav>,
     );

@@ -200,7 +200,7 @@ export const WithIcon = meta.story({
                 <Image src={SHELF_IMAGE} alt="" fill unoptimized sizes="48px" />
               </span>
             }
-            description="IKEA · $24.99"
+            description="Nordhem · $24.99"
           >
             {product}
           </ListItem>
@@ -213,7 +213,7 @@ export const WithIcon = meta.story({
       source: {
         code: `<ListItem icon="bath">Bathroom</ListItem>
 
-<ListItem leading={<ProductThumbnail src={product.image} alt="" />} description="IKEA · $24.99">
+<ListItem leading={<ProductThumbnail src={product.image} alt="" />} description="Nordhem · $24.99">
   Oak wall shelf
 </ListItem>`,
       },
