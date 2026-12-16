@@ -13,6 +13,8 @@ const baseURL = process.env.VISUAL_BASE_URL ?? `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: './e2e/visual',
+  // `covered-components.test.ts` is a Jest test of the list, not a screenshot.
+  testMatch: '*.spec.ts',
   // One worker: every test asks the same renderer for a pixel-identical screenshot.
   fullyParallel: false,
   workers: 1,

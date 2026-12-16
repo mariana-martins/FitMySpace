@@ -95,6 +95,11 @@ async function openOverlay(page: Page, story: StorybookEntry): Promise<void> {
     if (await input.isDisabled()) return;
     await input.focus();
     await page.keyboard.press('ArrowDown');
+  } else if (overlay.opens === 'tooltip') {
+    // Focus opens a tooltip at once; hover waits for the open delay. A disabled trigger never opens.
+    const trigger = root.getByRole('button').first();
+    if (await trigger.isDisabled()) return;
+    await trigger.focus();
   } else {
     // Never a button inside a toast: that would be its close button.
     await root.locator('button:not([role="region"] button)').first().click();
