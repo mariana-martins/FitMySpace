@@ -19,6 +19,12 @@ A decision that changes gets a new record that supersedes the old one; the old o
 | [0011](0011-css-modules-only.md)                  | Styling is CSS Modules in tokens; Tailwind is gone         | Accepted                                                       |
 | [0012](0012-app-components-folder.md)             | The app's components live in `src/components/app/`         | Accepted                                                       |
 | [0013](0013-nook-ui-name.md)                      | The design system is named Nook UI                         | Accepted                                                       |
+| [0014](0014-three-token-tiers.md)                 | Three token tiers, and every value is a token              | Accepted                                                       |
+| [0015](0015-versions-and-deprecation.md)          | Versions come from the commits; deprecate before removing  | Accepted                                                       |
+| [0016](0016-components-on-radix.md)               | Interactive components are built on Radix                  | Accepted                                                       |
+| [0017](0017-docs-readable-by-agents.md)           | One description per component, for people and agents       | Accepted                                                       |
+| [0018](0018-icon-registry.md)                     | Every icon comes from one registry, named by a string      | Accepted                                                       |
+| [0019](0019-patterns-are-stories.md)              | Patterns are documented recipes, not components            | Accepted                                                       |
 
 New record: copy the shape of an existing one (Status, Context, Decision, Consequences) and add
 it to the table.
