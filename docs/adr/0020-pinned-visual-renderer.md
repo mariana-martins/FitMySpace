@@ -29,7 +29,8 @@ gets through.
 
 ## Consequences
 
-- The baselines are drawn again once, in the new renderer, and reviewed like any other change.
+- The existing baselines still match: the first run in the container (an AMD EPYC 7763) passed all
+  207 screenshots, so none was drawn again.
 - Updating Playwright means updating the image tag in the same pull request; the Jest guard says
   so.
 - A local run on macOS still differs from the baseline: trust CI (ADR 0007).
