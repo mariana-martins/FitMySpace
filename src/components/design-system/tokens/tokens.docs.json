@@ -1337,7 +1337,6 @@
   {"name":"--ds-component-switch-track-edge-hover","path":["component","switch","track","edge","hover"],"value":"#44403c","comment":null},
   {"name":"--ds-component-switch-track-edge-invalid","path":["component","switch","track","edge","invalid"],"value":"#dc2626","comment":null},
   {"name":"--ds-component-switch-track-edge-disabled","path":["component","switch","track","edge","disabled"],"value":"#d6d3d1","comment":null},
-  {"name":"--ds-component-switch-track-gap","path":["component","switch","track","gap"],"value":"8px","comment":"Deprecated since v0.11.0, removed in the next minor release: nothing reads it. The space between the track and the label comes from component.switch.size.sm, md and lg gap, one per size."},
   {"name":"--ds-component-switch-thumb-unchecked","path":["component","switch","thumb","unchecked"],"value":"#44403c","comment":"The knob on the unchecked track: a neutral dark on a white track, so the state never rests on the track colour alone."},
   {"name":"--ds-component-switch-thumb-checked","path":["component","switch","thumb","checked"],"value":"#ffffff","comment":null},
   {"name":"--ds-component-switch-thumb-disabled","path":["component","switch","thumb","disabled"],"value":"#57534e","comment":"Secondary text that stays readable on a disabled surface."},

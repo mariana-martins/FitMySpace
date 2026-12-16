@@ -45,15 +45,13 @@ request template, the adoption history, and the naming tidy-ups.
    interactive component — what is announced, in what order — run with VoiceOver + Safari and
    NVDA + Firefox before each minor release. It also settles decision D5: whether the hand-written
    `Combobox` holds up or a library is worth it.
-2. **Remove `component.switch.track.gap`** in v0.12.0, with a `BREAKING CHANGE:` footer: v0.11.0
-   ships it deprecated, and nothing reads it.
-3. **Toast queue.** Left out of the design system on purpose: how many cards, in what order, what
+2. **Toast queue.** Left out of the design system on purpose: how many cards, in what order, what
    happens to older ones is app state, so it goes in `src/hooks/` when the app adopts `Toast`.
-4. **When the app asks** (not blocking anything): a loading state on `Button` first, then `Menu`
+3. **When the app asks** (not blocking anything): a loading state on `Button` first, then `Menu`
    (Radix DropdownMenu), `Accordion`, `Avatar`, `Stepper` and `DatePicker`, each only when a screen
    needs it; `Table` stays a nice-to-have. The Figma catch-up is optional (`docs/adr/0001`), and an
    npm package waits for a second consumer.
-5. **Housekeeping.** Move the decisions worth keeping into ADRs in `docs/adr/`.
+4. **Housekeeping.** Move the decisions worth keeping into ADRs in `docs/adr/`.
 
 ### Recurring: service the system
 

@@ -1309,7 +1309,6 @@
   --ds-component-switch-track-edge-hover: var(--ds-semantic-colour-border-default-active);
   --ds-component-switch-track-edge-invalid: var(--ds-semantic-colour-border-utility-error-base);
   --ds-component-switch-track-edge-disabled: var(--ds-semantic-colour-border-disabled);
-  --ds-component-switch-track-gap: var(--ds-semantic-spacing-gap-sm);
   --ds-component-switch-thumb-unchecked: var(--ds-semantic-colour-text-subtle-base);
   --ds-component-switch-thumb-checked: var(--ds-semantic-colour-text-inverse);
   --ds-component-switch-thumb-disabled: var(--ds-semantic-colour-text-subtle-disabled);
