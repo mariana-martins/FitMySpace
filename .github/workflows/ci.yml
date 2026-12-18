@@ -94,7 +94,7 @@ jobs:
     # Playwright's own image pins Chromium, its system libraries and the fonts, whatever the runner
     # image does. Its tag must match the installed @playwright/test (e2e/visual/playwright-image.test.ts).
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --user 1001
     steps:
       - uses: actions/checkout@v5
